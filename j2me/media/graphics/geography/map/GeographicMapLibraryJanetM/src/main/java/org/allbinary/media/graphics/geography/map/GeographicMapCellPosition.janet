@@ -1,70 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../org/allbinary/graphics/CellPosition :as CellPosition)
+(defn- PointFactory/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/graphics/PointFactory" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapCellPosition
+(var jproto nil)
+(var jnew_6 nil)
+(var jm_getPoint nil)
+(var jm_getMidPoint nil)
+(var jm_setMidPoint nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_6 (fn jnew_6 [_column _row _columns _rows _width _height]
+    (var this (table/setproto @{:jclass "GeographicMapCellPosition" :f_point nil :f_midPoint nil} jproto))
+    
+    
+        (JR/superInit this (CellPosition/jnew_4 _column _row _columns _rows))
+        (var _x (JR/i32 (* (:jm_getColumn this) _width)))
+        (var _y (JR/i32 (* (:jm_getRow this) _height)))
+        (var _pointFactory (PointFactory/jm_getInstance))
+        (set (this :f_point) (:jm_createXY _pointFactory _x _y))
+        (set (this :f_midPoint) (:jm_createXY _pointFactory (JR/i32 (+ _x (brshift _width 1))) (JR/i32 (+ _y (brshift _height 1)))))
+    this))
+    
+(set jm_getPoint (fn jm_getPoint [this]
+    (label jreturn
+        (return jreturn (this :f_point)))))
+    
+(set jm_getMidPoint (fn jm_getMidPoint [this]
+    (label jreturn
+        (return jreturn (this :f_midPoint)))))
+    
+(set jm_setMidPoint (fn jm_setMidPoint [this _midPoint]
+        (set (this :f_midPoint) _midPoint)))
 
-local GeographicMapCellPosition = {}
-GeographicMapCellPosition.__index = GeographicMapCellPosition
-GeographicMapCellPosition.className = "GeographicMapCellPosition"
-setmetatable(GeographicMapCellPosition, {__index = CellPosition})
+(set jproto (table/setproto @{:jm_getPoint jm_getPoint :jm_getMidPoint jm_getMidPoint :jm_setMidPoint jm_setMidPoint} CellPosition/jproto))
 
-function GeographicMapCellPosition:_init_fields()
-    self.point = nil
-    self.midPoint = nil
-end
-
-
-function GeographicMapCellPosition.new(column, row, columns, rows, width, height)
-    local self = setmetatable(CellPosition.new(column, row, columns, rows), GeographicMapCellPosition)
-    self:_init_fields()
-        -- super(...) made self above
-        local x = self:getColumn() * width
-        local y = self:getRow() * height
-        local pointFactory = PointFactory.getInstance()
-        self.point = pointFactory:createXY(x, y)
-        self.midPoint = pointFactory:createXY(x + (((width) // (1 << (1)))), y + (((height) // (1 << (1)))))
-    return self
-end
-
-
-function GeographicMapCellPosition:getPoint()
-        return self.point
-end
-
-
-function GeographicMapCellPosition:getMidPoint()
-        return self.midPoint
-end
-
-
-function GeographicMapCellPosition:setMidPoint(midPoint)
-        self.midPoint = midPoint
-end
-
-return GeographicMapCellPosition
 

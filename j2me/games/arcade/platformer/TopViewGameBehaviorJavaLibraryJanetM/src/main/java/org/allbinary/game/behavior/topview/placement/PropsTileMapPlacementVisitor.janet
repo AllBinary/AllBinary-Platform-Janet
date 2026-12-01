@@ -1,135 +1,145 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview.placement
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview.placement
 
-local MyRandomFactory = require("org.allbinary.game.rand.MyRandomFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TileLayer = require("org.mapeditor.core.TileLayer")
-local TiledMap = require("org.mapeditor.core.TiledMap")
-local TileMapPlacementVisitor = require("org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- MyRandomFactory/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/game/rand/MyRandomFactory" "jm_getInstance" args))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(import ./TileMapPlacementVisitor :as TileMapPlacementVisitor)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class PropsTileMapPlacementVisitor
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_visit nil)
+(var jm_visit2 nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "PropsTileMapPlacementVisitor" :f_logUtil nil :f_randomFactory nil} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    (put this :f_randomFactory (MyRandomFactory/jm_getInstance))
+    (JR/superInit this (TileMapPlacementVisitor/jnew_0))
+    this))
 
-local PropsTileMapPlacementVisitor = {}
-PropsTileMapPlacementVisitor.__index = PropsTileMapPlacementVisitor
-PropsTileMapPlacementVisitor.className = "PropsTileMapPlacementVisitor"
-setmetatable(PropsTileMapPlacementVisitor, {__index = TileMapPlacementVisitor})
+    
+(set jm_visit (fn jm_visit [this _lastMap _mapData]
+        (var _layerIndex 0)
+        (var _tileLayer (:jm_getLayer _lastMap _layerIndex))
+        (var _mapArray (:jm_getMapArray _tileLayer))
+        (var _size (length _mapData))
+        (var _size2 (length (_mapData 0)))
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (do
+                (var _index2 0)
+                (while (< _index2 _size2)
+                    (do
+                (if (= ((_mapArray _index) _index2) 14)
+                    (do
+                    nil)
+                    (do
+                    (:jm_visit2 this _mapArray _mapData _index _index2)))
+                (if (= (% _index 7) 0)
+                    (do
+                    (if (= ((_mapArray _index) _index2) 19)
+                        (do
+                        (var _randomInt (:jm_getAbsoluteNextIntAllowZero (this :f_randomFactory) 3))
+                        (if (= _randomInt 0)
+                            (do
+                            (set ((_mapData _index) _index2) 1))
+                            (if (= _randomInt 1)
+                            (do
+                            (set ((_mapData _index) _index2) 81))
+                            (if (= _randomInt 2)
+                            (do
+                            (set ((_mapData _index) _index2) 97))))))
+                        (if (= ((_mapArray _index) _index2) 17)
+                        (do
+                        (var _randomInt (:jm_getAbsoluteNextIntAllowZero (this :f_randomFactory) 3))
+                        (if (= _randomInt 0)
+                            (do
+                            (set ((_mapData _index) _index2) 17))
+                            (if (= _randomInt 1)
+                            (do
+                            (set ((_mapData _index) _index2) 81))
+                            (if (= _randomInt 2)
+                            (do
+                            (set ((_mapData _index) _index2) 97))))))))))
+                (if (= (% _index2 7) 0)
+                    (do
+                    (if (= ((_mapArray _index) _index2) 34)
+                        (do
+                        (var _randomInt (:jm_getAbsoluteNextIntAllowZero (this :f_randomFactory) 4))
+                        (if (= _randomInt 0)
+                            (do
+                            (set ((_mapData _index) _index2) 33))
+                            (if (= _randomInt 1)
+                            (do
+                            (set ((_mapData _index) _index2) 65))
+                            (if (= _randomInt 2)
+                            (do
+                            (set ((_mapData _index) _index2) 81))
+                            (if (= _randomInt 3)
+                            (do
+                            (set ((_mapData _index) _index2) 97)))))))))))
+                    (do (set _index2 (JR/i32 (+ _index2 1)))))))
+                (do (set _index (JR/i32 (+ _index 1))))))))
+    
+(set jm_visit2 (fn jm_visit2 [this _mapArray _mapData _index _index2]
+    (label jreturn
+        (var _commonStrings (CommonStrings/jm_getInstance))
+        (var _countX 0)
+        (var _countY 0)
+        (var _index3 (JR/i32 (- _index 1)))
+        (do
+            (var _index4 (JR/i32 (- _index2 1)))
+            (while (> _index4 0)
+                (do
+            (set _index3 (JR/i32 (- _index3 1)))
+            (if (or (< _index3 0) (< _index4 0))
+                (do
+                (return jreturn)))
+            (if (or (not= ((_mapArray _index3) _index4) 14) (not= ((_mapData _index3) _index4) 0))
+                (do
+                (if (and (> _countX 10) (> _countY 10))
+                    (do
+                    (do
+                        (var _index5 (JR/i32 (+ _index3 1)))
+                        (while (< _index5 (JR/i32 (- _index 1)))
+                            (do
+                        (do
+                            (var _index6 (JR/i32 (+ _index4 1)))
+                            (while (< _index6 (JR/i32 (- _index2 1)))
+                                (do
+                            (if (or (not= ((_mapArray _index5) _index6) 14) (not= ((_mapData _index5) _index6) 0))
+                                (do
+                                (return jreturn))))
+                                (do (set _index6 (JR/i32 (+ _index6 1)))))))
+                            (do (set _index5 (JR/i32 (+ _index5 1))))))
+                    (var _x (JR/i32 (- _index (JR/idiv _countX 2))))
+                    (var _y (JR/i32 (- _index2 (JR/idiv _countY 2))))
+                    (if (and (and (and (>= _x 0) (>= _y 0)) (< _x (length _mapData))) (< _y (length (_mapData 0))))
+                        (do
+                        nil))))
+                (return jreturn)))
+            (set _countY (JR/i32 (+ _countY 1)))
+            (set _countX (JR/i32 (+ _countX 1))))
+                (do (set _index4 (JR/i32 (- _index4 1)))))))))
 
-function PropsTileMapPlacementVisitor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.randomFactory = MyRandomFactory.getInstance()
-end
+(set jproto (table/setproto @{:jm_visit jm_visit :jm_visit2 jm_visit2} TileMapPlacementVisitor/jproto))
 
-function PropsTileMapPlacementVisitor.new()
-    local self = setmetatable(TileMapPlacementVisitor.new(), PropsTileMapPlacementVisitor)
-    self:_init_fields()
-    return self
-end
-
-
-function PropsTileMapPlacementVisitor:visit(lastMap, mapData)
-        local layerIndex = 0
-        local tileLayer = (lastMap:getLayer(layerIndex))
-        local mapArray = tileLayer:getMapArray()
-        local size = (mapData.n or #mapData)
-        local size2 = (mapData[1].n or #mapData[1])
-        for index = 0, size - 1 do
-            for index2 = 0, size2 - 1 do
-                if mapArray[index + 1][index2 + 1] == 14 then
-                else
-                    self:visit2(mapArray, mapData, index, index2)
-                end
-                if math.fmod(index, 7) == 0 then
-                    if mapArray[index + 1][index2 + 1] == 19 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(3)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 1
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    elseif mapArray[index + 1][index2 + 1] == 17 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(3)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 17
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    end
-                end
-                if math.fmod(index2, 7) == 0 then
-                    if mapArray[index + 1][index2 + 1] == 34 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(4)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 33
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 65
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 3 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    end
-                end
-            end
-        end
-end
-
-
-function PropsTileMapPlacementVisitor:visit2(mapArray, mapData, index, index2)
-        local commonStrings = CommonStrings.getInstance()
-        local countX = 0
-        local countY = 0
-        local index3 = index - 1
-        for index4 = index2 - 1, 0 + 1, -1 do
-            index3 = index3 - 1
-            if index3 < 0 or index4 < 0 then
-                return
-            end
-            if mapArray[index3 + 1][index4 + 1] ~= 14 or mapData[index3 + 1][index4 + 1] ~= 0 then
-                if countX > 10 and countY > 10 then
-                    for index5 = index3 + 1, index - 1 - 1 do
-                        for index6 = index4 + 1, index2 - 1 - 1 do
-                            if mapArray[index5 + 1][index6 + 1] ~= 14 or mapData[index5 + 1][index6 + 1] ~= 0 then
-                                return
-                            end
-                        end
-                    end
-                    local x = index - (java_idiv(countX, 2))
-                    local y = index2 - (java_idiv(countY, 2))
-                    if x >= 0 and y >= 0 and x < (mapData.n or #mapData) and y < (mapData[1].n or #mapData[1]) then
-                    end
-                end
-                return
-            end
-            countY = countY + 1
-            countX = countX + 1
-        end
-end
-
-return PropsTileMapPlacementVisitor
 

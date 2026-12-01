@@ -1,81 +1,65 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
 
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../java/lang/Integer :as Integer)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeologicalResource
+(var jproto nil)
+(var jnew_1 nil)
+(var jm_init nil)
+(var jm_add nil)
+(var jm_remove nil)
+(var jm_getTotal nil)
+(var jm_setTotal nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_1 (fn jnew_1 [_initTotal]
+    (var this (table/setproto @{:jclass "GeologicalResource" :f_total 0 :f_initTotal 0} jproto))
+    
+    
+        (set (this :f_initTotal) _initTotal)
+        (:jm_init this)
+    this))
+    
+(set jm_init (fn jm_init [this]
+        (:jm_setTotal this (this :f_initTotal))))
+    
+(set jm_add (fn jm_add [this _value]
+        (var _max (Integer/jstatic_MAX_VALUE))
+        (if (> (JR/i32 (+ (:jm_getTotal this) _value)) _max)
+            (do
+            (:jm_setTotal this _max))
+            (do
+            (:jm_setTotal this (JR/i32 (+ (:jm_getTotal this) _value)))))))
+    
+(set jm_remove (fn jm_remove [this _value]
+        (if (< (JR/i32 (- (:jm_getTotal this) _value)) 0)
+            (do
+            (:jm_setTotal this 0))
+            (do
+            (:jm_setTotal this (JR/i32 (- (:jm_getTotal this) _value)))))))
+    
+(set jm_getTotal (fn jm_getTotal [this]
+    (label jreturn
+        (return jreturn (this :f_total)))))
+    
+(set jm_setTotal (fn jm_setTotal [this _total]
+        (set (this :f_total) _total)))
 
-local GeologicalResource = {}
-GeologicalResource.__index = GeologicalResource
-GeologicalResource.className = "GeologicalResource"
+(set jproto @{:jm_init jm_init :jm_add jm_add :jm_remove jm_remove :jm_getTotal jm_getTotal :jm_setTotal jm_setTotal})
 
-function GeologicalResource:_init_fields()
-    self.total = 0
-    self.initTotal = nil
-end
-
-
-function GeologicalResource.new(initTotal)
-    local self = setmetatable({}, GeologicalResource)
-    self:_init_fields()
-        self.initTotal = initTotal
-        self:init()
-    return self
-end
-
-
-function GeologicalResource:init()
-        self:setTotal(self.initTotal)
-end
-
-
-function GeologicalResource:add(value)
-        local max = Integer.MAX_VALUE
-        if self:getTotal() + value > max then
-            self:setTotal(max)
-        else
-            self:setTotal(self:getTotal() + value)
-        end
-end
-
-
-function GeologicalResource:remove(value)
-        if self:getTotal() - value < 0 then
-            self:setTotal(0)
-        else
-            self:setTotal(self:getTotal() - value)
-        end
-end
-
-
-function GeologicalResource:getTotal()
-        return self.total
-end
-
-
-function GeologicalResource:setTotal(total)
-        self.total = total
-end
-
-return GeologicalResource
 

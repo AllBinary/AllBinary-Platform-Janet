@@ -1,174 +1,134 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-local Layer = require("org.allbinary.layer.Layer")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+# Java class BasicGeographicMapUtil
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getBorderingRow nil)
+(var jm_getBorderingColumn nil)
+(var jm_isSameCellPosition nil)
+(var jm_createAllBinaryTiledLayerArray nil)
+(var jm_getAllBinaryTiledLayerArray nil)
+(var jm_move nil)
+(var jm_setPosition nil)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "BasicGeographicMapUtil" :f_logUtil nil} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_getBorderingRow (fn jm_getBorderingRow [this _direction _oldGeographicMapCellPosition]
+    (label jreturn
+        (var _LOCATION_CHANGE 1)
+        (do (def jswitch _direction)
+            (cond
+                (or (= jswitch 0)) (do
+                (return jreturn (:jm_getRow _oldGeographicMapCellPosition)))
+                (or (= jswitch 1)) (do
+                (return jreturn (:jm_getRow _oldGeographicMapCellPosition)))
+                (or (= jswitch 2)) (do
+                (return jreturn (JR/i32 (+ (:jm_getRow _oldGeographicMapCellPosition) _LOCATION_CHANGE))))
+                (or (= jswitch 3)) (do
+                (return jreturn (JR/i32 (- (:jm_getRow _oldGeographicMapCellPosition) _LOCATION_CHANGE))))
+                (do
+                (error (JR/newException "Exception" "Only Four Directions"))))))))
+    
+(set jm_getBorderingColumn (fn jm_getBorderingColumn [this _direction _oldGeographicMapCellPosition]
+    (label jreturn
+        (var _LOCATION_CHANGE 1)
+        (do (def jswitch _direction)
+            (cond
+                (or (= jswitch 0)) (do
+                (return jreturn (JR/i32 (- (:jm_getColumn _oldGeographicMapCellPosition) _LOCATION_CHANGE))))
+                (or (= jswitch 1)) (do
+                (return jreturn (JR/i32 (+ (:jm_getColumn _oldGeographicMapCellPosition) _LOCATION_CHANGE))))
+                (or (= jswitch 2)) (do
+                (return jreturn (:jm_getColumn _oldGeographicMapCellPosition)))
+                (or (= jswitch 3)) (do
+                (return jreturn (:jm_getColumn _oldGeographicMapCellPosition)))
+                (do
+                (error (JR/newException "Exception" "Only Four Directions"))))))))
+    
+(set jm_isSameCellPosition (fn jm_isSameCellPosition [this _fromGeographicMapCellPosition _toGeographicMapCellPosition]
+    (label jreturn
+        (var _fromColumn (:jm_getColumn _fromGeographicMapCellPosition))
+        (var _fromRow (:jm_getRow _fromGeographicMapCellPosition))
+        (var _goColumn (:jm_getColumn _toGeographicMapCellPosition))
+        (var _goRow (:jm_getRow _toGeographicMapCellPosition))
+        (if (and (= _fromColumn _goColumn) (= _fromRow _goRow))
+            (do
+            (return jreturn true))
+            (do
+            (return jreturn false))))))
+    
+(set jm_createAllBinaryTiledLayerArray (fn jm_createAllBinaryTiledLayerArray [this _geographicMapInterfaceArray]
+    (label jreturn
+        (var _tiledLayerArray (array/new-filled (length _geographicMapInterfaceArray) nil))
+        (return jreturn (:jm_getAllBinaryTiledLayerArray this _geographicMapInterfaceArray _tiledLayerArray 0)))))
+    
+(set jm_getAllBinaryTiledLayerArray (fn jm_getAllBinaryTiledLayerArray [this _geographicMapInterfaceArray _tiledLayerArray _startIndex]
+    (label jreturn
+        (var _geographicMapInterface nil)
+        (var _size (length _geographicMapInterfaceArray))
+        (var _count 0)
+        (do
+            (var _index (JR/i32 (+ _size _startIndex)))
+            (while (>= (set _index (JR/i32 (- _index 1))) _startIndex)
+                (do
+            (set _geographicMapInterface (_geographicMapInterfaceArray _index))
+            (set (_tiledLayerArray (do (def jold _count) (set _count (JR/i32 (+ _count 1))) jold)) (:jm_getAllBinaryTiledLayer _geographicMapInterface)))))
+        (return jreturn _tiledLayerArray))))
+    
+(set jm_move (fn jm_move [this _geographicMapInterfaceArray _dx _dy]
+        (var _geographicMapInterface nil)
+        (var _size (length _geographicMapInterfaceArray))
+        (do
+            (var _index _size)
+            (while (>= (set _index (JR/i32 (- _index 1))) 0)
+                (do
+            (set _geographicMapInterface (_geographicMapInterfaceArray _index))
+            (JR/className (:jm_getAllBinaryTiledLayer _geographicMapInterface)))))))
+    
+(set jm_setPosition (fn jm_setPosition [this _geographicMapInterfaceArray _x _y]
+        (var _geographicMapInterface nil)
+        (var _size (length _geographicMapInterfaceArray))
+        (do
+            (var _index _size)
+            (while (>= (set _index (JR/i32 (- _index 1))) 0)
+                (do
+            (set _geographicMapInterface (_geographicMapInterfaceArray _index))
+            (JR/className (:jm_getAllBinaryTiledLayer _geographicMapInterface)))))))
 
-local BasicGeographicMapUtil = {}
-BasicGeographicMapUtil.__index = BasicGeographicMapUtil
-BasicGeographicMapUtil.className = "BasicGeographicMapUtil"
+(set jproto @{:jm_getBorderingRow jm_getBorderingRow :jm_getBorderingColumn jm_getBorderingColumn :jm_isSameCellPosition jm_isSameCellPosition :jm_createAllBinaryTiledLayerArray jm_createAllBinaryTiledLayerArray :jm_getAllBinaryTiledLayerArray jm_getAllBinaryTiledLayerArray :jm_move jm_move :jm_setPosition jm_setPosition})
 
-function BasicGeographicMapUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function BasicGeographicMapUtil.new()
-    local self = setmetatable({}, BasicGeographicMapUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function BasicGeographicMapUtil.getInstance()
-        return BasicGeographicMapUtil.instance
-end
-
-
--- throws Exception
-function BasicGeographicMapUtil:getBorderingRow(direction, oldGeographicMapCellPosition)
-        local LOCATION_CHANGE = 1
-        do
-            local switch_value = direction
-            if switch_value == 0 then
-                return oldGeographicMapCellPosition:getRow()
-            elseif switch_value == 1 then
-                return oldGeographicMapCellPosition:getRow()
-            elseif switch_value == 2 then
-                return oldGeographicMapCellPosition:getRow() + LOCATION_CHANGE
-            elseif switch_value == 3 then
-                return oldGeographicMapCellPosition:getRow() - LOCATION_CHANGE
-            else
-                error(java_exception("Exception", "Only Four Directions"), 0)
-            end
-        end
-end
-
-
--- throws Exception
-function BasicGeographicMapUtil:getBorderingColumn(direction, oldGeographicMapCellPosition)
-        local LOCATION_CHANGE = 1
-        do
-            local switch_value = direction
-            if switch_value == 0 then
-                return oldGeographicMapCellPosition:getColumn() - LOCATION_CHANGE
-            elseif switch_value == 1 then
-                return oldGeographicMapCellPosition:getColumn() + LOCATION_CHANGE
-            elseif switch_value == 2 then
-                return oldGeographicMapCellPosition:getColumn()
-            elseif switch_value == 3 then
-                return oldGeographicMapCellPosition:getColumn()
-            else
-                error(java_exception("Exception", "Only Four Directions"), 0)
-            end
-        end
-end
-
-
--- throws Exception
-function BasicGeographicMapUtil:isSameCellPosition(fromGeographicMapCellPosition, toGeographicMapCellPosition)
-        local fromColumn = fromGeographicMapCellPosition:getColumn()
-        local fromRow = fromGeographicMapCellPosition:getRow()
-        local goColumn = toGeographicMapCellPosition:getColumn()
-        local goRow = toGeographicMapCellPosition:getRow()
-        if fromColumn == goColumn and fromRow == goRow then
-            return true
-        else
-            return false
-        end
-end
-
-
-function BasicGeographicMapUtil:createAllBinaryTiledLayerArray(geographicMapInterfaceArray)
-        local tiledLayerArray = java_new_array(nil, (geographicMapInterfaceArray.n or #geographicMapInterfaceArray))
-        return self:getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0)
-end
-
-
-function BasicGeographicMapUtil:getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, startIndex)
-        local geographicMapInterface = nil
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        local count = 0
-        do
-            local index = size + startIndex
-            while (function() index = index - 1 return index end)() >= startIndex do
-            geographicMapInterface = geographicMapInterfaceArray[index + 1]
-            tiledLayerArray[(function() local value = count count = value + 1 return value end)() + 1] = geographicMapInterface:getAllBinaryTiledLayer()
-            end
-        end
-        return tiledLayerArray
-end
-
-
-function BasicGeographicMapUtil:move(geographicMapInterfaceArray, dx, dy)
-        local geographicMapInterface = nil
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        do
-            local index = size
-            while (function() index = index - 1 return index end)() >= 0 do
-            geographicMapInterface = geographicMapInterfaceArray[index + 1]
-            geographicMapInterface:getAllBinaryTiledLayer():moveDXY(dx, dy)
-            end
-        end
-end
-
-
-function BasicGeographicMapUtil:setPosition(geographicMapInterfaceArray, x, y)
-        local geographicMapInterface = nil
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        do
-            local index = size
-            while (function() index = index - 1 return index end)() >= 0 do
-            geographicMapInterface = geographicMapInterfaceArray[index + 1]
-            geographicMapInterface:getAllBinaryTiledLayer():setPosition(x, y, geographicMapInterface:getAllBinaryTiledLayer():getZP())
-            end
-        end
-end
-
-BasicGeographicMapUtil.instance = BasicGeographicMapUtil.new()
-
-return BasicGeographicMapUtil
 

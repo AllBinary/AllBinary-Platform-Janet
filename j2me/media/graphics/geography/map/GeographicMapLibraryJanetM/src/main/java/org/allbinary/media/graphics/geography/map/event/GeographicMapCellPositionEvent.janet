@@ -1,78 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.event
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
 
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local CellPositionFactory = require("org.allbinary.graphics.CellPositionFactory")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- CellPositionFactory/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/graphics/CellPositionFactory" "jm_getInstance" args))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
+(import ../../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject :as AllBinaryEventObject)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapCellPositionEvent
+(var jproto nil)
+(var jnew_2 nil)
+(var jm_init nil)
+(var jm_setGeographicMapCellPosition nil)
+(var jm_getGeographicMapCellPosition nil)
+(var jm_toString nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_2 (fn jnew_2 [_anyType _geographicMapCellPosition]
+    (var this (table/setproto @{:jclass "GeographicMapCellPositionEvent" :f_geographicMapCellPosition nil} jproto))
+    (put this :f_geographicMapCellPosition ((CellPositionFactory/jm_getInstance) :f_NONE))
+        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
+        (set (this :f_geographicMapCellPosition) _geographicMapCellPosition)
+    this))
+    
+(set jm_init (fn jm_init [this _anyType]
+        (:jm_setSource this _anyType)))
+    
+(set jm_setGeographicMapCellPosition (fn jm_setGeographicMapCellPosition [this _geographicMapCellPosition]
+        (set (this :f_geographicMapCellPosition) _geographicMapCellPosition)))
+    
+(set jm_getGeographicMapCellPosition (fn jm_getGeographicMapCellPosition [this]
+    (label jreturn
+        (return jreturn (this :f_geographicMapCellPosition)))))
+    
+(set jm_toString (fn jm_toString [this]
+    (label jreturn
+        (var _stringBuffer (StringMaker/jnew_0))
+        (:jm_append _stringBuffer "CellPositionEvent: ")
+        (:jm_append _stringBuffer "\nGeographicMapCellPosition: ")
+        (:jm_append _stringBuffer (:jm_toString_1 (StringUtil/jm_getInstance) (:jm_getGeographicMapCellPosition this)))
+        (return jreturn (:jm_toString _stringBuffer)))))
 
-local GeographicMapCellPositionEvent = {}
-GeographicMapCellPositionEvent.__index = GeographicMapCellPositionEvent
-GeographicMapCellPositionEvent.className = "GeographicMapCellPositionEvent"
-setmetatable(GeographicMapCellPositionEvent, {__index = AllBinaryEventObject})
+(set jproto (table/setproto @{:jm_init jm_init :jm_setGeographicMapCellPosition jm_setGeographicMapCellPosition :jm_getGeographicMapCellPosition jm_getGeographicMapCellPosition :jm_toString jm_toString} AllBinaryEventObject/jproto))
 
-function GeographicMapCellPositionEvent:_init_fields()
-    self.geographicMapCellPosition = CellPositionFactory.getInstance().NONE
-end
-
-
-function GeographicMapCellPositionEvent.new(anyType, geographicMapCellPosition)
-    local self = setmetatable(AllBinaryEventObject.new(anyType), GeographicMapCellPositionEvent)
-    self:_init_fields()
-        -- super(...) made self above
-        self.geographicMapCellPosition = geographicMapCellPosition
-    return self
-end
-
-
-function GeographicMapCellPositionEvent:init(anyType)
-        self:setSource(anyType)
-end
-
-
-function GeographicMapCellPositionEvent:setGeographicMapCellPosition(geographicMapCellPosition)
-        self.geographicMapCellPosition = geographicMapCellPosition
-end
-
-
-function GeographicMapCellPositionEvent:getGeographicMapCellPosition()
-        return self.geographicMapCellPosition
-end
-
-
-function GeographicMapCellPositionEvent:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("CellPositionEvent: ")
-        stringBuffer:append("\nGeographicMapCellPosition: ")
-        stringBuffer:append(StringUtil.getInstance():toString(self:getGeographicMapCellPosition()))
-        return tostring(stringBuffer)
-end
-GeographicMapCellPositionEvent.__tostring = function(self) return self:toString() end
-
-return GeographicMapCellPositionEvent
 

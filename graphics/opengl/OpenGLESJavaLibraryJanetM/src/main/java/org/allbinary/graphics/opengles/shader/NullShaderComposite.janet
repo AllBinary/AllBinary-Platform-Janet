@@ -1,69 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.shader
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local NullOpenGLProcessorFactory = require("org.allbinary.graphics.opengles.NullOpenGLProcessorFactory")
-local OpenGLCapabilities = require("org.allbinary.graphics.opengles.OpenGLCapabilities")
-local OpenGLProcessor = require("org.allbinary.graphics.opengles.OpenGLProcessor")
-local ShaderComposite = require("org.allbinary.graphics.opengles.shader.ShaderComposite")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- NullOpenGLProcessorFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/opengles/NullOpenGLProcessorFactory" "jm_getInstance" args))
+(defn- OpenGLCapabilities/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/opengles/OpenGLCapabilities" "jm_getInstance" args))
+(import ./ShaderComposite :as ShaderComposite)
+(defn- Shader/jnew_0 [& args] (JR/call jfile "./Shader" "jnew_0" args))
+(defn- CompositeShaderUpdater/jm_getInstance [& args] (JR/call jfile "./CompositeShaderUpdater" "jm_getInstance" args))
+(defn- ShaderInitializer/jm_getInstance [& args] (JR/call jfile "./ShaderInitializer" "jm_getInstance" args))
+(defn- ModelViewProjection/jm_getInstance [& args] (JR/call jfile "./ModelViewProjection" "jm_getInstance" args))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+# Java class NullShaderComposite
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_8 nil)
+(var jm_getInstance nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_8 ((OpenGLCapabilities/jm_getInstance) :f_VERSION_2_0) @[(Shader/jnew_0) (Shader/jnew_0)] (CompositeShaderUpdater/jm_getInstance) (ShaderInitializer/jm_getInstance) (ModelViewProjection/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance))))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jnew_8 (fn jnew_8 [_requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor]
+    (var this (table/setproto @{:jclass "NullShaderComposite"} jproto))
+        (JR/superInit this (ShaderComposite/jnew_8 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor))
+        (set (this :f_useProgramShaderOpenGLProcessor) (NullOpenGLProcessorFactory/jm_getInstance))
+    this))
 
-local NullShaderComposite = {}
-NullShaderComposite.__index = NullShaderComposite
-NullShaderComposite.className = "NullShaderComposite"
-setmetatable(NullShaderComposite, {__index = ShaderComposite})
+(set jproto (table/setproto @{} ShaderComposite/jproto))
 
-
-function NullShaderComposite.getInstance()
-        return NullShaderComposite.instance
-end
-
-
-function NullShaderComposite.new(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
-    local self = setmetatable(ShaderComposite.new(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor), NullShaderComposite)
-        -- super(...) made self above
-        self.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
-    return self
-end
-
-NullShaderComposite.instance = (function()
-        local o = NullShaderComposite.new and NullShaderComposite.new(OpenGLCapabilities.getInstance().VERSION_2_0, {Shader.new(), Shader.new()}, CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance()) or setmetatable({}, {__index = NullShaderComposite})
-        
-
-        function o:init(gl)
-        end
-        return o
-    end)()
-
-return NullShaderComposite
 

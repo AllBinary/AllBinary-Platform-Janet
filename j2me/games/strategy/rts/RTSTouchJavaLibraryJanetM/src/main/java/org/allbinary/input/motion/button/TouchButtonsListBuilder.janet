@@ -1,62 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2007 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.input.motion.button
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2007 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BaseTouchInput = require("org.allbinary.input.motion.button.BaseTouchInput")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- BasicArrayListD/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/util/BasicArrayListD" "jnew_0" args))
+(import ./BaseTouchInput :as BaseTouchInput)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class TouchButtonsListBuilder
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_addList nil)
+(var jm_add nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "TouchButtonsListBuilder" :f_baseTouchInputList nil} jproto))
+    (put this :f_baseTouchInputList (BasicArrayListD/jnew_0))
+    (JR/superInit this (BaseTouchInput/jnew_0))
+    this))
 
-local TouchButtonsListBuilder = {}
-TouchButtonsListBuilder.__index = TouchButtonsListBuilder
-TouchButtonsListBuilder.className = "TouchButtonsListBuilder"
-setmetatable(TouchButtonsListBuilder, {__index = BaseTouchInput})
+    
+(set jm_addList (fn jm_addList [this _list]
+        (var _size (:jm_size (this :f_baseTouchInputList)))
+        (var _baseTouchInput nil)
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (set _baseTouchInput (:jm_get (this :f_baseTouchInputList) _index))
+            (:jm_addAllList _list (:jm_getList _baseTouchInput)))
+                (do (set _index (JR/i32 (+ _index 1))))))))
+    
+(set jm_add (fn jm_add [this _baseTouchInput]
+        (:jm_add (this :f_baseTouchInputList) _baseTouchInput)))
 
-function TouchButtonsListBuilder:_init_fields()
-    self.baseTouchInputList = BasicArrayListD.new()
-end
+(set jproto (table/setproto @{:jm_addList jm_addList :jm_add jm_add} BaseTouchInput/jproto))
 
-function TouchButtonsListBuilder.new()
-    local self = setmetatable(BaseTouchInput.new(), TouchButtonsListBuilder)
-    self:_init_fields()
-    return self
-end
-
-
-function TouchButtonsListBuilder:addList(list)
-        local size = self.baseTouchInputList:size()
-        local baseTouchInput = nil
-        for index = 0, size - 1 do
-            baseTouchInput = self.baseTouchInputList:get(index)
-            list:addAllList(baseTouchInput:getList())
-        end
-end
-
-
-function TouchButtonsListBuilder:add(baseTouchInput)
-        self.baseTouchInputList:add(baseTouchInput)
-end
-
-return TouchButtonsListBuilder
 

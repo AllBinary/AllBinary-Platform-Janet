@@ -1,82 +1,74 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- SmallIntegerSingletonFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" "jm_getInstance" args))
+(import ../../../../java/lang/Integer :as Integer)
+(defn- Aggression/jnew_3 [& args] (JR/call jfile "./Aggression" "jnew_3" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class Driver
+(var jproto nil)
+(var jcell_NULL_DRIVER :jnone)
+(var jstatic_NULL_DRIVER nil)
+(var jsetstatic_NULL_DRIVER nil)
+(var jnew_3 nil)
+(var jm_getTurnSpeed nil)
+(var jm_setTurnSpeed nil)
+(var jm_getTrackPathSelectionSkill nil)
+(var jm_setTrackPathSelectionSkill nil)
+(var jm_getAggression nil)
+(var jm_setAggression nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_NULL_DRIVER (fn jstatic_NULL_DRIVER []
+  (when (= jcell_NULL_DRIVER :jnone) (set jcell_NULL_DRIVER (jnew_3 (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0) (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0) (Aggression/jnew_3 (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0) (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0) (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0)))))
+  jcell_NULL_DRIVER))
+(set jsetstatic_NULL_DRIVER (fn jsetstatic_NULL_DRIVER [value] (set jcell_NULL_DRIVER value)))
 
-local Driver = {}
-Driver.__index = Driver
-Driver.className = "Driver"
+    
+(set jnew_3 (fn jnew_3 [_turnSpeed _trackPathSelectionSkill _aggression]
+    (var this (table/setproto @{:jclass "Driver" :f_turnSpeed nil :f_trackPathSelectionSkill nil :f_aggression nil} jproto))
+    (put this :f_turnSpeed (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0))
+    (put this :f_trackPathSelectionSkill (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0))
+    
+        (:jm_setTurnSpeed this _turnSpeed)
+        (:jm_setTrackPathSelectionSkill this _trackPathSelectionSkill)
+        (set (this :f_aggression) _aggression)
+    this))
+    
+(set jm_getTurnSpeed (fn jm_getTurnSpeed [this]
+    (label jreturn
+        (return jreturn (this :f_turnSpeed)))))
+    
+(set jm_setTurnSpeed (fn jm_setTurnSpeed [this _turnSpeed]
+        (set (this :f_turnSpeed) _turnSpeed)))
+    
+(set jm_getTrackPathSelectionSkill (fn jm_getTrackPathSelectionSkill [this]
+    (label jreturn
+        (return jreturn (this :f_trackPathSelectionSkill)))))
+    
+(set jm_setTrackPathSelectionSkill (fn jm_setTrackPathSelectionSkill [this _trackPathSelectionSkill]
+        (set (this :f_trackPathSelectionSkill) _trackPathSelectionSkill)))
+    
+(set jm_getAggression (fn jm_getAggression [this]
+    (label jreturn
+        (return jreturn (this :f_aggression)))))
+    
+(set jm_setAggression (fn jm_setAggression [this _aggression]
+        (set (this :f_aggression) _aggression)))
 
-function Driver:_init_fields()
-    self.turnSpeed = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.trackPathSelectionSkill = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.aggression = nil
-end
+(set jproto @{:jm_getTurnSpeed jm_getTurnSpeed :jm_setTurnSpeed jm_setTurnSpeed :jm_getTrackPathSelectionSkill jm_getTrackPathSelectionSkill :jm_setTrackPathSelectionSkill jm_setTrackPathSelectionSkill :jm_getAggression jm_getAggression :jm_setAggression jm_setAggression})
 
-
-function Driver.new(turnSpeed, trackPathSelectionSkill, aggression)
-    local self = setmetatable({}, Driver)
-    self:_init_fields()
-        self:setTurnSpeed(turnSpeed)
-        self:setTrackPathSelectionSkill(trackPathSelectionSkill)
-        self.aggression = aggression
-    return self
-end
-
-
-function Driver:getTurnSpeed()
-        return self.turnSpeed
-end
-
-
-function Driver:setTurnSpeed(turnSpeed)
-        self.turnSpeed = turnSpeed
-end
-
-
-function Driver:getTrackPathSelectionSkill()
-        return self.trackPathSelectionSkill
-end
-
-
-function Driver:setTrackPathSelectionSkill(trackPathSelectionSkill)
-        self.trackPathSelectionSkill = trackPathSelectionSkill
-end
-
-
-function Driver:getAggression()
-        return self.aggression
-end
-
-
-function Driver:setAggression(aggression)
-        self.aggression = aggression
-end
-
-Driver.NULL_DRIVER = Driver.new(SmallIntegerSingletonFactory.getInstance():getAt(0), SmallIntegerSingletonFactory.getInstance():getAt(0), Aggression.new(SmallIntegerSingletonFactory.getInstance():getAt(0), SmallIntegerSingletonFactory.getInstance():getAt(0), SmallIntegerSingletonFactory.getInstance():getAt(0)))
-
-return Driver
 

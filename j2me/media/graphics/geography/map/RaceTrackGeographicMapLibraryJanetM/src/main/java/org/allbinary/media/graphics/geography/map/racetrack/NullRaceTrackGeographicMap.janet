@@ -1,156 +1,111 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local Layer = require("org.allbinary.layer.Layer")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellPositionFactoryInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local RaceTrackGeographicMapInterface = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../../java/lang/Integer :as Integer)
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+# Java class NullRaceTrackGeographicMap
+(var jproto nil)
+(var jcell_NULL_RACE_TRACK_GEOGRAPHIC_MAP :jnone)
+(var jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP nil)
+(var jsetstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP nil)
+(var jnew_0 nil)
+(var jm_getId nil)
+(var jm_getName nil)
+(var jm_reset nil)
+(var jm_getAllBinaryTiledLayer nil)
+(var jm_getCellPositionsAt nil)
+(var jm_getCellPositionAtXY nil)
+(var jm_getCellPositionAtXYNoThrow nil)
+(var jm_getCellTypeFromMapCellTypeInt nil)
+(var jm_getCellTypeAtXY nil)
+(var jm_getCellTypeAt nil)
+(var jm_getGeographicMapCellPositionFactory nil)
+(var jm_getGeographicMapCellPositionFactoryInterface nil)
+(var jm_getForegroundBasicColor nil)
+(var jm_getBackgroundBasicColor nil)
+(var jm_getRaceTrackInfo nil)
+(var jm_setRaceTrackInfo nil)
+(var jm_getRaceTrackData nil)
+(var jm_setRaceTrackData nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP (fn jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP []
+  (when (= jcell_NULL_RACE_TRACK_GEOGRAPHIC_MAP :jnone) (set jcell_NULL_RACE_TRACK_GEOGRAPHIC_MAP (jnew_0)))
+  jcell_NULL_RACE_TRACK_GEOGRAPHIC_MAP))
+(set jsetstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP (fn jsetstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP [value] (set jcell_NULL_RACE_TRACK_GEOGRAPHIC_MAP value)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "NullRaceTrackGeographicMap"} jproto))
+    this))
 
-local NullRaceTrackGeographicMap = {}
-NullRaceTrackGeographicMap.__index = NullRaceTrackGeographicMap
-NullRaceTrackGeographicMap.className = "NullRaceTrackGeographicMap"
+    
+(set jm_getId (fn jm_getId [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getName (fn jm_getName [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_reset (fn jm_reset [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getAllBinaryTiledLayer (fn jm_getAllBinaryTiledLayer [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getCellPositionsAt (fn jm_getCellPositionsAt [this _layer _currentCellPositionArray _cellPositionArray]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getCellPositionAtXY (fn jm_getCellPositionAtXY [this _x _y]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getCellPositionAtXYNoThrow (fn jm_getCellPositionAtXYNoThrow [this _x _y]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getCellTypeFromMapCellTypeInt (fn jm_getCellTypeFromMapCellTypeInt [this _cellTypeId]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getCellTypeAtXY (fn jm_getCellTypeAtXY [this _x _y]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getCellTypeAt (fn jm_getCellTypeAt [this _geographicMapCellPosition]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getGeographicMapCellPositionFactory (fn jm_getGeographicMapCellPositionFactory [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getGeographicMapCellPositionFactoryInterface (fn jm_getGeographicMapCellPositionFactoryInterface [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getForegroundBasicColor (fn jm_getForegroundBasicColor [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getBackgroundBasicColor (fn jm_getBackgroundBasicColor [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getRaceTrackInfo (fn jm_getRaceTrackInfo [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_setRaceTrackInfo (fn jm_setRaceTrackInfo [this _aRaceTrackInfo]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getRaceTrackData (fn jm_getRaceTrackData [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_setRaceTrackData (fn jm_setRaceTrackData [this _raceTrackData]
+        (error (JR/newException "RuntimeException"))))
 
-function NullRaceTrackGeographicMap.new()
-    local self = setmetatable({}, NullRaceTrackGeographicMap)
-    return self
-end
+(set jproto @{:jm_getId jm_getId :jm_getName jm_getName :jm_reset jm_reset :jm_getAllBinaryTiledLayer jm_getAllBinaryTiledLayer :jm_getCellPositionsAt jm_getCellPositionsAt :jm_getCellPositionAtXY jm_getCellPositionAtXY :jm_getCellPositionAtXYNoThrow jm_getCellPositionAtXYNoThrow :jm_getCellTypeFromMapCellTypeInt jm_getCellTypeFromMapCellTypeInt :jm_getCellTypeAtXY jm_getCellTypeAtXY :jm_getCellTypeAt jm_getCellTypeAt :jm_getGeographicMapCellPositionFactory jm_getGeographicMapCellPositionFactory :jm_getGeographicMapCellPositionFactoryInterface jm_getGeographicMapCellPositionFactoryInterface :jm_getForegroundBasicColor jm_getForegroundBasicColor :jm_getBackgroundBasicColor jm_getBackgroundBasicColor :jm_getRaceTrackInfo jm_getRaceTrackInfo :jm_setRaceTrackInfo jm_setRaceTrackInfo :jm_getRaceTrackData jm_getRaceTrackData :jm_setRaceTrackData jm_setRaceTrackData})
 
-
-function NullRaceTrackGeographicMap:getId()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getName()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:reset()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getAllBinaryTiledLayer()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullRaceTrackGeographicMap:getCellPositionsAt(layer, currentCellPositionArray, cellPositionArray)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullRaceTrackGeographicMap:getCellPositionAtXY(x, y)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullRaceTrackGeographicMap:getCellPositionAtXYNoThrow(x, y)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getCellTypeFromMapCellTypeInt(cellTypeId)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullRaceTrackGeographicMap:getCellTypeAtXY(x, y)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullRaceTrackGeographicMap:getCellTypeAt(geographicMapCellPosition)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getGeographicMapCellPositionFactory()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getGeographicMapCellPositionFactoryInterface()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getForegroundBasicColor()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getBackgroundBasicColor()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getRaceTrackInfo()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:setRaceTrackInfo(aRaceTrackInfo)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:getRaceTrackData()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRaceTrackGeographicMap:setRaceTrackData(raceTrackData)
-        error(java_exception("RuntimeException"), 0)
-end
-
-NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP = NullRaceTrackGeographicMap.new()
-
-return NullRaceTrackGeographicMap
 

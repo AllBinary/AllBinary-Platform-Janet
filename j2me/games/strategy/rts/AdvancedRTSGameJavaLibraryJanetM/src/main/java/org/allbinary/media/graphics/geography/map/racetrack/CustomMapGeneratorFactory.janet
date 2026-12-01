@@ -1,46 +1,38 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local CustomMapGeneratorBaseFactory = require("org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ./CustomMapGeneratorBaseFactory :as CustomMapGeneratorBaseFactory)
+(defn- CustomMapGenerator/jnew_1 [& args] (JR/call jfile "./CustomMapGenerator" "jnew_1" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class CustomMapGeneratorFactory
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_create nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "CustomMapGeneratorFactory"} jproto))
+    (JR/superInit this (CustomMapGeneratorBaseFactory/jnew_0))
+    this))
 
-local CustomMapGeneratorFactory = {}
-CustomMapGeneratorFactory.__index = CustomMapGeneratorFactory
-CustomMapGeneratorFactory.className = "CustomMapGeneratorFactory"
-setmetatable(CustomMapGeneratorFactory, {__index = CustomMapGeneratorBaseFactory})
+    
+(set jm_create (fn jm_create [this _raceTrackGeographicMap]
+    (label jreturn
+        (return jreturn (CustomMapGenerator/jnew_1 _raceTrackGeographicMap)))))
 
-function CustomMapGeneratorFactory.new()
-    local self = setmetatable(CustomMapGeneratorBaseFactory.new(), CustomMapGeneratorFactory)
-    return self
-end
+(set jproto (table/setproto @{:jm_create jm_create} CustomMapGeneratorBaseFactory/jproto))
 
-
--- throws Exception
-function CustomMapGeneratorFactory:create(raceTrackGeographicMap)
-        return CustomMapGenerator.new(raceTrackGeographicMap)
-end
-
-return CustomMapGeneratorFactory
 

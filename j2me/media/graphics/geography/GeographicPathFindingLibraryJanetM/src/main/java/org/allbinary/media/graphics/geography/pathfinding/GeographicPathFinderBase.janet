@@ -1,72 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+# Java class GeographicPathFinderBase
+(var jproto nil)
+(var jcell_NULL_GEOGRAPHIC_PATH_FINDER_BASE :jnone)
+(var jstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE nil)
+(var jsetstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE nil)
+(var jnew_0 nil)
+(var jm_searchTotalPath nil)
+(var jm_searchTotalPathN nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE (fn jstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE []
+  (when (= jcell_NULL_GEOGRAPHIC_PATH_FINDER_BASE :jnone) (set jcell_NULL_GEOGRAPHIC_PATH_FINDER_BASE (jnew_0)))
+  jcell_NULL_GEOGRAPHIC_PATH_FINDER_BASE))
+(set jsetstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE (fn jsetstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE [value] (set jcell_NULL_GEOGRAPHIC_PATH_FINDER_BASE value)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicPathFinderBase" :f_commonStrings nil} jproto))
+    (put this :f_commonStrings (CommonStrings/jm_getInstance))
+    this))
 
-local GeographicPathFinderBase = {}
-GeographicPathFinderBase.__index = GeographicPathFinderBase
-GeographicPathFinderBase.className = "GeographicPathFinderBase"
+    
+(set jm_searchTotalPath (fn jm_searchTotalPath [this _startPathFindingNodeList _endPathFindingNodeList _totalPaths]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_searchTotalPathN (fn jm_searchTotalPathN [this _startPathFindingNodeList _endPathFindingNodeList _totalPaths _multipassState]
+        (error (JR/newException "RuntimeException"))))
 
-function GeographicPathFinderBase:_init_fields()
-    self.commonStrings = CommonStrings.getInstance()
-end
+(set jproto @{:jm_searchTotalPath jm_searchTotalPath :jm_searchTotalPathN jm_searchTotalPathN})
 
-function GeographicPathFinderBase.new()
-    local self = setmetatable({}, GeographicPathFinderBase)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function GeographicPathFinderBase:searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function GeographicPathFinderBase:searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
-        error(java_exception("RuntimeException"), 0)
-end
-
-GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE = GeographicPathFinderBase.new()
-
-return GeographicPathFinderBase
 

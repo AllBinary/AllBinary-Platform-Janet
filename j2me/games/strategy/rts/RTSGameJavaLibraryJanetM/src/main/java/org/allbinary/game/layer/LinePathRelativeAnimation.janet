@@ -1,55 +1,49 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local Layer = require("org.allbinary.layer.Layer")
-local LinePathAnimation = require("org.allbinary.game.layer.LinePathAnimation")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ./LinePathAnimation :as LinePathAnimation)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class LinePathRelativeAnimation
+(var jproto nil)
+(var jcell_instanceC :jnone)
+(var jstatic_instanceC nil)
+(var jsetstatic_instanceC nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_paint nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instanceC (fn jstatic_instanceC []
+  (when (= jcell_instanceC :jnone) (set jcell_instanceC (jnew_0)))
+  jcell_instanceC))
+(set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
-local LinePathRelativeAnimation = {}
-LinePathRelativeAnimation.__index = LinePathRelativeAnimation
-LinePathRelativeAnimation.className = "LinePathRelativeAnimation"
-setmetatable(LinePathRelativeAnimation, {__index = LinePathAnimation})
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "LinePathRelativeAnimation"} jproto))
+    (JR/superInit this (LinePathAnimation/jnew_0))
+    this))
 
-function LinePathRelativeAnimation.new()
-    local self = setmetatable(LinePathAnimation.new(), LinePathRelativeAnimation)
-    return self
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instanceC)))))
+    
+(set jm_paint (fn jm_paint [this _graphics _point _nextPoint _tiledLayer]
+        (:jm_drawLine _graphics (JR/i32 (- (:jm_getX _nextPoint) (:jm_getXP _tiledLayer))) (JR/i32 (- (:jm_getY _nextPoint) (:jm_getYP _tiledLayer))) (JR/i32 (- (:jm_getX _point) (:jm_getXP _tiledLayer))) (JR/i32 (- (:jm_getY _point) (:jm_getYP _tiledLayer))))))
 
+(set jproto (table/setproto @{:jm_paint jm_paint} LinePathAnimation/jproto))
 
-function LinePathRelativeAnimation.getInstance()
-        return LinePathRelativeAnimation.instanceC
-end
-
-
-function LinePathRelativeAnimation:paint(graphics, point, nextPoint, tiledLayer)
-        graphics:drawLine(nextPoint:getX() - tiledLayer:getXP(), nextPoint:getY() - tiledLayer:getYP(), point:getX() - tiledLayer:getXP(), point:getY() - tiledLayer:getYP())
-end
-
-LinePathRelativeAnimation.instanceC = LinePathRelativeAnimation.new()
-
-return LinePathRelativeAnimation
 

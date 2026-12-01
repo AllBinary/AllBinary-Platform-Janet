@@ -1,27 +1,22 @@
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapCellPositionTrackingCompositeInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getGeographicMapCellPositionTracking nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicMapCellPositionTrackingCompositeInterface"} jproto))
+    this))
 
--- Java interface
-local GeographicMapCellPositionTrackingCompositeInterface = {}
-GeographicMapCellPositionTrackingCompositeInterface.__index = GeographicMapCellPositionTrackingCompositeInterface
-GeographicMapCellPositionTrackingCompositeInterface.className = "GeographicMapCellPositionTrackingCompositeInterface"
+    
+(set jm_getGeographicMapCellPositionTracking (fn jm_getGeographicMapCellPositionTracking [this]
+    (error (JR/newException "AbstractMethodError" "getGeographicMapCellPositionTracking"))))
 
+(set jproto @{:jm_getGeographicMapCellPositionTracking jm_getGeographicMapCellPositionTracking})
 
-function GeographicMapCellPositionTrackingCompositeInterface:getGeographicMapCellPositionTracking()
-    error("abstract method getGeographicMapCellPositionTracking")
-end
-
-return GeographicMapCellPositionTrackingCompositeInterface
 

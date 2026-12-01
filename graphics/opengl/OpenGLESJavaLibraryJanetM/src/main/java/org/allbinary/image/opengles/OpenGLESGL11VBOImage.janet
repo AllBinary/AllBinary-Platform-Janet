@@ -1,154 +1,133 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--- local ByteBuffer = require("java.nio.ByteBuffer")
--- local ByteOrder = require("java.nio.ByteOrder")
--- local FloatBuffer = require("java.nio.FloatBuffer")
--- local GL = require("javax.microedition.khronos.opengles.GL")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Image = require("javax.microedition.lcdui.Image")
-local OpenGLLogUtil = require("org.allbinary.graphics.opengles.OpenGLLogUtil")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local GLUtil = require("org.allbinary.opengles.GLUtil")
-local PlatformBitmapBaseFactory = require("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
-local PlatformTextureBaseFactory = require("org.allbinary.platform.opengles.PlatformTextureBaseFactory")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../java/nio/ByteBuffer :as ByteBuffer)
+(import ../../../../java/nio/ByteOrder :as ByteOrder)
+(import ../../../../java/nio/FloatBuffer :as FloatBuffer)
+(defn- GL10/jstatic_GL_FLOAT [& args] (JR/call jfile "../../../../javax/microedition/khronos/opengles/GL10" "jstatic_GL_FLOAT" args))
+(defn- GL10/jstatic_GL_TRIANGLE_STRIP [& args] (JR/call jfile "../../../../javax/microedition/khronos/opengles/GL10" "jstatic_GL_TRIANGLE_STRIP" args))
+(defn- GL10/jstatic_GL_VERTEX_ARRAY [& args] (JR/call jfile "../../../../javax/microedition/khronos/opengles/GL10" "jstatic_GL_VERTEX_ARRAY" args))
+(defn- GL10/jstatic_GL_TEXTURE_COORD_ARRAY [& args] (JR/call jfile "../../../../javax/microedition/khronos/opengles/GL10" "jstatic_GL_TEXTURE_COORD_ARRAY" args))
+(defn- GL10/jstatic_GL_TEXTURE_2D [& args] (JR/call jfile "../../../../javax/microedition/khronos/opengles/GL10" "jstatic_GL_TEXTURE_2D" args))
+(defn- OpenGLLogUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/opengles/OpenGLLogUtil" "jm_getInstance" args))
+(defn- DisplayInfoSingleton/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" "jm_getInstance" args))
+(defn- GLUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/opengles/GLUtil" "jm_getInstance" args))
+(import ./OpenGLESImage :as OpenGLESImage)
+(defn- GL10/jstatic_GL_FLOAT [& args] (JR/call jfile "./GL10" "jstatic_GL_FLOAT" args))
+(defn- GL10/jstatic_GL_TRIANGLE_STRIP [& args] (JR/call jfile "./GL10" "jstatic_GL_TRIANGLE_STRIP" args))
+(defn- GL10/jstatic_GL_VERTEX_ARRAY [& args] (JR/call jfile "./GL10" "jstatic_GL_VERTEX_ARRAY" args))
+(defn- GL10/jstatic_GL_TEXTURE_COORD_ARRAY [& args] (JR/call jfile "./GL10" "jstatic_GL_TEXTURE_COORD_ARRAY" args))
+(defn- GL10/jstatic_GL_TEXTURE_2D [& args] (JR/call jfile "./GL10" "jstatic_GL_TEXTURE_2D" args))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+#This is not actually VBO impl
+# Java class OpenGLESGL11VBOImage
+(var jproto nil)
+(var jnew_3 nil)
+(var jm_initVertices nil)
+(var jm_set nil)
+(var jm_drawRegion nil)
+(var jm_draw nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(set jnew_3 (fn jnew_3 [_image _bitmapFactory _textureFactory]
+    (var this (table/setproto @{:jclass "OpenGLESGL11VBOImage" :f_glUtil nil :f_textureVertexFloatBuffer nil :f_regionRectangleFloatArray nil :f_regionRectangleVertexFloatBuffer nil :f_regionTextureRectangleFloatArray nil :f_regionTextureVertexFloatBuffer nil} jproto))
+    (put this :f_glUtil (GLUtil/jm_getInstance))
+    (put this :f_textureVertexFloatBuffer (JR/className (JR/className (ByteBuffer/jm_allocateDirect (JR/i32 (* (JR/i32 (* 4 4)) 2))))))
+    (put this :f_regionRectangleFloatArray @[0 0 0 0 0 0 0 0 0 0 0 0])
+    (put this :f_regionRectangleVertexFloatBuffer (JR/className (JR/className (ByteBuffer/jm_allocateDirect (JR/i32 (* (JR/i32 (* 4 4)) 3))))))
+    (put this :f_regionTextureRectangleFloatArray (array/new-filled 8 0.0))
+    (put this :f_regionTextureVertexFloatBuffer (JR/className (JR/className (ByteBuffer/jm_allocateDirect (JR/i32 (* (JR/i32 (* 4 4)) 2))))))
+        (JR/superInit this (OpenGLESImage/jnew_3 _image _bitmapFactory _textureFactory))
+        (:jm_initVertices this)
+        (:jm_put (this :f_regionRectangleVertexFloatBuffer) (FloatBuffer/jm_wrap (this :f_regionRectangleFloatArray)))
+        (:jm_put (this :f_regionTextureVertexFloatBuffer) (FloatBuffer/jm_wrap (this :f_regionTextureRectangleFloatArray)))
+    this))
+    
+(set jm_initVertices (fn jm_initVertices [this]
+        (:jm_put (this :f_textureVertexFloatBuffer) 0)
+        (:jm_put (this :f_textureVertexFloatBuffer) 1)
+        (:jm_put (this :f_textureVertexFloatBuffer) 1)
+        (:jm_put (this :f_textureVertexFloatBuffer) 1)
+        (:jm_put (this :f_textureVertexFloatBuffer) 0)
+        (:jm_put (this :f_textureVertexFloatBuffer) 0)
+        (:jm_put (this :f_textureVertexFloatBuffer) 1)
+        (:jm_put (this :f_textureVertexFloatBuffer) 0)
+        (:jm_rewind (this :f_textureVertexFloatBuffer))))
+    
+(set jm_set (fn jm_set [this _gl]
+        (var _gl10 _gl)
+        (if ((get OpenGLESImage/jproto :jm_initTexture) this _gl10)
+            (do
+            (JR/className (this :f_textureFactory))
+            (:jm_glDisable _gl10 (GL10/jstatic_GL_TEXTURE_2D))
+            (:jm_logError (OpenGLLogUtil/jm_getInstance) _gl10 this)))))
+    
+(set jm_drawRegion (fn jm_drawRegion [this _gl _viewHeight _x_src _y_src _width _height _x _y _z]
+        (set ((this :f_regionRectangleFloatArray) 0) _x)
+        (set ((this :f_regionRectangleFloatArray) 7) (JR/i32 (- _viewHeight _y)))
+        (set ((this :f_regionRectangleFloatArray) 1) (- ((this :f_regionRectangleFloatArray) 7) _height))
+        (set ((this :f_regionRectangleFloatArray) 3) (+ _x _width))
+        (set ((this :f_regionRectangleFloatArray) 4) ((this :f_regionRectangleFloatArray) 1))
+        (set ((this :f_regionRectangleFloatArray) 6) _x)
+        (set ((this :f_regionRectangleFloatArray) 9) ((this :f_regionRectangleFloatArray) 3))
+        (set ((this :f_regionRectangleFloatArray) 10) ((this :f_regionRectangleFloatArray) 7))
+        (set ((this :f_regionTextureRectangleFloatArray) 0) (/ _x_src (:jm_getWidth this)))
+        (set ((this :f_regionTextureRectangleFloatArray) 1) (/ (+ _y_src _height) (:jm_getHeight this)))
+        (set ((this :f_regionTextureRectangleFloatArray) 2) (/ (+ _x_src _width) (:jm_getWidth this)))
+        (set ((this :f_regionTextureRectangleFloatArray) 3) ((this :f_regionTextureRectangleFloatArray) 1))
+        (set ((this :f_regionTextureRectangleFloatArray) 4) ((this :f_regionTextureRectangleFloatArray) 0))
+        (set ((this :f_regionTextureRectangleFloatArray) 5) (/ _y_src (:jm_getHeight this)))
+        (set ((this :f_regionTextureRectangleFloatArray) 6) ((this :f_regionTextureRectangleFloatArray) 2))
+        (set ((this :f_regionTextureRectangleFloatArray) 7) ((this :f_regionTextureRectangleFloatArray) 5))
+        (:jm_position (this :f_glUtil) (this :f_regionRectangleVertexFloatBuffer) 0)
+        (:jm_glVertexPointer _gl 3 (GL10/jstatic_GL_FLOAT) 0 (this :f_regionRectangleVertexFloatBuffer))
+        (:jm_glEnableClientState _gl (GL10/jstatic_GL_VERTEX_ARRAY))
+        (:jm_glEnable _gl (GL10/jstatic_GL_TEXTURE_2D))
+        (:jm_glBindTexture _gl (GL10/jstatic_GL_TEXTURE_2D) ((this :f_openGLESImageProperties) :f_textureID))
+        (:jm_glEnableClientState _gl (GL10/jstatic_GL_TEXTURE_COORD_ARRAY))
+        (:jm_position (this :f_glUtil) (this :f_regionTextureVertexFloatBuffer) 0)
+        (:jm_glTexCoordPointer _gl 2 (GL10/jstatic_GL_FLOAT) 0 (this :f_regionTextureVertexFloatBuffer))
+        (:jm_glDrawArrays _gl (GL10/jstatic_GL_TRIANGLE_STRIP) 0 4)
+        (:jm_glDisableClientState _gl (GL10/jstatic_GL_VERTEX_ARRAY))
+        (:jm_glDisableClientState _gl (GL10/jstatic_GL_TEXTURE_COORD_ARRAY))
+        (:jm_glDisable _gl (GL10/jstatic_GL_TEXTURE_2D))))
+    
+(set jm_draw (fn jm_draw [this _gl _x _y _z]
+        (set ((this :f_regionRectangleFloatArray) 0) _x)
+        (set ((this :f_regionRectangleFloatArray) 7) (JR/i32 (- (:jm_getLastHeight (DisplayInfoSingleton/jm_getInstance)) _y)))
+        (set ((this :f_regionRectangleFloatArray) 1) (- ((this :f_regionRectangleFloatArray) 7) (:jm_getHeight this)))
+        (set ((this :f_regionRectangleFloatArray) 3) (JR/i32 (+ _x (:jm_getWidth this))))
+        (set ((this :f_regionRectangleFloatArray) 4) ((this :f_regionRectangleFloatArray) 1))
+        (set ((this :f_regionRectangleFloatArray) 6) _x)
+        (set ((this :f_regionRectangleFloatArray) 9) ((this :f_regionRectangleFloatArray) 3))
+        (set ((this :f_regionRectangleFloatArray) 10) ((this :f_regionRectangleFloatArray) 7))
+        (:jm_position (this :f_glUtil) (this :f_regionRectangleVertexFloatBuffer) 0)
+        (:jm_glVertexPointer _gl 3 (GL10/jstatic_GL_FLOAT) 0 (this :f_regionRectangleVertexFloatBuffer))
+        (:jm_glEnableClientState _gl (GL10/jstatic_GL_VERTEX_ARRAY))
+        (:jm_glEnable _gl (GL10/jstatic_GL_TEXTURE_2D))
+        (:jm_glBindTexture _gl (GL10/jstatic_GL_TEXTURE_2D) ((this :f_openGLESImageProperties) :f_textureID))
+        (:jm_glEnableClientState _gl (GL10/jstatic_GL_TEXTURE_COORD_ARRAY))
+        (:jm_position (this :f_glUtil) (this :f_textureVertexFloatBuffer) 0)
+        (:jm_glTexCoordPointer _gl 2 (GL10/jstatic_GL_FLOAT) 0 (this :f_textureVertexFloatBuffer))
+        (:jm_glDrawArrays _gl (GL10/jstatic_GL_TRIANGLE_STRIP) 0 4)
+        (:jm_glDisableClientState _gl (GL10/jstatic_GL_VERTEX_ARRAY))
+        (:jm_glDisableClientState _gl (GL10/jstatic_GL_TEXTURE_COORD_ARRAY))
+        (:jm_glDisable _gl (GL10/jstatic_GL_TEXTURE_2D))))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jproto (table/setproto @{:jm_initVertices jm_initVertices :jm_set jm_set :jm_drawRegion jm_drawRegion :jm_draw jm_draw} OpenGLESImage/jproto))
 
---This is not actually VBO impl
-local OpenGLESGL11VBOImage = {}
-OpenGLESGL11VBOImage.__index = OpenGLESGL11VBOImage
-OpenGLESGL11VBOImage.className = "OpenGLESGL11VBOImage"
-setmetatable(OpenGLESGL11VBOImage, {__index = OpenGLESImage})
-
-function OpenGLESGL11VBOImage:_init_fields()
-    self.glUtil = GLUtil.getInstance()
-    self.textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2):order(ByteOrder.nativeOrder()):asFloatBuffer()
-    self.regionRectangleFloatArray = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
-    self.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3):order(ByteOrder.nativeOrder()):asFloatBuffer()
-    self.regionTextureRectangleFloatArray = java_new_array(0.0, 8)
-    self.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2):order(ByteOrder.nativeOrder()):asFloatBuffer()
-end
-
-
-function OpenGLESGL11VBOImage.new(image, bitmapFactory, textureFactory)
-    local self = setmetatable(OpenGLESImage.new(image, bitmapFactory, textureFactory), OpenGLESGL11VBOImage)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initVertices()
-        self.regionRectangleVertexFloatBuffer:put(FloatBuffer.wrap(self.regionRectangleFloatArray))
-        self.regionTextureVertexFloatBuffer:put(FloatBuffer.wrap(self.regionTextureRectangleFloatArray))
-    return self
-end
-
-
-function OpenGLESGL11VBOImage:initVertices()
-        self.textureVertexFloatBuffer:put(0.0)
-        self.textureVertexFloatBuffer:put(1.0)
-        self.textureVertexFloatBuffer:put(1.0)
-        self.textureVertexFloatBuffer:put(1.0)
-        self.textureVertexFloatBuffer:put(0.0)
-        self.textureVertexFloatBuffer:put(0.0)
-        self.textureVertexFloatBuffer:put(1.0)
-        self.textureVertexFloatBuffer:put(0.0)
-        self.textureVertexFloatBuffer:rewind()
-end
-
-
-function OpenGLESGL11VBOImage:set(gl)
-        local gl10 = gl
-        if OpenGLESImage.initTexture(self, gl10) then
-            self.textureFactory:load(gl10, self.GL10.GL_TEXTURE_2D, 0, self, 0, true)
-            gl10:glDisable(self.GL10.GL_TEXTURE_2D)
-            OpenGLLogUtil.getInstance():logError(gl10, self)
-        end
-end
-
-
-function OpenGLESGL11VBOImage:drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
-        self.regionRectangleFloatArray[1] = (x + 0.0)
-        self.regionRectangleFloatArray[8] = (viewHeight - y + 0.0)
-        self.regionRectangleFloatArray[2] = self.regionRectangleFloatArray[8] - height
-        self.regionRectangleFloatArray[4] = (x + 0.0) + width
-        self.regionRectangleFloatArray[5] = self.regionRectangleFloatArray[2]
-        self.regionRectangleFloatArray[7] = (x + 0.0)
-        self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[4]
-        self.regionRectangleFloatArray[11] = self.regionRectangleFloatArray[8]
-        self.regionTextureRectangleFloatArray[1] = x_src / self:getWidth()
-        self.regionTextureRectangleFloatArray[2] = (y_src + height) / self:getHeight()
-        self.regionTextureRectangleFloatArray[3] = (x_src + width) / self:getWidth()
-        self.regionTextureRectangleFloatArray[4] = self.regionTextureRectangleFloatArray[2]
-        self.regionTextureRectangleFloatArray[5] = self.regionTextureRectangleFloatArray[1]
-        self.regionTextureRectangleFloatArray[6] = y_src / self:getHeight()
-        self.regionTextureRectangleFloatArray[7] = self.regionTextureRectangleFloatArray[3]
-        self.regionTextureRectangleFloatArray[8] = self.regionTextureRectangleFloatArray[6]
-        self.glUtil:position(self.regionRectangleVertexFloatBuffer, 0)
-        gl:glVertexPointer(3, self.GL10.GL_FLOAT, 0, self.regionRectangleVertexFloatBuffer)
-        gl:glEnableClientState(self.GL10.GL_VERTEX_ARRAY)
-        gl:glEnable(self.GL10.GL_TEXTURE_2D)
-        gl:glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-        gl:glEnableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-        self.glUtil:position(self.regionTextureVertexFloatBuffer, 0)
-        gl:glTexCoordPointer(2, self.GL10.GL_FLOAT, 0, self.regionTextureVertexFloatBuffer)
-        gl:glDrawArrays(self.GL10.GL_TRIANGLE_STRIP, 0, 4)
-        gl:glDisableClientState(self.GL10.GL_VERTEX_ARRAY)
-        gl:glDisableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-        gl:glDisable(self.GL10.GL_TEXTURE_2D)
-end
-
-
-function OpenGLESGL11VBOImage:draw(gl, x, y, z)
-        self.regionRectangleFloatArray[1] = (x + 0.0)
-        self.regionRectangleFloatArray[8] = ((DisplayInfoSingleton.getInstance():getLastHeight() - y) + 0.0)
-        self.regionRectangleFloatArray[2] = self.regionRectangleFloatArray[8] - self:getHeight()
-        self.regionRectangleFloatArray[4] = ((x + self:getWidth()) + 0.0)
-        self.regionRectangleFloatArray[5] = self.regionRectangleFloatArray[2]
-        self.regionRectangleFloatArray[7] = (x + 0.0)
-        self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[4]
-        self.regionRectangleFloatArray[11] = self.regionRectangleFloatArray[8]
-        self.glUtil:position(self.regionRectangleVertexFloatBuffer, 0)
-        gl:glVertexPointer(3, self.GL10.GL_FLOAT, 0, self.regionRectangleVertexFloatBuffer)
-        gl:glEnableClientState(self.GL10.GL_VERTEX_ARRAY)
-        gl:glEnable(self.GL10.GL_TEXTURE_2D)
-        gl:glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-        gl:glEnableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-        self.glUtil:position(self.textureVertexFloatBuffer, 0)
-        gl:glTexCoordPointer(2, self.GL10.GL_FLOAT, 0, self.textureVertexFloatBuffer)
-        gl:glDrawArrays(self.GL10.GL_TRIANGLE_STRIP, 0, 4)
-        gl:glDisableClientState(self.GL10.GL_VERTEX_ARRAY)
-        gl:glDisableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-        gl:glDisable(self.GL10.GL_TEXTURE_2D)
-end
-
-return OpenGLESGL11VBOImage
 

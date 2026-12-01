@@ -1,50 +1,42 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-local ScrollSelectionForm = require("org.allbinary.graphics.form.ScrollSelectionForm")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class BuildMenuCompositeInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getCurrentScrollSelectionForm nil)
+(var jm_setCurrentScrollSelectionForm nil)
+(var jm_getBuildingScrollSelectionForm nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "BuildMenuCompositeInterface"} jproto))
+    this))
 
--- Java interface
-local BuildMenuCompositeInterface = {}
-BuildMenuCompositeInterface.__index = BuildMenuCompositeInterface
-BuildMenuCompositeInterface.className = "BuildMenuCompositeInterface"
+    
+(set jm_getCurrentScrollSelectionForm (fn jm_getCurrentScrollSelectionForm [this]
+    (error (JR/newException "AbstractMethodError" "getCurrentScrollSelectionForm"))))
+    
+(set jm_setCurrentScrollSelectionForm (fn jm_setCurrentScrollSelectionForm [this _currentScrollSelectionForm]
+    (error (JR/newException "AbstractMethodError" "setCurrentScrollSelectionForm"))))
+    
+(set jm_getBuildingScrollSelectionForm (fn jm_getBuildingScrollSelectionForm [this]
+    (error (JR/newException "AbstractMethodError" "getBuildingScrollSelectionForm"))))
 
+(set jproto @{:jm_getCurrentScrollSelectionForm jm_getCurrentScrollSelectionForm :jm_setCurrentScrollSelectionForm jm_setCurrentScrollSelectionForm :jm_getBuildingScrollSelectionForm jm_getBuildingScrollSelectionForm})
 
-function BuildMenuCompositeInterface:getCurrentScrollSelectionForm()
-    error("abstract method getCurrentScrollSelectionForm")
-end
-
-
-function BuildMenuCompositeInterface:setCurrentScrollSelectionForm(currentScrollSelectionForm)
-    error("abstract method setCurrentScrollSelectionForm")
-end
-
-
-function BuildMenuCompositeInterface:getBuildingScrollSelectionForm()
-    error("abstract method getBuildingScrollSelectionForm")
-end
-
-return BuildMenuCompositeInterface
 

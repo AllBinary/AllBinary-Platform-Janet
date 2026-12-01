@@ -1,69 +1,51 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local InitUpdatePaintable = require("org.allbinary.graphics.paint.InitUpdatePaintable")
-local NullInitUpdatePaintable = require("org.allbinary.graphics.paint.NullInitUpdatePaintable")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../org/allbinary/graphics/paint/InitUpdatePaintable :as InitUpdatePaintable)
+(defn- NullInitUpdatePaintable/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/paint/NullInitUpdatePaintable" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RTSLayerInfoPaintable
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_update nil)
+(var jm_paint nil)
+(var jm_updateRTSLayerInfoInit nil)
+(var jm_updateRTSLayerInfoSelection nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "RTSLayerInfoPaintable" :f_initUpdatePaintable nil} jproto))
+    (put this :f_initUpdatePaintable (NullInitUpdatePaintable/jm_getInstance))
+    (JR/superInit this (InitUpdatePaintable/jnew_0))
+    this))
+    
+(set jm_update (fn jm_update [this]
+        (:jm_update (this :f_initUpdatePaintable))))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        (:jm_paint (this :f_initUpdatePaintable) _graphics)))
+    
+(set jm_updateRTSLayerInfoInit (fn jm_updateRTSLayerInfoInit [this _hudPaintable]
+        (set (this :f_initUpdatePaintable) _hudPaintable)))
+    
+(set jm_updateRTSLayerInfoSelection (fn jm_updateRTSLayerInfoSelection [this _hudPaintable]
+        (:jm_updateSelectionInfo _hudPaintable)
+        (set (this :f_initUpdatePaintable) _hudPaintable)))
 
-local RTSLayerInfoPaintable = {}
-RTSLayerInfoPaintable.__index = RTSLayerInfoPaintable
-RTSLayerInfoPaintable.className = "RTSLayerInfoPaintable"
-setmetatable(RTSLayerInfoPaintable, {__index = InitUpdatePaintable})
+(set jproto (table/setproto @{:jm_update jm_update :jm_paint jm_paint :jm_updateRTSLayerInfoInit jm_updateRTSLayerInfoInit :jm_updateRTSLayerInfoSelection jm_updateRTSLayerInfoSelection} InitUpdatePaintable/jproto))
 
-function RTSLayerInfoPaintable:_init_fields()
-    self.initUpdatePaintable = NullInitUpdatePaintable.getInstance()
-end
-
-
-function RTSLayerInfoPaintable.new()
-    local self = setmetatable(InitUpdatePaintable.new(), RTSLayerInfoPaintable)
-    self:_init_fields()
-    return self
-end
-
-
-function RTSLayerInfoPaintable:update()
-        self.initUpdatePaintable:update()
-end
-
-
-function RTSLayerInfoPaintable:paint(graphics)
-        self.initUpdatePaintable:paint(graphics)
-end
-
-
-function RTSLayerInfoPaintable:updateRTSLayerInfoInit(hudPaintable)
-        self.initUpdatePaintable = hudPaintable
-end
-
-
-function RTSLayerInfoPaintable:updateRTSLayerInfoSelection(hudPaintable)
-        hudPaintable:updateSelectionInfo()
-        self.initUpdatePaintable = hudPaintable
-end
-
-return RTSLayerInfoPaintable
 

@@ -1,76 +1,66 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2007 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.input.motion.button
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2007 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
 
-local TouchButtonDowngradeResource = require("org.allbinary.game.input.resource.TouchButtonDowngradeResource")
-local TouchButtonUpgradeResource = require("org.allbinary.game.input.resource.TouchButtonUpgradeResource")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CellPositionFactory = require("org.allbinary.graphics.CellPositionFactory")
-local BaseTouchInput = require("org.allbinary.input.motion.button.BaseTouchInput")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- TouchButtonDowngradeResource/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/input/resource/TouchButtonDowngradeResource" "jm_getInstance" args))
+(defn- TouchButtonUpgradeResource/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/input/resource/TouchButtonUpgradeResource" "jm_getInstance" args))
+(defn- BasicArrayListD/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/util/BasicArrayListD" "jnew_0" args))
+(defn- BasicArrayListUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/util/BasicArrayListUtil" "jm_getInstance" args))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- CellPositionFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/CellPositionFactory" "jm_getInstance" args))
+(import ./BaseTouchInput :as BaseTouchInput)
+(defn- TouchButtonLocationHelper/jnew_0 [& args] (JR/call jfile "./TouchButtonLocationHelper" "jnew_0" args))
+(defn- BasicTouchButtonCellPositionFactory/jnew_0 [& args] (JR/call jfile "./BasicTouchButtonCellPositionFactory" "jnew_0" args))
+(defn- CommonButtons/jm_getInstance [& args] (JR/call jfile "./CommonButtons" "jm_getInstance" args))
+(defn- TouchButton/jm_createButton [& args] (JR/call jfile "./TouchButton" "jm_createButton" args))
+(defn- BasicTouchInputFactory/jm_getInstance [& args] (JR/call jfile "./BasicTouchInputFactory" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class UpgradeDowngradeTouchButtonsBuilder
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getList nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "UpgradeDowngradeTouchButtonsBuilder" :f_logUtil nil} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    (JR/superInit this (BaseTouchInput/jnew_0))
+    this))
 
-local UpgradeDowngradeTouchButtonsBuilder = {}
-UpgradeDowngradeTouchButtonsBuilder.__index = UpgradeDowngradeTouchButtonsBuilder
-UpgradeDowngradeTouchButtonsBuilder.className = "UpgradeDowngradeTouchButtonsBuilder"
-setmetatable(UpgradeDowngradeTouchButtonsBuilder, {__index = BaseTouchInput})
+    
+(set jm_getList (fn jm_getList [this]
+    (label jreturn
+        (try
+            (do
+            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+            (var _list (BasicArrayListD/jnew_0))
+            (var _touchButtonLocationHelper (TouchButtonLocationHelper/jnew_0))
+            (var _cellPositionFactory (CellPositionFactory/jm_getInstance))
+            (var _basicTouchButtonCellPositionFactory (BasicTouchButtonCellPositionFactory/jnew_0))
+            (if (and (not= (_basicTouchButtonCellPositionFactory :f_SECOND_FROM_TOP_LEFT) (_cellPositionFactory :f_NONE)) (not= (_basicTouchButtonCellPositionFactory :f_SECOND_FROM_TOP_RIGHT) (_cellPositionFactory :f_NONE)))
+                (do
+                (var _commonButtons (CommonButtons/jm_getInstance))
+                (var _UP (TouchButton/jm_createButton ((BasicTouchInputFactory/jm_getInstance) :f_SPECIAL_BUTTON_TWO) (TouchButtonUpgradeResource/jm_getInstance) (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_SECOND_FROM_TOP_LEFT) (:jm_getColumnsRemainderHalf _touchButtonLocationHelper) (:jm_getRowsRemainderHalf _touchButtonLocationHelper)))
+                (var _DOWN (TouchButton/jm_createButton ((BasicTouchInputFactory/jm_getInstance) :f_SPECIAL_BUTTON_ONE) (TouchButtonDowngradeResource/jm_getInstance) (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_SECOND_FROM_TOP_RIGHT) (:jm_getColumnsRemainderHalf _touchButtonLocationHelper) (:jm_getRowsRemainderHalf _touchButtonLocationHelper)))
+                (:jm_add _list _UP)
+                (:jm_add _list _DOWN)))
+            (return jreturn _list))
+            ([_e] (do
+            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e)
+            (return jreturn (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))))))))
 
-function UpgradeDowngradeTouchButtonsBuilder:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(set jproto (table/setproto @{:jm_getList jm_getList} BaseTouchInput/jproto))
 
-function UpgradeDowngradeTouchButtonsBuilder.new()
-    local self = setmetatable(BaseTouchInput.new(), UpgradeDowngradeTouchButtonsBuilder)
-    self:_init_fields()
-    return self
-end
-
-
-function UpgradeDowngradeTouchButtonsBuilder:getList()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-            local list = BasicArrayListD.new()
-            local touchButtonLocationHelper = TouchButtonLocationHelper.new()
-            local cellPositionFactory = CellPositionFactory.getInstance()
-            local basicTouchButtonCellPositionFactory = BasicTouchButtonCellPositionFactory.new()
-            if basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_LEFT ~= cellPositionFactory.NONE and basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_RIGHT ~= cellPositionFactory.NONE then
-                local commonButtons = CommonButtons.getInstance()
-                local UP = TouchButton.createButton(BasicTouchInputFactory.getInstance().SPECIAL_BUTTON_TWO, TouchButtonUpgradeResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_LEFT, touchButtonLocationHelper:getColumnsRemainderHalf(), touchButtonLocationHelper:getRowsRemainderHalf())
-                local DOWN = TouchButton.createButton(BasicTouchInputFactory.getInstance().SPECIAL_BUTTON_ONE, TouchButtonDowngradeResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_RIGHT, touchButtonLocationHelper:getColumnsRemainderHalf(), touchButtonLocationHelper:getRowsRemainderHalf())
-                list:add(UP)
-                list:add(DOWN)
-            end
-            return list
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-            return BasicArrayListUtil.getInstance():getImmutableInstance()
-        end
-end
-
-return UpgradeDowngradeTouchButtonsBuilder
 

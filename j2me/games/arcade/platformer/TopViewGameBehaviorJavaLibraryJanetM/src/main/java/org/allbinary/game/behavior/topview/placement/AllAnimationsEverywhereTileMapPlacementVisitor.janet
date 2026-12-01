@@ -1,58 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview.placement
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview.placement
 
-local TiledMap = require("org.mapeditor.core.TiledMap")
-local TileMapPlacementVisitor = require("org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ./TileMapPlacementVisitor :as TileMapPlacementVisitor)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class AllAnimationsEverywhereTileMapPlacementVisitor
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_visit nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "AllAnimationsEverywhereTileMapPlacementVisitor"} jproto))
+    (JR/superInit this (TileMapPlacementVisitor/jnew_0))
+    this))
 
-local AllAnimationsEverywhereTileMapPlacementVisitor = {}
-AllAnimationsEverywhereTileMapPlacementVisitor.__index = AllAnimationsEverywhereTileMapPlacementVisitor
-AllAnimationsEverywhereTileMapPlacementVisitor.className = "AllAnimationsEverywhereTileMapPlacementVisitor"
-setmetatable(AllAnimationsEverywhereTileMapPlacementVisitor, {__index = TileMapPlacementVisitor})
+    
+(set jm_visit (fn jm_visit [this _lastMap _mapData]
+        (var _size (length _mapData))
+        (var _size2 (JR/i32 (- (length (_mapData 0)) 7)))
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (do
+                (var _index2 0)
+                (while (< _index2 _size2)
+                    (do
+                (set ((_mapData _index) _index2) 1)
+                (set ((_mapData _index) (JR/i32 (+ _index2 1))) 17)
+                (set ((_mapData _index) (JR/i32 (+ _index2 2))) 33)
+                (set ((_mapData _index) (JR/i32 (+ _index2 3))) 49)
+                (set ((_mapData _index) (JR/i32 (+ _index2 4))) 65)
+                (set ((_mapData _index) (JR/i32 (+ _index2 5))) 81)
+                (set ((_mapData _index) (JR/i32 (+ _index2 6))) 97))
+                    (do (set _index2 (JR/i32 (+ _index2 7)))))))
+                (do (set _index (JR/i32 (+ _index 1))))))))
 
-function AllAnimationsEverywhereTileMapPlacementVisitor.new()
-    local self = setmetatable(TileMapPlacementVisitor.new(), AllAnimationsEverywhereTileMapPlacementVisitor)
-    return self
-end
+(set jproto (table/setproto @{:jm_visit jm_visit} TileMapPlacementVisitor/jproto))
 
-
-function AllAnimationsEverywhereTileMapPlacementVisitor:visit(lastMap, mapData)
-        local size = (mapData.n or #mapData)
-        local size2 = (mapData[1].n or #mapData[1]) - 7
-        for index = 0, size - 1 do
-            for index2 = 0, size2 - 1, 7 do
-                mapData[index + 1][index2 + 1] = 1
-                mapData[index + 1][index2 + 1 + 1] = 17
-                mapData[index + 1][index2 + 2 + 1] = 33
-                mapData[index + 1][index2 + 3 + 1] = 49
-                mapData[index + 1][index2 + 4 + 1] = 65
-                mapData[index + 1][index2 + 5 + 1] = 81
-                mapData[index + 1][index2 + 6 + 1] = 97
-            end
-        end
-end
-
-return AllAnimationsEverywhereTileMapPlacementVisitor
 

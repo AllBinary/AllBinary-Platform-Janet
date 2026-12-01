@@ -1,67 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
--- 
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
--- 
--- Created By: Travis Berthelot 
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+# 
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+# 
+# Created By: Travis Berthelot 
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local WaypointRunnableLogHelper = require("org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(import ./WaypointRunnableLogHelper :as WaypointRunnableLogHelper)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class WaypointRunnableSelectedLogHelper
+(var jproto nil)
+(var jcell_instanceC :jnone)
+(var jstatic_instanceC nil)
+(var jsetstatic_instanceC nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_start nil)
+(var jm_end nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instanceC (fn jstatic_instanceC []
+  (when (= jcell_instanceC :jnone) (set jcell_instanceC (jnew_0)))
+  jcell_instanceC))
+(set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
-local WaypointRunnableSelectedLogHelper = {}
-WaypointRunnableSelectedLogHelper.__index = WaypointRunnableSelectedLogHelper
-WaypointRunnableSelectedLogHelper.className = "WaypointRunnableSelectedLogHelper"
-setmetatable(WaypointRunnableSelectedLogHelper, {__index = WaypointRunnableLogHelper})
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "WaypointRunnableSelectedLogHelper" :f_logUtil nil :f_commonStrings nil} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    (put this :f_commonStrings (CommonStrings/jm_getInstance))
+    (JR/superInit this (WaypointRunnableLogHelper/jnew_0))
+    this))
 
-function WaypointRunnableSelectedLogHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instanceC)))))
+    
+(set jm_start (fn jm_start [this _pathFindingLayerInterface]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _pathFindingLayerInterface)) ((this :f_commonStrings) :f_START_RUNNABLE))) this ((this :f_commonStrings) :f_RUN))))
+    
+(set jm_end (fn jm_end [this _pathFindingLayerInterface]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _pathFindingLayerInterface)) ((this :f_commonStrings) :f_END_RUNNABLE))) this ((this :f_commonStrings) :f_RUN))))
 
-function WaypointRunnableSelectedLogHelper.new()
-    local self = setmetatable(WaypointRunnableLogHelper.new(), WaypointRunnableSelectedLogHelper)
-    self:_init_fields()
-    return self
-end
+(set jproto (table/setproto @{:jm_start jm_start :jm_end jm_end} WaypointRunnableLogHelper/jproto))
 
-
-function WaypointRunnableSelectedLogHelper.getInstance()
-        return WaypointRunnableSelectedLogHelper.instanceC
-end
-
-
-function WaypointRunnableSelectedLogHelper:start(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(self.commonStrings.START_RUNNABLE)), self, self.commonStrings.RUN)
-end
-
-
-function WaypointRunnableSelectedLogHelper:end_(pathFindingLayerInterface)
-        self.logUtil:putF(tostring(StringMaker.new():append(pathFindingLayerInterface:getName()):append(self.commonStrings.END_RUNNABLE)), self, self.commonStrings.RUN)
-end
-
-WaypointRunnableSelectedLogHelper.instanceC = WaypointRunnableSelectedLogHelper.new()
-
-return WaypointRunnableSelectedLogHelper
 

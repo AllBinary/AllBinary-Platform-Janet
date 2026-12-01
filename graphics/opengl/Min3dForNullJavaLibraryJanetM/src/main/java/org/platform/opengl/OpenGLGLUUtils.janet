@@ -1,66 +1,44 @@
--- Generated Code Do Not Modify
--- package org.platform.opengl
+# Generated Code Do Not Modify
+# package org.platform.opengl
 
--- local ByteBuffer = require("java.nio.ByteBuffer")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local OpenGLBitmap = require("org.allbinary.graphics.OpenGLBitmap")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
+(import ../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../java/nio/ByteBuffer :as ByteBuffer)
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+# Java class OpenGLGLUUtils
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_makeByteBuffer nil)
+(var jm_texImage2D_8 nil)
+(var jm_texImage2D_8 nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "OpenGLGLUUtils"} jproto))
+    this))
 
-local OpenGLGLUUtils = {}
-OpenGLGLUUtils.__index = OpenGLGLUUtils
-OpenGLGLUUtils.className = "OpenGLGLUUtils"
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_makeByteBuffer (fn jm_makeByteBuffer [this _bmp _flip]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_texImage2D_8 (fn jm_texImage2D_8 [this _gl _glVersion _target _level _generateMipMap _openGLESImage _border _flip]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_texImage2D_8 (fn jm_texImage2D_8 [this _gl _glVersion _target _level _generateMipMap _bitmap _border _flip]
+        (error (JR/newException "RuntimeException"))))
 
-function OpenGLGLUUtils.new()
-    local self = setmetatable({}, OpenGLGLUUtils)
-    return self
-end
+(set jproto @{:jm_makeByteBuffer jm_makeByteBuffer :jm_texImage2D_8 jm_texImage2D_8 :jm_texImage2D_8 jm_texImage2D_8})
 
-
-function OpenGLGLUUtils.getInstance()
-        return OpenGLGLUUtils.instance
-end
-
-
-function OpenGLGLUUtils:makeByteBuffer(bmp, flip)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLGLUUtils:texImage2D(gl, glVersion, target, level, generateMipMap, openGLESImage, border, flip)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function OpenGLGLUUtils:texImage2D(gl, glVersion, target, level, generateMipMap, bitmap, border, flip)
-        error(java_exception("RuntimeException"), 0)
-end
-
-OpenGLGLUUtils.instance = OpenGLGLUUtils.new()
-
-return OpenGLGLUUtils
 

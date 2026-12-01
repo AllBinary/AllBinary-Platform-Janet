@@ -1,41 +1,34 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.rts.technology.event
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.rts.technology.event
 
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../org/allbinary/logic/util/event/EventListenerInterface :as EventListenerInterface)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class TechEventListenerInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_onTechEvent nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "TechEventListenerInterface"} jproto))
+    this))
 
--- Java interface
-local TechEventListenerInterface = {}
-TechEventListenerInterface.__index = TechEventListenerInterface
-TechEventListenerInterface.className = "TechEventListenerInterface"
-setmetatable(TechEventListenerInterface, {__index = EventListenerInterface})
+    
+(set jm_onTechEvent (fn jm_onTechEvent [this _event]
+    (error (JR/newException "AbstractMethodError" "onTechEvent"))))
 
+(set jproto @{:jm_onTechEvent jm_onTechEvent})
 
-function TechEventListenerInterface:onTechEvent(event)
-    error("abstract method onTechEvent")
-end
-
-return TechEventListenerInterface
 

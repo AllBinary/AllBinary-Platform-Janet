@@ -1,54 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local PathFindingNodeCostInfoData = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData")
-local RaceTrackGeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(defn- PathFindingNodeCostInfoData/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData" "jm_getInstance" args))
+(import ./RaceTrackGeographicMapCellTypeFactory :as RaceTrackGeographicMapCellTypeFactory)
+(defn- RaceTrackGeographicMapCellType/jnew_4 [& args] (JR/call jfile "./RaceTrackGeographicMapCellType" "jnew_4" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class EmptyRaceRaceTrackGeographicMapCellTypeFactory
+(var jproto nil)
+(var jcell_instanceC :jnone)
+(var jstatic_instanceC nil)
+(var jsetstatic_instanceC nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instanceC (fn jstatic_instanceC []
+  (when (= jcell_instanceC :jnone) (set jcell_instanceC (jnew_0)))
+  jcell_instanceC))
+(set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
-local EmptyRaceRaceTrackGeographicMapCellTypeFactory = {}
-EmptyRaceRaceTrackGeographicMapCellTypeFactory.__index = EmptyRaceRaceTrackGeographicMapCellTypeFactory
-EmptyRaceRaceTrackGeographicMapCellTypeFactory.className = "EmptyRaceRaceTrackGeographicMapCellTypeFactory"
-setmetatable(EmptyRaceRaceTrackGeographicMapCellTypeFactory, {__index = RaceTrackGeographicMapCellTypeFactory})
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instanceC)))))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "EmptyRaceRaceTrackGeographicMapCellTypeFactory"} jproto))
+    (JR/superInit this (RaceTrackGeographicMapCellTypeFactory/jnew_0))
+        (var _commonStrings (CommonStrings/jm_getInstance))
+        (set (this :f_EMPTY_CELL_TYPE) (RaceTrackGeographicMapCellType/jnew_4 (_commonStrings :f_EMPTY) 0 ((PathFindingNodeCostInfoData/jm_getInstance) :f_MAX_NODE_COST) 1))
+        (set (this :f_EASY_CELL_TYPE) (RaceTrackGeographicMapCellType/jnew_4 "Easy" 19 1 0))
+        (set (this :f_FINISH_LINE_ROAD_CELL_TYPE) (this :f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE))
+    this))
 
+(set jproto (table/setproto @{} RaceTrackGeographicMapCellTypeFactory/jproto))
 
-function EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance()
-        return EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC
-end
-
-
-function EmptyRaceRaceTrackGeographicMapCellTypeFactory.new()
-    local self = setmetatable(RaceTrackGeographicMapCellTypeFactory.new(), EmptyRaceRaceTrackGeographicMapCellTypeFactory)
-        local commonStrings = CommonStrings.getInstance()
-        self.EMPTY_CELL_TYPE = RaceTrackGeographicMapCellType.new(commonStrings.EMPTY, 0, PathFindingNodeCostInfoData.getInstance().MAX_NODE_COST, 1)
-        self.EASY_CELL_TYPE = RaceTrackGeographicMapCellType.new("Easy", 19, 1, 0)
-        self.FINISH_LINE_ROAD_CELL_TYPE = self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
-    return self
-end
-
-EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC = EmptyRaceRaceTrackGeographicMapCellTypeFactory.new()
-
-return EmptyRaceRaceTrackGeographicMapCellTypeFactory
 

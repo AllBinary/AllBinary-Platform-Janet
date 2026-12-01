@@ -1,178 +1,152 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Animation = require("org.allbinary.animation.Animation")
-local NullAnimationFactory = require("org.allbinary.animation.NullAnimationFactory")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
-local InitUpdatePaintable = require("org.allbinary.graphics.paint.InitUpdatePaintable")
-local CommonButtons = require("org.allbinary.input.motion.button.CommonButtons")
-local TouchButtonLocationHelper = require("org.allbinary.input.motion.button.TouchButtonLocationHelper")
-local PrimitiveLongUtil = require("org.allbinary.logic.math.PrimitiveLongUtil")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
+(defn- NullAnimationFactory/jm_getFactoryInstance [& args] (JR/call jfile "../../../../org/allbinary/animation/NullAnimationFactory" "jm_getFactoryInstance" args))
+(defn- BasicColorFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/color/BasicColorFactory" "jm_getInstance" args))
+(defn- DisplayInfoSingleton/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" "jm_getInstance" args))
+(defn- MyFontProcessor/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/font/MyFontProcessor" "jm_getInstance" args))
+(defn- UpdateMyFontProcessor/jnew_1 [& args] (JR/call jfile "../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" "jnew_1" args))
+(import ../../../../org/allbinary/graphics/paint/InitUpdatePaintable :as InitUpdatePaintable)
+(defn- CommonButtons/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/input/motion/button/CommonButtons" "jm_getInstance" args))
+(defn- TouchButtonLocationHelper/jnew_0 [& args] (JR/call jfile "../../../../org/allbinary/input/motion/button/TouchButtonLocationHelper" "jnew_0" args))
+(defn- PrimitiveLongUtil/jm_createPowerOfTen [& args] (JR/call jfile "../../../../org/allbinary/logic/math/PrimitiveLongUtil" "jm_createPowerOfTen" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class SelectionHudPaintable
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_updateMeasurement nil)
+(var jm_update nil)
+(var jm_updateSelectionInfo nil)
+(var jm_updateInfo nil)
+(var jm_getPrimitiveLongUtil nil)
+(var jm_setAnimationInterface nil)
+(var jm_getAnimationInterface nil)
+(var jm_setName nil)
+(var jm_getName nil)
+(var jm_setBasicColorP nil)
+(var jm_getBasicColorP nil)
+(var jm_setColor nil)
+(var jm_getColor nil)
+(var jm_getWidth nil)
+(var jm_setHeight nil)
+(var jm_getHeight nil)
+(var jm_getX nil)
+(var jm_paint nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "SelectionHudPaintable" :f_y 0 :f_primitiveLongUtil nil :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_x 0 :f_textX 0 :f_imageX 0 :f_basicColor nil :f_color 0 :f_width 0 :f_height 0 :f_name nil :f_animationInterface nil :f_backgroundColor 0} jproto))
+    (put this :f_y (JR/i32 (+ ((CommonButtons/jm_getInstance) :f_STANDARD_BUTTON_SIZE) 17)))
+    
+    (put this :f_updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
+    (put this :f_myFontProcessor (this :f_updateMyFontProcessor))
+    
+    
+    
+    (put this :f_basicColor ((BasicColorFactory/jm_getInstance) :f_BLACK))
+    
+    
+    
+    (put this :f_name ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
+    (put this :f_animationInterface (JR/className (NullAnimationFactory/jm_getFactoryInstance)))
+    (put this :f_backgroundColor (JR/className ((BasicColorFactory/jm_getInstance) :f_GREY)))
+    (JR/superInit this (InitUpdatePaintable/jnew_0))
+        (:jm_update this)
+        (set (this :f_primitiveLongUtil) (PrimitiveLongUtil/jm_createPowerOfTen 10000))
+    this))
+    
+(set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
+        (var _commonButtons (CommonButtons/jm_getInstance))
+        (var _font (:jm_getFont _graphics))
+        (:jm_setHeight this (JR/i32 (+ (_commonButtons :f_STANDARD_BUTTON_SIZE) (:jm_getHeight _font))))
+        (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
+    
+(set jm_update (fn jm_update [this]
+        (var _commonButtons (CommonButtons/jm_getInstance))
+        (var _touchButtonLocationHelper (TouchButtonLocationHelper/jnew_0))
+        (var _displayInfoSingleton (DisplayInfoSingleton/jm_getInstance))
+        (set (this :f_x) (JR/i32 (+ (_commonButtons :f_STANDARD_BUTTON_SIZE) (:jm_getColumnsRemainderHalf _touchButtonLocationHelper))))
+        (set (this :f_textX) (JR/i32 (+ (:jm_getX this) 4)))
+        (set (this :f_width) (JR/i32 (- (:jm_getLastWidth _displayInfoSingleton) (JR/i32 (* (:jm_getX this) 2)))))
+        (set (this :f_imageX) (JR/i32 (- (JR/i32 (+ (:jm_getWidth this) (:jm_getColumnsRemainderHalf _touchButtonLocationHelper))) 10)))
+        (set (this :f_myFontProcessor) (this :f_updateMyFontProcessor))))
+    
+(set jm_updateSelectionInfo (fn jm_updateSelectionInfo [this]
+    nil))
+    
+(set jm_updateInfo (fn jm_updateInfo [this]
+    nil))
+    
+(set jm_getPrimitiveLongUtil (fn jm_getPrimitiveLongUtil [this]
+    (label jreturn
+        (return jreturn (this :f_primitiveLongUtil)))))
+    
+(set jm_setAnimationInterface (fn jm_setAnimationInterface [this _animationInterface]
+        (set (this :f_animationInterface) _animationInterface)))
+    
+(set jm_getAnimationInterface (fn jm_getAnimationInterface [this]
+    (label jreturn
+        (return jreturn (this :f_animationInterface)))))
+    
+(set jm_setName (fn jm_setName [this _name]
+        (set (this :f_name) _name)))
+    
+(set jm_getName (fn jm_getName [this]
+    (label jreturn
+        (return jreturn (this :f_name)))))
+    
+(set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
+        (set (this :f_basicColor) _basicColor)
+        (:jm_setColor this (:jm_intValue _basicColor))))
+    
+(set jm_getBasicColorP (fn jm_getBasicColorP [this]
+    (label jreturn
+        (return jreturn (this :f_basicColor)))))
+    
+(set jm_setColor (fn jm_setColor [this _color]
+        (set (this :f_color) _color)))
+    
+(set jm_getColor (fn jm_getColor [this]
+    (label jreturn
+        (return jreturn (this :f_color)))))
+    
+(set jm_getWidth (fn jm_getWidth [this]
+    (label jreturn
+        (return jreturn (this :f_width)))))
+    
+(set jm_setHeight (fn jm_setHeight [this _height]
+        (set (this :f_height) _height)))
+    
+(set jm_getHeight (fn jm_getHeight [this]
+    (label jreturn
+        (return jreturn (this :f_height)))))
+    
+(set jm_getX (fn jm_getX [this]
+    (label jreturn
+        (return jreturn (this :f_x)))))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        (:jm_process (this :f_myFontProcessor) _graphics)
+        (:jm_setColor _graphics (this :f_backgroundColor))
+        (:jm_drawRect _graphics (:jm_getX this) (this :f_y) (:jm_getWidth this) (:jm_getHeight this))
+        (:jm_setColor _graphics (:jm_getColor this))
+        (:jm_drawString _graphics (:jm_getName this) (this :f_textX) (this :f_y) 0)))
 
-local SelectionHudPaintable = {}
-SelectionHudPaintable.__index = SelectionHudPaintable
-SelectionHudPaintable.className = "SelectionHudPaintable"
-setmetatable(SelectionHudPaintable, {__index = InitUpdatePaintable})
+(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_update jm_update :jm_updateSelectionInfo jm_updateSelectionInfo :jm_updateInfo jm_updateInfo :jm_getPrimitiveLongUtil jm_getPrimitiveLongUtil :jm_setAnimationInterface jm_setAnimationInterface :jm_getAnimationInterface jm_getAnimationInterface :jm_setName jm_setName :jm_getName jm_getName :jm_setBasicColorP jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_setColor jm_setColor :jm_getColor jm_getColor :jm_getWidth jm_getWidth :jm_setHeight jm_setHeight :jm_getHeight jm_getHeight :jm_getX jm_getX :jm_paint jm_paint} InitUpdatePaintable/jproto))
 
-function SelectionHudPaintable:_init_fields()
-    self.y = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17
-    self.primitiveLongUtil = nil
-    self.updateMyFontProcessor = UpdateMyFontProcessor.new(self)
-    self.myFontProcessor = self.updateMyFontProcessor
-    self.x = 0
-    self.textX = 0
-    self.imageX = 0
-    self.basicColor = BasicColorFactory.getInstance().BLACK
-    self.color = 0
-    self.width = 0
-    self.height = 0
-    self.name = StringUtil.getInstance().EMPTY_STRING
-    self.animationInterface = NullAnimationFactory.getFactoryInstance():getInstance(0)
-    self.backgroundColor = math.tointeger(BasicColorFactory.getInstance().GREY // 1)
-end
-
-
-function SelectionHudPaintable.new()
-    local self = setmetatable(InitUpdatePaintable.new(), SelectionHudPaintable)
-    self:_init_fields()
-        self:update()
-        self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
-    return self
-end
-
-
-function SelectionHudPaintable:updateMeasurement(graphics)
-        local commonButtons = CommonButtons.getInstance()
-        local font = graphics:getFont()
-        self:setHeight(commonButtons.STANDARD_BUTTON_SIZE + font:getHeight())
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function SelectionHudPaintable:update()
-        local commonButtons = CommonButtons.getInstance()
-        local touchButtonLocationHelper = TouchButtonLocationHelper.new()
-        local displayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.x = commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper:getColumnsRemainderHalf()
-        self.textX = self:getX() + 4
-        self.width = displayInfoSingleton:getLastWidth() - self:getX() * 2
-        self.imageX = self:getWidth() + touchButtonLocationHelper:getColumnsRemainderHalf() - 10
-        self.myFontProcessor = self.updateMyFontProcessor
-end
-
-
-function SelectionHudPaintable:updateSelectionInfo()
-end
-
-
-function SelectionHudPaintable:updateInfo()
-end
-
-
-function SelectionHudPaintable:getPrimitiveLongUtil()
-        return self.primitiveLongUtil
-end
-
-
-function SelectionHudPaintable:setAnimationInterface(animationInterface)
-        self.animationInterface = animationInterface
-end
-
-
-function SelectionHudPaintable:getAnimationInterface()
-        return self.animationInterface
-end
-
-
-function SelectionHudPaintable:setName(name)
-        self.name = name
-end
-
-
-function SelectionHudPaintable:getName()
-        return self.name
-end
-
-
-function SelectionHudPaintable:setBasicColorP(basicColor)
-        self.basicColor = basicColor
-        self:setColor(math.tointeger(basicColor // 1))
-end
-
-
-function SelectionHudPaintable:getBasicColorP()
-        return self.basicColor
-end
-
-
-function SelectionHudPaintable:setColor(color)
-        self.color = color
-end
-
-
-function SelectionHudPaintable:getColor()
-        return self.color
-end
-
-
-function SelectionHudPaintable:getWidth()
-        return self.width
-end
-
-
-function SelectionHudPaintable:setHeight(height)
-        self.height = height
-end
-
-
-function SelectionHudPaintable:getHeight()
-        return self.height
-end
-
-
-function SelectionHudPaintable:getX()
-        return self.x
-end
-
-
-function SelectionHudPaintable:paint(graphics)
-        self.myFontProcessor:process(graphics)
-        graphics:setColor(self.backgroundColor)
-        graphics:drawRect(self:getX(), self.y, self:getWidth(), self:getHeight())
-        graphics:setColor(self:getColor())
-        graphics:drawString(self:getName(), self.textX, self.y, 0)
-end
-
-return SelectionHudPaintable
 

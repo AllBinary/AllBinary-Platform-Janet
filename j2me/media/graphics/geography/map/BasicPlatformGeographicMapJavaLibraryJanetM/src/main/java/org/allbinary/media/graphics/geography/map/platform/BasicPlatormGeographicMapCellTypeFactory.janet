@@ -1,113 +1,101 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.platform
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.platform
 
--- local Enumeration = require("java.util.Enumeration")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local EnumerationUtil = require("org.allbinary.util.EnumerationUtil")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../../java/util/Enumeration :as Enumeration)
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(defn- GeographicMapCellType/jnew_2 [& args] (JR/call jfile "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellType" "jnew_2" args))
+(import ../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory :as GeographicMapCellTypeFactory)
+(defn- EnumerationUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/util/EnumerationUtil" "jm_getInstance" args))
+(defn- BasicPlatormGeographicMapCellType/jnew_1 [& args] (JR/call jfile "./BasicPlatormGeographicMapCellType" "jnew_1" args))
+(defn- BasicPlatormGeographicMapCellType/jm_createType [& args] (JR/call jfile "./BasicPlatormGeographicMapCellType" "jm_createType" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class BasicPlatormGeographicMapCellTypeFactory
+(var jproto nil)
+(var jnew_2 nil)
+(var jm_getStartType nil)
+(var jm_getEndType nil)
+(var jm_getEmptyType nil)
+(var jm_isPath nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_2 (fn jnew_2 [_tileTypeToTileIdsMap _maxTileId]
+    (var this (table/setproto @{:jclass "BasicPlatormGeographicMapCellTypeFactory" :f_enumerationUtil nil :f_BLOCK_CELL_TYPE nil :f_JUMP_THRU_CELL_TYPE nil :f_LADDER_CELL_TYPE nil :f_maxTileId 0} jproto))
+    (put this :f_enumerationUtil (EnumerationUtil/jm_getInstance))
+    
+    
+    
+    
+    (JR/superInit this (GeographicMapCellTypeFactory/jnew_0))
+        (var _commonStrings (CommonStrings/jm_getInstance))
+        (JR/className (this :f_logUtil))
+        (set (this :f_maxTileId) _maxTileId)
+        (GeographicMapCellType/jnew_2 0 0)
+        (var _BLOCK_CELL_TYPE (BasicPlatormGeographicMapCellType/jm_createType 1))
+        (var _JUMP_THRU_CELL_TYPE _BLOCK_CELL_TYPE)
+        (var _LADDER_CELL_TYPE _BLOCK_CELL_TYPE)
+        (var _PLATFORM "Platform")
+        (var _JUMP_TRHU "JumpThru")
+        (var _LADDER "Ladder")
+        (var _enumeration (:jm_keys _tileTypeToTileIdsMap))
+        (var _idsWithTypeList nil)
+        (var _key nil)
+        (var _basicPlatormGeographicMapCellType nil)
+        (do
+            (while (:jm_hasMoreElements (this :f_enumerationUtil) _enumeration)
+                (do
+            (set _key (:jm_nextElement (this :f_enumerationUtil) _enumeration))
+            (JR/className (this :f_logUtil))
+            (set _idsWithTypeList (:jm_get _tileTypeToTileIdsMap _key))
+            (set _basicPlatormGeographicMapCellType (BasicPlatormGeographicMapCellType/jnew_1 _idsWithTypeList))
+            (if (= _key _PLATFORM)
+                (do
+                (set _BLOCK_CELL_TYPE _basicPlatormGeographicMapCellType)))
+            (if (= _key _JUMP_TRHU)
+                (do
+                (set _JUMP_THRU_CELL_TYPE _basicPlatormGeographicMapCellType)))
+            (if (= _key _LADDER)
+                (do
+                (set _LADDER_CELL_TYPE _basicPlatormGeographicMapCellType))))))
+        (set (this :f_BLOCK_CELL_TYPE) _BLOCK_CELL_TYPE)
+        (set (this :f_JUMP_THRU_CELL_TYPE) _JUMP_THRU_CELL_TYPE)
+        (set (this :f_LADDER_CELL_TYPE) _LADDER_CELL_TYPE)
+        (GeographicMapCellType/jnew_2 (JR/i32 (- (this :f_maxTileId) 1)) 0)
+        (GeographicMapCellType/jnew_2 (JR/i32 (- (this :f_maxTileId) 2)) 0)
+    this))
+    
+(set jm_getStartType (fn jm_getStartType [this]
+    (label jreturn
+        (return jreturn (JR/i32 (- (this :f_maxTileId) 1))))))
+    
+(set jm_getEndType (fn jm_getEndType [this]
+    (label jreturn
+        (return jreturn (JR/i32 (- (this :f_maxTileId) 2))))))
+    
+(set jm_getEmptyType (fn jm_getEmptyType [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_isPath (fn jm_isPath [this _cellType]
+    (label jreturn
+        (if (= (:jm_getType _cellType) 0)
+            (do
+            (return jreturn true)))
+        (return jreturn false))))
 
-local BasicPlatormGeographicMapCellTypeFactory = {}
-BasicPlatormGeographicMapCellTypeFactory.__index = BasicPlatormGeographicMapCellTypeFactory
-BasicPlatormGeographicMapCellTypeFactory.className = "BasicPlatormGeographicMapCellTypeFactory"
-setmetatable(BasicPlatormGeographicMapCellTypeFactory, {__index = GeographicMapCellTypeFactory})
+(set jproto (table/setproto @{:jm_getStartType jm_getStartType :jm_getEndType jm_getEndType :jm_getEmptyType jm_getEmptyType :jm_isPath jm_isPath} GeographicMapCellTypeFactory/jproto))
 
-function BasicPlatormGeographicMapCellTypeFactory:_init_fields()
-    self.enumerationUtil = EnumerationUtil.getInstance()
-    self.BLOCK_CELL_TYPE = nil
-    self.JUMP_THRU_CELL_TYPE = nil
-    self.LADDER_CELL_TYPE = nil
-    self.maxTileId = nil
-end
-
-
-function BasicPlatormGeographicMapCellTypeFactory.new(tileTypeToTileIdsMap, maxTileId)
-    local self = setmetatable(GeographicMapCellTypeFactory.new(), BasicPlatormGeographicMapCellTypeFactory)
-    self:_init_fields()
-        local commonStrings = CommonStrings.getInstance()
-        self.logUtil:putF(commonStrings.START, self, commonStrings.INIT)
-        self.maxTileId = maxTileId
-        GeographicMapCellType.new(0, 0)
-        local BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType.createType(1)
-        local JUMP_THRU_CELL_TYPE = BLOCK_CELL_TYPE
-        local LADDER_CELL_TYPE = BLOCK_CELL_TYPE
-        local PLATFORM = "Platform"
-        local JUMP_TRHU = "JumpThru"
-        local LADDER = "Ladder"
-        local enumeration = tileTypeToTileIdsMap:keys()
-        local idsWithTypeList = nil
-        local key = nil
-        local basicPlatormGeographicMapCellType = nil
-        while self.enumerationUtil:hasMoreElements(enumeration) do
-            key = self.enumerationUtil:nextElement(enumeration)
-            self.logUtil:putF(key, self, commonStrings.INIT)
-            idsWithTypeList = tileTypeToTileIdsMap:get(key)
-            basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.new(idsWithTypeList)
-            if (key == PLATFORM) then
-                BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType
-            end
-            if (key == JUMP_TRHU) then
-                JUMP_THRU_CELL_TYPE = basicPlatormGeographicMapCellType
-            end
-            if (key == LADDER) then
-                LADDER_CELL_TYPE = basicPlatormGeographicMapCellType
-            end
-        end
-        self.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
-        self.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE
-        self.LADDER_CELL_TYPE = LADDER_CELL_TYPE
-        GeographicMapCellType.new(self.maxTileId - 1, 0)
-        GeographicMapCellType.new(self.maxTileId - 2, 0)
-    return self
-end
-
-
-function BasicPlatormGeographicMapCellTypeFactory:getStartType()
-        return self.maxTileId - 1
-end
-
-
-function BasicPlatormGeographicMapCellTypeFactory:getEndType()
-        return self.maxTileId - 2
-end
-
-
-function BasicPlatormGeographicMapCellTypeFactory:getEmptyType()
-        return 0
-end
-
-
-function BasicPlatormGeographicMapCellTypeFactory:isPath(cellType)
-        if cellType:getType() == 0 then
-            return true
-        end
-        return false
-end
-
-return BasicPlatormGeographicMapCellTypeFactory
 

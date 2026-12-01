@@ -1,56 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.canvas
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.canvas
 
+(import ../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class FullScreenInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_isFullScreenMode nil)
+(var jm_setFullScreenMode nil)
+(var jm_stopWaiting nil)
+(var jm_waitOnNotify nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "FullScreenInterface"} jproto))
+    this))
 
--- Java interface
-local FullScreenInterface = {}
-FullScreenInterface.__index = FullScreenInterface
-FullScreenInterface.className = "FullScreenInterface"
+    
+(set jm_isFullScreenMode (fn jm_isFullScreenMode [this]
+    (error (JR/newException "AbstractMethodError" "isFullScreenMode"))))
+    
+(set jm_setFullScreenMode (fn jm_setFullScreenMode [this _mode]
+    (error (JR/newException "AbstractMethodError" "setFullScreenMode"))))
+    
+(set jm_stopWaiting (fn jm_stopWaiting [this]
+    (error (JR/newException "AbstractMethodError" "stopWaiting"))))
+    
+(set jm_waitOnNotify (fn jm_waitOnNotify [this _wait]
+    (error (JR/newException "AbstractMethodError" "waitOnNotify"))))
 
+(set jproto @{:jm_isFullScreenMode jm_isFullScreenMode :jm_setFullScreenMode jm_setFullScreenMode :jm_stopWaiting jm_stopWaiting :jm_waitOnNotify jm_waitOnNotify})
 
-function FullScreenInterface:isFullScreenMode()
-    error("abstract method isFullScreenMode")
-end
-
-
-function FullScreenInterface:setFullScreenMode(mode)
-    error("abstract method setFullScreenMode")
-end
-
-
--- throws Exception
-function FullScreenInterface:stopWaiting()
-    error("abstract method stopWaiting")
-end
-
-
--- throws Exception
-function FullScreenInterface:waitOnNotify(wait)
-    error("abstract method waitOnNotify")
-end
-
-return FullScreenInterface
 

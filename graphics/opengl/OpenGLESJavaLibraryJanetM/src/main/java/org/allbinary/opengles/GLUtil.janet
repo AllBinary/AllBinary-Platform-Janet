@@ -1,118 +1,115 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.opengles
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.opengles
 
--- local Buffer = require("java.nio.Buffer")
--- local ByteBuffer = require("java.nio.ByteBuffer")
--- local ByteOrder = require("java.nio.ByteOrder")
--- local FloatBuffer = require("java.nio.FloatBuffer")
+(import ../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../java/nio/Buffer :as Buffer)
+(import ../../../java/nio/ByteBuffer :as ByteBuffer)
+(import ../../../java/nio/ByteOrder :as ByteOrder)
+(import ../../../java/nio/FloatBuffer :as FloatBuffer)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GLUtil
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_makeFloatBuffer3 nil)
+(var jm_makeFloatBuffer4 nil)
+(var jm_makeFloatBuffer nil)
+(var jm_position nil)
+(var jm_rotateUVs nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local GLUtil = {}
-GLUtil.__index = GLUtil
-GLUtil.className = "GLUtil"
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GLUtil" :f_BYTES_PER_FLOAT 0 :f_NULL_FLOAT_BUFFER nil} jproto))
+    (put this :f_BYTES_PER_FLOAT 4)
+    (put this :f_NULL_FLOAT_BUFFER (JR/className (ByteBuffer/jm_allocateDirect 0)))
+    this))
 
-function GLUtil:_init_fields()
-    self.BYTES_PER_FLOAT = 4
-    self.NULL_FLOAT_BUFFER = ByteBuffer.allocateDirect(0):asFloatBuffer()
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_makeFloatBuffer3 (fn jm_makeFloatBuffer3 [this _p_a _p_b _p_c]
+    (label jreturn
+        (var _b (ByteBuffer/jm_allocateDirect (JR/i32 (* 3 (this :f_BYTES_PER_FLOAT)))))
+        (:jm_order _b (ByteOrder/jm_nativeOrder))
+        (var _buffer (:jm_asFloatBuffer _b))
+        (:jm_put _buffer _p_a)
+        (:jm_put _buffer _p_b)
+        (:jm_put _buffer _p_c)
+        (:jm_position this _buffer 0)
+        (return jreturn _buffer))))
+    
+(set jm_makeFloatBuffer4 (fn jm_makeFloatBuffer4 [this _p_a _p_b _p_c _p_d]
+    (label jreturn
+        (var _b (ByteBuffer/jm_allocateDirect (JR/i32 (* 4 (this :f_BYTES_PER_FLOAT)))))
+        (:jm_order _b (ByteOrder/jm_nativeOrder))
+        (var _buffer (:jm_asFloatBuffer _b))
+        (:jm_put _buffer _p_a)
+        (:jm_put _buffer _p_b)
+        (:jm_put _buffer _p_c)
+        (:jm_put _buffer _p_d)
+        (:jm_position this _buffer 0)
+        (return jreturn _buffer))))
+    
+(set jm_makeFloatBuffer (fn jm_makeFloatBuffer [this _byteBuffer]
+    (label jreturn
+        (var _b (ByteBuffer/jm_allocateDirect (JR/i32 (* (:jm_limit _byteBuffer) (this :f_BYTES_PER_FLOAT)))))
+        (:jm_order _b (ByteOrder/jm_nativeOrder))
+        (var _buffer (:jm_asFloatBuffer _b))
+        (var _unsigned 0)
+        (var _v 0.0)
+        (do
+            (while (:jm_hasRemaining _byteBuffer)
+                (do
+            (set _unsigned (band (:jm_get _byteBuffer) 0xFF))
+            (set _v (/ _unsigned 255))
+            (:jm_put _buffer _v))))
+        (:jm_position this _buffer 0)
+        (return jreturn _buffer))))
+    
+(set jm_position (fn jm_position [this _buffer _newPosition]
+    (label jreturn
+        (return jreturn (:jm_position _buffer _newPosition)))))
+    
+(set jm_rotateUVs (fn jm_rotateUVs [this _uvs _angleDegrees _pivotU _pivotV]
+        (var _angleRad (* _angleDegrees (/ math/pi 180)))
+        (var _cosA (math/cos _angleRad))
+        (var _sinA (math/sin _angleRad))
+        (do
+            (var _i 0)
+            (while (< _i (length _uvs))
+                (do
+            (var _u (_uvs _i))
+            (var _v (_uvs (JR/i32 (+ _i 1))))
+            (var _du (- _u _pivotU))
+            (var _dv (- _v _pivotV))
+            (var _ru (+ (- (* _du _cosA) (* _dv _sinA)) _pivotU))
+            (var _rv (+ (+ (* _du _sinA) (* _dv _cosA)) _pivotV))
+            (set (_uvs _i) _ru)
+            (set (_uvs (JR/i32 (+ _i 1))) _rv))
+                (do (set _i (JR/i32 (+ _i 2))))))))
 
-function GLUtil.new()
-    local self = setmetatable({}, GLUtil)
-    self:_init_fields()
-    return self
-end
+(set jproto @{:jm_makeFloatBuffer3 jm_makeFloatBuffer3 :jm_makeFloatBuffer4 jm_makeFloatBuffer4 :jm_makeFloatBuffer jm_makeFloatBuffer :jm_position jm_position :jm_rotateUVs jm_rotateUVs})
 
-
-function GLUtil.getInstance()
-        return GLUtil.instance
-end
-
-
-function GLUtil:makeFloatBuffer3(p_a, p_b, p_c)
-        local b = ByteBuffer.allocateDirect(3 * self.BYTES_PER_FLOAT)
-        b:order(ByteOrder.nativeOrder())
-        local buffer = b:asFloatBuffer()
-        buffer:put(p_a)
-        buffer:put(p_b)
-        buffer:put(p_c)
-        self:position(buffer, 0)
-        return buffer
-end
-
-
-function GLUtil:makeFloatBuffer4(p_a, p_b, p_c, p_d)
-        local b = ByteBuffer.allocateDirect(4 * self.BYTES_PER_FLOAT)
-        b:order(ByteOrder.nativeOrder())
-        local buffer = b:asFloatBuffer()
-        buffer:put(p_a)
-        buffer:put(p_b)
-        buffer:put(p_c)
-        buffer:put(p_d)
-        self:position(buffer, 0)
-        return buffer
-end
-
-
-function GLUtil:makeFloatBuffer(byteBuffer)
-        local b = ByteBuffer.allocateDirect(byteBuffer:limit() * self.BYTES_PER_FLOAT)
-        b:order(ByteOrder.nativeOrder())
-        local buffer = b:asFloatBuffer()
-        local unsigned = 0
-        local v = 0.0
-        while byteBuffer:hasRemaining() do
-            unsigned = (java_int(byteBuffer:get())) & 0xFF
-            v = ((unsigned + 0.0)) / 255.0
-            buffer:put(v)
-        end
-        self:position(buffer, 0)
-        return buffer
-end
-
-
-function GLUtil:position(buffer, newPosition)
-        return buffer:position(newPosition)
-end
-
-
-function GLUtil:rotateUVs(uvs, angleDegrees, pivotU, pivotV)
-        local angleRad = math.rad(angleDegrees)
-        local cosA = math.cos(angleRad)
-        local sinA = math.sin(angleRad)
-        for i = 0, (uvs.n or #uvs) - 1, 2 do
-            local u = uvs[i + 1]
-            local v = uvs[i + 1 + 1]
-            local du = u - pivotU
-            local dv = v - pivotV
-            local ru = (du * cosA - dv * sinA) + pivotU
-            local rv = (du * sinA + dv * cosA) + pivotV
-            uvs[i + 1] = ru
-            uvs[i + 1 + 1] = rv
-        end
-end
-
-GLUtil.instance = GLUtil.new()
-
-return GLUtil
 

@@ -1,67 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
-local FrictionProperties = require("org.allbinary.game.physics.FrictionProperties")
-local FrictionData = require("org.allbinary.game.physics.friction.FrictionData")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../org/allbinary/game/physics/FrictionProperties :as FrictionProperties)
+(defn- FrictionData/jm_getFrictionDenominator [& args] (JR/call jfile "../../../../../org/allbinary/game/physics/friction/FrictionData" "jm_getFrictionDenominator" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class CharacterFrictionProperties
+(var jproto nil)
+(var jnew_3 nil)
+(var jm_getWATER_FRICTION_NOMINATOR nil)
+(var jm_getAIR_FRICTION_NOMINATOR nil)
+(var jm_getCOLLISION_FRICTION_NOMINATOR nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_3 (fn jnew_3 [_airFriction _waterFriction _collisionFriction]
+    (var this (table/setproto @{:jclass "CharacterFrictionProperties" :f_WATER_FRICTION_NOMINATOR 0 :f_AIR_FRICTION_NOMINATOR 0 :f_COLLISION_FRICTION_NOMINATOR 0} jproto))
+    
+    
+    
+    (JR/superInit this (FrictionProperties/jnew_0))
+        (set (this :f_AIR_FRICTION_NOMINATOR) (JR/i32 (- (FrictionData/jm_getFrictionDenominator) _airFriction)))
+        (set (this :f_COLLISION_FRICTION_NOMINATOR) (JR/i32 (- (FrictionData/jm_getFrictionDenominator) _collisionFriction)))
+        (set (this :f_WATER_FRICTION_NOMINATOR) (JR/i32 (- (FrictionData/jm_getFrictionDenominator) _waterFriction)))
+    this))
+    
+(set jm_getWATER_FRICTION_NOMINATOR (fn jm_getWATER_FRICTION_NOMINATOR [this]
+    (label jreturn
+        (return jreturn (this :f_WATER_FRICTION_NOMINATOR)))))
+    
+(set jm_getAIR_FRICTION_NOMINATOR (fn jm_getAIR_FRICTION_NOMINATOR [this]
+    (label jreturn
+        (return jreturn (this :f_AIR_FRICTION_NOMINATOR)))))
+    
+(set jm_getCOLLISION_FRICTION_NOMINATOR (fn jm_getCOLLISION_FRICTION_NOMINATOR [this]
+    (label jreturn
+        (return jreturn (this :f_COLLISION_FRICTION_NOMINATOR)))))
 
-local CharacterFrictionProperties = {}
-CharacterFrictionProperties.__index = CharacterFrictionProperties
-CharacterFrictionProperties.className = "CharacterFrictionProperties"
-setmetatable(CharacterFrictionProperties, {__index = FrictionProperties})
+(set jproto (table/setproto @{:jm_getWATER_FRICTION_NOMINATOR jm_getWATER_FRICTION_NOMINATOR :jm_getAIR_FRICTION_NOMINATOR jm_getAIR_FRICTION_NOMINATOR :jm_getCOLLISION_FRICTION_NOMINATOR jm_getCOLLISION_FRICTION_NOMINATOR} FrictionProperties/jproto))
 
-function CharacterFrictionProperties:_init_fields()
-    self.WATER_FRICTION_NOMINATOR = nil
-    self.AIR_FRICTION_NOMINATOR = nil
-    self.COLLISION_FRICTION_NOMINATOR = nil
-end
-
-
-function CharacterFrictionProperties.new(airFriction, waterFriction, collisionFriction)
-    local self = setmetatable(FrictionProperties.new(), CharacterFrictionProperties)
-    self:_init_fields()
-        self.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction
-        self.COLLISION_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - collisionFriction
-        self.WATER_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - waterFriction
-    return self
-end
-
-
-function CharacterFrictionProperties:getWATER_FRICTION_NOMINATOR()
-        return self.WATER_FRICTION_NOMINATOR
-end
-
-
-function CharacterFrictionProperties:getAIR_FRICTION_NOMINATOR()
-        return self.AIR_FRICTION_NOMINATOR
-end
-
-
-function CharacterFrictionProperties:getCOLLISION_FRICTION_NOMINATOR()
-        return self.COLLISION_FRICTION_NOMINATOR
-end
-
-return CharacterFrictionProperties
 

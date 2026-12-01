@@ -1,61 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.drop
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
 
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class DropCellPositionGeneratorInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getName nil)
+(var jm_update nil)
+(var jm_processTick nil)
+(var jm_isDropAllowedAt nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "DropCellPositionGeneratorInterface"} jproto))
+    this))
 
--- Java interface
-local DropCellPositionGeneratorInterface = {}
-DropCellPositionGeneratorInterface.__index = DropCellPositionGeneratorInterface
-DropCellPositionGeneratorInterface.className = "DropCellPositionGeneratorInterface"
+    
+(set jm_getName (fn jm_getName [this]
+    (error (JR/newException "AbstractMethodError" "getName"))))
+    
+(set jm_update (fn jm_update [this _allBinaryGameLayerManager _geographicMapInterface]
+    (error (JR/newException "AbstractMethodError" "update"))))
+    
+(set jm_processTick (fn jm_processTick [this _allBinaryLayerManager]
+    (error (JR/newException "AbstractMethodError" "processTick"))))
+    
+(set jm_isDropAllowedAt (fn jm_isDropAllowedAt [this _geographicMapCellPosition]
+    (error (JR/newException "AbstractMethodError" "isDropAllowedAt"))))
 
+(set jproto @{:jm_getName jm_getName :jm_update jm_update :jm_processTick jm_processTick :jm_isDropAllowedAt jm_isDropAllowedAt})
 
-function DropCellPositionGeneratorInterface:getName()
-    error("abstract method getName")
-end
-
-
--- throws Exception
-function DropCellPositionGeneratorInterface:update(allBinaryGameLayerManager, geographicMapInterface)
-    error("abstract method update")
-end
-
-
--- throws Exception
-function DropCellPositionGeneratorInterface:processTick(allBinaryLayerManager)
-    error("abstract method processTick")
-end
-
-
--- throws Exception
-function DropCellPositionGeneratorInterface:isDropAllowedAt(geographicMapCellPosition)
-    error("abstract method isDropAllowedAt")
-end
-
-return DropCellPositionGeneratorInterface
 

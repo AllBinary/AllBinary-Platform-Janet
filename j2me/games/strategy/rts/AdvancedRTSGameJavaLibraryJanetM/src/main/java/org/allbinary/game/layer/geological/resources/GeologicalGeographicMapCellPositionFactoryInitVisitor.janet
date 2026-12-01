@@ -1,48 +1,35 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellPositionFactoryInitVisitorInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeologicalGeographicMapCellPositionFactoryInitVisitor
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_visit nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeologicalGeographicMapCellPositionFactoryInitVisitor"} jproto))
+    this))
 
-local GeologicalGeographicMapCellPositionFactoryInitVisitor = {}
-GeologicalGeographicMapCellPositionFactoryInitVisitor.__index = GeologicalGeographicMapCellPositionFactoryInitVisitor
-GeologicalGeographicMapCellPositionFactoryInitVisitor.className = "GeologicalGeographicMapCellPositionFactoryInitVisitor"
+    
+(set jm_visit (fn jm_visit [this _tiledLayer _cellPosition]
+        (var _geologicalGeographicMapCellPosition _cellPosition)
+        (JR/className (:jm_getGeologicalResource _geologicalGeographicMapCellPosition))))
 
-function GeologicalGeographicMapCellPositionFactoryInitVisitor.new()
-    local self = setmetatable({}, GeologicalGeographicMapCellPositionFactoryInitVisitor)
-    return self
-end
+(set jproto @{:jm_visit jm_visit})
 
-
--- throws Exception
-function GeologicalGeographicMapCellPositionFactoryInitVisitor:visit(tiledLayer, cellPosition)
-        local geologicalGeographicMapCellPosition = (cellPosition)
-        geologicalGeographicMapCellPosition:getGeologicalResource():init()
-end
-
-return GeologicalGeographicMapCellPositionFactoryInitVisitor
 

@@ -1,52 +1,46 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- SensorAction/jnew_1 [& args] (JR/call jfile "./SensorAction" "jnew_1" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class SensorActionFactory
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local SensorActionFactory = {}
-SensorActionFactory.__index = SensorActionFactory
-SensorActionFactory.className = "SensorActionFactory"
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "SensorActionFactory" :f_ATTACK nil :f_EVADE nil} jproto))
+    (put this :f_ATTACK (SensorAction/jnew_1 "Attack"))
+    (put this :f_EVADE (SensorAction/jnew_1 "Evade"))
+    this))
 
-function SensorActionFactory:_init_fields()
-    self.ATTACK = SensorAction.new("Attack")
-    self.EVADE = SensorAction.new("Evade")
-end
+(set jproto @{})
 
-
-function SensorActionFactory.getInstance()
-        return SensorActionFactory.instance
-end
-
-
-function SensorActionFactory.new()
-    local self = setmetatable({}, SensorActionFactory)
-    self:_init_fields()
-    return self
-end
-
-SensorActionFactory.instance = SensorActionFactory.new()
-
-return SensorActionFactory
 

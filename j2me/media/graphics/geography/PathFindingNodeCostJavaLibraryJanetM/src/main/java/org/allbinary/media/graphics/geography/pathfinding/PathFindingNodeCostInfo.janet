@@ -1,121 +1,88 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2006 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2006 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
--- java.lang.Comparable has no Lua module
-local Comparable = {}
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(defn- CommonLabels/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/string/CommonLabels" "jm_getInstance" args))
+(defn- PathFindingNodeCostInfoData/jm_getInstance [& args] (JR/call jfile "./PathFindingNodeCostInfoData" "jm_getInstance" args))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+# Java class PathFindingNodeCostInfo
+(var jproto nil)
+(var jnew_2 nil)
+(var jm_setCostToEnd nil)
+(var jm_setTotalCost nil)
+(var jm_setCalculatedTotalCost nil)
+(var jm_setCostFromStart nil)
+(var jm_addCostFromStart nil)
+(var jm_compareTo nil)
+(var jm_toString nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(set jnew_2 (fn jnew_2 [_costFromStart _costToGoal]
+    (var this (table/setproto @{:jclass "PathFindingNodeCostInfo" :f_pathFindingNodeCostInfoData nil :f_costFromStartP 0 :f_costToEndP 0 :f_totalCostP 0} jproto))
+    (put this :f_pathFindingNodeCostInfoData (PathFindingNodeCostInfoData/jm_getInstance))
+    
+    
+    
+        (set (this :f_costFromStartP) _costFromStart)
+        (set (this :f_costToEndP) _costToGoal)
+        (:jm_setCalculatedTotalCost this)
+    this))
+    
+(set jm_setCostToEnd (fn jm_setCostToEnd [this _costToEnd]
+        (set (this :f_costToEndP) _costToEnd)))
+    
+(set jm_setTotalCost (fn jm_setTotalCost [this _totalCost]
+        (set (this :f_totalCostP) _totalCost)))
+    
+(set jm_setCalculatedTotalCost (fn jm_setCalculatedTotalCost [this]
+        (set (this :f_totalCostP) (+ (this :f_costFromStartP) (this :f_costToEndP)))
+        (if (> (this :f_totalCostP) ((this :f_pathFindingNodeCostInfoData) :f_MAX_NODE_COST))
+            (do
+            (error (JR/newException "Exception" "Max Cost Exceeded"))))))
+    
+(set jm_setCostFromStart (fn jm_setCostFromStart [this _cost]
+        (set (this :f_costFromStartP) _cost)))
+    
+(set jm_addCostFromStart (fn jm_addCostFromStart [this _cost]
+        (set (this :f_costFromStartP) (+ (this :f_costFromStartP) _cost))))
+    
+(set jm_compareTo (fn jm_compareTo [this _pathFindingNodeCostInfo]
+    (label jreturn
+        (if (< (this :f_totalCostP) (_pathFindingNodeCostInfo :f_totalCostP))
+            (do
+            (return jreturn (JR/i32 (- 1))))
+            (if (> (this :f_totalCostP) (_pathFindingNodeCostInfo :f_totalCostP))
+            (do
+            (return jreturn 1))))
+        (return jreturn 0))))
+    
+(set jm_toString (fn jm_toString [this]
+    (label jreturn
+        (var _stringBuffer (StringMaker/jnew_0))
+        (:jm_append _stringBuffer (JR/className this))
+        (:jm_append _stringBuffer ((CommonLabels/jm_getInstance) :f_COLON_SEP))
+        (:jm_append _stringBuffer "CostFromStart: ")
+        (:jm_appendlong _stringBuffer (this :f_costFromStartP))
+        (:jm_append _stringBuffer " CostToEnd: ")
+        (:jm_appendlong _stringBuffer (this :f_costToEndP))
+        (:jm_append _stringBuffer " TotalCost: ")
+        (:jm_appendlong _stringBuffer (this :f_totalCostP))
+        (return jreturn (:jm_toString _stringBuffer)))))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jproto @{:jm_setCostToEnd jm_setCostToEnd :jm_setTotalCost jm_setTotalCost :jm_setCalculatedTotalCost jm_setCalculatedTotalCost :jm_setCostFromStart jm_setCostFromStart :jm_addCostFromStart jm_addCostFromStart :jm_compareTo jm_compareTo :jm_toString jm_toString})
 
-local PathFindingNodeCostInfo = {}
-PathFindingNodeCostInfo.__index = PathFindingNodeCostInfo
-PathFindingNodeCostInfo.className = "PathFindingNodeCostInfo"
-
-function PathFindingNodeCostInfo:_init_fields()
-    self.pathFindingNodeCostInfoData = PathFindingNodeCostInfoData.getInstance()
-    self.costFromStartP = nil
-    self.costToEndP = nil
-    self.totalCostP = 0
-end
-
-
-function PathFindingNodeCostInfo.new(costFromStart, costToGoal)
-    local self = setmetatable({}, PathFindingNodeCostInfo)
-    self:_init_fields()
-        self.costFromStartP = costFromStart
-        self.costToEndP = costToGoal
-        self:setCalculatedTotalCost()
-    return self
-end
-
-
-function PathFindingNodeCostInfo:setCostToEnd(costToEnd)
-        self.costToEndP = costToEnd
-end
-
-
-function PathFindingNodeCostInfo:setTotalCost(totalCost)
-        self.totalCostP = totalCost
-end
-
-
--- throws Exception
-function PathFindingNodeCostInfo:setCalculatedTotalCost()
-        self.totalCostP = self.costFromStartP + self.costToEndP
-        if self.totalCostP > self.pathFindingNodeCostInfoData.MAX_NODE_COST then
-            error(java_exception("Exception", "Max Cost Exceeded"), 0)
-        end
-end
-
-
-function PathFindingNodeCostInfo:setCostFromStart(cost)
-        self.costFromStartP = cost
-end
-
-
-function PathFindingNodeCostInfo:addCostFromStart(cost)
-        self.costFromStartP = self.costFromStartP + (cost)
-end
-
-
-function PathFindingNodeCostInfo:compareTo(pathFindingNodeCostInfo)
-        if self.totalCostP < pathFindingNodeCostInfo.totalCostP then
-            return -1
-        elseif self.totalCostP > pathFindingNodeCostInfo.totalCostP then
-            return 1
-        end
-        return 0
-end
-
-
-function PathFindingNodeCostInfo:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(getmetatable(self).className)
-        stringBuffer:append(CommonLabels.getInstance().COLON_SEP)
-        stringBuffer:append("CostFromStart: ")
-        stringBuffer:appendlong(self.costFromStartP)
-        stringBuffer:append(" CostToEnd: ")
-        stringBuffer:appendlong(self.costToEndP)
-        stringBuffer:append(" TotalCost: ")
-        stringBuffer:appendlong(self.totalCostP)
-        return tostring(stringBuffer)
-end
-PathFindingNodeCostInfo.__tostring = function(self) return self:toString() end
-
-return PathFindingNodeCostInfo
 

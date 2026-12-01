@@ -1,49 +1,42 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapCompositeInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_geographicMapCellTypeArray nil)
+(var jm_getGeographicMapInterface nil)
+(var jm_setGeographicMapInterface nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicMapCompositeInterface"} jproto))
+    this))
 
--- Java interface
-local GeographicMapCompositeInterface = {}
-GeographicMapCompositeInterface.__index = GeographicMapCompositeInterface
-GeographicMapCompositeInterface.className = "GeographicMapCompositeInterface"
+    
+(set jm_geographicMapCellTypeArray (fn jm_geographicMapCellTypeArray [this]
+    (error (JR/newException "AbstractMethodError" "geographicMapCellTypeArray"))))
+    
+(set jm_getGeographicMapInterface (fn jm_getGeographicMapInterface [this]
+    (error (JR/newException "AbstractMethodError" "getGeographicMapInterface"))))
+    
+(set jm_setGeographicMapInterface (fn jm_setGeographicMapInterface [this _geographicMapInterface]
+    (error (JR/newException "AbstractMethodError" "setGeographicMapInterface"))))
 
+(set jproto @{:jm_geographicMapCellTypeArray jm_geographicMapCellTypeArray :jm_getGeographicMapInterface jm_getGeographicMapInterface :jm_setGeographicMapInterface jm_setGeographicMapInterface})
 
-function GeographicMapCompositeInterface:geographicMapCellTypeArray()
-    error("abstract method geographicMapCellTypeArray")
-end
-
-
-function GeographicMapCompositeInterface:getGeographicMapInterface()
-    error("abstract method getGeographicMapInterface")
-end
-
-
-function GeographicMapCompositeInterface:setGeographicMapInterface(geographicMapInterface)
-    error("abstract method setGeographicMapInterface")
-end
-
-return GeographicMapCompositeInterface
 

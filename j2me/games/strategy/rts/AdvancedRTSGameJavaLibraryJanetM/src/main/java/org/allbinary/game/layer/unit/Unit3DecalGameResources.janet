@@ -1,79 +1,73 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.unit
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
-local BasicGameResources = require("org.allbinary.game.layer.resources.BasicGameResources")
-local GameGraphicsResourceUtil = require("org.allbinary.game.layer.resources.GameGraphicsResourceUtil")
-local AndroidUtil = require("org.allbinary.AndroidUtil")
-local GraphicsFeatureFactory = require("org.allbinary.game.configuration.feature.GraphicsFeatureFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../org/allbinary/game/layer/resources/BasicGameResources :as BasicGameResources)
+(defn- GameGraphicsResourceUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/layer/resources/GameGraphicsResourceUtil" "jm_getInstance" args))
+(defn- AndroidUtil/jm_isAndroid [& args] (JR/call jfile "../../../../../org/allbinary/AndroidUtil" "jm_isAndroid" args))
+(defn- GraphicsFeatureFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/configuration/feature/GraphicsFeatureFactory" "jm_getInstance" args))
+(defn- NullUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/NullUtil" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class Unit3DecalGameResources
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_append nil)
+(var jm_getString nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local Unit3DecalGameResources = {}
-Unit3DecalGameResources.__index = Unit3DecalGameResources
-Unit3DecalGameResources.className = "Unit3DecalGameResources"
-setmetatable(Unit3DecalGameResources, {__index = BasicGameResources})
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
+            (do
+            (set jcell_instance (jnew_0))))
+        (return jreturn (jstatic_instance)))))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "Unit3DecalGameResources"} jproto))
+    (JR/superInit this (BasicGameResources/jnew_0))
+        (var _ROOT "/unit_decal")
+        (var _SMALL "_40_by_40.png")
+        (var _MEDIUM _SMALL)
+        (var _SIZE_FOUR _SMALL)
+        (var _SIZE_FIVE _SMALL)
+        (var _SIZE_SIX _SMALL)
+        (var _SIZE @[_SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX])
+        ((get BasicGameResources/jproto :jm_init) this _ROOT _SIZE)
+    this))
+    
+(set jm_append (fn jm_append [this _ROOT _sizeString]
+        ((get BasicGameResources/jproto :jm_append) this _ROOT _sizeString)))
+    
+(set jm_getString (fn jm_getString [this]
+    (label jreturn
+        (if (AndroidUtil/jm_isAndroid)
+            (do
+            (return jreturn (:jm_getStringForFeature (GameGraphicsResourceUtil/jm_getInstance) ((GraphicsFeatureFactory/jm_getInstance) :f_SPRITE_QUARTER_ROTATION_GRAPHICS))))
+            (do
+            (return jreturn ((get BasicGameResources/jproto :jm_getString) this)))))))
 
+(set jproto (table/setproto @{:jm_append jm_append :jm_getString jm_getString} BasicGameResources/jproto))
 
-function Unit3DecalGameResources.getInstance()
-        if Unit3DecalGameResources.instance == NullUtil.getInstance().NULL_OBJECT then
-            Unit3DecalGameResources.instance = Unit3DecalGameResources.new()
-        end
-        return Unit3DecalGameResources.instance
-end
-
-
-function Unit3DecalGameResources.new()
-    local self = setmetatable(BasicGameResources.new(), Unit3DecalGameResources)
-        local ROOT = "/unit_decal"
-        local SMALL = "_40_by_40.png"
-        local MEDIUM = SMALL
-        local SIZE_FOUR = SMALL
-        local SIZE_FIVE = SMALL
-        local SIZE_SIX = SMALL
-        local SIZE = {SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX}
-        BasicGameResources.init(self, ROOT, SIZE)
-    return self
-end
-
-
--- throws Exception
-function Unit3DecalGameResources:append(ROOT, sizeString)
-        BasicGameResources.append(self, ROOT, sizeString)
-end
-
-
--- throws Exception
-function Unit3DecalGameResources:getString()
-        if AndroidUtil.isAndroid() then
-            return GameGraphicsResourceUtil.getInstance():getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
-        else
-            return BasicGameResources.getString(self)
-        end
-end
-
-Unit3DecalGameResources.instance = NullUtil.getInstance().NULL_OBJECT
-
-return Unit3DecalGameResources
 

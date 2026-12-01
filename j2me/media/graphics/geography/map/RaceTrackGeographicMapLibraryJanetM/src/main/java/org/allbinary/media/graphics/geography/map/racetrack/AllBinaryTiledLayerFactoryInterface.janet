@@ -1,35 +1,26 @@
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class AllBinaryTiledLayerFactoryInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getMiniInstance nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "AllBinaryTiledLayerFactoryInterface"} jproto))
+    this))
 
--- Java interface
-local AllBinaryTiledLayerFactoryInterface = {}
-AllBinaryTiledLayerFactoryInterface.__index = AllBinaryTiledLayerFactoryInterface
-AllBinaryTiledLayerFactoryInterface.className = "AllBinaryTiledLayerFactoryInterface"
+    
+(set jm_getInstance (fn jm_getInstance [this _raceTrackInfo _raceTrackData]
+    (error (JR/newException "AbstractMethodError" "getInstance"))))
+    
+(set jm_getMiniInstance (fn jm_getMiniInstance [this _raceTrackData]
+    (error (JR/newException "AbstractMethodError" "getMiniInstance"))))
 
+(set jproto @{:jm_getInstance jm_getInstance :jm_getMiniInstance jm_getMiniInstance})
 
--- throws Exception
-function AllBinaryTiledLayerFactoryInterface:getInstance(raceTrackInfo, raceTrackData)
-    error("abstract method getInstance")
-end
-
-
--- throws Exception
-function AllBinaryTiledLayerFactoryInterface:getMiniInstance(raceTrackData)
-    error("abstract method getMiniInstance")
-end
-
-return AllBinaryTiledLayerFactoryInterface
 

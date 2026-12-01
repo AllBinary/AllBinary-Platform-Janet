@@ -1,53 +1,37 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
 
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local FormTypeFactory = require("org.allbinary.graphics.form.FormTypeFactory")
-local ItemPaintableFactory = require("org.allbinary.graphics.form.ItemPaintableFactory")
-local ScrollCurrentSelectionForm = require("org.allbinary.graphics.form.ScrollCurrentSelectionForm")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- FormTypeFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/form/FormTypeFactory" "jm_getInstance" args))
+(import ../../../../../org/allbinary/graphics/form/ScrollCurrentSelectionForm :as ScrollCurrentSelectionForm)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class PreGameScrollSelectionForm
+(var jproto nil)
+(var jnew_5 nil)
+(var jm_init nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_5 (fn jnew_5 [_title _items _formPaintableFactory _backgroundBasicColor _foregroundBasicColor]
+    (var this (table/setproto @{:jclass "PreGameScrollSelectionForm"} jproto))
+        (JR/superInit this (ScrollCurrentSelectionForm/jnew_8 _title _items _formPaintableFactory 0 3 false _backgroundBasicColor _foregroundBasicColor))
+    this))
+    
+(set jm_init (fn jm_init [this _rectangle]
+        ((get ScrollCurrentSelectionForm/jproto :jm_init) this _rectangle ((FormTypeFactory/jm_getInstance) :f_TEMP_HORIZONTAL_FORM))))
 
-local PreGameScrollSelectionForm = {}
-PreGameScrollSelectionForm.__index = PreGameScrollSelectionForm
-PreGameScrollSelectionForm.className = "PreGameScrollSelectionForm"
-setmetatable(PreGameScrollSelectionForm, {__index = ScrollCurrentSelectionForm})
+(set jproto (table/setproto @{:jm_init jm_init} ScrollCurrentSelectionForm/jproto))
 
-
-function PreGameScrollSelectionForm.new(title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor)
-    local self = setmetatable(ScrollCurrentSelectionForm.new(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor), PreGameScrollSelectionForm)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function PreGameScrollSelectionForm:init(rectangle)
-        ScrollCurrentSelectionForm.init(self, rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM)
-end
-
-return PreGameScrollSelectionForm
 

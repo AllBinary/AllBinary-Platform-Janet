@@ -1,40 +1,34 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class SelectRTSLayerVisitorFactoryInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_create nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "SelectRTSLayerVisitorFactoryInterface"} jproto))
+    this))
 
--- Java interface
-local SelectRTSLayerVisitorFactoryInterface = {}
-SelectRTSLayerVisitorFactoryInterface.__index = SelectRTSLayerVisitorFactoryInterface
-SelectRTSLayerVisitorFactoryInterface.className = "SelectRTSLayerVisitorFactoryInterface"
+    
+(set jm_create (fn jm_create [this _selectedRTSLayersPlayerGameInput]
+    (error (JR/newException "AbstractMethodError" "create"))))
 
+(set jproto @{:jm_create jm_create})
 
-function SelectRTSLayerVisitorFactoryInterface:create(selectedRTSLayersPlayerGameInput)
-    error("abstract method create")
-end
-
-return SelectRTSLayerVisitorFactoryInterface
 

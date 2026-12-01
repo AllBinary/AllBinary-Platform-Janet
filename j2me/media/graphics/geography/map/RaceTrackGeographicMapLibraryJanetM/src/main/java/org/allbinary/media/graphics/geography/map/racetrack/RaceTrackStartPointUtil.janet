@@ -1,55 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local PathFindingInfo = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo")
-local PathFindingNode = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNode")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- PointFactory/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/graphics/PointFactory" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RaceTrackStartPointUtil
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_get nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "RaceTrackStartPointUtil"} jproto))
+    this))
 
-local RaceTrackStartPointUtil = {}
-RaceTrackStartPointUtil.__index = RaceTrackStartPointUtil
-RaceTrackStartPointUtil.className = "RaceTrackStartPointUtil"
+    
+(set jm_get (fn jm_get [_geographicMapInterface _pathFindingInfo _index]
+    (label jreturn
+        (var _list (:jm_getStartPathFindingNodeList _pathFindingInfo))
+        (var _startPathFindingNode (:jm_get _list _index))
+        (var _geographicMapCellPosition (_startPathFindingNode :f_geographicMapCellPosition))
+        (var _point (:jm_getPoint _geographicMapCellPosition))
+        (return jreturn (:jm_createXY (PointFactory/jm_getInstance) (:jm_getX _point) (JR/i32 (+ (:jm_getY _point) (JR/className (:jm_getAllBinaryTiledLayer _geographicMapInterface)))))))))
 
-function RaceTrackStartPointUtil.new()
-    local self = setmetatable({}, RaceTrackStartPointUtil)
-    return self
-end
+(set jproto @{})
 
-
--- throws Exception
-function RaceTrackStartPointUtil.get(geographicMapInterface, pathFindingInfo, index)
-        local list = pathFindingInfo:getStartPathFindingNodeList()
-        local startPathFindingNode = list:get(index)
-        local geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
-        local point = geographicMapCellPosition:getPoint()
-        return PointFactory.getInstance():createXY(point:getX(), point:getY() + geographicMapInterface:getAllBinaryTiledLayer():getHalfCellHeight())
-end
-
-return RaceTrackStartPointUtil
 

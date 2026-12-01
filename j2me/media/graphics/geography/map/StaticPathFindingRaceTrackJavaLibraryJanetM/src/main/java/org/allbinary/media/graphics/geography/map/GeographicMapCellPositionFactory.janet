@@ -1,75 +1,67 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local GeographicMapCellPositionBaseFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(defn- StdUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/StdUtil" "jm_getInstance" args))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(import ./GeographicMapCellPositionBaseFactory :as GeographicMapCellPositionBaseFactory)
+(defn- BasicGeographicMapCellPositionFactory/jnew_1 [& args] (JR/call jfile "./BasicGeographicMapCellPositionFactory" "jnew_1" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapCellPositionFactory
+(var jproto nil)
+(var jcell_hashtable :jnone)
+(var jstatic_hashtable nil)
+(var jsetstatic_hashtable nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getHashtable nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_hashtable (fn jstatic_hashtable []
+  (when (= jcell_hashtable :jnone) (set jcell_hashtable (:jm_createHashtable (StdUtil/jm_getInstance))))
+  jcell_hashtable))
+(set jsetstatic_hashtable (fn jsetstatic_hashtable [value] (set jcell_hashtable value)))
 
-local GeographicMapCellPositionFactory = {}
-GeographicMapCellPositionFactory.__index = GeographicMapCellPositionFactory
-GeographicMapCellPositionFactory.className = "GeographicMapCellPositionFactory"
-setmetatable(GeographicMapCellPositionFactory, {__index = GeographicMapCellPositionBaseFactory})
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicMapCellPositionFactory" :f_logUtil nil} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    (JR/superInit this (GeographicMapCellPositionBaseFactory/jnew_0))
+    this))
 
-function GeographicMapCellPositionFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+    
+(set jm_getInstance (fn jm_getInstance [this _geographicMapInterface]
+    (label jreturn
+        (var _commonStrings (CommonStrings/jm_getInstance))
+        (var _allBinaryTiledLayer (:jm_getAllBinaryTiledLayer _geographicMapInterface))
+        (var _geographicMapCellPositionFactoryCanBeNull (JR/className (jstatic_hashtable)))
+        (if (nil? _geographicMapCellPositionFactoryCanBeNull)
+            (do
+            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "Creating GeographicMapCellPositionFactory for TileLayer: ") (JR/className (:jm_getDataId _allBinaryTiledLayer)))) this (_commonStrings :f_GET_INSTANCE))
+            (set _geographicMapCellPositionFactoryCanBeNull (BasicGeographicMapCellPositionFactory/jnew_1 _geographicMapInterface))
+            (JR/className (jstatic_hashtable))
+            (return jreturn _geographicMapCellPositionFactoryCanBeNull))
+            (do
+            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "Reusing GeographicMapCellPositionFactory for TileLayer: ") (JR/className (:jm_getDataId _allBinaryTiledLayer)))) this (_commonStrings :f_GET_INSTANCE))
+            (return jreturn _geographicMapCellPositionFactoryCanBeNull))))))
+    
+(set jm_getHashtable (fn jm_getHashtable []
+    (label jreturn
+        (return jreturn (jstatic_hashtable)))))
 
-function GeographicMapCellPositionFactory.new()
-    local self = setmetatable(GeographicMapCellPositionBaseFactory.new(), GeographicMapCellPositionFactory)
-    self:_init_fields()
-    return self
-end
+(set jproto (table/setproto @{:jm_getInstance jm_getInstance} GeographicMapCellPositionBaseFactory/jproto))
 
-
--- throws Exception
-function GeographicMapCellPositionFactory:getInstance(geographicMapInterface)
-        local commonStrings = CommonStrings.getInstance()
-        local allBinaryTiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local geographicMapCellPositionFactoryCanBeNull = GeographicMapCellPositionFactory.hashtable:get(allBinaryTiledLayer:getDataId())
-        if geographicMapCellPositionFactoryCanBeNull == nil then
-            self.logUtil:putF(tostring(StringMaker.new():append("Creating GeographicMapCellPositionFactory for TileLayer: "):appendint(java_int(math.tointeger(allBinaryTiledLayer:getDataId() // 1)))), self, commonStrings.GET_INSTANCE)
-            geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory.new(geographicMapInterface)
-            GeographicMapCellPositionFactory.hashtable:put(allBinaryTiledLayer:getDataId(), geographicMapCellPositionFactoryCanBeNull)
-            return geographicMapCellPositionFactoryCanBeNull
-        else
-            self.logUtil:putF(tostring(StringMaker.new():append("Reusing GeographicMapCellPositionFactory for TileLayer: "):appendint(java_int(math.tointeger(allBinaryTiledLayer:getDataId() // 1)))), self, commonStrings.GET_INSTANCE)
-            return geographicMapCellPositionFactoryCanBeNull
-        end
-end
-
-
-function GeographicMapCellPositionFactory.getHashtable()
-        return GeographicMapCellPositionFactory.hashtable
-end
-
-GeographicMapCellPositionFactory.hashtable = StdUtil.getInstance():createHashtable()
-
-return GeographicMapCellPositionFactory
 

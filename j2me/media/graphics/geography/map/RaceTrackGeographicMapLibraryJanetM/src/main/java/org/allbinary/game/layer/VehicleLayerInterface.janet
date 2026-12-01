@@ -1,103 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local RotationAnimation = require("org.allbinary.animation.RotationAnimation")
-local LayerInterface = require("org.allbinary.layer.LayerInterface")
-local BasicDecimal = require("org.allbinary.logic.math.BasicDecimal")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPositionTracking = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking")
-local VehiclePropertiesCompositeInterface = require("org.allbinary.game.layer.VehiclePropertiesCompositeInterface")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../org/allbinary/layer/LayerInterface :as LayerInterface)
+(import ./VehiclePropertiesCompositeInterface :as VehiclePropertiesCompositeInterface)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class VehicleLayerInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getGameKeyEventList nil)
+(var jm_getSpeedBasicDecimal nil)
+(var jm_isReadyForExplosion nil)
+(var jm_getRotationAnimationInterface nil)
+(var jm_setRotationAnimationInterface nil)
+(var jm_isDestroyed nil)
+(var jm_isFinish nil)
+(var jm_getFinalPosition nil)
+(var jm_handleFinish nil)
+(var jm_getGeographicMapCellPositionTracking nil)
+(var jm_getGeographicMapCellHistoryArray nil)
+(var jm_setGeographicMapCellHistoryArray nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "VehicleLayerInterface"} jproto))
+    this))
 
--- Java interface
-local VehicleLayerInterface = {}
-VehicleLayerInterface.__index = VehicleLayerInterface
-VehicleLayerInterface.className = "VehicleLayerInterface"
-setmetatable(VehicleLayerInterface, {__index = LayerInterface})
+    
+(set jm_getGameKeyEventList (fn jm_getGameKeyEventList [this]
+    (error (JR/newException "AbstractMethodError" "getGameKeyEventList"))))
+    
+(set jm_getSpeedBasicDecimal (fn jm_getSpeedBasicDecimal [this]
+    (error (JR/newException "AbstractMethodError" "getSpeedBasicDecimal"))))
+    
+(set jm_isReadyForExplosion (fn jm_isReadyForExplosion [this]
+    (error (JR/newException "AbstractMethodError" "isReadyForExplosion"))))
+    
+(set jm_getRotationAnimationInterface (fn jm_getRotationAnimationInterface [this]
+    (error (JR/newException "AbstractMethodError" "getRotationAnimationInterface"))))
+    
+(set jm_setRotationAnimationInterface (fn jm_setRotationAnimationInterface [this _animationInterface]
+    (error (JR/newException "AbstractMethodError" "setRotationAnimationInterface"))))
+    
+(set jm_isDestroyed (fn jm_isDestroyed [this]
+    (error (JR/newException "AbstractMethodError" "isDestroyed"))))
+    
+(set jm_isFinish (fn jm_isFinish [this]
+    (error (JR/newException "AbstractMethodError" "isFinish"))))
+    
+(set jm_getFinalPosition (fn jm_getFinalPosition [this]
+    (error (JR/newException "AbstractMethodError" "getFinalPosition"))))
+    
+(set jm_handleFinish (fn jm_handleFinish [this]
+    (error (JR/newException "AbstractMethodError" "handleFinish"))))
+    
+(set jm_getGeographicMapCellPositionTracking (fn jm_getGeographicMapCellPositionTracking [this]
+    (error (JR/newException "AbstractMethodError" "getGeographicMapCellPositionTracking"))))
+    
+(set jm_getGeographicMapCellHistoryArray (fn jm_getGeographicMapCellHistoryArray [this]
+    (error (JR/newException "AbstractMethodError" "getGeographicMapCellHistoryArray"))))
+    
+(set jm_setGeographicMapCellHistoryArray (fn jm_setGeographicMapCellHistoryArray [this _geographicMapCellHistory]
+    (error (JR/newException "AbstractMethodError" "setGeographicMapCellHistoryArray"))))
 
+(set jproto @{:jm_getGameKeyEventList jm_getGameKeyEventList :jm_getSpeedBasicDecimal jm_getSpeedBasicDecimal :jm_isReadyForExplosion jm_isReadyForExplosion :jm_getRotationAnimationInterface jm_getRotationAnimationInterface :jm_setRotationAnimationInterface jm_setRotationAnimationInterface :jm_isDestroyed jm_isDestroyed :jm_isFinish jm_isFinish :jm_getFinalPosition jm_getFinalPosition :jm_handleFinish jm_handleFinish :jm_getGeographicMapCellPositionTracking jm_getGeographicMapCellPositionTracking :jm_getGeographicMapCellHistoryArray jm_getGeographicMapCellHistoryArray :jm_setGeographicMapCellHistoryArray jm_setGeographicMapCellHistoryArray})
 
-function VehicleLayerInterface:getGameKeyEventList()
-    error("abstract method getGameKeyEventList")
-end
-
-
-function VehicleLayerInterface:getSpeedBasicDecimal()
-    error("abstract method getSpeedBasicDecimal")
-end
-
-
-function VehicleLayerInterface:isReadyForExplosion()
-    error("abstract method isReadyForExplosion")
-end
-
-
-function VehicleLayerInterface:getRotationAnimationInterface()
-    error("abstract method getRotationAnimationInterface")
-end
-
-
-function VehicleLayerInterface:setRotationAnimationInterface(animationInterface)
-    error("abstract method setRotationAnimationInterface")
-end
-
-
-function VehicleLayerInterface:isDestroyed()
-    error("abstract method isDestroyed")
-end
-
-
-function VehicleLayerInterface:isFinish()
-    error("abstract method isFinish")
-end
-
-
-function VehicleLayerInterface:getFinalPosition()
-    error("abstract method getFinalPosition")
-end
-
-
--- throws Exception
-function VehicleLayerInterface:handleFinish()
-    error("abstract method handleFinish")
-end
-
-
-function VehicleLayerInterface:getGeographicMapCellPositionTracking()
-    error("abstract method getGeographicMapCellPositionTracking")
-end
-
-
-function VehicleLayerInterface:getGeographicMapCellHistoryArray()
-    error("abstract method getGeographicMapCellHistoryArray")
-end
-
-
-function VehicleLayerInterface:setGeographicMapCellHistoryArray(geographicMapCellHistory)
-    error("abstract method setGeographicMapCellHistoryArray")
-end
-
-return VehicleLayerInterface
 

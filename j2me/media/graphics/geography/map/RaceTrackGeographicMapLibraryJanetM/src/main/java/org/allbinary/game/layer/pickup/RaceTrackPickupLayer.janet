@@ -1,74 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.pickup
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.pickup
 
-local NullAnimationFactory = require("org.allbinary.animation.NullAnimationFactory")
-local BasicGroupFactory = require("org.allbinary.game.identification.BasicGroupFactory")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local RemoteInfo = require("org.allbinary.game.multiplayer.layer.RemoteInfo")
-local TileLayerPositionIntoViewPosition = require("org.allbinary.game.view.TileLayerPositionIntoViewPosition")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local ViewPosition = require("org.allbinary.view.ViewPosition")
-local ViewPositionEventHandler = require("org.allbinary.view.event.ViewPositionEventHandler")
-local PickupLayer = require("org.allbinary.game.layer.pickup.PickupLayer")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- NullAnimationFactory/jm_getFactoryInstance [& args] (JR/call jfile "../../../../../org/allbinary/animation/NullAnimationFactory" "jm_getFactoryInstance" args))
+(defn- RemoteInfo/jstatic_REMOTE_INFO [& args] (JR/call jfile "../../../../../org/allbinary/game/multiplayer/layer/RemoteInfo" "jstatic_REMOTE_INFO" args))
+(defn- TileLayerPositionIntoViewPosition/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/game/view/TileLayerPositionIntoViewPosition" "jnew_0" args))
+(defn- PointFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/PointFactory" "jm_getInstance" args))
+(defn- Rectangle/jnew_3 [& args] (JR/call jfile "../../../../../org/allbinary/graphics/Rectangle" "jnew_3" args))
+(defn- ViewPositionEventHandler/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/view/event/ViewPositionEventHandler" "jm_getInstance" args))
+(import ./PickupLayer :as PickupLayer)
+(defn- CountedPickedUpLayerInterfaceFactory/jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY [& args] (JR/call jfile "./CountedPickedUpLayerInterfaceFactory" "jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RaceTrackPickupLayer
+(var jproto nil)
+(var jcell_NAME :jnone)
+(var jstatic_NAME nil)
+(var jsetstatic_NAME nil)
+(var jnew_0 nil)
+(var jm_setTiledLayer nil)
+(var jm_setDestroyed nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_NAME (fn jstatic_NAME []
+  (when (= jcell_NAME :jnone) (set jcell_NAME "RaceTrackPickupLayer"))
+  jcell_NAME))
+(set jsetstatic_NAME (fn jsetstatic_NAME [value] (set jcell_NAME value)))
 
-local RaceTrackPickupLayer = {}
-RaceTrackPickupLayer.__index = RaceTrackPickupLayer
-RaceTrackPickupLayer.className = "RaceTrackPickupLayer"
-setmetatable(RaceTrackPickupLayer, {__index = PickupLayer})
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "RaceTrackPickupLayer" :f_viewPositionEventHandler nil} jproto))
+    (put this :f_viewPositionEventHandler (ViewPositionEventHandler/jm_getInstance))
+        (JR/superInit this (PickupLayer/jnew_7 (jstatic_NAME) (RemoteInfo/jstatic_REMOTE_INFO) 0 (CountedPickedUpLayerInterfaceFactory/jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR/className (NullAnimationFactory/jm_getFactoryInstance)) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 0 0) (TileLayerPositionIntoViewPosition/jnew_0)))
+    this))
+    
+(set jm_setTiledLayer (fn jm_setTiledLayer [this _tiledLayer]
+        (var _viewPosition (:jm_getViewPosition this))
+        (:jm_setTiledLayer _viewPosition _tiledLayer)
+        (:jm_addListener (this :f_viewPositionEventHandler) this)))
+    
+(set jm_setDestroyed (fn jm_setDestroyed [this _destroyed]
+        ((get PickupLayer/jproto :jm_setDestroyed) this _destroyed)
+        (if (:jm_isDestroyed this)
+            (do
+            (:jm_removeListener (this :f_viewPositionEventHandler) this)))))
 
-function RaceTrackPickupLayer:_init_fields()
-    self.viewPositionEventHandler = ViewPositionEventHandler.getInstance()
-end
+(set jproto (table/setproto @{:jm_setTiledLayer jm_setTiledLayer :jm_setDestroyed jm_setDestroyed} PickupLayer/jproto))
 
-
-function RaceTrackPickupLayer.new()
-    local self = setmetatable(PickupLayer.new(RaceTrackPickupLayer.NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance():getInstance(0), Rectangle.new(PointFactory.getInstance().ZERO_ZERO, 0, 0), TileLayerPositionIntoViewPosition.new()), RaceTrackPickupLayer)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function RaceTrackPickupLayer:setTiledLayer(tiledLayer)
-        local viewPosition = self:getViewPosition()
-        viewPosition:setTiledLayer(tiledLayer)
-        self.viewPositionEventHandler:addListener(self)
-end
-
-
-function RaceTrackPickupLayer:setDestroyed(destroyed)
-        PickupLayer.setDestroyed(self, destroyed)
-        if self:isDestroyed() then
-            self.viewPositionEventHandler:removeListener(self)
-        end
-end
-
-RaceTrackPickupLayer.NAME = "RaceTrackPickupLayer"
-
-return RaceTrackPickupLayer
 

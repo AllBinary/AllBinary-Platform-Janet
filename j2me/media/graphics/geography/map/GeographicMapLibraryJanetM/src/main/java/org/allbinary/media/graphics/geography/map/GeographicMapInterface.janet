@@ -1,112 +1,87 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local Layer = require("org.allbinary.layer.Layer")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../java/lang/Integer :as Integer)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getId nil)
+(var jm_getName nil)
+(var jm_reset nil)
+(var jm_getAllBinaryTiledLayer nil)
+(var jm_getCellPositionsAt nil)
+(var jm_getCellPositionAtXY nil)
+(var jm_getCellPositionAtXYNoThrow nil)
+(var jm_getCellTypeFromMapCellTypeInt nil)
+(var jm_getCellTypeAtXY nil)
+(var jm_getCellTypeAt nil)
+(var jm_getGeographicMapCellPositionFactory nil)
+(var jm_getGeographicMapCellPositionFactoryInterface nil)
+(var jm_getForegroundBasicColor nil)
+(var jm_getBackgroundBasicColor nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicMapInterface"} jproto))
+    this))
 
--- Java interface
-local GeographicMapInterface = {}
-GeographicMapInterface.__index = GeographicMapInterface
-GeographicMapInterface.className = "GeographicMapInterface"
+    
+(set jm_getId (fn jm_getId [this]
+    (error (JR/newException "AbstractMethodError" "getId"))))
+    
+(set jm_getName (fn jm_getName [this]
+    (error (JR/newException "AbstractMethodError" "getName"))))
+    
+(set jm_reset (fn jm_reset [this]
+    (error (JR/newException "AbstractMethodError" "reset"))))
+    
+(set jm_getAllBinaryTiledLayer (fn jm_getAllBinaryTiledLayer [this]
+    (error (JR/newException "AbstractMethodError" "getAllBinaryTiledLayer"))))
+    
+(set jm_getCellPositionsAt (fn jm_getCellPositionsAt [this _layer _currentCellPositionArray _cellPositionArray]
+    (error (JR/newException "AbstractMethodError" "getCellPositionsAt"))))
+    
+(set jm_getCellPositionAtXY (fn jm_getCellPositionAtXY [this _x _y]
+    (error (JR/newException "AbstractMethodError" "getCellPositionAtXY"))))
+    
+(set jm_getCellPositionAtXYNoThrow (fn jm_getCellPositionAtXYNoThrow [this _x _y]
+    (error (JR/newException "AbstractMethodError" "getCellPositionAtXYNoThrow"))))
+    
+(set jm_getCellTypeFromMapCellTypeInt (fn jm_getCellTypeFromMapCellTypeInt [this _cellTypeId]
+    (error (JR/newException "AbstractMethodError" "getCellTypeFromMapCellTypeInt"))))
+    
+(set jm_getCellTypeAtXY (fn jm_getCellTypeAtXY [this _x _y]
+    (error (JR/newException "AbstractMethodError" "getCellTypeAtXY"))))
+    
+(set jm_getCellTypeAt (fn jm_getCellTypeAt [this _geographicMapCellPosition]
+    (error (JR/newException "AbstractMethodError" "getCellTypeAt"))))
+    
+(set jm_getGeographicMapCellPositionFactory (fn jm_getGeographicMapCellPositionFactory [this]
+    (error (JR/newException "AbstractMethodError" "getGeographicMapCellPositionFactory"))))
+    
+(set jm_getGeographicMapCellPositionFactoryInterface (fn jm_getGeographicMapCellPositionFactoryInterface [this]
+    (error (JR/newException "AbstractMethodError" "getGeographicMapCellPositionFactoryInterface"))))
+    
+(set jm_getForegroundBasicColor (fn jm_getForegroundBasicColor [this]
+    (error (JR/newException "AbstractMethodError" "getForegroundBasicColor"))))
+    
+(set jm_getBackgroundBasicColor (fn jm_getBackgroundBasicColor [this]
+    (error (JR/newException "AbstractMethodError" "getBackgroundBasicColor"))))
 
+(set jproto @{:jm_getId jm_getId :jm_getName jm_getName :jm_reset jm_reset :jm_getAllBinaryTiledLayer jm_getAllBinaryTiledLayer :jm_getCellPositionsAt jm_getCellPositionsAt :jm_getCellPositionAtXY jm_getCellPositionAtXY :jm_getCellPositionAtXYNoThrow jm_getCellPositionAtXYNoThrow :jm_getCellTypeFromMapCellTypeInt jm_getCellTypeFromMapCellTypeInt :jm_getCellTypeAtXY jm_getCellTypeAtXY :jm_getCellTypeAt jm_getCellTypeAt :jm_getGeographicMapCellPositionFactory jm_getGeographicMapCellPositionFactory :jm_getGeographicMapCellPositionFactoryInterface jm_getGeographicMapCellPositionFactoryInterface :jm_getForegroundBasicColor jm_getForegroundBasicColor :jm_getBackgroundBasicColor jm_getBackgroundBasicColor})
 
-function GeographicMapInterface:getId()
-    error("abstract method getId")
-end
-
-
-function GeographicMapInterface:getName()
-    error("abstract method getName")
-end
-
-
-function GeographicMapInterface:reset()
-    error("abstract method reset")
-end
-
-
-function GeographicMapInterface:getAllBinaryTiledLayer()
-    error("abstract method getAllBinaryTiledLayer")
-end
-
-
--- throws Exception
-function GeographicMapInterface:getCellPositionsAt(layer, currentCellPositionArray, cellPositionArray)
-    error("abstract method getCellPositionsAt")
-end
-
-
--- throws Exception
-function GeographicMapInterface:getCellPositionAtXY(x, y)
-    error("abstract method getCellPositionAtXY")
-end
-
-
--- throws Exception
-function GeographicMapInterface:getCellPositionAtXYNoThrow(x, y)
-    error("abstract method getCellPositionAtXYNoThrow")
-end
-
-
-function GeographicMapInterface:getCellTypeFromMapCellTypeInt(cellTypeId)
-    error("abstract method getCellTypeFromMapCellTypeInt")
-end
-
-
--- throws Exception
-function GeographicMapInterface:getCellTypeAtXY(x, y)
-    error("abstract method getCellTypeAtXY")
-end
-
-
--- throws Exception
-function GeographicMapInterface:getCellTypeAt(geographicMapCellPosition)
-    error("abstract method getCellTypeAt")
-end
-
-
-function GeographicMapInterface:getGeographicMapCellPositionFactory()
-    error("abstract method getGeographicMapCellPositionFactory")
-end
-
-
-function GeographicMapInterface:getGeographicMapCellPositionFactoryInterface()
-    error("abstract method getGeographicMapCellPositionFactoryInterface")
-end
-
-
-function GeographicMapInterface:getForegroundBasicColor()
-    error("abstract method getForegroundBasicColor")
-end
-
-
-function GeographicMapInterface:getBackgroundBasicColor()
-    error("abstract method getBackgroundBasicColor")
-end
-
-return GeographicMapInterface
 

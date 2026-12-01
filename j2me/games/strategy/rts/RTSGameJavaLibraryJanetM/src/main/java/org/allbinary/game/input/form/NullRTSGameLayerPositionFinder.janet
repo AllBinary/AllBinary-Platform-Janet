@@ -1,56 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
-local LayerPositionFinderInterface = require("org.allbinary.game.input.LayerPositionFinderInterface")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- DropCellPositionHistory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class NullRTSGameLayerPositionFinder
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getLayerInterface nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local NullRTSGameLayerPositionFinder = {}
-NullRTSGameLayerPositionFinder.__index = NullRTSGameLayerPositionFinder
-NullRTSGameLayerPositionFinder.className = "NullRTSGameLayerPositionFinder"
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "NullRTSGameLayerPositionFinder"} jproto))
+    this))
+    
+(set jm_getLayerInterface (fn jm_getLayerInterface [this _geographicMapCellPosition]
+    (label jreturn
+        (var _layerInterface (:jm_getLayerInterface (DropCellPositionHistory/jm_getInstance) _geographicMapCellPosition))
+        (return jreturn _layerInterface))))
 
+(set jproto @{:jm_getLayerInterface jm_getLayerInterface})
 
-function NullRTSGameLayerPositionFinder.getInstance()
-        return NullRTSGameLayerPositionFinder.instance
-end
-
-
-function NullRTSGameLayerPositionFinder.new()
-    local self = setmetatable({}, NullRTSGameLayerPositionFinder)
-    return self
-end
-
-
-function NullRTSGameLayerPositionFinder:getLayerInterface(geographicMapCellPosition)
-        local layerInterface = DropCellPositionHistory.getInstance():getLayerInterface(geographicMapCellPosition)
-        return layerInterface
-end
-
-NullRTSGameLayerPositionFinder.instance = NullRTSGameLayerPositionFinder.new()
-
-return NullRTSGameLayerPositionFinder
 

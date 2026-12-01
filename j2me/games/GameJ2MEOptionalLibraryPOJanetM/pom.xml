@@ -63,7 +63,7 @@
         <module>../../../../workjanet/j2me/media/graphics/FormJSEJavaLibraryJanetM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryJanetM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryJanetM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryJanetM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryJanetM</module>-->
 

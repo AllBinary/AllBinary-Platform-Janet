@@ -1,48 +1,38 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--- local Image = require("javax.microedition.lcdui.Image")
-local PlatformBitmapBaseFactory = require("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
-local PlatformTextureBaseFactory = require("org.allbinary.platform.opengles.PlatformTextureBaseFactory")
-local OpenGLImageFactory = require("org.allbinary.image.opengles.OpenGLImageFactory")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ./OpenGLImageFactory :as OpenGLImageFactory)
+(defn- OpenGLESGL11ExtImage/jnew_3 [& args] (JR/call jfile "./OpenGLESGL11ExtImage" "jnew_3" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class OpenGLESGL11ExtImageFactory
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "OpenGLESGL11ExtImageFactory"} jproto))
+    (JR/superInit this (OpenGLImageFactory/jnew_0))
+    this))
 
-local OpenGLESGL11ExtImageFactory = {}
-OpenGLESGL11ExtImageFactory.__index = OpenGLESGL11ExtImageFactory
-OpenGLESGL11ExtImageFactory.className = "OpenGLESGL11ExtImageFactory"
-setmetatable(OpenGLESGL11ExtImageFactory, {__index = OpenGLImageFactory})
+    
+(set jm_getInstance (fn jm_getInstance [this _image _bitmapFactory _textureFactory]
+    (label jreturn
+        (return jreturn (OpenGLESGL11ExtImage/jnew_3 _image _bitmapFactory _textureFactory)))))
 
-function OpenGLESGL11ExtImageFactory.new()
-    local self = setmetatable(OpenGLImageFactory.new(), OpenGLESGL11ExtImageFactory)
-    return self
-end
+(set jproto (table/setproto @{:jm_getInstance jm_getInstance} OpenGLImageFactory/jproto))
 
-
-function OpenGLESGL11ExtImageFactory:getInstance(image, bitmapFactory, textureFactory)
-        return OpenGLESGL11ExtImage.new(image, bitmapFactory, textureFactory)
-end
-
-return OpenGLESGL11ExtImageFactory
 

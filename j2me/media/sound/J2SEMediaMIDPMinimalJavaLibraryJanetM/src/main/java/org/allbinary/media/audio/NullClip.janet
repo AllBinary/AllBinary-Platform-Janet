@@ -1,199 +1,177 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
+
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../java/io/IOException :as IOException)
+(defn- NullJ2SEControl/jnew_1 [& args] (JR/call jfile "./NullJ2SEControl" "jnew_1" args))
+(defn- NullAudioFormat/jstatic_NULL_AUDIO_FORMAT [& args] (JR/call jfile "./NullAudioFormat" "jstatic_NULL_AUDIO_FORMAT" args))
+
+# Java class NullClip
+(var jproto nil)
+(var jcell_NULL_CONTROL :jnone)
+(var jstatic_NULL_CONTROL nil)
+(var jsetstatic_NULL_CONTROL nil)
+(var jnew_0 nil)
+(var jm_open_4 nil)
+(var jm_open_1 nil)
+(var jm_getFrameLength nil)
+(var jm_getMicrosecondLength nil)
+(var jm_setFramePosition nil)
+(var jm_setMicrosecondPosition nil)
+(var jm_setLoopPoints nil)
+(var jm_loop nil)
+(var jm_drain nil)
+(var jm_flush nil)
+(var jm_start nil)
+(var jm_stop nil)
+(var jm_isRunning nil)
+(var jm_isActive nil)
+(var jm_getFormat nil)
+(var jm_getBufferSize nil)
+(var jm_available nil)
+(var jm_getFramePosition nil)
+(var jm_getLongFramePosition nil)
+(var jm_getMicrosecondPosition nil)
+(var jm_getLevel nil)
+(var jm_getLineInfo nil)
+(var jm_open_0 nil)
+(var jm_close nil)
+(var jm_isOpen nil)
+(var jm_getControls nil)
+(var jm_isControlSupported nil)
+(var jm_getControl nil)
+(var jm_addLineListener nil)
+(var jm_removeLineListener nil)
+
+(set jstatic_NULL_CONTROL (fn jstatic_NULL_CONTROL []
+  (when (= jcell_NULL_CONTROL :jnone) (set jcell_NULL_CONTROL (NullJ2SEControl/jnew_1 ((BooleanControl/jstatic_Type) :f_MUTE))))
+  jcell_NULL_CONTROL))
+(set jsetstatic_NULL_CONTROL (fn jsetstatic_NULL_CONTROL [value] (set jcell_NULL_CONTROL value)))
+
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "NullClip"} jproto))
+    this))
+
+    
+(set jm_open_4 (fn jm_open_4 [this _format _data _offset _bufferSize]
+    nil))
+    
+(set jm_open_1 (fn jm_open_1 [this _stream]
+    nil))
+    
+(set jm_getFrameLength (fn jm_getFrameLength [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_getMicrosecondLength (fn jm_getMicrosecondLength [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_setFramePosition (fn jm_setFramePosition [this _frames]
+    nil))
+    
+(set jm_setMicrosecondPosition (fn jm_setMicrosecondPosition [this _microseconds]
+    nil))
+    
+(set jm_setLoopPoints (fn jm_setLoopPoints [this _start _end]
+    nil))
+    
+(set jm_loop (fn jm_loop [this _count]
+    nil))
+    
+(set jm_drain (fn jm_drain [this]
+    nil))
+    
+(set jm_flush (fn jm_flush [this]
+    nil))
+    
+(set jm_start (fn jm_start [this]
+    nil))
+    
+(set jm_stop (fn jm_stop [this]
+    nil))
+    
+(set jm_isRunning (fn jm_isRunning [this]
+    (label jreturn
+        (return jreturn false))))
+    
+(set jm_isActive (fn jm_isActive [this]
+    (label jreturn
+        (return jreturn false))))
+    
+(set jm_getFormat (fn jm_getFormat [this]
+    (label jreturn
+        (return jreturn (NullAudioFormat/jstatic_NULL_AUDIO_FORMAT)))))
+    
+(set jm_getBufferSize (fn jm_getBufferSize [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_available (fn jm_available [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_getFramePosition (fn jm_getFramePosition [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_getLongFramePosition (fn jm_getLongFramePosition [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_getMicrosecondPosition (fn jm_getMicrosecondPosition [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_getLevel (fn jm_getLevel [this]
+    (label jreturn
+        (return jreturn 0.0))))
+    
+(set jm_getLineInfo (fn jm_getLineInfo [this]
+    (label jreturn
+        (return jreturn (Info/jnew_2 (JR/className this) (NullAudioFormat/jstatic_NULL_AUDIO_FORMAT))))))
+    
+(set jm_open_0 (fn jm_open_0 [this]
+    nil))
+    
+(set jm_close (fn jm_close [this]
+    nil))
+    
+(set jm_isOpen (fn jm_isOpen [this]
+    (label jreturn
+        (return jreturn false))))
+    
+(set jm_getControls (fn jm_getControls [this]
+    (label jreturn
+        (return jreturn (array/new-filled 0 nil)))))
+    
+(set jm_isControlSupported (fn jm_isControlSupported [this _control]
+    (label jreturn
+        (return jreturn false))))
+    
+(set jm_getControl (fn jm_getControl [this _control]
+    (label jreturn
+        (return jreturn (jstatic_NULL_CONTROL)))))
+    
+(set jm_addLineListener (fn jm_addLineListener [this _listener]
+    nil))
+    
+(set jm_removeLineListener (fn jm_removeLineListener [this _listener]
+    nil))
+
+(set jproto @{:jm_open_4 jm_open_4 :jm_open_1 jm_open_1 :jm_getFrameLength jm_getFrameLength :jm_getMicrosecondLength jm_getMicrosecondLength :jm_setFramePosition jm_setFramePosition :jm_setMicrosecondPosition jm_setMicrosecondPosition :jm_setLoopPoints jm_setLoopPoints :jm_loop jm_loop :jm_drain jm_drain :jm_flush jm_flush :jm_start jm_start :jm_stop jm_stop :jm_isRunning jm_isRunning :jm_isActive jm_isActive :jm_getFormat jm_getFormat :jm_getBufferSize jm_getBufferSize :jm_available jm_available :jm_getFramePosition jm_getFramePosition :jm_getLongFramePosition jm_getLongFramePosition :jm_getMicrosecondPosition jm_getMicrosecondPosition :jm_getLevel jm_getLevel :jm_getLineInfo jm_getLineInfo :jm_open_0 jm_open_0 :jm_close jm_close :jm_isOpen jm_isOpen :jm_getControls jm_getControls :jm_isControlSupported jm_isControlSupported :jm_getControl jm_getControl :jm_addLineListener jm_addLineListener :jm_removeLineListener jm_removeLineListener})
 
--- local IOException = require("java.io.IOException")
--- local AudioFormat = require("javax.sound.sampled.AudioFormat")
--- local AudioInputStream = require("javax.sound.sampled.AudioInputStream")
--- local BooleanControl = require("javax.sound.sampled.BooleanControl")
--- local Clip = require("javax.sound.sampled.Clip")
--- local Control = require("javax.sound.sampled.Control")
--- local Type = require("javax.sound.sampled.Control.Type")
--- local Info = require("javax.sound.sampled.Line.Info")
--- local LineListener = require("javax.sound.sampled.LineListener")
--- local LineUnavailableException = require("javax.sound.sampled.LineUnavailableException")
-
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NullClip = {}
-NullClip.__index = NullClip
-NullClip.className = "NullClip"
-
-function NullClip.new()
-    local self = setmetatable({}, NullClip)
-    return self
-end
-
-
--- throws LineUnavailableException
-function NullClip:open(format, data, offset, bufferSize)
-end
-
-
--- throws LineUnavailableException, IOException
--- Java overloaded method: Lua keeps the last definition
-function NullClip:open(stream)
-end
-
-
-function NullClip:getFrameLength()
-        return 0
-end
-
-
-function NullClip:getMicrosecondLength()
-        return 0
-end
-
-
-function NullClip:setFramePosition(frames)
-end
-
-
-function NullClip:setMicrosecondPosition(microseconds)
-end
-
-
-function NullClip:setLoopPoints(start, end_)
-end
-
-
-function NullClip:loop(count)
-end
-
-
-function NullClip:drain()
-end
-
-
-function NullClip:flush()
-end
-
-
-function NullClip:start()
-end
-
-
-function NullClip:stop()
-end
-
-
-function NullClip:isRunning()
-        return false
-end
-
-
-function NullClip:isActive()
-        return false
-end
-
-
-function NullClip:getFormat()
-        return NullAudioFormat.NULL_AUDIO_FORMAT
-end
-
-
-function NullClip:getBufferSize()
-        return 0
-end
-
-
-function NullClip:available()
-        return 0
-end
-
-
-function NullClip:getFramePosition()
-        return 0
-end
-
-
-function NullClip:getLongFramePosition()
-        return 0
-end
-
-
-function NullClip:getMicrosecondPosition()
-        return 0
-end
-
-
-function NullClip:getLevel()
-        return 0.0
-end
-
-
-function NullClip:getLineInfo()
-        return Info.new(getmetatable(self), NullAudioFormat.NULL_AUDIO_FORMAT)
-end
-
-
--- throws LineUnavailableException
--- Java overloaded method: Lua keeps the last definition
-function NullClip:open()
-end
-
-
-function NullClip:close()
-end
-
-
-function NullClip:isOpen()
-        return false
-end
-
-
-function NullClip:getControls()
-        return java_new_array(nil, 0)
-end
-
-
-function NullClip:isControlSupported(control)
-        return false
-end
-
-
-function NullClip:getControl(control)
-        return NullClip.NULL_CONTROL
-end
-
-
-function NullClip:addLineListener(listener)
-end
-
-
-function NullClip:removeLineListener(listener)
-end
-
-NullClip.NULL_CONTROL = NullJ2SEControl.new(BooleanControl.Type.MUTE)
-
-return NullClip
 

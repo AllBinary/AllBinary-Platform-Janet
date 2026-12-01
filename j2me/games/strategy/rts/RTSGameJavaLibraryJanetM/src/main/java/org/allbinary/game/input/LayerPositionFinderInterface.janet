@@ -1,41 +1,34 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class LayerPositionFinderInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getLayerInterface nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "LayerPositionFinderInterface"} jproto))
+    this))
 
--- Java interface
-local LayerPositionFinderInterface = {}
-LayerPositionFinderInterface.__index = LayerPositionFinderInterface
-LayerPositionFinderInterface.className = "LayerPositionFinderInterface"
+    
+(set jm_getLayerInterface (fn jm_getLayerInterface [this _geographicMapCellPosition]
+    (error (JR/newException "AbstractMethodError" "getLayerInterface"))))
 
+(set jproto @{:jm_getLayerInterface jm_getLayerInterface})
 
-function LayerPositionFinderInterface:getLayerInterface(geographicMapCellPosition)
-    error("abstract method getLayerInterface")
-end
-
-return LayerPositionFinderInterface
 

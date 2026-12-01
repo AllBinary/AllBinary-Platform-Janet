@@ -1,49 +1,36 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital.event
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital.event
 
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler :as BasicEventHandler)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class CapitalEventHandler
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_process nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "CapitalEventHandler"} jproto))
+    (JR/superInit this (BasicEventHandler/jnew_0))
+    this))
+    
+(set jm_process (fn jm_process [this _eventObject _eventListenerInterface]
+        (var _capitalEventListenerInterface _eventListenerInterface)
+        (:jm_onCapitalChangeEvent _capitalEventListenerInterface _eventObject)))
 
-local CapitalEventHandler = {}
-CapitalEventHandler.__index = CapitalEventHandler
-CapitalEventHandler.className = "CapitalEventHandler"
-setmetatable(CapitalEventHandler, {__index = BasicEventHandler})
+(set jproto (table/setproto @{:jm_process jm_process} BasicEventHandler/jproto))
 
-
-function CapitalEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), CapitalEventHandler)
-    return self
-end
-
-
--- throws Exception
-function CapitalEventHandler:process(eventObject, eventListenerInterface)
-        local capitalEventListenerInterface = (eventListenerInterface)
-        capitalEventListenerInterface:onCapitalChangeEvent(eventObject)
-end
-
-return CapitalEventHandler
 

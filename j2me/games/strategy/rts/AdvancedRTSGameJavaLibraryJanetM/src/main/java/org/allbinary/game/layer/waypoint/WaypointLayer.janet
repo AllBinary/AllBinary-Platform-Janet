@@ -1,117 +1,93 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local ProceduralAnimationInterfaceFactoryInterface = require("org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface")
-local Health = require("org.allbinary.game.health.Health")
-local Group = require("org.allbinary.game.identification.Group")
-local NullRTSFormInputFactory = require("org.allbinary.game.input.form.NullRTSFormInputFactory")
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local AdvancedRTSProperties = require("org.allbinary.game.layer.AdvancedRTSProperties")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local TileLayerPositionIntoViewPosition = require("org.allbinary.game.view.TileLayerPositionIntoViewPosition")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local RemoteInfo = require("org.allbinary.game.multiplayer.layer.RemoteInfo")
-local AttackSound = require("org.allbinary.media.audio.AttackSound")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- Health/jnew_1 [& args] (JR/call jfile "../../../../../org/allbinary/game/health/Health" "jnew_1" args))
+(defn- NullRTSFormInputFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/input/form/NullRTSFormInputFactory" "jm_getInstance" args))
+(import ../../../../../org/allbinary/game/layer/AdvancedRTSGameLayer :as AdvancedRTSGameLayer)
+(defn- AdvancedRTSProperties/jm_createProperties [& args] (JR/call jfile "../../../../../org/allbinary/game/layer/AdvancedRTSProperties" "jm_createProperties" args))
+(defn- TileLayerPositionIntoViewPosition/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/game/view/TileLayerPositionIntoViewPosition" "jnew_0" args))
+(defn- AttackSound/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/media/audio/AttackSound" "jm_getInstance" args))
+(defn- CollidableWaypointBehavior/jnew_1 [& args] (JR/call jfile "./CollidableWaypointBehavior" "jnew_1" args))
+(defn- Waypoint/jnew_2 [& args] (JR/call jfile "./Waypoint" "jnew_2" args))
+(defn- WaypointCellPositionHistory/jm_getInstance [& args] (JR/call jfile "./WaypointCellPositionHistory" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class WaypointLayer
+(var jproto nil)
+(var jnew_10 nil)
+(var jm_construct nil)
+(var jm_paint nil)
+(var jm_processTick nil)
+(var jm_damage nil)
+(var jm_getDamage nil)
+(var jm_setDestroyed nil)
+(var jm_getType nil)
+(var jm_getStaticType nil)
+(var jm_isSelfUpgradeable nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_10 (fn jnew_10 [_remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y]
+    (var this (table/setproto @{:jclass "WaypointLayer"} jproto))
+        (JR/superInit this (AdvancedRTSGameLayer/jnew_18 _remoteInfo _parentLayer (AdvancedRTSProperties/jm_createProperties) _groupInterface _rootName _name (Health/jnew_1 1000) (NullRTSFormInputFactory/jm_getInstance) _animationInterfaceFactoryInterface _animationInterfaceFactoryInterface _animationInterfaceFactoryInterface _animationInterfaceFactoryInterface _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y (TileLayerPositionIntoViewPosition/jnew_0)))
+        (:jm_setCollidableInferface this (CollidableWaypointBehavior/jnew_1 true))
+        (JR/className (:jm_getWaypointBehavior this))
+        (:jm_setAnimationInterface this (this :f_indexedButShouldBeRotationAnimationInterface))
+    this))
+    
+(set jm_construct (fn jm_construct [this _rtsPlayerLayerInterface]
+        (set (this :f_percentCompleteP) 100)
+        (:jm_initVisibility this _rtsPlayerLayerInterface)))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        (if (:jm_isVisible this)
+            (do
+            ((get AdvancedRTSGameLayer/jproto :jm_paint) this _graphics)))))
+    
+(set jm_processTick (fn jm_processTick [this _allBinaryLayerManager]
+        (try
+            (do
+            (JR/className (this :f_indexedButShouldBeRotationAnimationInterface)))
+            ([_e] (do
+            (JR/className (this :f_logUtil)))))))
+    
+(set jm_damage (fn jm_damage [this _damage _damageType]
+    nil))
+    
+(set jm_getDamage (fn jm_getDamage [this _damageType]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_setDestroyed (fn jm_setDestroyed [this _destroyed]
+        ((get AdvancedRTSGameLayer/jproto :jm_setDestroyed) this _destroyed)
+        (if (:jm_isDestroyed this)
+            (do
+            (:jm_removeLayer (WaypointCellPositionHistory/jm_getInstance) this)))))
+    
+(set jm_getType (fn jm_getType [this]
+    (label jreturn
+        (return jreturn (jm_getStaticType)))))
+    
+(set jm_getStaticType (fn jm_getStaticType []
+    (label jreturn
+        (return jreturn 4))))
+    
+(set jm_isSelfUpgradeable (fn jm_isSelfUpgradeable [this]
+    (label jreturn
+        (return jreturn false))))
 
-local WaypointLayer = {}
-WaypointLayer.__index = WaypointLayer
-WaypointLayer.className = "WaypointLayer"
-setmetatable(WaypointLayer, {__index = AdvancedRTSGameLayer})
+(set jproto (table/setproto @{:jm_construct jm_construct :jm_paint jm_paint :jm_processTick jm_processTick :jm_damage jm_damage :jm_getDamage jm_getDamage :jm_setDestroyed jm_setDestroyed :jm_getType jm_getType :jm_isSelfUpgradeable jm_isSelfUpgradeable} AdvancedRTSGameLayer/jproto))
 
-
-function WaypointLayer.new(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
-    local self = setmetatable(AdvancedRTSGameLayer.new(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, Health.new(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition.new()), WaypointLayer)
-        -- super(...) made self above
-        self:setCollidableInferface(CollidableWaypointBehavior.new(true))
-        self:getWaypointBehavior():setWaypoint(Waypoint.new(self, AttackSound.getInstance()))
-        self:setAnimationInterface(self.indexedButShouldBeRotationAnimationInterface)
-    return self
-end
-
-
-function WaypointLayer:construct(rtsPlayerLayerInterface)
-        self.percentCompleteP = 100
-        self:initVisibility(rtsPlayerLayerInterface)
-end
-
-
-function WaypointLayer:paint(graphics)
-        if self:isVisible() then
-            AdvancedRTSGameLayer.paint(self, graphics)
-        end
-end
-
-
-function WaypointLayer:processTick(allBinaryLayerManager)
-        local try_ok, try_error = pcall(function()
-            self.indexedButShouldBeRotationAnimationInterface:nextFrame()
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "processTick", e)
-        end
-end
-
-
-function WaypointLayer:damage(damage, damageType)
-end
-
-
--- throws Exception
-function WaypointLayer:getDamage(damageType)
-        return 0
-end
-
-
--- throws Exception
-function WaypointLayer:setDestroyed(destroyed)
-        AdvancedRTSGameLayer.setDestroyed(self, destroyed)
-        if self:isDestroyed() then
-            WaypointCellPositionHistory.getInstance():removeLayer(self)
-        end
-end
-
-
-function WaypointLayer:getType()
-        return WaypointLayer.getStaticType()
-end
-
-
-function WaypointLayer.getStaticType()
-        return 4
-end
-
-
-function WaypointLayer:isSelfUpgradeable()
-        return false
-end
-
-return WaypointLayer
 

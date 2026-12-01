@@ -1,109 +1,104 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasePathFindingInfoFactory = require("org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory")
-local RaceTrackRoadsGeographicMapCellHistoryFactory = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory")
-local PathFinder = require("org.allbinary.media.graphics.geography.pathfinding.PathFinder")
-local PathFindingInfo = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo")
-local PathFindingNodeCostInfoFactory = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+(import ../../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/BasePathFindingInfoFactory :as BasePathFindingInfoFactory)
+(defn- RaceTrackRoadsGeographicMapCellHistoryFactory/jm_getInstance [& args] (JR/call jfile "../../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory" "jm_getInstance" args))
+(defn- PathFinder/jnew_0 [& args] (JR/call jfile "../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFinder" "jnew_0" args))
+(defn- PathFindingInfo/jnew_3 [& args] (JR/call jfile "../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo" "jnew_3" args))
+(defn- PathFindingNodeCostInfoFactory/jnew_1 [& args] (JR/call jfile "../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactory" "jnew_1" args))
+(defn- BasicArrayListS/jnew_1 [& args] (JR/call jfile "../../../../../../../../org/allbinary/util/BasicArrayListS" "jnew_1" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+#1.4.2
+# Java class PathFindingInfoFactory
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jcell_MAX :jnone)
+(var jstatic_MAX nil)
+(var jsetstatic_MAX nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_initMax nil)
+(var jm_getInstancePathFindingInfo nil)
+(var jm_init nil)
+(var jm_buildPathFindingNodesForCellPosition nil)
+(var jm_buildPathFindingNodes nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
---1.4.2
-local PathFindingInfoFactory = {}
-PathFindingInfoFactory.__index = PathFindingInfoFactory
-PathFindingInfoFactory.className = "PathFindingInfoFactory"
-setmetatable(PathFindingInfoFactory, {__index = BasePathFindingInfoFactory})
+(set jstatic_MAX (fn jstatic_MAX []
+  (when (= jcell_MAX :jnone) (set jcell_MAX 32768))
+  jcell_MAX))
+(set jsetstatic_MAX (fn jsetstatic_MAX [value] (set jcell_MAX value)))
 
-function PathFindingInfoFactory:_init_fields()
-    self.pathFindingInfo = nil
-    self.pathFinder = nil
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_initMax (fn jm_initMax [_max]
+        (set jcell_MAX _max)))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "PathFindingInfoFactory" :f_pathFindingInfo nil :f_pathFinder nil} jproto))
+    
+    
+    (JR/superInit this (BasePathFindingInfoFactory/jnew_0))
+        (set (this :f_pathFindingInfo) (PathFindingInfo/jnew_3 (PathFindingNodeCostInfoFactory/jnew_1 (jstatic_MAX)) (BasicArrayListS/jnew_1 1) (BasicArrayListS/jnew_1 1)))
+        (set (this :f_pathFinder) (PathFinder/jnew_0))
+    this))
+    
+(set jm_getInstancePathFindingInfo (fn jm_getInstancePathFindingInfo [this _geographicMapInterface _mapArray]
+    (label jreturn
+        (var _pathFindingInfo (PathFindingInfo/jnew_3 (:jm_getPathFindingNodeCostInfoFactoryInterface (this :f_pathFindingInfo)) (BasicArrayListS/jnew_1 1) (BasicArrayListS/jnew_1 1)))
+        (:jm_init (RaceTrackRoadsGeographicMapCellHistoryFactory/jm_getInstance))
+        (:jm_init this _geographicMapInterface _pathFindingInfo _mapArray)
+        (:jm_init (this :f_pathFinder) _geographicMapInterface)
+        (:jm_setPathFinder _pathFindingInfo (this :f_pathFinder))
+        (return jreturn _pathFindingInfo))))
+    
+(set jm_init (fn jm_init [this _geographicMapInterface _pathFindingInfo _mapArray]
+        ((get BasePathFindingInfoFactory/jproto :jm_init) this _geographicMapInterface _pathFindingInfo _mapArray)
+        (:jm_buildPathFindingNodes this _geographicMapInterface _pathFindingInfo _mapArray)))
+    
+(set jm_buildPathFindingNodesForCellPosition (fn jm_buildPathFindingNodesForCellPosition [this _geographicMapInterface _pathFindingInfo _mapArray _cellPosition]
+    nil))
+    
+(set jm_buildPathFindingNodes (fn jm_buildPathFindingNodes [this _geographicMapInterface _pathFindingInfo _mapArray]
+        (var _geographicMapCellPositionFactory (:jm_getGeographicMapCellPositionFactory _geographicMapInterface))
+        (var _allBinaryTiledLayer (:jm_getAllBinaryTiledLayer _geographicMapInterface))
+        (var _totalColumns (:jm_getColumns _allBinaryTiledLayer))
+        (var _totalRows (:jm_getRows _allBinaryTiledLayer))
+        (do
+            (var _column 0)
+            (while (< _column _totalColumns)
+                (do
+            (do
+                (var _row 0)
+                (while (< _row _totalRows)
+                    (do
+                (:jm_buildPathFindingNodesForCellPosition this _geographicMapInterface _pathFindingInfo _mapArray (:jm_getAt _geographicMapCellPositionFactory _column _row)))
+                    (do (set _row (JR/i32 (+ _row 1)))))))
+                (do (set _column (JR/i32 (+ _column 1))))))))
 
+(set jproto (table/setproto @{:jm_getInstancePathFindingInfo jm_getInstancePathFindingInfo :jm_init jm_init :jm_buildPathFindingNodesForCellPosition jm_buildPathFindingNodesForCellPosition :jm_buildPathFindingNodes jm_buildPathFindingNodes} BasePathFindingInfoFactory/jproto))
 
-function PathFindingInfoFactory.getInstance()
-        return PathFindingInfoFactory.instance
-end
-
-
-function PathFindingInfoFactory.initMax(max)
-        PathFindingInfoFactory.MAX = max
-end
-
-
-function PathFindingInfoFactory.new()
-    local self = setmetatable(BasePathFindingInfoFactory.new(), PathFindingInfoFactory)
-    self:_init_fields()
-        self.pathFindingInfo = PathFindingInfo.new(PathFindingNodeCostInfoFactory.new(PathFindingInfoFactory.MAX), BasicArrayListS.new(1), BasicArrayListS.new(1))
-        self.pathFinder = PathFinder.new()
-    return self
-end
-
-
--- throws Exception
-function PathFindingInfoFactory:getInstancePathFindingInfo(geographicMapInterface, mapArray)
-        local pathFindingInfo = PathFindingInfo.new(self.pathFindingInfo:getPathFindingNodeCostInfoFactoryInterface(), BasicArrayListS.new(1), BasicArrayListS.new(1))
-        RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance():init()
-        self:init(geographicMapInterface, pathFindingInfo, mapArray)
-        self.pathFinder:init(geographicMapInterface)
-        pathFindingInfo:setPathFinder(self.pathFinder)
-        return pathFindingInfo
-end
-
-
--- throws Exception
-function PathFindingInfoFactory:init(geographicMapInterface, pathFindingInfo, mapArray)
-        BasePathFindingInfoFactory.init(self, geographicMapInterface, pathFindingInfo, mapArray)
-        self:buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray)
-end
-
-
--- throws Exception
-function PathFindingInfoFactory:buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, cellPosition)
-end
-
-
--- throws Exception
-function PathFindingInfoFactory:buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray)
-        local geographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local allBinaryTiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local totalColumns = allBinaryTiledLayer:getColumns()
-        local totalRows = allBinaryTiledLayer:getRows()
-        for column = 0, totalColumns - 1 do
-            for row = 0, totalRows - 1 do
-                self:buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory:getAt(column, row))
-            end
-        end
-end
-
-PathFindingInfoFactory.instance = PathFindingInfoFactory.new()
-PathFindingInfoFactory.MAX = 32768
-
-return PathFindingInfoFactory
 

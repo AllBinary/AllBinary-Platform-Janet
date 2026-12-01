@@ -1,133 +1,127 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local WaypointBehaviorBase = require("org.allbinary.game.layer.WaypointBehaviorBase")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class Waypoint2LogHelper
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_initRange nil)
+(var jm_processPossibleTarget nil)
+(var jm_processSetTarget nil)
+(var jm_processPossibleTargetCloser nil)
+(var jm_setTarget nil)
+(var jm_setTargetPath nil)
+(var jm_setTargetPathIgnoreNewPath nil)
+(var jm_processWaypoint nil)
+(var jm_processWaypointTracked nil)
+(var jm_processWaypointTrackedVisit nil)
+(var jm_processWaypointTrackedWithoutProgress nil)
+(var jm_wander nil)
+(var jm_targetDestroyed nil)
+(var jm_processTargeting nil)
+(var jm_processTargetingNonWayPoint nil)
+(var jm_removeWaypoint nil)
+(var jm_removeWaypointList nil)
+(var jm_removeWaypointClear nil)
+(var jm_clearTarget nil)
+(var jm_addWaypointFromUser nil)
+(var jm_targetMovedSoRetarget nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local Waypoint2LogHelper = {}
-Waypoint2LogHelper.__index = Waypoint2LogHelper
-Waypoint2LogHelper.className = "Waypoint2LogHelper"
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "Waypoint2LogHelper"} jproto))
+    this))
 
-function Waypoint2LogHelper.new()
-    local self = setmetatable({}, Waypoint2LogHelper)
-    return self
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_initRange (fn jm_initRange [this _associatedAdvancedRTSGameLayer _closeRange _sensorRange]
+    nil))
+    
+(set jm_processPossibleTarget (fn jm_processPossibleTarget [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _layerInterface _anotherTargetDistance _isShorterThanCurrentTargetDistance _isCurrentTargetDestroyed]
+    nil))
+    
+(set jm_processSetTarget (fn jm_processSetTarget [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _layerInterface _anotherTargetDistance]
+    nil))
+    
+(set jm_processPossibleTargetCloser (fn jm_processPossibleTargetCloser [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _layerInterface _anotherTargetDistance]
+    nil))
+    
+(set jm_setTarget (fn jm_setTarget [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _layerInterface _anotherTargetDistance]
+    nil))
+    
+(set jm_setTargetPath (fn jm_setTargetPath [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_setTargetPathIgnoreNewPath (fn jm_setTargetPathIgnoreNewPath [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2]
+    nil))
+    
+(set jm_processWaypoint (fn jm_processWaypoint [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _targetLayer _size]
+    nil))
+    
+(set jm_processWaypointTracked (fn jm_processWaypointTracked [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2]
+    nil))
+    
+(set jm_processWaypointTrackedVisit (fn jm_processWaypointTrackedVisit [this _associatedAdvancedRTSGameLayer _geographicMapCellPosition]
+    nil))
+    
+(set jm_processWaypointTrackedWithoutProgress (fn jm_processWaypointTrackedWithoutProgress [this _associatedAdvancedRTSGameLayer _reason]
+    nil))
+    
+(set jm_wander (fn jm_wander [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_targetDestroyed (fn jm_targetDestroyed [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_processTargeting (fn jm_processTargeting [this _associatedAdvancedRTSGameLayer _dx _dy]
+    nil))
+    
+(set jm_processTargetingNonWayPoint (fn jm_processTargetingNonWayPoint [this _associatedAdvancedRTSGameLayer _dx _dy]
+    nil))
+    
+(set jm_removeWaypoint (fn jm_removeWaypoint [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _waypointLayer _reason]
+    nil))
+    
+(set jm_removeWaypointList (fn jm_removeWaypointList [this _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _list]
+    nil))
+    
+(set jm_removeWaypointClear (fn jm_removeWaypointClear [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_clearTarget (fn jm_clearTarget [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_addWaypointFromUser (fn jm_addWaypointFromUser [this _associatedAdvancedRTSGameLayer _advancedRTSGameLayer]
+    nil))
+    
+(set jm_targetMovedSoRetarget (fn jm_targetMovedSoRetarget [this _associatedAdvancedRTSGameLayer]
+    nil))
 
+(set jproto @{:jm_initRange jm_initRange :jm_processPossibleTarget jm_processPossibleTarget :jm_processSetTarget jm_processSetTarget :jm_processPossibleTargetCloser jm_processPossibleTargetCloser :jm_setTarget jm_setTarget :jm_setTargetPath jm_setTargetPath :jm_setTargetPathIgnoreNewPath jm_setTargetPathIgnoreNewPath :jm_processWaypoint jm_processWaypoint :jm_processWaypointTracked jm_processWaypointTracked :jm_processWaypointTrackedVisit jm_processWaypointTrackedVisit :jm_processWaypointTrackedWithoutProgress jm_processWaypointTrackedWithoutProgress :jm_wander jm_wander :jm_targetDestroyed jm_targetDestroyed :jm_processTargeting jm_processTargeting :jm_processTargetingNonWayPoint jm_processTargetingNonWayPoint :jm_removeWaypoint jm_removeWaypoint :jm_removeWaypointList jm_removeWaypointList :jm_removeWaypointClear jm_removeWaypointClear :jm_clearTarget jm_clearTarget :jm_addWaypointFromUser jm_addWaypointFromUser :jm_targetMovedSoRetarget jm_targetMovedSoRetarget})
 
-function Waypoint2LogHelper.getInstance()
-        return Waypoint2LogHelper.instance
-end
-
-
-function Waypoint2LogHelper:initRange(associatedAdvancedRTSGameLayer, closeRange, sensorRange)
-end
-
-
-function Waypoint2LogHelper:processPossibleTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
-end
-
-
-function Waypoint2LogHelper:processSetTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
-end
-
-
-function Waypoint2LogHelper:processPossibleTargetCloser(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
-end
-
-
-function Waypoint2LogHelper:setTarget(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
-end
-
-
-function Waypoint2LogHelper:setTargetPath(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:setTargetPathIgnoreNewPath(associatedAdvancedRTSGameLayer, unitWaypointBehavior2)
-end
-
-
-function Waypoint2LogHelper:processWaypoint(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, targetLayer, size)
-end
-
-
-function Waypoint2LogHelper:processWaypointTracked(associatedAdvancedRTSGameLayer, unitWaypointBehavior2)
-end
-
-
-function Waypoint2LogHelper:processWaypointTrackedVisit(associatedAdvancedRTSGameLayer, geographicMapCellPosition)
-end
-
-
-function Waypoint2LogHelper:processWaypointTrackedWithoutProgress(associatedAdvancedRTSGameLayer, reason)
-end
-
-
-function Waypoint2LogHelper:wander(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:targetDestroyed(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:processTargeting(associatedAdvancedRTSGameLayer, dx, dy)
-end
-
-
-function Waypoint2LogHelper:processTargetingNonWayPoint(associatedAdvancedRTSGameLayer, dx, dy)
-end
-
-
-function Waypoint2LogHelper:removeWaypoint(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason)
-end
-
-
-function Waypoint2LogHelper:removeWaypointList(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list)
-end
-
-
-function Waypoint2LogHelper:removeWaypointClear(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:clearTarget(associatedAdvancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:addWaypointFromUser(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-end
-
-
-function Waypoint2LogHelper:targetMovedSoRetarget(associatedAdvancedRTSGameLayer)
-end
-
-Waypoint2LogHelper.instance = Waypoint2LogHelper.new()
-
-return Waypoint2LogHelper
 

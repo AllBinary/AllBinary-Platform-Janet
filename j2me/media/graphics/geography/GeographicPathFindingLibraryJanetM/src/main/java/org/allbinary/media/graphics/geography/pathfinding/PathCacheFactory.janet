@@ -1,103 +1,77 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- StdUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/StdUtil" "jm_getInstance" args))
+(defn- BasicArrayListUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/util/BasicArrayListUtil" "jm_getInstance" args))
+(import ../../../../../../java/lang/Integer :as Integer)
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+# Java class PathCacheFactory
+(var jproto nil)
+(var jcell_pathFactory :jnone)
+(var jstatic_pathFactory nil)
+(var jsetstatic_pathFactory nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getSize nil)
+(var jm_add nil)
+(var jm_remove nil)
+(var jm_removeAll nil)
+(var jm_getOrCreate nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jstatic_pathFactory (fn jstatic_pathFactory []
+  (when (= jcell_pathFactory :jnone) (set jcell_pathFactory (jnew_0)))
+  jcell_pathFactory))
+(set jsetstatic_pathFactory (fn jsetstatic_pathFactory [value] (set jcell_pathFactory value)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "PathCacheFactory" :f_basicArrayListUtil nil :f_hashtable nil} jproto))
+    (put this :f_basicArrayListUtil (BasicArrayListUtil/jm_getInstance))
+    (put this :f_hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
+    this))
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_pathFactory)))))
+    
+(set jm_getSize (fn jm_getSize [this]
+    (label jreturn
+        (return jreturn (:jm_size (this :f_hashtable))))))
+    
+(set jm_add (fn jm_add [this _pathId _list]
+        (:jm_put (this :f_hashtable) _pathId _list)))
+    
+(set jm_remove (fn jm_remove [this _pathId]
+        (:jm_remove (this :f_hashtable) _pathId)))
+    
+(set jm_removeAll (fn jm_removeAll [this]
+        (:jm_clear (this :f_hashtable))
+        (if (> (:jm_size (this :f_hashtable)) 0)
+            (do
+            (error (JR/newException "Exception" "Did not clear"))))))
+    
+(set jm_getOrCreate (fn jm_getOrCreate [this _pathIdInteger]
+    (label jreturn
+        (var _listCanBeNull (:jm_get (this :f_hashtable) _pathIdInteger))
+        (if (nil? _listCanBeNull)
+            (do
+            (set _listCanBeNull (:jm_getImmutableInstance (this :f_basicArrayListUtil)))))
+        (return jreturn _listCanBeNull))))
 
-local PathCacheFactory = {}
-PathCacheFactory.__index = PathCacheFactory
-PathCacheFactory.className = "PathCacheFactory"
+(set jproto @{:jm_getSize jm_getSize :jm_add jm_add :jm_remove jm_remove :jm_removeAll jm_removeAll :jm_getOrCreate jm_getOrCreate})
 
-function PathCacheFactory:_init_fields()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-    self.hashtable = StdUtil.getInstance():createHashtable()
-end
-
-
-function PathCacheFactory.new()
-    local self = setmetatable({}, PathCacheFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function PathCacheFactory.getInstance()
-        return PathCacheFactory.pathFactory
-end
-
-
-function PathCacheFactory:getSize()
-        return self.hashtable:size()
-end
-
-
-function PathCacheFactory:add(pathId, list)
-        self.hashtable:put(pathId, list)
-end
-
-
-function PathCacheFactory:remove(pathId)
-        self.hashtable:remove(pathId)
-end
-
-
--- throws Exception
-function PathCacheFactory:removeAll()
-        self.hashtable:clear()
-        if self.hashtable:size() > 0 then
-            error(java_exception("Exception", "Did not clear"), 0)
-        end
-end
-
-
--- throws Exception
-function PathCacheFactory:getOrCreate(pathIdInteger)
-        local listCanBeNull = self.hashtable:get(pathIdInteger)
-        if listCanBeNull == nil then
-            listCanBeNull = self.basicArrayListUtil:getImmutableInstance()
-        end
-        return listCanBeNull
-end
-
-PathCacheFactory.pathFactory = PathCacheFactory.new()
-
-return PathCacheFactory
 

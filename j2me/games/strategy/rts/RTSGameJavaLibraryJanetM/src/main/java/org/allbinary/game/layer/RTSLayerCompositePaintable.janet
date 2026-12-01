@@ -1,94 +1,76 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Paintable = require("org.allbinary.graphics.paint.Paintable")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
+(import ../../../../org/allbinary/graphics/paint/Paintable :as Paintable)
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RTSLayerCompositePaintable
+(var jproto nil)
+(var jnew_1 nil)
+(var jm_update nil)
+(var jm_paint nil)
+(var jm_setUpgradeCost nil)
+(var jm_getUpgradeCost nil)
+(var jm_setDownGradeCost nil)
+(var jm_getDownGradeCost nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_1 (fn jnew_1 [_upgradableRTSLayerHudPaintable]
+    (var this (table/setproto @{:jclass "RTSLayerCompositePaintable" :f_upgradeCost nil :f_downGradeCost nil :f_UPGRADE nil :f_DOWNGRADE nil :f_upgradableRTSLayerHudPaintable nil} jproto))
+    (put this :f_upgradeCost ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
+    (put this :f_downGradeCost ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
+    (put this :f_UPGRADE "Up: $")
+    (put this :f_DOWNGRADE "Down: $-")
+    
+    (JR/superInit this (Paintable/jnew_0))
+        (set (this :f_upgradableRTSLayerHudPaintable) _upgradableRTSLayerHudPaintable)
+    this))
+    
+(set jm_update (fn jm_update [this _rtsLayer]
+        (if (:jm_isUpgradeable _rtsLayer)
+            (do
+            (:jm_setUpgradeCost this (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) (this :f_UPGRADE)) (:jm_getUpgradeCost _rtsLayer)))))
+            (do
+            (:jm_setUpgradeCost this ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))
+        (if (:jm_isDowngradeable _rtsLayer)
+            (do
+            (:jm_setDownGradeCost this (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) (this :f_DOWNGRADE)) (:jm_getDowngradeCost _rtsLayer)))))
+            (do
+            (:jm_setDownGradeCost this ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        (:jm_drawString _graphics (:jm_getDownGradeCost this) ((this :f_upgradableRTSLayerHudPaintable) :f_textX) ((this :f_upgradableRTSLayerHudPaintable) :f_costY1) 0)
+        (:jm_drawString _graphics (:jm_getUpgradeCost this) ((this :f_upgradableRTSLayerHudPaintable) :f_textX) ((this :f_upgradableRTSLayerHudPaintable) :f_costY) 0)))
+    
+(set jm_setUpgradeCost (fn jm_setUpgradeCost [this _upgradeCost]
+        (set (this :f_upgradeCost) _upgradeCost)))
+    
+(set jm_getUpgradeCost (fn jm_getUpgradeCost [this]
+    (label jreturn
+        (return jreturn (this :f_upgradeCost)))))
+    
+(set jm_setDownGradeCost (fn jm_setDownGradeCost [this _downGradeCost]
+        (set (this :f_downGradeCost) _downGradeCost)))
+    
+(set jm_getDownGradeCost (fn jm_getDownGradeCost [this]
+    (label jreturn
+        (return jreturn (this :f_downGradeCost)))))
 
-local RTSLayerCompositePaintable = {}
-RTSLayerCompositePaintable.__index = RTSLayerCompositePaintable
-RTSLayerCompositePaintable.className = "RTSLayerCompositePaintable"
-setmetatable(RTSLayerCompositePaintable, {__index = Paintable})
+(set jproto (table/setproto @{:jm_update jm_update :jm_paint jm_paint :jm_setUpgradeCost jm_setUpgradeCost :jm_getUpgradeCost jm_getUpgradeCost :jm_setDownGradeCost jm_setDownGradeCost :jm_getDownGradeCost jm_getDownGradeCost} Paintable/jproto))
 
-function RTSLayerCompositePaintable:_init_fields()
-    self.upgradeCost = StringUtil.getInstance().EMPTY_STRING
-    self.downGradeCost = StringUtil.getInstance().EMPTY_STRING
-    self.UPGRADE = "Up: $"
-    self.DOWNGRADE = "Down: $-"
-    self.upgradableRTSLayerHudPaintable = nil
-end
-
-
-function RTSLayerCompositePaintable.new(upgradableRTSLayerHudPaintable)
-    local self = setmetatable(Paintable.new(), RTSLayerCompositePaintable)
-    self:_init_fields()
-        self.upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable
-    return self
-end
-
-
-function RTSLayerCompositePaintable:update(rtsLayer)
-        if rtsLayer:isUpgradeable() then
-            self:setUpgradeCost(tostring(StringMaker.new():append(self.UPGRADE):appendint(java_int(rtsLayer:getUpgradeCost()))))
-        else
-            self:setUpgradeCost(StringUtil.getInstance().EMPTY_STRING)
-        end
-        if rtsLayer:isDowngradeable() then
-            self:setDownGradeCost(tostring(StringMaker.new():append(self.DOWNGRADE):appendint(java_int(rtsLayer:getDowngradeCost()))))
-        else
-            self:setDownGradeCost(StringUtil.getInstance().EMPTY_STRING)
-        end
-end
-
-
-function RTSLayerCompositePaintable:paint(graphics)
-        graphics:drawString(self:getDownGradeCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY1, 0)
-        graphics:drawString(self:getUpgradeCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY, 0)
-end
-
-
-function RTSLayerCompositePaintable:setUpgradeCost(upgradeCost)
-        self.upgradeCost = upgradeCost
-end
-
-
-function RTSLayerCompositePaintable:getUpgradeCost()
-        return self.upgradeCost
-end
-
-
-function RTSLayerCompositePaintable:setDownGradeCost(downGradeCost)
-        self.downGradeCost = downGradeCost
-end
-
-
-function RTSLayerCompositePaintable:getDownGradeCost()
-        return self.downGradeCost
-end
-
-return RTSLayerCompositePaintable
 

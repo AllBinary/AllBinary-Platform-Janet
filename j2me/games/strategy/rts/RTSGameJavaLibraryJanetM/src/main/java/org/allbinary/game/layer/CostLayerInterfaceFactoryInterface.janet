@@ -1,42 +1,35 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local LayerInterfaceFactoryInterface = require("org.allbinary.layer.LayerInterfaceFactoryInterface")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../org/allbinary/layer/LayerInterfaceFactoryInterface :as LayerInterfaceFactoryInterface)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class CostLayerInterfaceFactoryInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getCost nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "CostLayerInterfaceFactoryInterface"} jproto))
+    this))
 
--- Java interface
-local CostLayerInterfaceFactoryInterface = {}
-CostLayerInterfaceFactoryInterface.__index = CostLayerInterfaceFactoryInterface
-CostLayerInterfaceFactoryInterface.className = "CostLayerInterfaceFactoryInterface"
-setmetatable(CostLayerInterfaceFactoryInterface, {__index = LayerInterfaceFactoryInterface})
+    
+(set jm_getCost (fn jm_getCost [this]
+    (error (JR/newException "AbstractMethodError" "getCost"))))
 
+(set jproto @{:jm_getCost jm_getCost})
 
--- throws Exception
-function CostLayerInterfaceFactoryInterface:getCost()
-    error("abstract method getCost")
-end
-
-return CostLayerInterfaceFactoryInterface
 

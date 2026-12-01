@@ -1,84 +1,60 @@
--- Generated Code Do Not Modify
--- package org.platform
+# Generated Code Do Not Modify
+# package org.platform
 
--- local InputStream = require("java.io.InputStream")
+(import ../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../java/io/InputStream :as InputStream)
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+# Java class OpenGLResources
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_init nil)
+(var jm_isExcluded nil)
+(var jm_getIdentifier nil)
+(var jm_openRawResource nil)
+(var jm_openRawResourceFromName nil)
+(var jm_getResourceAsStream nil)
+(var jm_getPackageName nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "OpenGLResources"} jproto))
+    this))
 
-local OpenGLResources = {}
-OpenGLResources.__index = OpenGLResources
-OpenGLResources.className = "OpenGLResources"
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_init (fn jm_init [this]
+    nil))
+    
+(set jm_isExcluded (fn jm_isExcluded [this _name]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getIdentifier (fn jm_getIdentifier [this _name _defType _defPackage]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_openRawResource (fn jm_openRawResource [this _id]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_openRawResourceFromName (fn jm_openRawResourceFromName [this _resourceName]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getResourceAsStream (fn jm_getResourceAsStream [this _resourceName]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getPackageName (fn jm_getPackageName [this]
+        (error (JR/newException "RuntimeException"))))
 
-function OpenGLResources.new()
-    local self = setmetatable({}, OpenGLResources)
-    return self
-end
+(set jproto @{:jm_init jm_init :jm_isExcluded jm_isExcluded :jm_getIdentifier jm_getIdentifier :jm_openRawResource jm_openRawResource :jm_openRawResourceFromName jm_openRawResourceFromName :jm_getResourceAsStream jm_getResourceAsStream :jm_getPackageName jm_getPackageName})
 
-
-function OpenGLResources.getInstance()
-        return OpenGLResources.instance
-end
-
-
-function OpenGLResources:init()
-end
-
-
-function OpenGLResources:isExcluded(name)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLResources:getIdentifier(name, defType, defPackage)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function OpenGLResources:openRawResource(id)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function OpenGLResources:openRawResourceFromName(resourceName)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function OpenGLResources:getResourceAsStream(resourceName)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLResources:getPackageName()
-        error(java_exception("RuntimeException"), 0)
-end
-
-OpenGLResources.instance = OpenGLResources.new()
-
-return OpenGLResources
 

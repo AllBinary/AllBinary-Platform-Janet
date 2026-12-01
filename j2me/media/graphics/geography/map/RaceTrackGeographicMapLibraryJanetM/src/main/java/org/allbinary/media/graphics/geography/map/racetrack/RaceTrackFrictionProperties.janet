@@ -1,58 +1,45 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local FrictionData = require("org.allbinary.game.physics.friction.FrictionData")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- FrictionData/jm_getFrictionDenominator [& args] (JR/call jfile "../../../../../../../org/allbinary/game/physics/friction/FrictionData" "jm_getFrictionDenominator" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RaceTrackFrictionProperties
+(var jproto nil)
+(var jnew_2 nil)
+(var jm_getRoadFrictionNominator nil)
+(var jm_getGroundFrictionNominator nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_2 (fn jnew_2 [_roadFriction _groundFriction]
+    (var this (table/setproto @{:jclass "RaceTrackFrictionProperties" :f_ROAD_FRICTION_NOMINATOR 0 :f_GROUND_FRICTION_NOMINATOR 0} jproto))
+    
+    
+        (set (this :f_ROAD_FRICTION_NOMINATOR) (JR/i32 (- (FrictionData/jm_getFrictionDenominator) _roadFriction)))
+        (set (this :f_GROUND_FRICTION_NOMINATOR) (JR/i32 (- (FrictionData/jm_getFrictionDenominator) _groundFriction)))
+    this))
+    
+(set jm_getRoadFrictionNominator (fn jm_getRoadFrictionNominator [this]
+    (label jreturn
+        (return jreturn (this :f_ROAD_FRICTION_NOMINATOR)))))
+    
+(set jm_getGroundFrictionNominator (fn jm_getGroundFrictionNominator [this]
+    (label jreturn
+        (return jreturn (this :f_GROUND_FRICTION_NOMINATOR)))))
 
-local RaceTrackFrictionProperties = {}
-RaceTrackFrictionProperties.__index = RaceTrackFrictionProperties
-RaceTrackFrictionProperties.className = "RaceTrackFrictionProperties"
+(set jproto @{:jm_getRoadFrictionNominator jm_getRoadFrictionNominator :jm_getGroundFrictionNominator jm_getGroundFrictionNominator})
 
-function RaceTrackFrictionProperties:_init_fields()
-    self.ROAD_FRICTION_NOMINATOR = nil
-    self.GROUND_FRICTION_NOMINATOR = nil
-end
-
-
-function RaceTrackFrictionProperties.new(roadFriction, groundFriction)
-    local self = setmetatable({}, RaceTrackFrictionProperties)
-    self:_init_fields()
-        self.ROAD_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - roadFriction
-        self.GROUND_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - groundFriction
-    return self
-end
-
-
-function RaceTrackFrictionProperties:getRoadFrictionNominator()
-        return self.ROAD_FRICTION_NOMINATOR
-end
-
-
-function RaceTrackFrictionProperties:getGroundFrictionNominator()
-        return self.GROUND_FRICTION_NOMINATOR
-end
-
-return RaceTrackFrictionProperties
 

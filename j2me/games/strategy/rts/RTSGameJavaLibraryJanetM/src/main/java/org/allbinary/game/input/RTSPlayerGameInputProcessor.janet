@@ -1,47 +1,34 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-local GameInputProcessor = require("org.allbinary.game.input.GameInputProcessor")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ./GameInputProcessor :as GameInputProcessor)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RTSPlayerGameInputProcessor
+(var jproto nil)
+(var jnew_1 nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_1 (fn jnew_1 [_rtsPlayerGameInput]
+    (var this (table/setproto @{:jclass "RTSPlayerGameInputProcessor" :f_rtsPlayerGameInput nil} jproto))
+    
+    (JR/superInit this (GameInputProcessor/jnew_0))
+        (set (this :f_rtsPlayerGameInput) _rtsPlayerGameInput)
+    this))
 
-local RTSPlayerGameInputProcessor = {}
-RTSPlayerGameInputProcessor.__index = RTSPlayerGameInputProcessor
-RTSPlayerGameInputProcessor.className = "RTSPlayerGameInputProcessor"
-setmetatable(RTSPlayerGameInputProcessor, {__index = GameInputProcessor})
+(set jproto (table/setproto @{} GameInputProcessor/jproto))
 
-function RTSPlayerGameInputProcessor:_init_fields()
-    self.rtsPlayerGameInput = nil
-end
-
-
-function RTSPlayerGameInputProcessor.new(rtsPlayerGameInput)
-    local self = setmetatable(GameInputProcessor.new(), RTSPlayerGameInputProcessor)
-    self:_init_fields()
-        self.rtsPlayerGameInput = rtsPlayerGameInput
-    return self
-end
-
-return RTSPlayerGameInputProcessor
 

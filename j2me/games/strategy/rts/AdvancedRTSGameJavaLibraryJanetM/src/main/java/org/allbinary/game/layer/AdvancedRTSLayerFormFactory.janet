@@ -1,68 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local RTSLayerFormFactory = require("org.allbinary.game.input.RTSLayerFormFactory")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ScrollSelectionForm = require("org.allbinary.graphics.form.ScrollSelectionForm")
-local ItemArraySingletonFactoryInterface = require("org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../org/allbinary/game/input/RTSLayerFormFactory :as RTSLayerFormFactory)
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- ScrollSelectionForm/jm_getNullScrollSelectionForm [& args] (JR/call jfile "../../../../org/allbinary/graphics/form/ScrollSelectionForm" "jm_getNullScrollSelectionForm" args))
+(defn- RTSScrollSelectionFormFactory/jm_getInstance [& args] (JR/call jfile "./RTSScrollSelectionFormFactory" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class AdvancedRTSLayerFormFactory
+(var jproto nil)
+(var jnew_2 nil)
+(var jm_getInstance nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_2 (fn jnew_2 [_label _itemArrayFactoryInterface]
+    (var this (table/setproto @{:jclass "AdvancedRTSLayerFormFactory" :f_logUtil nil :f_scrollSelectionForm nil} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    
+    (JR/superInit this (RTSLayerFormFactory/jnew_0))
+        (var _scrollSelectionForm (ScrollSelectionForm/jm_getNullScrollSelectionForm))
+        (try
+            (do
+            (var _items (:jm_getItems _itemArrayFactoryInterface))
+            (set _scrollSelectionForm (RTSScrollSelectionFormFactory/jm_getInstance _label _items)))
+            ([_e] (do
+            (var _commonStrings (CommonStrings/jm_getInstance))
+            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CONSTRUCTOR) _e))))
+        (set (this :f_scrollSelectionForm) _scrollSelectionForm)
+    this))
+    
+(set jm_getInstance (fn jm_getInstance [this _rtsLayer]
+    (label jreturn
+        (return jreturn (this :f_scrollSelectionForm)))))
 
-local AdvancedRTSLayerFormFactory = {}
-AdvancedRTSLayerFormFactory.__index = AdvancedRTSLayerFormFactory
-AdvancedRTSLayerFormFactory.className = "AdvancedRTSLayerFormFactory"
-setmetatable(AdvancedRTSLayerFormFactory, {__index = RTSLayerFormFactory})
+(set jproto (table/setproto @{:jm_getInstance jm_getInstance} RTSLayerFormFactory/jproto))
 
-function AdvancedRTSLayerFormFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.scrollSelectionForm = nil
-end
-
-
-function AdvancedRTSLayerFormFactory.new(label, itemArrayFactoryInterface)
-    local self = setmetatable(RTSLayerFormFactory.new(), AdvancedRTSLayerFormFactory)
-    self:_init_fields()
-        local scrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()
-        local try_ok, try_error = pcall(function()
-            local items = itemArrayFactoryInterface:getItems()
-            scrollSelectionForm = RTSScrollSelectionFormFactory.getInstance(label, items)
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-        end
-        self.scrollSelectionForm = scrollSelectionForm
-    return self
-end
-
-
-function AdvancedRTSLayerFormFactory:getInstance(rtsLayer)
-        return self.scrollSelectionForm
-end
-
-return AdvancedRTSLayerFormFactory
 

@@ -1,45 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local GameFeature = require("org.allbinary.game.configuration.feature.GameFeature")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../../org/allbinary/game/configuration/feature/GameFeature :as GameFeature)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RaceTrackGameFeature
+(var jproto nil)
+(var jcell_MINI_MAP :jnone)
+(var jstatic_MINI_MAP nil)
+(var jsetstatic_MINI_MAP nil)
+(var jcell_AUTO_FINISH_AI :jnone)
+(var jstatic_AUTO_FINISH_AI nil)
+(var jsetstatic_AUTO_FINISH_AI nil)
+(var jnew_1 nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_MINI_MAP (fn jstatic_MINI_MAP []
+  (when (= jcell_MINI_MAP :jnone) (set jcell_MINI_MAP (jnew_1 "Mini Map")))
+  jcell_MINI_MAP))
+(set jsetstatic_MINI_MAP (fn jsetstatic_MINI_MAP [value] (set jcell_MINI_MAP value)))
 
-local RaceTrackGameFeature = {}
-RaceTrackGameFeature.__index = RaceTrackGameFeature
-RaceTrackGameFeature.className = "RaceTrackGameFeature"
-setmetatable(RaceTrackGameFeature, {__index = GameFeature})
+(set jstatic_AUTO_FINISH_AI (fn jstatic_AUTO_FINISH_AI []
+  (when (= jcell_AUTO_FINISH_AI :jnone) (set jcell_AUTO_FINISH_AI (jnew_1 "Auto Finish AI")))
+  jcell_AUTO_FINISH_AI))
+(set jsetstatic_AUTO_FINISH_AI (fn jsetstatic_AUTO_FINISH_AI [value] (set jcell_AUTO_FINISH_AI value)))
 
+    
+(set jnew_1 (fn jnew_1 [_name]
+    (var this (table/setproto @{:jclass "RaceTrackGameFeature"} jproto))
+        (JR/superInit this (GameFeature/jnew_1 _name))
+    this))
 
-function RaceTrackGameFeature.new(name)
-    local self = setmetatable(GameFeature.new(name), RaceTrackGameFeature)
-        -- super(...) made self above
-    return self
-end
+(set jproto (table/setproto @{} GameFeature/jproto))
 
-RaceTrackGameFeature.MINI_MAP = RaceTrackGameFeature.new("Mini Map")
-RaceTrackGameFeature.AUTO_FINISH_AI = RaceTrackGameFeature.new("Auto Finish AI")
-
-return RaceTrackGameFeature
 

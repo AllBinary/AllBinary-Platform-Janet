@@ -1,55 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local WorkWaypoint = require("org.allbinary.game.layer.waypoint.WorkWaypoint")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local BaseRaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- WorkWaypoint/jstatic_ID [& args] (JR/call jfile "../../../../org/allbinary/game/layer/waypoint/WorkWaypoint" "jstatic_ID" args))
+(defn- SmallIntegerSingletonFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" "jm_getInstance" args))
+(defn- RTSLayerUtil/jm_getInstance [& args] (JR/call jfile "./RTSLayerUtil" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class AdvancedRTSLayerUtil
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_createFakeRTSLayerHashtable nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local AdvancedRTSLayerUtil = {}
-AdvancedRTSLayerUtil.__index = AdvancedRTSLayerUtil
-AdvancedRTSLayerUtil.className = "AdvancedRTSLayerUtil"
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "AdvancedRTSLayerUtil"} jproto))
+    this))
 
-function AdvancedRTSLayerUtil.new()
-    local self = setmetatable({}, AdvancedRTSLayerUtil)
-    return self
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_createFakeRTSLayerHashtable (fn jm_createFakeRTSLayerHashtable [this _baseRaceTrackGeographicMap]
+    (label jreturn
+        (var _hashtable (:jm_createFakeRTSLayerHashtable (RTSLayerUtil/jm_getInstance) _baseRaceTrackGeographicMap))
+        (:jm_put _hashtable (WorkWaypoint/jstatic_ID) (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 50))
+        (return jreturn _hashtable))))
 
+(set jproto @{:jm_createFakeRTSLayerHashtable jm_createFakeRTSLayerHashtable})
 
-function AdvancedRTSLayerUtil.getInstance()
-        return AdvancedRTSLayerUtil.instance
-end
-
-
-function AdvancedRTSLayerUtil:createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        local hashtable = RTSLayerUtil.getInstance():createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        hashtable:put(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance():getAt(50))
-        return hashtable
-end
-
-AdvancedRTSLayerUtil.instance = AdvancedRTSLayerUtil.new()
-
-return AdvancedRTSLayerUtil
 

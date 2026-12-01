@@ -1,231 +1,169 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.building
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local NumberStringHud = require("org.allbinary.game.ag.layer.hud.basic.NumberStringHud")
-local NumberStringHudFactory = require("org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BasicHudFactory = require("org.allbinary.game.graphics.hud.BasicHudFactory")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local MathUtil = require("org.allbinary.logic.math.MathUtil")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../org/allbinary/game/ag/layer/hud/basic/NumberStringHud :as NumberStringHud)
+(defn- NumberStringHudFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/ag/layer/hud/basic/NumberStringHudFactory" "jm_getInstance" args))
+(import ../../../../../org/allbinary/game/layer/SelectionHudPaintable :as SelectionHudPaintable)
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- BasicHudFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/graphics/hud/BasicHudFactory" "jm_getInstance" args))
+(defn- NullPathFindingLayer/jstatic_NULL_PATH_FINDING_LAYER [& args] (JR/call jfile "../../../../../org/allbinary/game/layer/NullPathFindingLayer" "jstatic_NULL_PATH_FINDING_LAYER" args))
+(defn- MyFontProcessor/jm_defaultStringWidth [& args] (JR/call jfile "../../../../../org/allbinary/graphics/font/MyFontProcessor" "jm_defaultStringWidth" args))
+(defn- MyFontProcessor/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/font/MyFontProcessor" "jm_getInstance" args))
+(defn- MathUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/math/MathUtil" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class BuildingInfoHudPaintable
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_updateMeasurement_1 nil)
+(var jm_setBasicColorP nil)
+(var jm_paint nil)
+(var jm_updateSelectionInfo nil)
+(var jm_setRtsLayer nil)
+(JR/aliasClass (curenv) "BuildingInfoHudPaintable/")
+(var BuildingNumberHud/jproto nil)
+(var BuildingNumberHud/jnew_9 nil)
+(var BuildingNumberHud/jm_updateMeasurement_1 nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+# Java member class BuildingNumberHud
+(def- jenv_BuildingNumberHud (make-env (curenv)))
+(each jform '[
+# Java class BuildingNumberHud
+(var jproto nil)
+(var jnew_9 nil)
+(var jm_updateMeasurement_1 nil)
 
-local BuildingInfoHudPaintable = {}
-BuildingInfoHudPaintable.__index = BuildingInfoHudPaintable
-BuildingInfoHudPaintable.className = "BuildingInfoHudPaintable"
-setmetatable(BuildingInfoHudPaintable, {__index = SelectionHudPaintable})
+        
+(set jnew_9 (fn jnew_9 [_label _maximum _basicHudFactory _basicColor _baseTextX _baseY _row _prefixLength _positionBeforeMeasurement]
+    (var this (table/setproto @{:jclass "BuildingNumberHud" :f_baseTextX 0 :f_baseY 0 :f_row 0 :f_prefixLength 0 :f_positionBeforeMeasurement false} jproto))
+        
+        
+        
+        
+        
+            (JR/superInit this (NumberStringHud/jnew_6 _label _maximum (_basicHudFactory :f_ABSOLUTE) (_basicHudFactory :f_HORIZONTAL) 0 _basicColor))
+            (set (this :f_baseTextX) _baseTextX)
+            (set (this :f_baseY) _baseY)
+            (set (this :f_row) _row)
+            (set (this :f_prefixLength) _prefixLength)
+            (set (this :f_positionBeforeMeasurement) _positionBeforeMeasurement)
+    this))
+        
+(set jm_updateMeasurement_1 (fn jm_updateMeasurement_1 [this _graphics]
+            (if (not (this :f_positionBeforeMeasurement))
+                (do
+                ((get NumberStringHud/jproto :jm_updateMeasurement_1) this _graphics)))
+            (var _font (:jm_getFont _graphics))
+            (set (this :f_updateMaxWidth) (JR/i32 (+ (this :f_baseTextX) (JR/i32 (* (this :f_prefixLength) (:jm_getHeight _font))))))
+            (set (this :f_updateMaxHeight) (JR/i32 (+ (this :f_baseY) (JR/i32 (* (this :f_row) (:jm_getHeight _font))))))
+            (if (this :f_positionBeforeMeasurement)
+                (do
+                ((get NumberStringHud/jproto :jm_updateMeasurement_1) this _graphics)))))
 
-function BuildingInfoHudPaintable:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.HEALTH = "Health:"
-    self.productivityHud = nil
-    self.efficiencyHud = nil
-    self.healthHud = nil
-    self.maxHealthHud = nil
-    self.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.currentHealth = 0
-end
+(set jproto (table/setproto @{:jm_updateMeasurement_1 jm_updateMeasurement_1} NumberStringHud/jproto))
 
+] (eval jform jenv_BuildingNumberHud))
+(JR/mergeClass (curenv) jenv_BuildingNumberHud "BuildingNumberHud/")
 
-function BuildingInfoHudPaintable.getInstance()
-        return BuildingInfoHudPaintable.instance
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "BuildingInfoHudPaintable" :f_logUtil nil :f_HEALTH nil :f_productivityHud nil :f_efficiencyHud nil :f_healthHud nil :f_maxHealthHud nil :f_rtsLayer nil :f_currentHealth 0} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    (put this :f_HEALTH "Health:")
+    
+    
+    
+    
+    (put this :f_rtsLayer (NullPathFindingLayer/jstatic_NULL_PATH_FINDING_LAYER))
+    (put this :f_currentHealth 0)
+    (JR/superInit this (SelectionHudPaintable/jnew_0))
+        (var _numberStringHudFactory (NumberStringHudFactory/jm_getInstance))
+        (var _productivityHud (_numberStringHudFactory :f_NULL_NUMBER_STRING_HUD))
+        (var _efficiencyHud (_numberStringHudFactory :f_NULL_NUMBER_STRING_HUD))
+        (var _healthHud (_numberStringHudFactory :f_NULL_NUMBER_STRING_HUD))
+        (var _maxHealthHud (_numberStringHudFactory :f_NULL_NUMBER_STRING_HUD))
+        (try
+            (do
+            (var _basicHudFactory (BasicHudFactory/jm_getInstance))
+            (var _basicColor (:jm_getBasicColorP this))
+            (var _textX (this :f_textX))
+            (var _y (this :f_y))
+            (set _productivityHud (BuildingNumberHud/jnew_9 "Productivity:" 999 _basicHudFactory _basicColor _textX _y 1 0 true))
+            (set _efficiencyHud (BuildingNumberHud/jnew_9 "Efficiency:" 999 _basicHudFactory _basicColor _textX _y 2 0 false))
+            (set _healthHud (BuildingNumberHud/jnew_9 (this :f_HEALTH) 99999 _basicHudFactory _basicColor _textX _y 3 0 true))
+            (set _maxHealthHud (BuildingNumberHud/jnew_9 "/ " 99999 _basicHudFactory _basicColor _textX _y 3 (JR/i32 (+ (length (this :f_HEALTH)) 1)) false)))
+            ([_e] (do
+            (var _commonStrings (CommonStrings/jm_getInstance))
+            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CONSTRUCTOR) _e))))
+        (set (this :f_productivityHud) _productivityHud)
+        (set (this :f_efficiencyHud) _efficiencyHud)
+        (set (this :f_healthHud) _healthHud)
+        (set (this :f_maxHealthHud) _maxHealthHud)
+    this))
+    
+(set jm_updateMeasurement_1 (fn jm_updateMeasurement_1 [this _graphics]
+        (var _font (:jm_getFont _graphics))
+        (var _totalLength (JR/i32 (+ (length (this :f_HEALTH)) (:jm_getTotalDigits (MathUtil/jm_getInstance) (this :f_currentHealth)))))
+        (:jm_setX (this :f_maxHealthHud) (JR/i32 (+ (this :f_textX) (MyFontProcessor/jm_defaultStringWidth _font _totalLength))))
+        (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
+    
+(set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
+        ((get SelectionHudPaintable/jproto :jm_setBasicColorP) this _basicColor)
+        (:jm_setBasicColorP (this :f_productivityHud) _basicColor)
+        (:jm_setBasicColorP (this :f_efficiencyHud) _basicColor)
+        (:jm_setBasicColorP (this :f_healthHud) _basicColor)
+        (:jm_setBasicColorP (this :f_maxHealthHud) _basicColor)))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        ((get SelectionHudPaintable/jproto :jm_paint) this _graphics)
+        (JR/className (this :f_myFontProcessor))
+        (:jm_paint (this :f_productivityHud) _graphics)
+        (:jm_paint (this :f_efficiencyHud) _graphics)
+        (:jm_paint (this :f_healthHud) _graphics)
+        (:jm_paint (this :f_maxHealthHud) _graphics)
+        (JR/className (:jm_getAnimationInterface this))))
+    
+(set jm_updateSelectionInfo (fn jm_updateSelectionInfo [this]
+        (var _buildingLayer (this :f_rtsLayer))
+        (:jm_setName this (:jm_getName _buildingLayer))
+        (:jm_setAnimationInterface this (:jm_getVerticleBuildAnimationInterface _buildingLayer))
+        (:jm_set (this :f_productivityHud) (:jm_getProductivity _buildingLayer))
+        (:jm_set (this :f_efficiencyHud) (JR/idiv (:jm_getEfficiency _buildingLayer) 100))
+        (set (this :f_currentHealth) (JR/className (:jm_getHealthInterface _buildingLayer)))
+        (:jm_set (this :f_healthHud) (this :f_currentHealth))
+        (set (this :f_myFontProcessor) (this :f_updateMyFontProcessor))
+        (:jm_set (this :f_maxHealthHud) (JR/className (:jm_getHealthInterface _buildingLayer)))))
+    
+(set jm_setRtsLayer (fn jm_setRtsLayer [this _rtsLayer]
+        (set (this :f_rtsLayer) _rtsLayer)))
 
-function BuildingInfoHudPaintable.new()
-    local self = setmetatable(SelectionHudPaintable.new(), BuildingInfoHudPaintable)
-    self:_init_fields()
-        local numberStringHudFactory = NumberStringHudFactory.getInstance()
-        local productivityHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        local efficiencyHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        local healthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        local maxHealthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        local try_ok, try_error = pcall(function()
-            local index = 0
-            local basicHudFactory = BasicHudFactory.getInstance()
-            local basicColor = self:getBasicColorP()
-            local textX = self.textX
-            local y = self.y
-            local firstIndex = index
-            local ProductivityNumberStringHud = {}
-            ProductivityNumberStringHud.__index = ProductivityNumberStringHud
-            ProductivityNumberStringHud.className = "ProductivityNumberStringHud"
-            setmetatable(ProductivityNumberStringHud, {__index = NumberStringHud})
-            
+(set jproto (table/setproto @{:jm_updateMeasurement_1 jm_updateMeasurement_1 :jm_setBasicColorP jm_setBasicColorP :jm_paint jm_paint :jm_updateSelectionInfo jm_updateSelectionInfo :jm_setRtsLayer jm_setRtsLayer} SelectionHudPaintable/jproto))
 
-            function BuildingInfoHudPaintable.new()
-                local self = setmetatable(NumberStringHud.new("Productivity:", 999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor), BuildingInfoHudPaintable)
-                    -- super(...) made self above
-                return self
-            end
-            
-
-            function BuildingInfoHudPaintable:updateMeasurement(graphics)
-                    local font = graphics:getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.firstIndex + 1) * font:getHeight())
-                    NumberStringHud.updateMeasurement(self, graphics)
-            end
-
-            productivityHud = ProductivityNumberStringHud.new()
-            index = index + 1
-            local secondIndex = index
-            local EfficiencyNumberStringHud = {}
-            EfficiencyNumberStringHud.__index = EfficiencyNumberStringHud
-            EfficiencyNumberStringHud.className = "EfficiencyNumberStringHud"
-            setmetatable(EfficiencyNumberStringHud, {__index = NumberStringHud})
-            
-
-            function BuildingInfoHudPaintable.new()
-                local self = setmetatable(NumberStringHud.new("Efficiency:", 999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor), BuildingInfoHudPaintable)
-                    -- super(...) made self above
-                return self
-            end
-            
-
-            function BuildingInfoHudPaintable:updateMeasurement(graphics)
-                    NumberStringHud.updateMeasurement(self, graphics)
-                    local font = graphics:getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.secondIndex + 1) * font:getHeight())
-            end
-
-            efficiencyHud = EfficiencyNumberStringHud.new()
-            index = index + 1
-            local HEALTH = self.HEALTH
-            local thirdIndex = index
-            local HealthNumberStringHud = {}
-            HealthNumberStringHud.__index = HealthNumberStringHud
-            HealthNumberStringHud.className = "HealthNumberStringHud"
-            setmetatable(HealthNumberStringHud, {__index = NumberStringHud})
-            
-
-            function BuildingInfoHudPaintable.new()
-                local self = setmetatable(NumberStringHud.new(self.HEALTH, 99999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor), BuildingInfoHudPaintable)
-                    -- super(...) made self above
-                return self
-            end
-            
-
-            function BuildingInfoHudPaintable:updateMeasurement(graphics)
-                    local font = graphics:getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.thirdIndex + 1) * font:getHeight())
-                    NumberStringHud.updateMeasurement(self, graphics)
-            end
-
-            local totalLength = #HEALTH + 1
-            healthHud = HealthNumberStringHud.new()
-            local fourthIndex = index
-            local MaxHealthNumberStringHud = {}
-            MaxHealthNumberStringHud.__index = MaxHealthNumberStringHud
-            MaxHealthNumberStringHud.className = "MaxHealthNumberStringHud"
-            setmetatable(MaxHealthNumberStringHud, {__index = NumberStringHud})
-            
-
-            function BuildingInfoHudPaintable.new()
-                local self = setmetatable(NumberStringHud.new("/ ", 99999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor), BuildingInfoHudPaintable)
-                    -- super(...) made self above
-                return self
-            end
-            
-
-            function BuildingInfoHudPaintable:updateMeasurement(graphics)
-                    NumberStringHud.updateMeasurement(self, graphics)
-                    local font = graphics:getFont()
-                    self.updateMaxWidth = self.textX + (self.totalLength * font:getHeight())
-                    self.updateMaxHeight = self.y + ((self.fourthIndex + 1) * font:getHeight())
-            end
-
-            maxHealthHud = MaxHealthNumberStringHud.new()
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-        end
-        self.productivityHud = productivityHud
-        self.efficiencyHud = efficiencyHud
-        self.healthHud = healthHud
-        self.maxHealthHud = maxHealthHud
-    return self
-end
-
-
-function BuildingInfoHudPaintable:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        local totalLength = #self.HEALTH + MathUtil.getInstance():getTotalDigits(self.currentHealth)
-        self.maxHealthHud:setX(self.textX + MyFontProcessor.defaultStringWidth(font, totalLength))
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function BuildingInfoHudPaintable:setBasicColorP(basicColor)
-        SelectionHudPaintable.setBasicColorP(self, basicColor)
-        self.productivityHud:setBasicColorP(basicColor)
-        self.efficiencyHud:setBasicColorP(basicColor)
-        self.healthHud:setBasicColorP(basicColor)
-        self.maxHealthHud:setBasicColorP(basicColor)
-end
-
-
-function BuildingInfoHudPaintable:paint(graphics)
-        SelectionHudPaintable.paint(self, graphics)
-        self.myFontProcessor:process(graphics)
-        self.productivityHud:paint(graphics)
-        self.efficiencyHud:paint(graphics)
-        self.healthHud:paint(graphics)
-        self.maxHealthHud:paint(graphics)
-        self:getAnimationInterface():paintXY(graphics, self.imageX, self.y)
-end
-
-
-function BuildingInfoHudPaintable:updateSelectionInfo()
-        local buildingLayer = self.rtsLayer
-        self:setName(buildingLayer:getName())
-        self:setAnimationInterface(buildingLayer:getVerticleBuildAnimationInterface())
-        self.productivityHud:set(buildingLayer:getProductivity())
-        self.efficiencyHud:set(buildingLayer:getEfficiency() / 100)
-        self.currentHealth = buildingLayer:getHealthInterface():getHealth()
-        self.healthHud:set(self.currentHealth)
-        self.myFontProcessor = self.updateMyFontProcessor
-        self.maxHealthHud:set(buildingLayer:getHealthInterface():getMaxHealth())
-end
-
-
-function BuildingInfoHudPaintable:setRtsLayer(rtsLayer)
-        self.rtsLayer = rtsLayer
-end
-
-BuildingInfoHudPaintable.instance = BuildingInfoHudPaintable.new()
-
-return BuildingInfoHudPaintable
 

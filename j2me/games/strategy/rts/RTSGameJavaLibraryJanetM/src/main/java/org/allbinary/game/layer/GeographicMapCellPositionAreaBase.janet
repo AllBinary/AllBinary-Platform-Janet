@@ -1,78 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local GeographicMapCellPositionAreaInterface = require("org.allbinary.game.layer.GeographicMapCellPositionAreaInterface")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+# Java class GeographicMapCellPositionAreaBase
+(var jproto nil)
+(var jcell_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE :jnone)
+(var jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE nil)
+(var jsetstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE nil)
+(var jnew_0 nil)
+(var jm_getNextSurroundingGeographicMapCellPosition nil)
+(var jm_getOccupyingGeographicMapCellPositionList nil)
+(var jm_getSurroundingGeographicMapCellPositionList nil)
+(var jm_update nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE (fn jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE []
+  (when (= jcell_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE :jnone) (set jcell_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE (jnew_0)))
+  jcell_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE))
+(set jsetstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE (fn jsetstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE [value] (set jcell_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE value)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicMapCellPositionAreaBase"} jproto))
+    this))
 
-local GeographicMapCellPositionAreaBase = {}
-GeographicMapCellPositionAreaBase.__index = GeographicMapCellPositionAreaBase
-GeographicMapCellPositionAreaBase.className = "GeographicMapCellPositionAreaBase"
+    
+(set jm_getNextSurroundingGeographicMapCellPosition (fn jm_getNextSurroundingGeographicMapCellPosition [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getOccupyingGeographicMapCellPositionList (fn jm_getOccupyingGeographicMapCellPositionList [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getSurroundingGeographicMapCellPositionList (fn jm_getSurroundingGeographicMapCellPositionList [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_update (fn jm_update [this _geographicMapInterface]
+        (error (JR/newException "RuntimeException"))))
 
-function GeographicMapCellPositionAreaBase.new()
-    local self = setmetatable({}, GeographicMapCellPositionAreaBase)
-    return self
-end
+(set jproto @{:jm_getNextSurroundingGeographicMapCellPosition jm_getNextSurroundingGeographicMapCellPosition :jm_getOccupyingGeographicMapCellPositionList jm_getOccupyingGeographicMapCellPositionList :jm_getSurroundingGeographicMapCellPositionList jm_getSurroundingGeographicMapCellPositionList :jm_update jm_update})
 
-
-function GeographicMapCellPositionAreaBase:getNextSurroundingGeographicMapCellPosition()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function GeographicMapCellPositionAreaBase:getOccupyingGeographicMapCellPositionList()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function GeographicMapCellPositionAreaBase:getSurroundingGeographicMapCellPositionList()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function GeographicMapCellPositionAreaBase:update(geographicMapInterface)
-        error(java_exception("RuntimeException"), 0)
-end
-
-GeographicMapCellPositionAreaBase.NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = GeographicMapCellPositionAreaBase.new()
-
-return GeographicMapCellPositionAreaBase
 

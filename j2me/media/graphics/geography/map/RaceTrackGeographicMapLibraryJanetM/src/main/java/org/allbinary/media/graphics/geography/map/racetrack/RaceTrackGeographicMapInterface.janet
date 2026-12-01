@@ -1,56 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local GeographicMapInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapInterface")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapInterface :as GeographicMapInterface)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RaceTrackGeographicMapInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getRaceTrackInfo nil)
+(var jm_setRaceTrackInfo nil)
+(var jm_getRaceTrackData nil)
+(var jm_setRaceTrackData nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "RaceTrackGeographicMapInterface"} jproto))
+    this))
 
--- Java interface
-local RaceTrackGeographicMapInterface = {}
-RaceTrackGeographicMapInterface.__index = RaceTrackGeographicMapInterface
-RaceTrackGeographicMapInterface.className = "RaceTrackGeographicMapInterface"
-setmetatable(RaceTrackGeographicMapInterface, {__index = GeographicMapInterface})
+    
+(set jm_getRaceTrackInfo (fn jm_getRaceTrackInfo [this]
+    (error (JR/newException "AbstractMethodError" "getRaceTrackInfo"))))
+    
+(set jm_setRaceTrackInfo (fn jm_setRaceTrackInfo [this _aRaceTrackInfo]
+    (error (JR/newException "AbstractMethodError" "setRaceTrackInfo"))))
+    
+(set jm_getRaceTrackData (fn jm_getRaceTrackData [this]
+    (error (JR/newException "AbstractMethodError" "getRaceTrackData"))))
+    
+(set jm_setRaceTrackData (fn jm_setRaceTrackData [this _raceTrackData]
+    (error (JR/newException "AbstractMethodError" "setRaceTrackData"))))
 
+(set jproto @{:jm_getRaceTrackInfo jm_getRaceTrackInfo :jm_setRaceTrackInfo jm_setRaceTrackInfo :jm_getRaceTrackData jm_getRaceTrackData :jm_setRaceTrackData jm_setRaceTrackData})
 
-function RaceTrackGeographicMapInterface:getRaceTrackInfo()
-    error("abstract method getRaceTrackInfo")
-end
-
-
-function RaceTrackGeographicMapInterface:setRaceTrackInfo(aRaceTrackInfo)
-    error("abstract method setRaceTrackInfo")
-end
-
-
-function RaceTrackGeographicMapInterface:getRaceTrackData()
-    error("abstract method getRaceTrackData")
-end
-
-
-function RaceTrackGeographicMapInterface:setRaceTrackData(raceTrackData)
-    error("abstract method setRaceTrackData")
-end
-
-return RaceTrackGeographicMapInterface
 

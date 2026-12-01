@@ -1,66 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital.event
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital.event
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(import ../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject :as AllBinaryEventObject)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class CapitalEvent
+(var jproto nil)
+(var jnew_1 nil)
+(var jm_toString nil)
+(var jm_getValue nil)
+(var jm_setValue nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_1 (fn jnew_1 [_anyType]
+    (var this (table/setproto @{:jclass "CapitalEvent" :f_value 0} jproto))
+    
+        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
+    this))
+    
+(set jm_toString (fn jm_toString [this]
+    (label jreturn
+        (var _stringBuffer (StringMaker/jnew_0))
+        (:jm_append _stringBuffer "CapitalEvent: Value: \n")
+        (:jm_appendint _stringBuffer (:jm_getValue this))
+        (return jreturn (:jm_toString _stringBuffer)))))
+    
+(set jm_getValue (fn jm_getValue [this]
+    (label jreturn
+        (return jreturn (this :f_value)))))
+    
+(set jm_setValue (fn jm_setValue [this _value]
+        (set (this :f_value) _value)))
 
-local CapitalEvent = {}
-CapitalEvent.__index = CapitalEvent
-CapitalEvent.className = "CapitalEvent"
-setmetatable(CapitalEvent, {__index = AllBinaryEventObject})
+(set jproto (table/setproto @{:jm_toString jm_toString :jm_getValue jm_getValue :jm_setValue jm_setValue} AllBinaryEventObject/jproto))
 
-function CapitalEvent:_init_fields()
-    self.value = 0
-end
-
-
-function CapitalEvent.new(anyType)
-    local self = setmetatable(AllBinaryEventObject.new(anyType), CapitalEvent)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function CapitalEvent:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("CapitalEvent: Value: \n")
-        stringBuffer:appendint(self:getValue())
-        return tostring(stringBuffer)
-end
-CapitalEvent.__tostring = function(self) return self:toString() end
-
-
-function CapitalEvent:getValue()
-        return self.value
-end
-
-
-function CapitalEvent:setValue(value)
-        self.value = value
-end
-
-return CapitalEvent
 

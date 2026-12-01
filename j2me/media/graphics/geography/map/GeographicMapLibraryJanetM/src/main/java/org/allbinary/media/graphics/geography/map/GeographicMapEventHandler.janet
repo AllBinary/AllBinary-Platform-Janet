@@ -1,94 +1,77 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-local AllBinaryGameLayer = require("org.allbinary.game.layer.AllBinaryGameLayer")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler :as BasicEventHandler)
+(defn- EventStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/util/event/EventStrings" "jm_getInstance" args))
+(defn- BasicArrayListD/jnew_0 [& args] (JR/call jfile "../../../../../../org/allbinary/util/BasicArrayListD" "jnew_0" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapEventHandler
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_addListener nil)
+(var jm_removeAllListeners nil)
+(var jm_removeListener nil)
+(var jm_fireEvent nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local GeographicMapEventHandler = {}
-GeographicMapEventHandler.__index = GeographicMapEventHandler
-GeographicMapEventHandler.className = "GeographicMapEventHandler"
-setmetatable(GeographicMapEventHandler, {__index = BasicEventHandler})
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicMapEventHandler" :f_list nil} jproto))
+    (put this :f_list (BasicArrayListD/jnew_0))
+    (JR/superInit this (BasicEventHandler/jnew_0))
+    this))
+    
+(set jm_addListener (fn jm_addListener [this _gameLayer]
+        (if (not (:jm_contains (this :f_list) _gameLayer))
+            (do
+            (:jm_add (this :f_list) _gameLayer)))))
+    
+(set jm_removeAllListeners (fn jm_removeAllListeners [this]
+        (:jm_clear (this :f_list))
+        ((get BasicEventHandler/jproto :jm_removeAllListeners) this)))
+    
+(set jm_removeListener (fn jm_removeListener [this _eventListenerInterface]
+        (:jm_remove (this :f_list) _eventListenerInterface)
+        ((get BasicEventHandler/jproto :jm_removeListener) this _eventListenerInterface)))
+    
+(set jm_fireEvent (fn jm_fireEvent [this]
+        (do
+            (var _index (:jm_size (this :f_list)))
+            (while (>= (set _index (JR/i32 (- _index 1))) 0)
+                (do
+            (try
+                (do
+                (var _gameLayer (:jm_get (this :f_list) _index))
+                (:jm_move _gameLayer))
+                ([_e] (do
+                (JR/className (this :f_logUtil))))))))))
 
-function GeographicMapEventHandler:_init_fields()
-    self.list = BasicArrayListD.new()
-end
+(set jproto (table/setproto @{:jm_addListener jm_addListener :jm_removeAllListeners jm_removeAllListeners :jm_removeListener jm_removeListener :jm_fireEvent jm_fireEvent} BasicEventHandler/jproto))
 
-
-function GeographicMapEventHandler.getInstance()
-        return GeographicMapEventHandler.instance
-end
-
-
-function GeographicMapEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), GeographicMapEventHandler)
-    self:_init_fields()
-    return self
-end
-
-
-function GeographicMapEventHandler:addListener(gameLayer)
-        if not self.list:contains(gameLayer) then
-            self.list:add(gameLayer)
-        end
-end
-
-
-function GeographicMapEventHandler:removeAllListeners()
-        self.list:clear()
-        BasicEventHandler.removeAllListeners(self)
-end
-
-
-function GeographicMapEventHandler:removeListener(eventListenerInterface)
-        self.list:remove(eventListenerInterface)
-        BasicEventHandler.removeListener(self, eventListenerInterface)
-end
-
-
-function GeographicMapEventHandler:fireEvent()
-        do
-            local index = self.list:size()
-            while (function() index = index - 1 return index end)() >= 0 do
-            local try_ok, try_error = pcall(function()
-                local gameLayer = self.list:get(index)
-                gameLayer:move()
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            end
-            end
-        end
-end
-
-GeographicMapEventHandler.instance = GeographicMapEventHandler.new()
-
-return GeographicMapEventHandler
 

@@ -1,83 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasePathFinderGraphVisitor = require("org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor")
+(import ../../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ./BasePathFinderGraphVisitor :as BasePathFinderGraphVisitor)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+#1.4.2
+# Java class PathFinderGraphHackVisitor
+(var jproto nil)
+(var jnew_4 nil)
+(var jm_visit nil)
+(var jm_fixStart nil)
+(var jm_fixEnd nil)
+(var jm_fixOverPassEdges nil)
+(var jm_fixPath nil)
+(var jm_removeOverPassEdges nil)
+(var jm_isValid nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_4 (fn jnew_4 [_geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight]
+    (var this (table/setproto @{:jclass "PathFinderGraphHackVisitor"} jproto))
+        (JR/superInit this (BasePathFinderGraphVisitor/jnew_4 _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight))
+    this))
+    
+(set jm_visit (fn jm_visit [this _graph _startPathFindingNodeList _endPathFindingNodeList]
+        (:jm_fixStart this _graph _startPathFindingNodeList)
+        (:jm_fixEnd this _graph _endPathFindingNodeList)
+        (:jm_fixOverPassEdges this _graph)))
+    
+(set jm_fixStart (fn jm_fixStart [this _graph _startPathFindingNodeList]
+    nil))
+    
+(set jm_fixEnd (fn jm_fixEnd [this _graph _endPathFindingNodeList]
+    nil))
+    
+(set jm_fixOverPassEdges (fn jm_fixOverPassEdges [this _graph]
+    nil))
+    
+(set jm_fixPath (fn jm_fixPath [this _startPathFindingNodeList _endPathFindingNodeList _pathList]
+    nil))
+    
+(set jm_removeOverPassEdges (fn jm_removeOverPassEdges [this _pathList]
+    nil))
+    
+(set jm_isValid (fn jm_isValid [this _graphPath]
+    (label jreturn
+        (return jreturn false))))
 
---1.4.2
-local PathFinderGraphHackVisitor = {}
-PathFinderGraphHackVisitor.__index = PathFinderGraphHackVisitor
-PathFinderGraphHackVisitor.className = "PathFinderGraphHackVisitor"
-setmetatable(PathFinderGraphHackVisitor, {__index = BasePathFinderGraphVisitor})
+(set jproto (table/setproto @{:jm_visit jm_visit :jm_fixStart jm_fixStart :jm_fixEnd jm_fixEnd :jm_fixOverPassEdges jm_fixOverPassEdges :jm_fixPath jm_fixPath :jm_removeOverPassEdges jm_removeOverPassEdges :jm_isValid jm_isValid} BasePathFinderGraphVisitor/jproto))
 
-
-function PathFinderGraphHackVisitor.new(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
-    local self = setmetatable(BasePathFinderGraphVisitor.new(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight), PathFinderGraphHackVisitor)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:visit(graph, startPathFindingNodeList, endPathFindingNodeList)
-        self:fixStart(graph, startPathFindingNodeList)
-        self:fixEnd(graph, endPathFindingNodeList)
-        self:fixOverPassEdges(graph)
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:fixStart(graph, startPathFindingNodeList)
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:fixEnd(graph, endPathFindingNodeList)
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:fixOverPassEdges(graph)
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:removeOverPassEdges(pathList)
-end
-
-
-function PathFinderGraphHackVisitor:isValid(graphPath)
-        return false
-end
-
-return PathFinderGraphHackVisitor
 

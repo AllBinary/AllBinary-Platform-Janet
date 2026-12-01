@@ -1,247 +1,174 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
+
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+
+# Java class NullPathFindingLayer
+(var jproto nil)
+(var jcell_NULL_PATH_FINDING_LAYER :jnone)
+(var jstatic_NULL_PATH_FINDING_LAYER nil)
+(var jsetstatic_NULL_PATH_FINDING_LAYER nil)
+(var jnew_0 nil)
+(var jm_getName nil)
+(var jm_getEndGeographicMapCellPositionList nil)
+(var jm_shouldHandleStartSameAsEnd nil)
+(var jm_getGeographicMapCellPositionArea nil)
+(var jm_getHudPaintable nil)
+(var jm_handleCost nil)
+(var jm_getParentLayer nil)
+(var jm_getRTSLayer2LogHelper nil)
+(var jm_setTarget nil)
+(var jm_init nil)
+(var jm_getMoveOutOfBuildAreaPath nil)
+(var jm_setClosestGeographicMapCellHistory nil)
+(var jm_teleportTo nil)
+(var jm_setLoad nil)
+(var jm_getSurroundingGeographicMapCellPositionList nil)
+(var jm_isSelected nil)
+(var jm_shouldAddWaypointFromBuilding nil)
+(var jm_isShowMoreCaptionStates nil)
+(var jm_trackTo nil)
+(var jm_trackToDXY nil)
+(var jm_buildingChase nil)
+(var jm_getTrackingEvent nil)
+(var jm_allStop nil)
+(var jm_isWaypointListEmptyOrOnlyTargets nil)
+(var jm_getCurrentGeographicMapCellPosition nil)
+(var jm_getTopLeftGeographicMapCellPosition nil)
+(var jm_getCaptionAnimationHelper nil)
+(var jm_getWaypointBehavior nil)
+(var jm_getWaypointLogHelper nil)
+(var jm_getWaypoint2LogHelper nil)
+(var jm_getWaypointRunnableLogHelper nil)
+(var jm_getGroupInterface nil)
+(var jm_isDestroyed nil)
+(var jm_getSourceId nil)
+
+(set jstatic_NULL_PATH_FINDING_LAYER (fn jstatic_NULL_PATH_FINDING_LAYER []
+  (when (= jcell_NULL_PATH_FINDING_LAYER :jnone) (set jcell_NULL_PATH_FINDING_LAYER (jnew_0)))
+  jcell_NULL_PATH_FINDING_LAYER))
+(set jsetstatic_NULL_PATH_FINDING_LAYER (fn jsetstatic_NULL_PATH_FINDING_LAYER [value] (set jcell_NULL_PATH_FINDING_LAYER value)))
+
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "NullPathFindingLayer"} jproto))
+    this))
+
+    
+(set jm_getName (fn jm_getName [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getEndGeographicMapCellPositionList (fn jm_getEndGeographicMapCellPositionList [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_shouldHandleStartSameAsEnd (fn jm_shouldHandleStartSameAsEnd [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getGeographicMapCellPositionArea (fn jm_getGeographicMapCellPositionArea [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getHudPaintable (fn jm_getHudPaintable [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_handleCost (fn jm_handleCost [this _ownerLayer]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getParentLayer (fn jm_getParentLayer [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getRTSLayer2LogHelper (fn jm_getRTSLayer2LogHelper [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_setTarget (fn jm_setTarget [this _targetGameLayer]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_init (fn jm_init [this _geographicMapCellHistory _geographicMapCellPositionBasicArrayList]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getMoveOutOfBuildAreaPath (fn jm_getMoveOutOfBuildAreaPath [this _geographicMapCellPosition]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_setClosestGeographicMapCellHistory (fn jm_setClosestGeographicMapCellHistory [this _pathsList]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_teleportTo (fn jm_teleportTo [this _geographicMapCellPosition]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_setLoad (fn jm_setLoad [this _resource]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getSurroundingGeographicMapCellPositionList (fn jm_getSurroundingGeographicMapCellPositionList [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_isSelected (fn jm_isSelected [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_shouldAddWaypointFromBuilding (fn jm_shouldAddWaypointFromBuilding [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_isShowMoreCaptionStates (fn jm_isShowMoreCaptionStates [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_trackTo (fn jm_trackTo [this _reason]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_trackToDXY (fn jm_trackToDXY [this _dx _dy]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_buildingChase (fn jm_buildingChase [this _allbinaryLayer _cellPosition]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getTrackingEvent (fn jm_getTrackingEvent [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_allStop (fn jm_allStop [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_isWaypointListEmptyOrOnlyTargets (fn jm_isWaypointListEmptyOrOnlyTargets [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getCurrentGeographicMapCellPosition (fn jm_getCurrentGeographicMapCellPosition [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getTopLeftGeographicMapCellPosition (fn jm_getTopLeftGeographicMapCellPosition [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getCaptionAnimationHelper (fn jm_getCaptionAnimationHelper [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getWaypointBehavior (fn jm_getWaypointBehavior [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getWaypointLogHelper (fn jm_getWaypointLogHelper [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getWaypoint2LogHelper (fn jm_getWaypoint2LogHelper [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getWaypointRunnableLogHelper (fn jm_getWaypointRunnableLogHelper [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getGroupInterface (fn jm_getGroupInterface [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_isDestroyed (fn jm_isDestroyed [this]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getSourceId (fn jm_getSourceId [this]
+        (error (JR/newException "RuntimeException"))))
+
+(set jproto @{:jm_getName jm_getName :jm_getEndGeographicMapCellPositionList jm_getEndGeographicMapCellPositionList :jm_shouldHandleStartSameAsEnd jm_shouldHandleStartSameAsEnd :jm_getGeographicMapCellPositionArea jm_getGeographicMapCellPositionArea :jm_getHudPaintable jm_getHudPaintable :jm_handleCost jm_handleCost :jm_getParentLayer jm_getParentLayer :jm_getRTSLayer2LogHelper jm_getRTSLayer2LogHelper :jm_setTarget jm_setTarget :jm_init jm_init :jm_getMoveOutOfBuildAreaPath jm_getMoveOutOfBuildAreaPath :jm_setClosestGeographicMapCellHistory jm_setClosestGeographicMapCellHistory :jm_teleportTo jm_teleportTo :jm_setLoad jm_setLoad :jm_getSurroundingGeographicMapCellPositionList jm_getSurroundingGeographicMapCellPositionList :jm_isSelected jm_isSelected :jm_shouldAddWaypointFromBuilding jm_shouldAddWaypointFromBuilding :jm_isShowMoreCaptionStates jm_isShowMoreCaptionStates :jm_trackTo jm_trackTo :jm_trackToDXY jm_trackToDXY :jm_buildingChase jm_buildingChase :jm_getTrackingEvent jm_getTrackingEvent :jm_allStop jm_allStop :jm_isWaypointListEmptyOrOnlyTargets jm_isWaypointListEmptyOrOnlyTargets :jm_getCurrentGeographicMapCellPosition jm_getCurrentGeographicMapCellPosition :jm_getTopLeftGeographicMapCellPosition jm_getTopLeftGeographicMapCellPosition :jm_getCaptionAnimationHelper jm_getCaptionAnimationHelper :jm_getWaypointBehavior jm_getWaypointBehavior :jm_getWaypointLogHelper jm_getWaypointLogHelper :jm_getWaypoint2LogHelper jm_getWaypoint2LogHelper :jm_getWaypointRunnableLogHelper jm_getWaypointRunnableLogHelper :jm_getGroupInterface jm_getGroupInterface :jm_isDestroyed jm_isDestroyed :jm_getSourceId jm_getSourceId})
 
-local CaptionAnimationHelperBase = require("org.allbinary.animation.caption.CaptionAnimationHelperBase")
-local Group = require("org.allbinary.game.identification.Group")
-local Waypoint2LogHelper = require("org.allbinary.game.layer.waypoint.Waypoint2LogHelper")
-local WaypointLogHelper = require("org.allbinary.game.layer.waypoint.WaypointLogHelper")
-local WaypointRunnableLogHelper = require("org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper")
-local TrackingEvent = require("org.allbinary.game.tracking.TrackingEvent")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NullPathFindingLayer = {}
-NullPathFindingLayer.__index = NullPathFindingLayer
-NullPathFindingLayer.className = "NullPathFindingLayer"
-
-function NullPathFindingLayer.new()
-    local self = setmetatable({}, NullPathFindingLayer)
-    return self
-end
-
-
-function NullPathFindingLayer:getName()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:getEndGeographicMapCellPositionList()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:shouldHandleStartSameAsEnd()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getGeographicMapCellPositionArea()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getHudPaintable()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:handleCost(ownerLayer)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getParentLayer()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getRTSLayer2LogHelper()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:setTarget(targetGameLayer)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:init(geographicMapCellHistory, geographicMapCellPositionBasicArrayList)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getMoveOutOfBuildAreaPath(geographicMapCellPosition)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:setClosestGeographicMapCellHistory(pathsList)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:teleportTo(geographicMapCellPosition)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:setLoad(resource)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:getSurroundingGeographicMapCellPositionList()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:isSelected()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:shouldAddWaypointFromBuilding()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:isShowMoreCaptionStates()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:trackTo(reason)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:trackToDXY(dx, dy)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:buildingChase(allbinaryLayer, cellPosition)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getTrackingEvent()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:allStop()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:isWaypointListEmptyOrOnlyTargets()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:getCurrentGeographicMapCellPosition()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:getTopLeftGeographicMapCellPosition()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getCaptionAnimationHelper()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getWaypointBehavior()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getWaypointLogHelper()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getWaypoint2LogHelper()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getWaypointRunnableLogHelper()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getGroupInterface()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullPathFindingLayer:isDestroyed()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullPathFindingLayer:getSourceId()
-        error(java_exception("RuntimeException"), 0)
-end
-
-NullPathFindingLayer.NULL_PATH_FINDING_LAYER = NullPathFindingLayer.new()
-
-return NullPathFindingLayer
 

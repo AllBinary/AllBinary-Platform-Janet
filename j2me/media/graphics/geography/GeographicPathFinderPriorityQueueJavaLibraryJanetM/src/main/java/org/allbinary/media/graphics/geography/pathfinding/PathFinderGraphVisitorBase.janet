@@ -1,75 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+#1.4.2
+# Java class PathFinderGraphVisitorBase
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_visit nil)
+(var jm_fixPath nil)
+(var jm_isValid nil)
+(var jm_getInvalidReason nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "PathFinderGraphVisitorBase"} jproto))
+    this))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jm_visit (fn jm_visit [this _graph _startPathFindingNodeList _endPathFindingNodeList]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_fixPath (fn jm_fixPath [this _startPathFindingNodeList _endPathFindingNodeList _pathList]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_isValid (fn jm_isValid [this _graphPath]
+        (error (JR/newException "RuntimeException"))))
+    
+(set jm_getInvalidReason (fn jm_getInvalidReason [this _graphPath]
+        (error (JR/newException "RuntimeException"))))
 
---1.4.2
-local PathFinderGraphVisitorBase = {}
-PathFinderGraphVisitorBase.__index = PathFinderGraphVisitorBase
-PathFinderGraphVisitorBase.className = "PathFinderGraphVisitorBase"
+(set jproto @{:jm_visit jm_visit :jm_fixPath jm_fixPath :jm_isValid jm_isValid :jm_getInvalidReason jm_getInvalidReason})
 
-function PathFinderGraphVisitorBase.new()
-    local self = setmetatable({}, PathFinderGraphVisitorBase)
-    return self
-end
-
-
--- throws Exception
-function PathFinderGraphVisitorBase:visit(graph, startPathFindingNodeList, endPathFindingNodeList)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function PathFinderGraphVisitorBase:fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function PathFinderGraphVisitorBase:isValid(graphPath)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function PathFinderGraphVisitorBase:getInvalidReason(graphPath)
-        error(java_exception("RuntimeException"), 0)
-end
-
-return PathFinderGraphVisitorBase
 

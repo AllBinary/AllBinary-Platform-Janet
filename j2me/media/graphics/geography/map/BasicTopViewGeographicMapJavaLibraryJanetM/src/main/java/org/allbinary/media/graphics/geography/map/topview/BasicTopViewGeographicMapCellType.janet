@@ -1,118 +1,105 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.topview
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.topview
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local RaceTrackGeographicMapCellType = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(defn- GeographicMapCellTypeFactory/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory" "jm_getInstance" args))
+(defn- RaceTrackGeographicMapCellType/jnew_4 [& args] (JR/call jfile "../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType" "jnew_4" args))
+(defn- CommonSeps/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/string/CommonSeps" "jm_getInstance" args))
+(defn- BasicArrayListS/jnew_1 [& args] (JR/call jfile "../../../../../../../org/allbinary/util/BasicArrayListS" "jnew_1" args))
+(import ../../../../../../../java/lang/Integer :as Integer)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+# Java class BasicTopViewGeographicMapCellType
+(var jproto nil)
+(var jnew_3 nil)
+(var jm_createType nil)
+(var jm_isType nil)
+(var jm_hasType nil)
+(var jm_getTypes nil)
+(var jm_toString nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(set jm_createType (fn jm_createType [_name _type _cost]
+    (label jreturn
+        (var _types (BasicArrayListS/jnew_1 1))
+        (:jm_add _types _type)
+        (return jreturn (jnew_3 _name _types _cost)))))
+    
+(set jnew_3 (fn jnew_3 [_name _types _cost]
+    (var this (table/setproto @{:jclass "BasicTopViewGeographicMapCellType" :f_logUtil nil :f_name nil :f_cost 0 :f_types nil} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    
+    
+    
+        (var _size (:jm_size _types))
+        (var _typeArray (array/new-filled _size 0))
+        (var _typeAsInteger nil)
+        (var _type 0)
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (set _typeAsInteger (:jm_get _types _index))
+            (set _type (:jm_intValue _typeAsInteger))
+            (if (nil? ((:jm_getGeographicMapCellTypeArray (GeographicMapCellTypeFactory/jm_getInstance)) _type))
+                (do
+                (RaceTrackGeographicMapCellType/jnew_4 _name _type _cost 0))
+                (do
+                nil))
+            (set (_typeArray _index) _type))
+                (do (set _index (JR/i32 (+ _index 1))))))
+        (set (this :f_name) _name)
+        (set (this :f_cost) _cost)
+        (set (this :f_types) _typeArray)
+    this))
+    
+(set jm_isType (fn jm_isType [this _type]
+    (label jreturn
+        (return jreturn (:jm_hasType this (:jm_getType _type))))))
+    
+(set jm_hasType (fn jm_hasType [this _type]
+    (label jreturn
+        (var _size (length (this :f_types)))
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (if (= ((this :f_types) _index) _type)
+                (do
+                (return jreturn true))))
+                (do (set _index (JR/i32 (+ _index 1))))))
+        (return jreturn false))))
+    
+(set jm_getTypes (fn jm_getTypes [this]
+    (label jreturn
+        (return jreturn (this :f_types)))))
+    
+(set jm_toString (fn jm_toString [this]
+    (label jreturn
+        (var _stringMaker (StringMaker/jnew_0))
+        (var _size (length (this :f_types)))
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (:jm_append (:jm_appendint _stringMaker ((this :f_types) _index)) ((CommonSeps/jm_getInstance) :f_COMMA)))
+                (do (set _index (JR/i32 (+ _index 1))))))
+        (return jreturn (:jm_toString _stringMaker)))))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jproto @{:jm_isType jm_isType :jm_hasType jm_hasType :jm_getTypes jm_getTypes :jm_toString jm_toString})
 
-local BasicTopViewGeographicMapCellType = {}
-BasicTopViewGeographicMapCellType.__index = BasicTopViewGeographicMapCellType
-BasicTopViewGeographicMapCellType.className = "BasicTopViewGeographicMapCellType"
-
-function BasicTopViewGeographicMapCellType:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.name = nil
-    self.cost = nil
-    self.types = nil
-end
-
-
-function BasicTopViewGeographicMapCellType.createType(name, type, cost)
-        local types = BasicArrayListS.new(1)
-        types:add(type)
-        return BasicTopViewGeographicMapCellType.new(name, types, cost)
-end
-
-
-function BasicTopViewGeographicMapCellType.new(name, types, cost)
-    local self = setmetatable({}, BasicTopViewGeographicMapCellType)
-    self:_init_fields()
-        local size = types:size()
-        local typeArray = java_new_array(0, size)
-        local typeAsInteger = nil
-        local type = 0
-        for index = 0, size - 1 do
-            typeAsInteger = (types:get(index))
-            type = math.tointeger(typeAsInteger // 1)
-            if GeographicMapCellTypeFactory.getInstance():getGeographicMapCellTypeArray()[type + 1] == nil then
-                RaceTrackGeographicMapCellType.new(name, type, cost, 0)
-            else
-            end
-            typeArray[index + 1] = type
-        end
-        self.name = name
-        self.cost = cost
-        self.types = typeArray
-    return self
-end
-
-
-function BasicTopViewGeographicMapCellType:isType(type)
-        return self:hasType(type:getType())
-end
-
-
-function BasicTopViewGeographicMapCellType:hasType(type)
-        local size = (self.types.n or #self.types)
-        for index = 0, size - 1 do
-            if self.types[index + 1] == type then
-                return true
-            end
-        end
-        return false
-end
-
-
-function BasicTopViewGeographicMapCellType:getTypes()
-        return self.types
-end
-
-
-function BasicTopViewGeographicMapCellType:toString()
-        local stringMaker = StringMaker.new()
-        local size = (self.types.n or #self.types)
-        for index = 0, size - 1 do
-            stringMaker:appendint(self.types[index + 1]):append(CommonSeps.getInstance().COMMA)
-        end
-        return tostring(stringMaker)
-end
-BasicTopViewGeographicMapCellType.__tostring = function(self) return self:toString() end
-
-return BasicTopViewGeographicMapCellType
 

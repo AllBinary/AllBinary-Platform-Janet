@@ -1,112 +1,98 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.rts.technology
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.rts.technology
 
-local RTSInterface = require("org.allbinary.game.layer.RTSInterface")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- UnitTechnologySingletonFactory/jm_getInstance [& args] (JR/call jfile "./UnitTechnologySingletonFactory" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class SpeedTechnology
+(var jproto nil)
+(var jnew_1 nil)
+(var jm_isCompleted nil)
+(var jm_getPercentComplete nil)
+(var jm_getLevel nil)
+(var jm_getMaxLevel nil)
+(var jm_getCost nil)
+(var jm_downgrade nil)
+(var jm_getDowngradeCost nil)
+(var jm_isDowngradeable nil)
+(var jm_getUpgradeCost nil)
+(var jm_isUpgradeable nil)
+(var jm_upgrade nil)
+(var jm_isSelfUpgradeable nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_1 (fn jnew_1 [_maxLevel]
+    (var this (table/setproto @{:jclass "SpeedTechnology" :f_level 0 :f_maxLevel 0} jproto))
+    
+    
+        (set (this :f_maxLevel) _maxLevel)
+    this))
+    
+(set jm_isCompleted (fn jm_isCompleted [this]
+    (label jreturn
+        (return jreturn false))))
+    
+(set jm_getPercentComplete (fn jm_getPercentComplete [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_getLevel (fn jm_getLevel [this]
+    (label jreturn
+        (return jreturn (this :f_level)))))
+    
+(set jm_getMaxLevel (fn jm_getMaxLevel [this]
+    (label jreturn
+        (return jreturn (this :f_maxLevel)))))
+    
+(set jm_getCost (fn jm_getCost [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_downgrade (fn jm_downgrade [this]
+    nil))
+    
+(set jm_getDowngradeCost (fn jm_getDowngradeCost [this]
+    (label jreturn
+        (return jreturn 0))))
+    
+(set jm_isDowngradeable (fn jm_isDowngradeable [this]
+    (label jreturn
+        (return jreturn false))))
+    
+(set jm_getUpgradeCost (fn jm_getUpgradeCost [this]
+    (label jreturn
+        (return jreturn (JR/i32 (* (JR/i32 (* (:jm_getLevel this) (:jm_getLevel this))) 1000))))))
+    
+(set jm_isUpgradeable (fn jm_isUpgradeable [this]
+    (label jreturn
+        (if (< (:jm_getLevel this) (:jm_getMaxLevel this))
+            (do
+            (return jreturn true))
+            (do
+            (return jreturn false))))))
+    
+(set jm_upgrade (fn jm_upgrade [this]
+        (set (this :f_level) (JR/i32 (+ (this :f_level) 1)))
+        (var _unitTechnologySingletonFactory (UnitTechnologySingletonFactory/jm_getInstance))
+        (:jm_setSpeed _unitTechnologySingletonFactory (JR/i32 (+ (:jm_getSpeed _unitTechnologySingletonFactory) (JR/i32 (* (:jm_getLevel this) 100)))))))
+    
+(set jm_isSelfUpgradeable (fn jm_isSelfUpgradeable [this]
+    (label jreturn
+        (return jreturn false))))
 
-local SpeedTechnology = {}
-SpeedTechnology.__index = SpeedTechnology
-SpeedTechnology.className = "SpeedTechnology"
+(set jproto @{:jm_isCompleted jm_isCompleted :jm_getPercentComplete jm_getPercentComplete :jm_getLevel jm_getLevel :jm_getMaxLevel jm_getMaxLevel :jm_getCost jm_getCost :jm_downgrade jm_downgrade :jm_getDowngradeCost jm_getDowngradeCost :jm_isDowngradeable jm_isDowngradeable :jm_getUpgradeCost jm_getUpgradeCost :jm_isUpgradeable jm_isUpgradeable :jm_upgrade jm_upgrade :jm_isSelfUpgradeable jm_isSelfUpgradeable})
 
-function SpeedTechnology:_init_fields()
-    self.level = 0
-    self.maxLevel = nil
-end
-
-
-function SpeedTechnology.new(maxLevel)
-    local self = setmetatable({}, SpeedTechnology)
-    self:_init_fields()
-        self.maxLevel = maxLevel
-    return self
-end
-
-
-function SpeedTechnology:isCompleted()
-        return false
-end
-
-
-function SpeedTechnology:getPercentComplete()
-        return 0
-end
-
-
-function SpeedTechnology:getLevel()
-        return self.level
-end
-
-
-function SpeedTechnology:getMaxLevel()
-        return self.maxLevel
-end
-
-
-function SpeedTechnology:getCost()
-        return 0
-end
-
-
-function SpeedTechnology:downgrade()
-end
-
-
-function SpeedTechnology:getDowngradeCost()
-        return 0
-end
-
-
-function SpeedTechnology:isDowngradeable()
-        return false
-end
-
-
-function SpeedTechnology:getUpgradeCost()
-        return (self:getLevel() * self:getLevel()) * 1000
-end
-
-
-function SpeedTechnology:isUpgradeable()
-        if self:getLevel() < self:getMaxLevel() then
-            return true
-        else
-            return false
-        end
-end
-
-
-function SpeedTechnology:upgrade()
-        self.level = self.level + 1
-        local unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory:setSpeed(unitTechnologySingletonFactory:getSpeed() + (self:getLevel() * 100))
-end
-
-
-function SpeedTechnology:isSelfUpgradeable()
-        return false
-end
-
-return SpeedTechnology
 

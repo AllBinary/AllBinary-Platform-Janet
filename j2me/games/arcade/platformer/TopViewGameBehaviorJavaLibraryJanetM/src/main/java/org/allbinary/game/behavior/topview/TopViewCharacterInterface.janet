@@ -1,74 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class TopViewCharacterInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_terrainMove nil)
+(var jm_terrainEvent nil)
+(var jm_move nil)
+(var jm_upp nil)
+(var jm_leftp nil)
+(var jm_rightp nil)
+(var jm_reset nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "TopViewCharacterInterface"} jproto))
+    this))
 
--- Java interface
-local TopViewCharacterInterface = {}
-TopViewCharacterInterface.__index = TopViewCharacterInterface
-TopViewCharacterInterface.className = "TopViewCharacterInterface"
+    
+(set jm_terrainMove (fn jm_terrainMove [this _geographicMapInterfaceArray _geographicMapCellTypeArray _x _y]
+    (error (JR/newException "AbstractMethodError" "terrainMove"))))
+    
+(set jm_terrainEvent (fn jm_terrainEvent [this _x _y _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPosition]
+    (error (JR/newException "AbstractMethodError" "terrainEvent"))))
+    
+(set jm_move (fn jm_move [this]
+    (error (JR/newException "AbstractMethodError" "move"))))
+    
+(set jm_upp (fn jm_upp [this]
+    (error (JR/newException "AbstractMethodError" "upp"))))
+    
+(set jm_leftp (fn jm_leftp [this]
+    (error (JR/newException "AbstractMethodError" "leftp"))))
+    
+(set jm_rightp (fn jm_rightp [this]
+    (error (JR/newException "AbstractMethodError" "rightp"))))
+    
+(set jm_reset (fn jm_reset [this]
+    (error (JR/newException "AbstractMethodError" "reset"))))
 
+(set jproto @{:jm_terrainMove jm_terrainMove :jm_terrainEvent jm_terrainEvent :jm_move jm_move :jm_upp jm_upp :jm_leftp jm_leftp :jm_rightp jm_rightp :jm_reset jm_reset})
 
-function TopViewCharacterInterface:terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y)
-    error("abstract method terrainMove")
-end
-
-
--- throws Exception
-function TopViewCharacterInterface:terrainEvent(x, y, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
-    error("abstract method terrainEvent")
-end
-
-
-function TopViewCharacterInterface:move()
-    error("abstract method move")
-end
-
-
-function TopViewCharacterInterface:upp()
-    error("abstract method upp")
-end
-
-
-function TopViewCharacterInterface:leftp()
-    error("abstract method leftp")
-end
-
-
-function TopViewCharacterInterface:rightp()
-    error("abstract method rightp")
-end
-
-
--- throws Exception
-function TopViewCharacterInterface:reset()
-    error("abstract method reset")
-end
-
-return TopViewCharacterInterface
 

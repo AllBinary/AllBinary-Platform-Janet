@@ -1,72 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.hud.basic
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud.basic
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicHud = require("org.allbinary.game.graphics.hud.BasicHud")
-local LapInfo = require("org.allbinary.game.layer.hud.LapInfo")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
+(import ../../../../../../org/allbinary/game/graphics/hud/BasicHud :as BasicHud)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class LapWidget
+(var jproto nil)
+(var jnew_3 nil)
+(var jm_update nil)
+(var jm_paint nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_3 (fn jnew_3 [_location _direction _basicColor]
+    (var this (table/setproto @{:jclass "LapWidget" :f_LAP_STR nil :f_OF_STR nil :f_string nil} jproto))
+    (put this :f_LAP_STR "Lap ")
+    (put this :f_OF_STR " of ")
+    (put this :f_string ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
+        (JR/superInit this (BasicHud/jnew_4 _location _direction 2 _basicColor))
+        (set (this :f_updateMaxHeight) 15)
+        (set (this :f_updateMaxWidth) 40)
+    this))
+    
+(set jm_update (fn jm_update [this _lapInfo]
+        (var _stringBuffer (StringMaker/jnew_0))
+        (:jm_delete _stringBuffer 0 (:jm_length _stringBuffer))
+        (:jm_append _stringBuffer (this :f_LAP_STR))
+        (:jm_appendint _stringBuffer (:jm_getCurrentLap _lapInfo))
+        (:jm_append _stringBuffer (this :f_OF_STR))
+        (:jm_appendint _stringBuffer (:jm_getTotalLaps _lapInfo))
+        (set (this :f_string) (:jm_toString _stringBuffer))))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        ((get BasicHud/jproto :jm_paintString) this _graphics (this :f_string))))
 
-local LapWidget = {}
-LapWidget.__index = LapWidget
-LapWidget.className = "LapWidget"
-setmetatable(LapWidget, {__index = BasicHud})
+(set jproto (table/setproto @{:jm_update jm_update :jm_paint jm_paint} BasicHud/jproto))
 
-function LapWidget:_init_fields()
-    self.LAP_STR = "Lap "
-    self.OF_STR = " of "
-    self.string = StringUtil.getInstance().EMPTY_STRING
-end
-
-
-function LapWidget.new(location, direction, basicColor)
-    local self = setmetatable(BasicHud.new(location, direction, 2, basicColor), LapWidget)
-    self:_init_fields()
-        -- super(...) made self above
-        self.updateMaxHeight = 15
-        self.updateMaxWidth = 40
-    return self
-end
-
-
-function LapWidget:update(lapInfo)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:delete(0, stringBuffer:length())
-        stringBuffer:append(self.LAP_STR)
-        stringBuffer:appendint(java_int(lapInfo:getCurrentLap()))
-        stringBuffer:append(self.OF_STR)
-        stringBuffer:appendint(java_int(lapInfo:getTotalLaps()))
-        self.string = tostring(stringBuffer)
-end
-
-
-function LapWidget:paint(graphics)
-        BasicHud.paintString(self, graphics, self.string)
-end
-
-return LapWidget
 

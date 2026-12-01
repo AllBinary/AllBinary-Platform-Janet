@@ -1,65 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--- local TiledLayer = require("javax.microedition.lcdui.game.TiledLayer")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local AllBinaryTiledLayerFactoryInterface = require("org.allbinary.media.graphics.geography.map.racetrack.AllBinaryTiledLayerFactoryInterface")
-local RaceTrackData = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData")
-local RaceTrackInfo = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo")
-local TiledLayerFactory = require("org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- BasicColorFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/color/BasicColorFactory" "jm_getInstance" args))
+(defn- SmallIntegerSingletonFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" "jm_getInstance" args))
+(defn- TiledLayerFactory/jnew_0 [& args] (JR/call jfile "../../../../org/allbinary/media/graphics/geography/map/racetrack/TiledLayerFactory" "jnew_0" args))
+(defn- AllBinaryJ2METiledLayer/jnew_4 [& args] (JR/call jfile "./AllBinaryJ2METiledLayer" "jnew_4" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class AllBinaryTiledLayerFactory
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getMiniInstance nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "AllBinaryTiledLayerFactory"} jproto))
+    this))
 
-local AllBinaryTiledLayerFactory = {}
-AllBinaryTiledLayerFactory.__index = AllBinaryTiledLayerFactory
-AllBinaryTiledLayerFactory.className = "AllBinaryTiledLayerFactory"
+    
+(set jm_getInstance (fn jm_getInstance [this _raceTrackInfo _raceTrackData]
+    (label jreturn
+        (var _allbinaryTiledLayer nil)
+        (var _tiledLayer (:jm_getInstance (TiledLayerFactory/jnew_0) _raceTrackData))
+        (set _allbinaryTiledLayer (AllBinaryJ2METiledLayer/jnew_4 (:jm_getId _raceTrackData) _tiledLayer (:jm_getMapArray _raceTrackData) (JR/className ((BasicColorFactory/jm_getInstance) :f_RED))))
+        (:jm_setCells _allbinaryTiledLayer (:jm_getMapArray _raceTrackData))
+        (return jreturn _allbinaryTiledLayer))))
+    
+(set jm_getMiniInstance (fn jm_getMiniInstance [this _raceTrackData]
+    (label jreturn
+        (var _smallIntegerSingletonFactory (SmallIntegerSingletonFactory/jm_getInstance))
+        (var _tiledLayer (:jm_getMiniInstance (TiledLayerFactory/jnew_0) _raceTrackData))
+        (var _allbinaryTiledLayer (AllBinaryJ2METiledLayer/jnew_4 (:jm_getAt _smallIntegerSingletonFactory (JR/i32 (+ (JR/i32 (+ (JR/className (:jm_getId _raceTrackData)) 100)) 1))) _tiledLayer (:jm_getMapArray _raceTrackData) (JR/className ((BasicColorFactory/jm_getInstance) :f_RED))))
+        (:jm_setCells _allbinaryTiledLayer (:jm_getMapArray _raceTrackData))
+        (return jreturn _allbinaryTiledLayer))))
 
-function AllBinaryTiledLayerFactory.new()
-    local self = setmetatable({}, AllBinaryTiledLayerFactory)
-    return self
-end
+(set jproto @{:jm_getInstance jm_getInstance :jm_getMiniInstance jm_getMiniInstance})
 
-
--- throws Exception
-function AllBinaryTiledLayerFactory:getInstance(raceTrackInfo, raceTrackData)
-        local allbinaryTiledLayer = nil
-        local tiledLayer = TiledLayerFactory.new():getInstance(raceTrackData)
-        allbinaryTiledLayer = AllBinaryJ2METiledLayer.new(raceTrackData:getId(), tiledLayer, raceTrackData:getMapArray(), math.tointeger(BasicColorFactory.getInstance().RED // 1))
-        allbinaryTiledLayer:setCells(raceTrackData:getMapArray())
-        return allbinaryTiledLayer
-end
-
-
--- throws Exception
-function AllBinaryTiledLayerFactory:getMiniInstance(raceTrackData)
-        local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        local tiledLayer = TiledLayerFactory.new():getMiniInstance(raceTrackData)
-        local allbinaryTiledLayer = AllBinaryJ2METiledLayer.new(smallIntegerSingletonFactory:getAt(math.tointeger(raceTrackData:getId() // 1) + 100 + 1), tiledLayer, raceTrackData:getMapArray(), math.tointeger(BasicColorFactory.getInstance().RED // 1))
-        allbinaryTiledLayer:setCells(raceTrackData:getMapArray())
-        return allbinaryTiledLayer
-end
-
-return AllBinaryTiledLayerFactory
 

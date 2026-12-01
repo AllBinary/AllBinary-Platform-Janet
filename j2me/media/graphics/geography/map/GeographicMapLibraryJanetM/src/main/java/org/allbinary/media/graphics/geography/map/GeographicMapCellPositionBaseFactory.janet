@@ -1,44 +1,36 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- BasicGeographicMapCellPositionFactory/jnew_1 [& args] (JR/call jfile "./BasicGeographicMapCellPositionFactory" "jnew_1" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapCellPositionBaseFactory
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicMapCellPositionBaseFactory"} jproto))
+    this))
 
-local GeographicMapCellPositionBaseFactory = {}
-GeographicMapCellPositionBaseFactory.__index = GeographicMapCellPositionBaseFactory
-GeographicMapCellPositionBaseFactory.className = "GeographicMapCellPositionBaseFactory"
+    
+(set jm_getInstance (fn jm_getInstance [this _geographicMapInterface]
+    (label jreturn
+        (return jreturn (BasicGeographicMapCellPositionFactory/jnew_1 _geographicMapInterface)))))
 
-function GeographicMapCellPositionBaseFactory.new()
-    local self = setmetatable({}, GeographicMapCellPositionBaseFactory)
-    return self
-end
+(set jproto @{:jm_getInstance jm_getInstance})
 
-
--- throws Exception
-function GeographicMapCellPositionBaseFactory:getInstance(geographicMapInterface)
-        return BasicGeographicMapCellPositionFactory.new(geographicMapInterface)
-end
-
-return GeographicMapCellPositionBaseFactory
 

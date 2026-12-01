@@ -1,50 +1,42 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class PathFindingInfoInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getStartPathFindingNodeList nil)
+(var jm_getEndPathFindingNodeList nil)
+(var jm_getPathFinder nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "PathFindingInfoInterface"} jproto))
+    this))
 
--- Java interface
-local PathFindingInfoInterface = {}
-PathFindingInfoInterface.__index = PathFindingInfoInterface
-PathFindingInfoInterface.className = "PathFindingInfoInterface"
+    
+(set jm_getStartPathFindingNodeList (fn jm_getStartPathFindingNodeList [this]
+    (error (JR/newException "AbstractMethodError" "getStartPathFindingNodeList"))))
+    
+(set jm_getEndPathFindingNodeList (fn jm_getEndPathFindingNodeList [this]
+    (error (JR/newException "AbstractMethodError" "getEndPathFindingNodeList"))))
+    
+(set jm_getPathFinder (fn jm_getPathFinder [this]
+    (error (JR/newException "AbstractMethodError" "getPathFinder"))))
 
+(set jproto @{:jm_getStartPathFindingNodeList jm_getStartPathFindingNodeList :jm_getEndPathFindingNodeList jm_getEndPathFindingNodeList :jm_getPathFinder jm_getPathFinder})
 
-function PathFindingInfoInterface:getStartPathFindingNodeList()
-    error("abstract method getStartPathFindingNodeList")
-end
-
-
-function PathFindingInfoInterface:getEndPathFindingNodeList()
-    error("abstract method getEndPathFindingNodeList")
-end
-
-
-function PathFindingInfoInterface:getPathFinder()
-    error("abstract method getPathFinder")
-end
-
-return PathFindingInfoInterface
 

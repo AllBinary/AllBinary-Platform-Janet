@@ -1,314 +1,273 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local NullAnimationFactory = require("org.allbinary.animation.NullAnimationFactory")
-local NullIndexedAnimationFactory = require("org.allbinary.animation.NullIndexedAnimationFactory")
-local ProceduralAnimationInterfaceFactoryInterface = require("org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface")
-local ShakeAnimationListener = require("org.allbinary.animation.transition.shake.ShakeAnimationListener")
-local Direction = require("org.allbinary.direction.Direction")
-local DirectionFactory = require("org.allbinary.direction.DirectionFactory")
-local GameTypeFactory = require("org.allbinary.game.GameTypeFactory")
-local DestroyedEvent = require("org.allbinary.game.combat.destroy.event.DestroyedEvent")
-local DestroyedEventHandler = require("org.allbinary.game.combat.destroy.event.DestroyedEventHandler")
-local DestroyedEventListenerInterface = require("org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface")
-local Health = require("org.allbinary.game.health.Health")
-local Group = require("org.allbinary.game.identification.Group")
-local GroupFactory = require("org.allbinary.game.identification.GroupFactory")
-local GameKeyEventFactory = require("org.allbinary.game.input.event.GameKeyEventFactory")
-local NullRTSFormInputFactory = require("org.allbinary.game.input.form.NullRTSFormInputFactory")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
-local BuildingEventHandler = require("org.allbinary.game.layer.building.event.BuildingEventHandler")
-local Waypoint2LogHelper = require("org.allbinary.game.layer.waypoint.Waypoint2LogHelper")
-local Waypoint2SelectedLogHelper = require("org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper")
-local WaypointBase = require("org.allbinary.game.layer.waypoint.WaypointBase")
-local WaypointLogHelper = require("org.allbinary.game.layer.waypoint.WaypointLogHelper")
-local WaypointRunnableLogHelper = require("org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper")
-local WaypointRunnableSelectedLogHelper = require("org.allbinary.game.layer.waypoint.WaypointRunnableSelectedLogHelper")
-local WaypointSelectedLogHelper = require("org.allbinary.game.layer.waypoint.WaypointSelectedLogHelper")
-local RemoteInfo = require("org.allbinary.game.multiplayer.layer.RemoteInfo")
-local NullTickable = require("org.allbinary.game.tick.NullTickable")
-local TickableInterface = require("org.allbinary.game.tick.TickableInterface")
-local TileLayerPositionIntoViewPosition = require("org.allbinary.game.view.TileLayerPositionIntoViewPosition")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local RectangleFactory = require("org.allbinary.graphics.RectangleFactory")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local FrameUtil = require("org.allbinary.math.FrameUtil")
-local AllBinaryVibrationME = require("org.allbinary.media.AllBinaryVibrationME")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local GeographicMapDirectionUtil = require("org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local ViewPositionBase = require("org.allbinary.view.ViewPositionBase")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- Canvas/jstatic_RIGHT [& args] (JR/call jfile "../../../../javax/microedition/lcdui/Canvas" "jstatic_RIGHT" args))
+(defn- Canvas/jstatic_LEFT [& args] (JR/call jfile "../../../../javax/microedition/lcdui/Canvas" "jstatic_LEFT" args))
+(defn- NullAnimationFactory/jm_getFactoryInstance [& args] (JR/call jfile "../../../../org/allbinary/animation/NullAnimationFactory" "jm_getFactoryInstance" args))
+(defn- NullIndexedAnimationFactory/jm_getFactoryInstance [& args] (JR/call jfile "../../../../org/allbinary/animation/NullIndexedAnimationFactory" "jm_getFactoryInstance" args))
+(defn- DirectionFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/direction/DirectionFactory" "jm_getInstance" args))
+(defn- GameTypeFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/GameTypeFactory" "jm_getInstance" args))
+(defn- DestroyedEventHandler/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/combat/destroy/event/DestroyedEventHandler" "jm_getInstance" args))
+(defn- Health/jstatic_NULL_HEALTH [& args] (JR/call jfile "../../../../org/allbinary/game/health/Health" "jstatic_NULL_HEALTH" args))
+(defn- GroupFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/identification/GroupFactory" "jm_getInstance" args))
+(defn- GameKeyEventFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/input/event/GameKeyEventFactory" "jm_getInstance" args))
+(defn- NullRTSFormInputFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/input/form/NullRTSFormInputFactory" "jm_getInstance" args))
+(defn- BuildingEventHandler/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/layer/building/event/BuildingEventHandler" "jm_getInstance" args))
+(defn- Waypoint2LogHelper/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/layer/waypoint/Waypoint2LogHelper" "jm_getInstance" args))
+(defn- Waypoint2SelectedLogHelper/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/layer/waypoint/Waypoint2SelectedLogHelper" "jm_getInstance" args))
+(defn- WaypointLogHelper/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/layer/waypoint/WaypointLogHelper" "jm_getInstance" args))
+(defn- WaypointRunnableLogHelper/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper" "jm_getInstance" args))
+(defn- WaypointRunnableSelectedLogHelper/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/layer/waypoint/WaypointRunnableSelectedLogHelper" "jm_getInstance" args))
+(defn- WaypointSelectedLogHelper/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/layer/waypoint/WaypointSelectedLogHelper" "jm_getInstance" args))
+(defn- RemoteInfo/jstatic_REMOTE_INFO [& args] (JR/call jfile "../../../../org/allbinary/game/multiplayer/layer/RemoteInfo" "jstatic_REMOTE_INFO" args))
+(defn- NullTickable/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/tick/NullTickable" "jm_getInstance" args))
+(defn- TileLayerPositionIntoViewPosition/jnew_0 [& args] (JR/call jfile "../../../../org/allbinary/game/view/TileLayerPositionIntoViewPosition" "jnew_0" args))
+(defn- RectangleFactory/jstatic_SINGLETON [& args] (JR/call jfile "../../../../org/allbinary/graphics/RectangleFactory" "jstatic_SINGLETON" args))
+(defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
+(defn- FrameUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/math/FrameUtil" "jm_getInstance" args))
+(defn- GeographicMapDirectionUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil" "jm_getInstance" args))
+(import ./RTSLayer :as RTSLayer)
+(defn- NullPathFindingLayer/jstatic_NULL_PATH_FINDING_LAYER [& args] (JR/call jfile "./NullPathFindingLayer" "jstatic_NULL_PATH_FINDING_LAYER" args))
+(defn- AdvancedRTSProperties/jm_createPropertiesSimulated [& args] (JR/call jfile "./AdvancedRTSProperties" "jm_createPropertiesSimulated" args))
+(defn- WaypointBehaviorBase/jnew_0 [& args] (JR/call jfile "./WaypointBehaviorBase" "jnew_0" args))
+(defn- RTSLayerUtil/jm_getInstance [& args] (JR/call jfile "./RTSLayerUtil" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class AdvancedRTSGameLayer
+(var jproto nil)
+(var jnew_18 nil)
+(var jm_createSimulated nil)
+(var jm_updateWaypointBehavior nil)
+(var jm_initVisibility nil)
+(var jm_construct nil)
+(var jm_setDestroyed nil)
+(var jm_getParentLayer nil)
+(var jm_setParentLayer nil)
+(var jm_getWaypointBehavior nil)
+(var jm_setWaypointBehavior nil)
+(var jm_getWaypointLogHelper nil)
+(var jm_getWaypoint2LogHelper nil)
+(var jm_getWaypointRunnableLogHelper nil)
+(var jm_shouldAddWaypointFromBuilding nil)
+(var jm_isWaypointListEmptyOrOnlyTargets nil)
+(var jm_buildingChase nil)
+(var jm_getSurroundingGeographicMapCellPositionList nil)
+(var jm_setSelected nil)
+(var jm_onDestroyed nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jm_createSimulated (fn jm_createSimulated []
+    (label jreturn
+        (var _nullAnimationInterfaceFactoryInterface (NullAnimationFactory/jm_getFactoryInstance))
+        (var _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory/jm_getFactoryInstance))
+        (return jreturn (jnew_18 (RemoteInfo/jstatic_REMOTE_INFO) (NullPathFindingLayer/jstatic_NULL_PATH_FINDING_LAYER) (AdvancedRTSProperties/jm_createPropertiesSimulated) ((GroupFactory/jm_getInstance) :f_NULL_GROUP_ARRAY) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Health/jstatic_NULL_HEALTH) (NullRTSFormInputFactory/jm_getInstance) _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory/jm_getFactoryInstance) (RectangleFactory/jstatic_SINGLETON) 0 0 (TileLayerPositionIntoViewPosition/jnew_0))))))
+    
+(set jnew_18 (fn jnew_18 [_remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition]
+    (var this (table/setproto @{:jclass "AdvancedRTSGameLayer" :f_shakeListener nil :f_vibration nil :f_duration 0 :f_parentLayer nil :f_waypointBehaviorBase nil} jproto))
+    
+    
+    
+    (put this :f_parentLayer (NullPathFindingLayer/jstatic_NULL_PATH_FINDING_LAYER))
+    (put this :f_waypointBehaviorBase (NullTickable/jm_getInstance))
+        (JR/superInit this (RTSLayer/jnew_16 _remoteInfo _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition))
+        (:jm_setVisible this false)
+        (:jm_setWaypointBehavior this (WaypointBehaviorBase/jnew_0))
+        (set (this :f_shakeListener) (_advancedRTSProperties :f_shakeListener))
+        (set (this :f_vibration) (_advancedRTSProperties :f_vibration))
+        (set (this :f_duration) (_advancedRTSProperties :f_duration))
+        (:jm_setParentLayer this _parentLayer)
+    this))
+    
+(set jm_updateWaypointBehavior (fn jm_updateWaypointBehavior [this _geographicMapInterface]
+        ((get RTSLayer/jproto :jm_updateWaypointBehavior) this _geographicMapInterface)
+        (JR/className (:jm_getWaypoint (:jm_getWaypointBehavior this)))))
+    
+(set jm_initVisibility (fn jm_initVisibility [this _rtsPlayerLayerInterface]
+        (var _advancedRTSPlayerLayerInterface _rtsPlayerLayerInterface)
+        (if (or (:jm_isLocalPlayer _advancedRTSPlayerLayerInterface) (= (:jm_getGameType _advancedRTSPlayerLayerInterface) ((GameTypeFactory/jm_getInstance) :f_BOT)))
+            (do
+            (:jm_setVisible this true))
+            (do
+            (:jm_setVisible this false)))))
+    
+(set jm_construct (fn jm_construct [this _rtsPlayerLayerInterface]
+        ((get RTSLayer/jproto :jm_construct) this _rtsPlayerLayerInterface)
+        (:jm_initVisibility this _rtsPlayerLayerInterface)
+        (:jm_addListenerInterface (BuildingEventHandler/jm_getInstance) (:jm_getWaypoint (:jm_getWaypointBehavior this)))))
+    
+(set jm_setDestroyed (fn jm_setDestroyed [this _destroyed]
+        ((get RTSLayer/jproto :jm_setDestroyed) this _destroyed)
+        (if (:jm_isDestroyed this)
+            (do
+            (:jm_removeListener (BuildingEventHandler/jm_getInstance) (:jm_getWaypoint (:jm_getWaypointBehavior this)))
+            (:jm_removeListener (BuildingEventHandler/jm_getInstance) this)
+            (:jm_addListener (DestroyedEventHandler/jm_getInstance) this)
+            (:jm_destroyAndClear (RTSLayerUtil/jm_getInstance) (:jm_getOwnedWaypointList (:jm_getWaypointBehavior this)))))))
+    
+(set jm_getParentLayer (fn jm_getParentLayer [this]
+    (label jreturn
+        (return jreturn (this :f_parentLayer)))))
+    
+(set jm_setParentLayer (fn jm_setParentLayer [this _parentLayer]
+        (set (this :f_parentLayer) _parentLayer)))
+    
+(set jm_getWaypointBehavior (fn jm_getWaypointBehavior [this]
+    (label jreturn
+        (return jreturn (this :f_waypointBehaviorBase)))))
+    
+(set jm_setWaypointBehavior (fn jm_setWaypointBehavior [this _unitWaypointHelper]
+        (set (this :f_waypointBehaviorBase) _unitWaypointHelper)))
+    
+(set jm_getWaypointLogHelper (fn jm_getWaypointLogHelper [this]
+    (label jreturn
+        (return jreturn (this :f_waypointLogHelperP)))))
+    
+(set jm_getWaypoint2LogHelper (fn jm_getWaypoint2LogHelper [this]
+    (label jreturn
+        (return jreturn (this :f_waypoint2LogHelperP)))))
+    
+(set jm_getWaypointRunnableLogHelper (fn jm_getWaypointRunnableLogHelper [this]
+    (label jreturn
+        (return jreturn (this :f_waypointRunnableLogHelperP)))))
+    
+(set jm_shouldAddWaypointFromBuilding (fn jm_shouldAddWaypointFromBuilding [this]
+    (label jreturn
+        (if (not= (this :f_parentLayer) (NullPathFindingLayer/jstatic_NULL_PATH_FINDING_LAYER))
+            (do
+            (var _parentAdvancedRTSGameLayer (this :f_parentLayer))
+            (if (not= (:jm_getType _parentAdvancedRTSGameLayer) 1)
+                (do
+                (return jreturn true)))))
+        (return jreturn false))))
+    
+(set jm_isWaypointListEmptyOrOnlyTargets (fn jm_isWaypointListEmptyOrOnlyTargets [this]
+    (label jreturn
+        (if (not= (:jm_getType this) 1)
+            (do
+            (return jreturn true)))
+        (return jreturn false))))
+    
+(set jm_buildingChase (fn jm_buildingChase [this _allbinaryLayer _cellPosition]
+    (label jreturn
+        (var _geographicMapCellPosition (:jm_getCurrentGeographicMapCellPosition this))
+        (var _buildingDirection (:jm_getDirectionFromCellPositionToAdjacentCellPosition (GeographicMapDirectionUtil/jm_getInstance) _geographicMapCellPosition _cellPosition))
+        (var _angleInfo (JR/className (:jm_getRotationAnimationInterface this)))
+        (var _angle (:jm_adjustAngleToFrameAngle (FrameUtil/jm_getInstance) (JR/i32 (+ (:jm_getAngle _angleInfo) 90))))
+        (var _gameKeyEventFactory (GameKeyEventFactory/jm_getInstance))
+        (if (= _buildingDirection ((DirectionFactory/jm_getInstance) :f_UP))
+            (do
+            (JR/className (this :f_rtsLayer2LogHelper))
+            (if (and (> _angle 180) (< _angle 360))
+                (do
+                (JR/className (this :f_rtsLayer2LogHelper))
+                (JR/className (:jm_getGameKeyEventList this))
+                (if (<= _angle 190)
+                    (do
+                    (return jreturn true))))
+                (do
+                (JR/className (this :f_rtsLayer2LogHelper))
+                (JR/className (:jm_getGameKeyEventList this))
+                (if (>= _angle 170)
+                    (do
+                    (return jreturn true))))))
+            (if (= _buildingDirection ((DirectionFactory/jm_getInstance) :f_DOWN))
+            (do
+            (JR/className (this :f_rtsLayer2LogHelper))
+            (if (and (> _angle 180) (< _angle 360))
+                (do
+                (JR/className (this :f_rtsLayer2LogHelper))
+                (JR/className (:jm_getGameKeyEventList this))
+                (if (> _angle 315)
+                    (do
+                    (return jreturn true))))
+                (do
+                (JR/className (this :f_rtsLayer2LogHelper))
+                (JR/className (:jm_getGameKeyEventList this))
+                (if (< _angle 45)
+                    (do
+                    (return jreturn true))))))
+            (if (= _buildingDirection ((DirectionFactory/jm_getInstance) :f_LEFT))
+            (do
+            (JR/className (this :f_rtsLayer2LogHelper))
+            (if (and (> _angle 90) (< _angle 270))
+                (do
+                (JR/className (this :f_rtsLayer2LogHelper))
+                (JR/className (:jm_getGameKeyEventList this))
+                (if (< _angle 135)
+                    (do
+                    (return jreturn true))))
+                (do
+                (JR/className (this :f_rtsLayer2LogHelper))
+                (JR/className (:jm_getGameKeyEventList this))
+                (if (> _angle 45)
+                    (do
+                    (return jreturn true))))))
+            (if (= _buildingDirection ((DirectionFactory/jm_getInstance) :f_RIGHT))
+            (do
+            (JR/className (this :f_rtsLayer2LogHelper))
+            (if (and (> _angle 90) (< _angle 270))
+                (do
+                (JR/className (this :f_rtsLayer2LogHelper))
+                (JR/className (:jm_getGameKeyEventList this))
+                (if (> _angle 225)
+                    (do
+                    (return jreturn true))))
+                (do
+                (JR/className (this :f_rtsLayer2LogHelper))
+                (JR/className (:jm_getGameKeyEventList this))
+                (if (and (< _angle 315) (> _angle 180))
+                    (do
+                    (return jreturn true))))))
+            (do
+            (return jreturn true))))))
+        (return jreturn false))))
+    
+(set jm_getSurroundingGeographicMapCellPositionList (fn jm_getSurroundingGeographicMapCellPositionList [this]
+    (label jreturn
+        (var _geographicMapCompositeInterface (this :f_allBinaryGameLayerManagerP))
+        (var _geographicMapInterface ((:jm_getGeographicMapInterface _geographicMapCompositeInterface) 0))
+        (JR/className (this :f_geographicMapCellPositionAreaBase))
+        (return jreturn (JR/className (this :f_geographicMapCellPositionAreaBase))))))
+    
+(set jm_setSelected (fn jm_setSelected [this _selected]
+        ((get RTSLayer/jproto :jm_setSelected) this _selected)
+        (if (this :f_debug)
+            (do
+            (if _selected
+                (do
+                (set (this :f_waypointLogHelperP) (WaypointSelectedLogHelper/jm_getInstance))
+                (set (this :f_waypoint2LogHelperP) (Waypoint2SelectedLogHelper/jm_getInstance))
+                (set (this :f_waypointRunnableLogHelperP) (WaypointRunnableSelectedLogHelper/jm_getInstance)))
+                (do
+                (set (this :f_waypointLogHelperP) (WaypointLogHelper/jm_getInstance))
+                (set (this :f_waypoint2LogHelperP) (Waypoint2LogHelper/jm_getInstance))
+                (set (this :f_waypointRunnableLogHelperP) (WaypointRunnableLogHelper/jm_getInstance))))))))
+    
+(set jm_onDestroyed (fn jm_onDestroyed [this _destroyedEvent]
+        (try
+            (do
+            (var _layerInterface (:jm_getLayerInterface _destroyedEvent))
+            (if (= _layerInterface this)
+                (do
+                (:jm_removeListener (DestroyedEventHandler/jm_getInstance) this)
+                (var _waypoint (:jm_getWaypoint (:jm_getWaypointBehavior this)))
+                (:jm_reset _waypoint))))
+            ([_e] (do
+            (JR/className (this :f_logUtil)))))))
 
-local AdvancedRTSGameLayer = {}
-AdvancedRTSGameLayer.__index = AdvancedRTSGameLayer
-AdvancedRTSGameLayer.className = "AdvancedRTSGameLayer"
-setmetatable(AdvancedRTSGameLayer, {__index = RTSLayer})
+(set jproto (table/setproto @{:jm_updateWaypointBehavior jm_updateWaypointBehavior :jm_initVisibility jm_initVisibility :jm_construct jm_construct :jm_setDestroyed jm_setDestroyed :jm_getParentLayer jm_getParentLayer :jm_setParentLayer jm_setParentLayer :jm_getWaypointBehavior jm_getWaypointBehavior :jm_setWaypointBehavior jm_setWaypointBehavior :jm_getWaypointLogHelper jm_getWaypointLogHelper :jm_getWaypoint2LogHelper jm_getWaypoint2LogHelper :jm_getWaypointRunnableLogHelper jm_getWaypointRunnableLogHelper :jm_shouldAddWaypointFromBuilding jm_shouldAddWaypointFromBuilding :jm_isWaypointListEmptyOrOnlyTargets jm_isWaypointListEmptyOrOnlyTargets :jm_buildingChase jm_buildingChase :jm_getSurroundingGeographicMapCellPositionList jm_getSurroundingGeographicMapCellPositionList :jm_setSelected jm_setSelected :jm_onDestroyed jm_onDestroyed} RTSLayer/jproto))
 
-function AdvancedRTSGameLayer:_init_fields()
-    self.shakeListener = nil
-    self.vibration = nil
-    self.duration = nil
-    self.parentLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.waypointBehaviorBase = NullTickable.getInstance()
-end
-
-
--- throws Exception
-function AdvancedRTSGameLayer.createSimulated()
-        local nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
-        local nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
-        return AdvancedRTSGameLayer.new(RemoteInfo.REMOTE_INFO, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, TileLayerPositionIntoViewPosition.new())
-end
-
-
-function AdvancedRTSGameLayer.new(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
-    local self = setmetatable(RTSLayer.new(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition), AdvancedRTSGameLayer)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setVisible(false)
-        self:setWaypointBehavior(WaypointBehaviorBase.new())
-        self.shakeListener = advancedRTSProperties.shakeListener
-        self.vibration = advancedRTSProperties.vibration
-        self.duration = advancedRTSProperties.duration
-        self:setParentLayer(parentLayer)
-    return self
-end
-
-
--- throws Exception
-function AdvancedRTSGameLayer:updateWaypointBehavior(geographicMapInterface)
-        RTSLayer.updateWaypointBehavior(self, geographicMapInterface)
-        self:getWaypointBehavior():getWaypoint():setAllBinaryGameLayerManager(self.allBinaryGameLayerManagerP)
-end
-
-
-function AdvancedRTSGameLayer:initVisibility(rtsPlayerLayerInterface)
-        local advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
-        if advancedRTSPlayerLayerInterface:isLocalPlayer() or advancedRTSPlayerLayerInterface:getGameType() == GameTypeFactory.getInstance().BOT then
-            self:setVisible(true)
-        else
-            self:setVisible(false)
-        end
-end
-
-
--- throws Exception
-function AdvancedRTSGameLayer:construct(rtsPlayerLayerInterface)
-        RTSLayer.construct(self, rtsPlayerLayerInterface)
-        self:initVisibility(rtsPlayerLayerInterface)
-        BuildingEventHandler.getInstance():addListenerInterface(self:getWaypointBehavior():getWaypoint())
-end
-
-
--- throws Exception
-function AdvancedRTSGameLayer:setDestroyed(destroyed)
-        RTSLayer.setDestroyed(self, destroyed)
-        if self:isDestroyed() then
-            BuildingEventHandler.getInstance():removeListener(self:getWaypointBehavior():getWaypoint())
-            BuildingEventHandler.getInstance():removeListener(self)
-            DestroyedEventHandler.getInstance():addListener(self)
-            RTSLayerUtil.getInstance():destroyAndClear(self:getWaypointBehavior():getOwnedWaypointList())
-        end
-end
-
-
-function AdvancedRTSGameLayer:getParentLayer()
-        return self.parentLayer
-end
-
-
-function AdvancedRTSGameLayer:setParentLayer(parentLayer)
-        self.parentLayer = parentLayer
-end
-
-
-function AdvancedRTSGameLayer:getWaypointBehavior()
-        return self.waypointBehaviorBase
-end
-
-
-function AdvancedRTSGameLayer:setWaypointBehavior(unitWaypointHelper)
-        self.waypointBehaviorBase = unitWaypointHelper
-end
-
-
-function AdvancedRTSGameLayer:getWaypointLogHelper()
-        return self.waypointLogHelperP
-end
-
-
-function AdvancedRTSGameLayer:getWaypoint2LogHelper()
-        return self.waypoint2LogHelperP
-end
-
-
-function AdvancedRTSGameLayer:getWaypointRunnableLogHelper()
-        return self.waypointRunnableLogHelperP
-end
-
-
-function AdvancedRTSGameLayer:shouldAddWaypointFromBuilding()
-        if self.parentLayer ~= NullPathFindingLayer.NULL_PATH_FINDING_LAYER then
-            local parentAdvancedRTSGameLayer = self.parentLayer
-            if parentAdvancedRTSGameLayer:getType() ~= 1 then
-                return true
-            end
-        end
-        return false
-end
-
-
-function AdvancedRTSGameLayer:isWaypointListEmptyOrOnlyTargets()
-        if self:getType() ~= 1 then
-            return true
-        end
-        return false
-end
-
-
--- throws Exception
-function AdvancedRTSGameLayer:buildingChase(allbinaryLayer, cellPosition)
-        local geographicMapCellPosition = self:getCurrentGeographicMapCellPosition()
-        local buildingDirection = GeographicMapDirectionUtil.getInstance():getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition)
-        local angleInfo = self:getRotationAnimationInterface():getAngleInfoP()
-        local angle = FrameUtil.getInstance():adjustAngleToFrameAngle(angleInfo:getAngle() + 90)
-        local gameKeyEventFactory = GameKeyEventFactory.getInstance()
-        if buildingDirection == DirectionFactory.getInstance().UP then
-            self.rtsLayer2LogHelper:buildingAbove(self)
-            if angle > 180 and angle < 360 then
-                self.rtsLayer2LogHelper:buildingChaseLeft(self, angle)
-                self:getGameKeyEventList():add(gameKeyEventFactory:getInstanceForKey(self, Canvas.LEFT))
-                if angle <= 190 then
-                    return true
-                end
-            else
-                self.rtsLayer2LogHelper:buildingChaseRight(self, angle)
-                self:getGameKeyEventList():add(gameKeyEventFactory:getInstanceForKey(self, Canvas.RIGHT))
-                if angle >= 170 then
-                    return true
-                end
-            end
-        elseif buildingDirection == DirectionFactory.getInstance().DOWN then
-            self.rtsLayer2LogHelper:buildingDown(self)
-            if angle > 180 and angle < 360 then
-                self.rtsLayer2LogHelper:buildingChaseLeft(self, angle)
-                self:getGameKeyEventList():add(gameKeyEventFactory:getInstanceForKey(self, Canvas.RIGHT))
-                if angle > 315 then
-                    return true
-                end
-            else
-                self.rtsLayer2LogHelper:buildingChaseRight(self, angle)
-                self:getGameKeyEventList():add(gameKeyEventFactory:getInstanceForKey(self, Canvas.LEFT))
-                if angle < 45 then
-                    return true
-                end
-            end
-        elseif buildingDirection == DirectionFactory.getInstance().LEFT then
-            self.rtsLayer2LogHelper:buildingLeft()
-            if angle > 90 and angle < 270 then
-                self.rtsLayer2LogHelper:buildingChaseDown(self, angle)
-                self:getGameKeyEventList():add(gameKeyEventFactory:getInstanceForKey(self, Canvas.LEFT))
-                if angle < 135 then
-                    return true
-                end
-            else
-                self.rtsLayer2LogHelper:buildingChaseUp(self, angle)
-                self:getGameKeyEventList():add(gameKeyEventFactory:getInstanceForKey(self, Canvas.RIGHT))
-                if angle > 45 then
-                    return true
-                end
-            end
-        elseif buildingDirection == DirectionFactory.getInstance().RIGHT then
-            self.rtsLayer2LogHelper:buildingRight()
-            if angle > 90 and angle < 270 then
-                self.rtsLayer2LogHelper:buildingChaseDown(self, angle)
-                self:getGameKeyEventList():add(gameKeyEventFactory:getInstanceForKey(self, Canvas.RIGHT))
-                if angle > 225 then
-                    return true
-                end
-            else
-                self.rtsLayer2LogHelper:buildingChaseUp(self, angle)
-                self:getGameKeyEventList():add(gameKeyEventFactory:getInstanceForKey(self, Canvas.LEFT))
-                if angle < 315 and angle > 180 then
-                    return true
-                end
-            end
-        else
-            return true
-        end
-        return false
-end
-
-
--- throws Exception
-function AdvancedRTSGameLayer:getSurroundingGeographicMapCellPositionList()
-        local geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        self.geographicMapCellPositionAreaBase:update(geographicMapInterface)
-        return self.geographicMapCellPositionAreaBase:getSurroundingGeographicMapCellPositionList()
-end
-
-
-function AdvancedRTSGameLayer:setSelected(selected)
-        RTSLayer.setSelected(self, selected)
-        if self.debug then
-            if selected then
-                self.waypointLogHelperP = WaypointSelectedLogHelper.getInstance()
-                self.waypoint2LogHelperP = Waypoint2SelectedLogHelper.getInstance()
-                self.waypointRunnableLogHelperP = WaypointRunnableSelectedLogHelper.getInstance()
-            else
-                self.waypointLogHelperP = WaypointLogHelper.getInstance()
-                self.waypoint2LogHelperP = Waypoint2LogHelper.getInstance()
-                self.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance()
-            end
-        end
-end
-
-
-function AdvancedRTSGameLayer:onDestroyed(destroyedEvent)
-        local try_ok, try_error = pcall(function()
-            local layerInterface = destroyedEvent:getLayerInterface()
-            if layerInterface == self then
-                DestroyedEventHandler.getInstance():removeListener(self)
-                local waypoint = self:getWaypointBehavior():getWaypoint()
-                waypoint:reset()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "onDestroyed", e)
-        end
-end
-
-return AdvancedRTSGameLayer
 

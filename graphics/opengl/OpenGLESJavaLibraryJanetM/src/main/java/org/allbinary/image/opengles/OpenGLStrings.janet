@@ -1,39 +1,33 @@
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class OpenGLStrings
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local OpenGLStrings = {}
-OpenGLStrings.__index = OpenGLStrings
-OpenGLStrings.className = "OpenGLStrings"
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "OpenGLStrings" :f_GL_ERROR_LABEL nil :f_SET nil} jproto))
+    (put this :f_GL_ERROR_LABEL "GLError: ")
+    (put this :f_SET "set(GL10)")
+    this))
 
-function OpenGLStrings:_init_fields()
-    self.GL_ERROR_LABEL = "GLError: "
-    self.SET = "set(GL10)"
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
 
-function OpenGLStrings.new()
-    local self = setmetatable({}, OpenGLStrings)
-    self:_init_fields()
-    return self
-end
+(set jproto @{})
 
-
-function OpenGLStrings.getInstance()
-        return OpenGLStrings.instance
-end
-
-OpenGLStrings.instance = OpenGLStrings.new()
-
-return OpenGLStrings
 

@@ -1,100 +1,91 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.building
 
-local DamageFloaters = require("org.allbinary.game.combat.damage.DamageFloaters")
-local PtsDamageFloaters = require("org.allbinary.game.combat.damage.PtsDamageFloaters")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local GameFeatureFactory = require("org.allbinary.game.configuration.feature.GameFeatureFactory")
-local BasicHudFactory = require("org.allbinary.game.graphics.hud.BasicHudFactory")
-local HealthBar = require("org.allbinary.game.health.HealthBar")
-local HealthBarTwodAnimation = require("org.allbinary.game.health.HealthBarTwodAnimation")
-local TrackingEvent = require("org.allbinary.game.tracking.TrackingEvent")
-local NullPaintable = require("org.allbinary.graphics.paint.NullPaintable")
-local Paintable = require("org.allbinary.graphics.paint.Paintable")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- DamageFloaters/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/game/combat/damage/DamageFloaters" "jnew_0" args))
+(defn- DamageFloaters/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/combat/damage/DamageFloaters" "jm_getInstance" args))
+(defn- PtsDamageFloaters/jnew_1 [& args] (JR/call jfile "../../../../../org/allbinary/game/combat/damage/PtsDamageFloaters" "jnew_1" args))
+(defn- Features/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/configuration/feature/Features" "jm_getInstance" args))
+(defn- GameFeatureFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/configuration/feature/GameFeatureFactory" "jm_getInstance" args))
+(defn- BasicHudFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/graphics/hud/BasicHudFactory" "jm_getInstance" args))
+(defn- HealthBar/jnew_4 [& args] (JR/call jfile "../../../../../org/allbinary/game/health/HealthBar" "jnew_4" args))
+(defn- HealthBarTwodAnimation/jnew_2 [& args] (JR/call jfile "../../../../../org/allbinary/game/health/HealthBarTwodAnimation" "jnew_2" args))
+(defn- TrackingEvent/jnew_1 [& args] (JR/call jfile "../../../../../org/allbinary/game/tracking/TrackingEvent" "jnew_1" args))
+(defn- NullPaintable/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/paint/NullPaintable" "jm_getInstance" args))
+(defn- StdUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/StdUtil" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class BuildingPropertiesFactory
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getEfficiencyPerLevel nil)
+(var jm_getDamageFloaters nil)
+(var jm_getHealthBar nil)
+(var jm_getHashtable nil)
+(var jm_getTrackingEvent nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local BuildingPropertiesFactory = {}
-BuildingPropertiesFactory.__index = BuildingPropertiesFactory
-BuildingPropertiesFactory.className = "BuildingPropertiesFactory"
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "BuildingPropertiesFactory" :f_damageFloatersPaintableInterface nil} jproto))
+    (put this :f_damageFloatersPaintableInterface (NullPaintable/jm_getInstance))
+    this))
 
-function BuildingPropertiesFactory:_init_fields()
-    self.damageFloatersPaintableInterface = NullPaintable.getInstance()
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_getEfficiencyPerLevel (fn jm_getEfficiencyPerLevel [this _buildingLayer]
+    (label jreturn
+        (return jreturn (JR/i32 (+ (JR/idiv 10000 (:jm_getMaxLevel _buildingLayer)) (% 10000 (:jm_getMaxLevel _buildingLayer))))))))
+    
+(set jm_getDamageFloaters (fn jm_getDamageFloaters [this _buildingLayer]
+    (label jreturn
+        (var _damageFloaters (DamageFloaters/jm_getInstance))
+        (if (:jm_isFeature (Features/jm_getInstance) ((GameFeatureFactory/jm_getInstance) :f_DAMAGE_FLOATERS))
+            (do
+            (set _damageFloaters (PtsDamageFloaters/jnew_1 _buildingLayer))
+            (set (this :f_damageFloatersPaintableInterface) _damageFloaters))
+            (do
+            (set _damageFloaters (DamageFloaters/jnew_0))))
+        (return jreturn _damageFloaters))))
+    
+(set jm_getHealthBar (fn jm_getHealthBar [this _buildingLayer]
+    (label jreturn
+        (var _healthBar (NullPaintable/jm_getInstance))
+        (if (:jm_isFeature (Features/jm_getInstance) ((GameFeatureFactory/jm_getInstance) :f_HEALTH_BARS))
+            (do
+            (set _healthBar (HealthBar/jnew_4 _buildingLayer (:jm_getHealthInterface _buildingLayer) (HealthBarTwodAnimation/jnew_2 _buildingLayer ((BasicHudFactory/jm_getInstance) :f_BOTTOMLEFT)) (JR/i32 (- 1))))))
+        (return jreturn _healthBar))))
+    
+(set jm_getHashtable (fn jm_getHashtable [this]
+    (label jreturn
+        (return jreturn (:jm_createHashtable (StdUtil/jm_getInstance))))))
+    
+(set jm_getTrackingEvent (fn jm_getTrackingEvent [this _buildingLayer]
+    (label jreturn
+        (return jreturn (TrackingEvent/jnew_1 _buildingLayer)))))
 
-function BuildingPropertiesFactory.new()
-    local self = setmetatable({}, BuildingPropertiesFactory)
-    self:_init_fields()
-    return self
-end
+(set jproto @{:jm_getEfficiencyPerLevel jm_getEfficiencyPerLevel :jm_getDamageFloaters jm_getDamageFloaters :jm_getHealthBar jm_getHealthBar :jm_getHashtable jm_getHashtable :jm_getTrackingEvent jm_getTrackingEvent})
 
-
-function BuildingPropertiesFactory.getInstance()
-        return BuildingPropertiesFactory.instance
-end
-
-
-function BuildingPropertiesFactory:getEfficiencyPerLevel(buildingLayer)
-        return 10000 / buildingLayer:getMaxLevel() + 10000 % buildingLayer:getMaxLevel()
-end
-
-
-function BuildingPropertiesFactory:getDamageFloaters(buildingLayer)
-        local damageFloaters = DamageFloaters.getInstance()
-        if Features.getInstance():isFeature(GameFeatureFactory.getInstance().DAMAGE_FLOATERS) then
-            damageFloaters = PtsDamageFloaters.new(buildingLayer)
-            self.damageFloatersPaintableInterface = damageFloaters
-        else
-            damageFloaters = DamageFloaters.new()
-        end
-        return damageFloaters
-end
-
-
--- throws Exception
-function BuildingPropertiesFactory:getHealthBar(buildingLayer)
-        local healthBar = NullPaintable.getInstance()
-        if Features.getInstance():isFeature(GameFeatureFactory.getInstance().HEALTH_BARS) then
-            healthBar = HealthBar.new(buildingLayer, buildingLayer:getHealthInterface(), HealthBarTwodAnimation.new(buildingLayer, BasicHudFactory.getInstance().BOTTOMLEFT), -1)
-        end
-        return healthBar
-end
-
-
-function BuildingPropertiesFactory:getHashtable()
-        return StdUtil.getInstance():createHashtable()
-end
-
-
-function BuildingPropertiesFactory:getTrackingEvent(buildingLayer)
-        return TrackingEvent.new(buildingLayer)
-end
-
-BuildingPropertiesFactory.instance = BuildingPropertiesFactory.new()
-
-return BuildingPropertiesFactory
 

@@ -1,51 +1,42 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package min3d.core
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package min3d.core
 
--- local EGLConfig = require("javax.microedition.khronos.egl.EGLConfig")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
+(import ../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class Renderer
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_onSurfaceCreated nil)
+(var jm_onSurfaceChanged nil)
+(var jm_onDrawFrame nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "Renderer"} jproto))
+    this))
 
--- Java interface
-local Renderer = {}
-Renderer.__index = Renderer
-Renderer.className = "Renderer"
+    
+(set jm_onSurfaceCreated (fn jm_onSurfaceCreated [this _gl _config]
+    (error (JR/newException "AbstractMethodError" "onSurfaceCreated"))))
+    
+(set jm_onSurfaceChanged (fn jm_onSurfaceChanged [this _gl _width _height]
+    (error (JR/newException "AbstractMethodError" "onSurfaceChanged"))))
+    
+(set jm_onDrawFrame (fn jm_onDrawFrame [this _gl]
+    (error (JR/newException "AbstractMethodError" "onDrawFrame"))))
 
+(set jproto @{:jm_onSurfaceCreated jm_onSurfaceCreated :jm_onSurfaceChanged jm_onSurfaceChanged :jm_onDrawFrame jm_onDrawFrame})
 
-function Renderer:onSurfaceCreated(gl, config)
-    error("abstract method onSurfaceCreated")
-end
-
-
-function Renderer:onSurfaceChanged(gl, width, height)
-    error("abstract method onSurfaceChanged")
-end
-
-
-function Renderer:onDrawFrame(gl)
-    error("abstract method onDrawFrame")
-end
-
-return Renderer
 

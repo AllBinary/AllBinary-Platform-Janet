@@ -1,144 +1,127 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
--- local BufferedInputStream = require("java.io.BufferedInputStream")
--- local ByteArrayInputStream = require("java.io.ByteArrayInputStream")
--- local IOException = require("java.io.IOException")
--- local InputStream = require("java.io.InputStream")
--- local Manager = require("javax.microedition.media.Manager")
--- local MediaException = require("javax.microedition.media.MediaException")
--- local Player = require("javax.microedition.media.Player")
-local TsUtil = require("org.allbinary.TsUtil")
-local AudioContentTypeDataFactory = require("org.allbinary.audio.AudioContentTypeDataFactory")
-local ResourceUtil = require("org.allbinary.data.resource.ResourceUtil")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local GameFeatureFactory = require("org.allbinary.game.configuration.feature.GameFeatureFactory")
-local ProgressCanvasFactory = require("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../java/io/BufferedInputStream :as BufferedInputStream)
+(import ../../../../java/io/ByteArrayInputStream :as ByteArrayInputStream)
+(import ../../../../java/io/IOException :as IOException)
+(import ../../../../java/io/InputStream :as InputStream)
+(defn- Manager/jstatic_TONE_DEVICE_LOCATOR [& args] (JR/call jfile "../../../../javax/microedition/media/Manager" "jstatic_TONE_DEVICE_LOCATOR" args))
+(defn- MediaException/jnew_1 [& args] (JR/call jfile "../../../../javax/microedition/media/MediaException" "jnew_1" args))
+(defn- TsUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/TsUtil" "jm_getInstance" args))
+(defn- AudioContentTypeDataFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/audio/AudioContentTypeDataFactory" "jm_getInstance" args))
+(defn- ResourceUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/data/resource/ResourceUtil" "jm_getInstance" args))
+(defn- Features/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/configuration/feature/Features" "jm_getInstance" args))
+(defn- GameFeatureFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/configuration/feature/GameFeatureFactory" "jm_getInstance" args))
+(defn- ProgressCanvasFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" "jm_getInstance" args))
+(defn- NullUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/NullUtil" "jm_getInstance" args))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(defn- Sounds/jnew_1 [& args] (JR/call jfile "./Sounds" "jnew_1" args))
+(defn- NoPlayer/jstatic_NO_PLAYER [& args] (JR/call jfile "./NoPlayer" "jstatic_NO_PLAYER" args))
+(defn- PCClipWavPlayer/jnew_1 [& args] (JR/call jfile "./PCClipWavPlayer" "jnew_1" args))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+#J2SEMediaMIDPMinimalJavaLibrary
+# Java class AllBinaryMediaManager
+(var jproto nil)
+(var jcell_THIS :jnone)
+(var jstatic_THIS nil)
+(var jsetstatic_THIS nil)
+(var jcell_CREATE_PLAYER :jnone)
+(var jstatic_CREATE_PLAYER nil)
+(var jsetstatic_CREATE_PLAYER nil)
+(var jnew_0 nil)
+(var jm_isMuted nil)
+(var jm_setMuted nil)
+(var jm_update nil)
+(var jm_init nil)
+(var jm_shutdown nil)
+(var jm_createPlayer nil)
+(var jm_createPlayerFromInputStream nil)
+(var jm_playTone nil)
+(var jm_isInitialized nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(set jstatic_THIS (fn jstatic_THIS []
+  (when (= jcell_THIS :jnone) (set jcell_THIS "AllBinaryMediaManagerPC"))
+  jcell_THIS))
+(set jsetstatic_THIS (fn jsetstatic_THIS [value] (set jcell_THIS value)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_CREATE_PLAYER (fn jstatic_CREATE_PLAYER []
+  (when (= jcell_CREATE_PLAYER :jnone) (set jcell_CREATE_PLAYER "createPlayer"))
+  jcell_CREATE_PLAYER))
+(set jsetstatic_CREATE_PLAYER (fn jsetstatic_CREATE_PLAYER [value] (set jcell_CREATE_PLAYER value)))
 
---J2SEMediaMIDPMinimalJavaLibrary
-local AllBinaryMediaManager = {}
-AllBinaryMediaManager.__index = AllBinaryMediaManager
-AllBinaryMediaManager.className = "AllBinaryMediaManager"
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "AllBinaryMediaManager"} jproto))
+    this))
+    
+(set jm_isMuted (fn jm_isMuted []
+    (label jreturn
+        (return jreturn false))))
+    
+(set jm_setMuted (fn jm_setMuted [_aMuted]
+    nil))
+    
+(set jm_update (fn jm_update []
+    (label jreturn
+        (return jreturn true))))
+    
+(set jm_init (fn jm_init [_soundsFactoryInterface]
+        (var _logUtil (LogUtil/jm_getInstance))
+        (var _commonString (CommonStrings/jm_getInstance))
+        (:jm_putF _logUtil (_commonString :f_START) (jstatic_THIS) (_commonString :f_INIT))
+        (:jm_addNormalPortion (ProgressCanvasFactory/jm_getInstance) 50 "Media Manager")
+        (:jm_init (Sounds/jnew_1 _soundsFactoryInterface))))
+    
+(set jm_shutdown (fn jm_shutdown [_soundsFactoryInterface]
+        (:jm_stopAll (Sounds/jnew_1 _soundsFactoryInterface))
+        (:jm_closeAll (Sounds/jnew_1 _soundsFactoryInterface))
+        (:jm_gc (TsUtil/jm_getInstance))))
+    
+(set jm_createPlayer (fn jm_createPlayer [_resource]
+    (label jreturn
+        (if (JR/startsWith _resource (Manager/jstatic_TONE_DEVICE_LOCATOR))
+            (do
+            (return jreturn (jm_createPlayerFromInputStream (ByteArrayInputStream/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY)) (JR/className ((AudioContentTypeDataFactory/jm_getInstance) :f_MIME_AUDIO_TONE)))))
+            (if (:jm_isFeature (Features/jm_getInstance) ((GameFeatureFactory/jm_getInstance) :f_SOUND))
+            (do
+            (try
+                (do
+                (var _inputStream (:jm_getResourceAsStream (ResourceUtil/jm_getInstance) _resource))
+                (var _bufferedInputStream (BufferedInputStream/jnew_1 _inputStream))
+                (return jreturn (PCClipWavPlayer/jnew_1 _bufferedInputStream)))
+                ([_e] (do
+                (var _logUtil (LogUtil/jm_getInstance))
+                (var _commonString (CommonStrings/jm_getInstance))
+                (:jm_put _logUtil (_commonString :f_EXCEPTION) (jstatic_THIS) (jstatic_CREATE_PLAYER) _e)
+                (return jreturn (NoPlayer/jstatic_NO_PLAYER))))))
+            (do
+            (return jreturn (NoPlayer/jstatic_NO_PLAYER))))))))
+    
+(set jm_createPlayerFromInputStream (fn jm_createPlayerFromInputStream [_stream _type]
+        (error (MediaException/jnew_1 "No Impl"))))
+    
+(set jm_playTone (fn jm_playTone [_frequency _time _volume]
+        (error (MediaException/jnew_1 "No Impl"))))
+    
+(set jm_isInitialized (fn jm_isInitialized []
+    (label jreturn
+        (return jreturn true))))
 
+(set jproto @{})
 
-function AllBinaryMediaManager.new()
-    local self = setmetatable({}, AllBinaryMediaManager)
-    return self
-end
-
-
-function AllBinaryMediaManager.isMuted()
-        return false
-end
-
-
-function AllBinaryMediaManager.setMuted(aMuted)
-end
-
-
-function AllBinaryMediaManager.update()
-        return true
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.init(soundsFactoryInterface)
-        local logUtil = LogUtil.getInstance()
-        local commonString = CommonStrings.getInstance()
-        logUtil:putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
-        ProgressCanvasFactory.getInstance():addNormalPortion(50, "Media Manager")
-        Sounds.new(soundsFactoryInterface):init()
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.shutdown(soundsFactoryInterface)
-        Sounds.new(soundsFactoryInterface):stopAll()
-        Sounds.new(soundsFactoryInterface):closeAll()
-        TsUtil.getInstance():gc()
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.createPlayer(resource)
-        if (string.sub(resource, 1, #Manager.TONE_DEVICE_LOCATOR) == Manager.TONE_DEVICE_LOCATOR) then
-            return AllBinaryMediaManager.createPlayerFromInputStream(ByteArrayInputStream.new(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE:getName())
-        elseif Features.getInstance():isFeature(GameFeatureFactory.getInstance().SOUND) then
-            local try_ok, try_error = pcall(function()
-                local inputStream = ResourceUtil.getInstance():getResourceAsStream(resource)
-                local bufferedInputStream = BufferedInputStream.new(inputStream)
-                return PCClipWavPlayer.new(bufferedInputStream)
-            end)
-            if not try_ok then
-                local e = try_error
-                local logUtil = LogUtil.getInstance()
-                local commonString = CommonStrings.getInstance()
-                logUtil:put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e)
-                return NoPlayer.NO_PLAYER
-            end
-        else
-            return NoPlayer.NO_PLAYER
-        end
-end
-
-
--- throws IOException, MediaException
-function AllBinaryMediaManager.createPlayerFromInputStream(stream, type)
-        error(java_exception("MediaException", "No Impl"), 0)
-end
-
-
--- throws MediaException
-function AllBinaryMediaManager.playTone(frequency, time, volume)
-        error(java_exception("MediaException", "No Impl"), 0)
-end
-
-
-function AllBinaryMediaManager.isInitialized()
-        return true
-end
-
-AllBinaryMediaManager.THIS = "AllBinaryMediaManagerPC"
-AllBinaryMediaManager.CREATE_PLAYER = "createPlayer"
-
-return AllBinaryMediaManager
 

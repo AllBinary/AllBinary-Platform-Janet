@@ -1,62 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.event
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
 
-local CellPositionFactory = require("org.allbinary.graphics.CellPositionFactory")
-local GeographicMapCellPositionTracking = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- CellPositionFactory/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/graphics/CellPositionFactory" "jm_getInstance" args))
+(defn- GeographicMapCellPositionEvent/jnew_2 [& args] (JR/call jfile "./GeographicMapCellPositionEvent" "jnew_2" args))
+(defn- GeographicMapCellPositionEventHandler/jm_getInstance [& args] (JR/call jfile "./GeographicMapCellPositionEventHandler" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapCellPositionEventUtil
+(var jproto nil)
+(var jnew_1 nil)
+(var jm_update nil)
+(var jm_remove nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_1 (fn jnew_1 [_anyType]
+    (var this (table/setproto @{:jclass "GeographicMapCellPositionEventUtil" :f_geographicMapCellPositionEvent nil :f_geographicMapCellPositionEventHandler nil} jproto))
+    
+    (put this :f_geographicMapCellPositionEventHandler (GeographicMapCellPositionEventHandler/jm_getInstance))
+        (set (this :f_geographicMapCellPositionEvent) (GeographicMapCellPositionEvent/jnew_2 _anyType ((CellPositionFactory/jm_getInstance) :f_NONE)))
+    this))
+    
+(set jm_update (fn jm_update [this _geographicMapCellPositionTracking]
+        (:jm_setGeographicMapCellPosition (this :f_geographicMapCellPositionEvent) (:jm_getCurrentGeographicMapCellPosition _geographicMapCellPositionTracking))
+        (:jm_fireEvent (this :f_geographicMapCellPositionEventHandler) (this :f_geographicMapCellPositionEvent))))
+    
+(set jm_remove (fn jm_remove [this _geographicMapCellPositionTracking]
+        (:jm_setGeographicMapCellPosition (this :f_geographicMapCellPositionEvent) (:jm_getCurrentGeographicMapCellPosition _geographicMapCellPositionTracking))
+        (:jm_fireRemoveEvent (this :f_geographicMapCellPositionEventHandler) (this :f_geographicMapCellPositionEvent))))
 
-local GeographicMapCellPositionEventUtil = {}
-GeographicMapCellPositionEventUtil.__index = GeographicMapCellPositionEventUtil
-GeographicMapCellPositionEventUtil.className = "GeographicMapCellPositionEventUtil"
+(set jproto @{:jm_update jm_update :jm_remove jm_remove})
 
-function GeographicMapCellPositionEventUtil:_init_fields()
-    self.geographicMapCellPositionEvent = nil
-    self.geographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler.getInstance()
-end
-
-
-function GeographicMapCellPositionEventUtil.new(anyType)
-    local self = setmetatable({}, GeographicMapCellPositionEventUtil)
-    self:_init_fields()
-        self.geographicMapCellPositionEvent = GeographicMapCellPositionEvent.new(anyType, CellPositionFactory.getInstance().NONE)
-    return self
-end
-
-
--- throws Exception
-function GeographicMapCellPositionEventUtil:update(geographicMapCellPositionTracking)
-        self.geographicMapCellPositionEvent:setGeographicMapCellPosition(geographicMapCellPositionTracking:getCurrentGeographicMapCellPosition())
-        self.geographicMapCellPositionEventHandler:fireEvent(self.geographicMapCellPositionEvent)
-end
-
-
--- throws Exception
-function GeographicMapCellPositionEventUtil:remove(geographicMapCellPositionTracking)
-        self.geographicMapCellPositionEvent:setGeographicMapCellPosition(geographicMapCellPositionTracking:getCurrentGeographicMapCellPosition())
-        self.geographicMapCellPositionEventHandler:fireRemoveEvent(self.geographicMapCellPositionEvent)
-end
-
-return GeographicMapCellPositionEventUtil
 

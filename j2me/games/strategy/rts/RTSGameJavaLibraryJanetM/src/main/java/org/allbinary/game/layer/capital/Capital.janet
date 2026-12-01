@@ -1,59 +1,44 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital
 
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class Capital
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getTotalMoney nil)
+(var jm_removeMoney nil)
+(var jm_addMoney nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "Capital" :f_value 0} jproto))
+    
+    this))
+    
+(set jm_getTotalMoney (fn jm_getTotalMoney [this]
+    (label jreturn
+        (return jreturn (this :f_value)))))
+    
+(set jm_removeMoney (fn jm_removeMoney [this _points]
+        (set (this :f_value) (JR/i32 (- (this :f_value) _points)))))
+    
+(set jm_addMoney (fn jm_addMoney [this _points]
+        (set (this :f_value) (JR/i32 (+ (this :f_value) _points)))))
 
-local Capital = {}
-Capital.__index = Capital
-Capital.className = "Capital"
+(set jproto @{:jm_getTotalMoney jm_getTotalMoney :jm_removeMoney jm_removeMoney :jm_addMoney jm_addMoney})
 
-function Capital:_init_fields()
-    self.value = 0
-end
-
-
-function Capital.new()
-    local self = setmetatable({}, Capital)
-    self:_init_fields()
-    return self
-end
-
-
-function Capital:getTotalMoney()
-        return self.value
-end
-
-
-function Capital:removeMoney(points)
-        self.value = self.value - (points)
-end
-
-
-function Capital:addMoney(points)
-        self.value = self.value + (points)
-end
-
-return Capital
 

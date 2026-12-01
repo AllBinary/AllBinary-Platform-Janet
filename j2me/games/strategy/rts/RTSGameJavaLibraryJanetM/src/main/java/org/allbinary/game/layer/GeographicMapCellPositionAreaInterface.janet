@@ -1,58 +1,46 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeographicMapCellPositionAreaInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getNextSurroundingGeographicMapCellPosition nil)
+(var jm_getOccupyingGeographicMapCellPositionList nil)
+(var jm_getSurroundingGeographicMapCellPositionList nil)
+(var jm_update nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "GeographicMapCellPositionAreaInterface"} jproto))
+    this))
 
--- Java interface
-local GeographicMapCellPositionAreaInterface = {}
-GeographicMapCellPositionAreaInterface.__index = GeographicMapCellPositionAreaInterface
-GeographicMapCellPositionAreaInterface.className = "GeographicMapCellPositionAreaInterface"
+    
+(set jm_getNextSurroundingGeographicMapCellPosition (fn jm_getNextSurroundingGeographicMapCellPosition [this]
+    (error (JR/newException "AbstractMethodError" "getNextSurroundingGeographicMapCellPosition"))))
+    
+(set jm_getOccupyingGeographicMapCellPositionList (fn jm_getOccupyingGeographicMapCellPositionList [this]
+    (error (JR/newException "AbstractMethodError" "getOccupyingGeographicMapCellPositionList"))))
+    
+(set jm_getSurroundingGeographicMapCellPositionList (fn jm_getSurroundingGeographicMapCellPositionList [this]
+    (error (JR/newException "AbstractMethodError" "getSurroundingGeographicMapCellPositionList"))))
+    
+(set jm_update (fn jm_update [this _geographicMapInterface]
+    (error (JR/newException "AbstractMethodError" "update"))))
 
+(set jproto @{:jm_getNextSurroundingGeographicMapCellPosition jm_getNextSurroundingGeographicMapCellPosition :jm_getOccupyingGeographicMapCellPositionList jm_getOccupyingGeographicMapCellPositionList :jm_getSurroundingGeographicMapCellPositionList jm_getSurroundingGeographicMapCellPositionList :jm_update jm_update})
 
-function GeographicMapCellPositionAreaInterface:getNextSurroundingGeographicMapCellPosition()
-    error("abstract method getNextSurroundingGeographicMapCellPosition")
-end
-
-
-function GeographicMapCellPositionAreaInterface:getOccupyingGeographicMapCellPositionList()
-    error("abstract method getOccupyingGeographicMapCellPositionList")
-end
-
-
-function GeographicMapCellPositionAreaInterface:getSurroundingGeographicMapCellPositionList()
-    error("abstract method getSurroundingGeographicMapCellPositionList")
-end
-
-
--- throws Exception
-function GeographicMapCellPositionAreaInterface:update(geographicMapInterface)
-    error("abstract method update")
-end
-
-return GeographicMapCellPositionAreaInterface
 

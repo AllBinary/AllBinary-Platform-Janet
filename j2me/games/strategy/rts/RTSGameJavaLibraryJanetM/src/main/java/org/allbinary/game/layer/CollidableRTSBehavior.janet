@@ -1,79 +1,69 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local CollisionType = require("org.allbinary.game.collision.CollisionType")
-local CollisionTypeFactory = require("org.allbinary.game.collision.CollisionTypeFactory")
-local CollidableDestroyableDamageableBehavior = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- CollisionTypeFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/collision/CollisionTypeFactory" "jm_getInstance" args))
+(import ../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior :as CollidableDestroyableDamageableBehavior)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class CollidableRTSBehavior
+(var jproto nil)
+(var jnew_1 nil)
+(var jm_isCollision nil)
+(var jm_collide nil)
+(var jm_collideNone nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_1 (fn jnew_1 [_collidable]
+    (var this (table/setproto @{:jclass "CollidableRTSBehavior"} jproto))
+        (JR/superInit this (CollidableDestroyableDamageableBehavior/jnew_1 _collidable))
+    this))
+    
+(set jm_isCollision (fn jm_isCollision [this _ownerLayer _collidableInterfaceCompositeInterface]
+    (label jreturn
+        (var _collisionTypeFactory (CollisionTypeFactory/jm_getInstance))
+        (var _collisionType (JR/className (:jm_getCollidableInferface _collidableInterfaceCompositeInterface)))
+        (if (= _collisionType (_collisionTypeFactory :f_PICKUP))
+            (do
+            nil)
+            (if (= _collisionType (_collisionTypeFactory :f_COLLISION))
+            (do
+            (return jreturn ((get CollidableDestroyableDamageableBehavior/jproto :jm_isCollision) this _ownerLayer _collidableInterfaceCompositeInterface)))
+            (do
+            (if (or (or (or (<= (:jm_getX2 _collidableInterfaceCompositeInterface) (:jm_getXP _ownerLayer)) (<= (:jm_getY2 _collidableInterfaceCompositeInterface) (:jm_getYP _ownerLayer))) (>= (:jm_getYP _collidableInterfaceCompositeInterface) (:jm_getY2 _ownerLayer))) (>= (:jm_getXP _collidableInterfaceCompositeInterface) (:jm_getX2 _ownerLayer)))
+                (do
+                (return jreturn false))
+                (do
+                (return jreturn true))))))
+        (return jreturn false))))
+    
+(set jm_collide (fn jm_collide [this _ownerLayer _collidableInterfaceCompositeInterface]
+        (var _collisionTypeFactory (CollisionTypeFactory/jm_getInstance))
+        (var _collisionType (JR/className (:jm_getCollidableInferface _collidableInterfaceCompositeInterface)))
+        (if (= _collisionType (_collisionTypeFactory :f_PICKUP))
+            (do
+            nil)
+            (if (= _collisionType (_collisionTypeFactory :f_COLLISION))
+            (do
+            ((get CollidableDestroyableDamageableBehavior/jproto :jm_collide) this _ownerLayer _collidableInterfaceCompositeInterface))
+            (do
+            (:jm_collideNone this _ownerLayer _collidableInterfaceCompositeInterface))))))
+    
+(set jm_collideNone (fn jm_collideNone [this _ownerLayer _collidableInterface]
+    nil))
 
-local CollidableRTSBehavior = {}
-CollidableRTSBehavior.__index = CollidableRTSBehavior
-CollidableRTSBehavior.className = "CollidableRTSBehavior"
-setmetatable(CollidableRTSBehavior, {__index = CollidableDestroyableDamageableBehavior})
+(set jproto (table/setproto @{:jm_isCollision jm_isCollision :jm_collide jm_collide :jm_collideNone jm_collideNone} CollidableDestroyableDamageableBehavior/jproto))
 
-
-function CollidableRTSBehavior.new(collidable)
-    local self = setmetatable(CollidableDestroyableDamageableBehavior.new(collidable), CollidableRTSBehavior)
-        -- super(...) made self above
-    return self
-end
-
-
-function CollidableRTSBehavior:isCollision(ownerLayer, collidableInterfaceCompositeInterface)
-        local collisionTypeFactory = CollisionTypeFactory.getInstance()
-        local collisionType = collidableInterfaceCompositeInterface:getCollidableInferface():getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP then
-        elseif collisionType == collisionTypeFactory.COLLISION then
-            return CollidableDestroyableDamageableBehavior.isCollision(self, ownerLayer, collidableInterfaceCompositeInterface)
-        else
-            if collidableInterfaceCompositeInterface:getX2() <= ownerLayer:getXP() or collidableInterfaceCompositeInterface:getY2() <= ownerLayer:getYP() or collidableInterfaceCompositeInterface:getYP() >= ownerLayer:getY2() or collidableInterfaceCompositeInterface:getXP() >= ownerLayer:getX2() then
-                return false
-            else
-                return true
-            end
-        end
-        return false
-end
-
-
--- throws Exception
-function CollidableRTSBehavior:collide(ownerLayer, collidableInterfaceCompositeInterface)
-        local collisionTypeFactory = CollisionTypeFactory.getInstance()
-        local collisionType = collidableInterfaceCompositeInterface:getCollidableInferface():getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP then
-        elseif collisionType == collisionTypeFactory.COLLISION then
-            CollidableDestroyableDamageableBehavior.collide(self, ownerLayer, collidableInterfaceCompositeInterface)
-        else
-            self:collideNone(ownerLayer, collidableInterfaceCompositeInterface)
-        end
-end
-
-
--- throws Exception
-function CollidableRTSBehavior:collideNone(ownerLayer, collidableInterface)
-end
-
-return CollidableRTSBehavior
 

@@ -1,91 +1,76 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.platform
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.platform
 
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- SmallIntegerSingletonFactory/jm_getInstance [& args] (JR/call jfile "../../../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" "jm_getInstance" args))
+(defn- GeographicMapCellType/jnew_2 [& args] (JR/call jfile "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellType" "jnew_2" args))
+(defn- BasicArrayListS/jnew_1 [& args] (JR/call jfile "../../../../../../../org/allbinary/util/BasicArrayListS" "jnew_1" args))
+(import ../../../../../../../java/lang/Integer :as Integer)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+# Java class BasicPlatormGeographicMapCellType
+(var jproto nil)
+(var jnew_1 nil)
+(var jm_createType nil)
+(var jm_isType nil)
+(var jm_hasType nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(set jm_createType (fn jm_createType [_type]
+    (label jreturn
+        (var _types (BasicArrayListS/jnew_1 1))
+        (:jm_add _types (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) _type))
+        (var _basicPlatormGeographicMapCellType (jnew_1 _types))
+        (return jreturn _basicPlatormGeographicMapCellType))))
+    
+(set jnew_1 (fn jnew_1 [_types]
+    (var this (table/setproto @{:jclass "BasicPlatormGeographicMapCellType" :f_types nil} jproto))
+    
+        (var _size (:jm_size _types))
+        (var _typeArray (array/new-filled _size 0))
+        (var _typeAsInteger nil)
+        (var _type 0)
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (set _typeAsInteger (:jm_get _types _index))
+            (set _type (:jm_intValue _typeAsInteger))
+            (GeographicMapCellType/jnew_2 _type 0)
+            (set (_typeArray _index) _type))
+                (do (set _index (JR/i32 (+ _index 1))))))
+        (set (this :f_types) _typeArray)
+    this))
+    
+(set jm_isType (fn jm_isType [this _type]
+    (label jreturn
+        (return jreturn (:jm_hasType this (:jm_getType _type))))))
+    
+(set jm_hasType (fn jm_hasType [this _type]
+    (label jreturn
+        (var _size (length (this :f_types)))
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (if (= ((this :f_types) _index) _type)
+                (do
+                (return jreturn true))))
+                (do (set _index (JR/i32 (+ _index 1))))))
+        (return jreturn false))))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jproto @{:jm_isType jm_isType :jm_hasType jm_hasType})
 
-local BasicPlatormGeographicMapCellType = {}
-BasicPlatormGeographicMapCellType.__index = BasicPlatormGeographicMapCellType
-BasicPlatormGeographicMapCellType.className = "BasicPlatormGeographicMapCellType"
-
-function BasicPlatormGeographicMapCellType:_init_fields()
-    self.types = nil
-end
-
-
-function BasicPlatormGeographicMapCellType.createType(type)
-        local types = BasicArrayListS.new(1)
-        types:add(SmallIntegerSingletonFactory.getInstance():getAt(type))
-        local basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.new(types)
-        return basicPlatormGeographicMapCellType
-end
-
-
-function BasicPlatormGeographicMapCellType.new(types)
-    local self = setmetatable({}, BasicPlatormGeographicMapCellType)
-    self:_init_fields()
-        local size = types:size()
-        local typeArray = java_new_array(0, size)
-        local typeAsInteger = nil
-        local type = 0
-        for index = 0, size - 1 do
-            typeAsInteger = (types:get(index))
-            type = math.tointeger(typeAsInteger // 1)
-            GeographicMapCellType.new(type, 0)
-            typeArray[index + 1] = type
-        end
-        self.types = typeArray
-    return self
-end
-
-
-function BasicPlatormGeographicMapCellType:isType(type)
-        return self:hasType(type:getType())
-end
-
-
-function BasicPlatormGeographicMapCellType:hasType(type)
-        local size = (self.types.n or #self.types)
-        for index = 0, size - 1 do
-            if self.types[index + 1] == type then
-                return true
-            end
-        end
-        return false
-end
-
-return BasicPlatormGeographicMapCellType
 

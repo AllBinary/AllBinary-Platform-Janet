@@ -1,186 +1,159 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local NamedAngle = require("org.allbinary.math.NamedAngle")
-local PositionStrings = require("org.allbinary.math.PositionStrings")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local RTSLayerLogHelper = require("org.allbinary.game.layer.RTSLayerLogHelper")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- CommonLabels/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/string/CommonLabels" "jm_getInstance" args))
+(defn- CommonSeps/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/string/CommonSeps" "jm_getInstance" args))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
+(defn- PositionStrings/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/math/PositionStrings" "jm_getInstance" args))
+(import ./RTSLayerLogHelper :as RTSLayerLogHelper)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RTSLayerSelectedLogHelper
+(var jproto nil)
+(var jcell_instanceC :jnone)
+(var jstatic_instanceC nil)
+(var jsetstatic_instanceC nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_setClosestGeographicMapCellHistory nil)
+(var jm_trackTo nil)
+(var jm_turnTo nil)
+(var jm_doneMoving nil)
+(var jm_closeEnough nil)
+(var jm_movingLeft nil)
+(var jm_movingRight nil)
+(var jm_movingUp nil)
+(var jm_movingDown nil)
+(var jm_currentMoveEnded nil)
+(var jm_evade nil)
+(var jm_rotateLeft nil)
+(var jm_rotateRight nil)
+(var jm_handle nil)
+(var jm_noRotation nil)
+(var jm_notOnPath nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instanceC (fn jstatic_instanceC []
+  (when (= jcell_instanceC :jnone) (set jcell_instanceC (jnew_0)))
+  jcell_instanceC))
+(set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
-local RTSLayerSelectedLogHelper = {}
-RTSLayerSelectedLogHelper.__index = RTSLayerSelectedLogHelper
-RTSLayerSelectedLogHelper.className = "RTSLayerSelectedLogHelper"
-setmetatable(RTSLayerSelectedLogHelper, {__index = RTSLayerLogHelper})
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "RTSLayerSelectedLogHelper" :f_logUtil nil :f_commonSeps nil :f_positionStrings nil :f_TRACKTO_TURNTO nil} jproto))
+    (put this :f_logUtil (LogUtil/jm_getInstance))
+    (put this :f_commonSeps (CommonSeps/jm_getInstance))
+    (put this :f_positionStrings (PositionStrings/jm_getInstance))
+    (put this :f_TRACKTO_TURNTO "trackTo:turnTo")
+    (JR/superInit this (RTSLayerLogHelper/jnew_0))
+    this))
 
-function RTSLayerSelectedLogHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonSeps = CommonSeps.getInstance()
-    self.positionStrings = PositionStrings.getInstance()
-    self.TRACKTO_TURNTO = "trackTo:turnTo"
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instanceC)))))
+    
+(set jm_setClosestGeographicMapCellHistory (fn jm_setClosestGeographicMapCellHistory [this _associatedAdvancedRTSGameLayer _pathsList]
+        (var _stringBuffer (StringMaker/jnew_0))
+        (:jm_append _stringBuffer (:jm_getName _associatedAdvancedRTSGameLayer))
+        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
+        (:jm_append _stringBuffer ((CommonLabels/jm_getInstance) :f_START))
+        (:jm_appendint _stringBuffer (:jm_size _pathsList))
+        (:jm_append _stringBuffer " -> ")
+        (:jm_append _stringBuffer (:jm_toString_1 (StringUtil/jm_getInstance) _pathsList))
+        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this "selected: setClosestGeographicMapCellHistory")))
+    
+(set jm_trackTo (fn jm_trackTo [this _associatedAdvancedRTSGameLayer _nextUnvisitedPathGeographicMapCellPosition _dx _dy _reason]
+        (var _stringBuffer (StringMaker/jnew_0))
+        (:jm_append _stringBuffer (:jm_getName _associatedAdvancedRTSGameLayer))
+        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
+        (:jm_append _stringBuffer (:jm_toString_1 (StringUtil/jm_getInstance) _nextUnvisitedPathGeographicMapCellPosition))
+        (:jm_append _stringBuffer ((this :f_positionStrings) :f_DX_LABEL))
+        (:jm_appendint _stringBuffer _dx)
+        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
+        (:jm_append _stringBuffer ((this :f_positionStrings) :f_DY_LABEL))
+        (:jm_appendint _stringBuffer _dy)
+        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
+        (:jm_append _stringBuffer _reason)
+        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this "selected: trackTo")))
+    
+(set jm_turnTo (fn jm_turnTo [this _associatedAdvancedRTSGameLayer _dx _dy _angleInfo _angle _movementAngle _evading _targetAngle]
+        (var _stringBuffer (StringMaker/jnew_0))
+        (:jm_append _stringBuffer (:jm_getName _associatedAdvancedRTSGameLayer))
+        (:jm_append _stringBuffer " steering - ")
+        (:jm_append _stringBuffer ((this :f_positionStrings) :f_DX_LABEL))
+        (:jm_appendint _stringBuffer _dx)
+        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
+        (:jm_append _stringBuffer ((this :f_positionStrings) :f_DY_LABEL))
+        (:jm_appendint _stringBuffer _dy)
+        (:jm_append _stringBuffer " angle: ")
+        (:jm_appendint _stringBuffer _angle)
+        (:jm_append _stringBuffer " movementAngle: ")
+        (:jm_append _stringBuffer (_movementAngle :f_name))
+        (:jm_append _stringBuffer ((this :f_commonSeps) :f_FORWARD_SLASH))
+        (:jm_appendshort _stringBuffer (JR/i16 (:jm_getValue _movementAngle)))
+        (if (not (nil? _angleInfo))
+            (do
+            (var _angleIncrement (JR/className (:jm_getAngleIncrementInfo _angleInfo)))
+            (:jm_append _stringBuffer " angleIncrement: ")
+            (:jm_appendshort _stringBuffer _angleIncrement)))
+        (:jm_append _stringBuffer " Evading: ")
+        (:jm_appendboolean _stringBuffer _evading)
+        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_doneMoving (fn jm_doneMoving [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - done moving 0,0")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_closeEnough (fn jm_closeEnough [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - close enough")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_movingLeft (fn jm_movingLeft [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - allow movingLeft")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_movingRight (fn jm_movingRight [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - allow movingRight")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_movingUp (fn jm_movingUp [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - allow movingUp")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_movingDown (fn jm_movingDown [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - allow movingDown")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_currentMoveEnded (fn jm_currentMoveEnded [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - correct angle, but movement not needed for current deltas so reseting movement angle")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_evade (fn jm_evade [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - evade")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_rotateLeft (fn jm_rotateLeft [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - rotating left")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_rotateRight (fn jm_rotateRight [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - rotating right")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_handle (fn jm_handle [this _associatedAdvancedRTSGameLayer _movementAngle]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendshort (:jm_append (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - movementAngle: ") (_movementAngle :f_name)) ((this :f_commonSeps) :f_FORWARD_SLASH)) (JR/i16 (:jm_getValue _movementAngle)))) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_noRotation (fn jm_noRotation [this _associatedAdvancedRTSGameLayer]
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) " steering - Do not rotate")) this (this :f_TRACKTO_TURNTO))))
+    
+(set jm_notOnPath (fn jm_notOnPath [this _associatedAdvancedRTSGameLayer _geographicMapCellHistory _currentGeographicMapCellPosition _pathList]
+        (var _stringUtil (StringUtil/jm_getInstance))
+        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_append (:jm_append (:jm_appendint (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_getName _associatedAdvancedRTSGameLayer)) ((CommonSeps/jm_getInstance) :f_SPACE)) (:jm_getTotalVisited _geographicMapCellHistory)) ((CommonSeps/jm_getInstance) :f_SPACE)) (:jm_toString_1 _stringUtil _currentGeographicMapCellPosition)) " - trying to move but not on path: ") (:jm_toString_1 _stringUtil _pathList))) this "turnTo")))
 
-function RTSLayerSelectedLogHelper.new()
-    local self = setmetatable(RTSLayerLogHelper.new(), RTSLayerSelectedLogHelper)
-    self:_init_fields()
-    return self
-end
+(set jproto (table/setproto @{:jm_setClosestGeographicMapCellHistory jm_setClosestGeographicMapCellHistory :jm_trackTo jm_trackTo :jm_turnTo jm_turnTo :jm_doneMoving jm_doneMoving :jm_closeEnough jm_closeEnough :jm_movingLeft jm_movingLeft :jm_movingRight jm_movingRight :jm_movingUp jm_movingUp :jm_movingDown jm_movingDown :jm_currentMoveEnded jm_currentMoveEnded :jm_evade jm_evade :jm_rotateLeft jm_rotateLeft :jm_rotateRight jm_rotateRight :jm_handle jm_handle :jm_noRotation jm_noRotation :jm_notOnPath jm_notOnPath} RTSLayerLogHelper/jproto))
 
-
-function RTSLayerSelectedLogHelper.getInstance()
-        return RTSLayerSelectedLogHelper.instanceC
-end
-
-
-function RTSLayerSelectedLogHelper:setClosestGeographicMapCellHistory(associatedAdvancedRTSGameLayer, pathsList)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(CommonLabels.getInstance().START)
-        stringBuffer:appendint(pathsList:size())
-        stringBuffer:append(" -> ")
-        stringBuffer:append(StringUtil.getInstance():toString(pathsList))
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: setClosestGeographicMapCellHistory")
-end
-
-
-function RTSLayerSelectedLogHelper:trackTo(associatedAdvancedRTSGameLayer, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(StringUtil.getInstance():toString(nextUnvisitedPathGeographicMapCellPosition))
-        stringBuffer:append(self.positionStrings.DX_LABEL)
-        stringBuffer:appendint(dx)
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(self.positionStrings.DY_LABEL)
-        stringBuffer:appendint(dy)
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(reason)
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: trackTo")
-end
-
-
-function RTSLayerSelectedLogHelper:turnTo(associatedAdvancedRTSGameLayer, dx, dy, angleInfo, angle, movementAngle, evading, targetAngle)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" steering - ")
-        stringBuffer:append(self.positionStrings.DX_LABEL)
-        stringBuffer:appendint(dx)
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(self.positionStrings.DY_LABEL)
-        stringBuffer:appendint(dy)
-        stringBuffer:append(" angle: ")
-        stringBuffer:appendint(angle)
-        stringBuffer:append(" movementAngle: ")
-        stringBuffer:append(movementAngle.name)
-        stringBuffer:append(self.commonSeps.FORWARD_SLASH)
-        stringBuffer:appendshort(java_int(movementAngle:getValue()))
-        if angleInfo ~= nil then
-            local angleIncrement = angleInfo:getAngleIncrementInfo():getAngleIncrement()
-            stringBuffer:append(" angleIncrement: ")
-            stringBuffer:appendshort(angleIncrement)
-        end
-        stringBuffer:append(" Evading: ")
-        stringBuffer:appendboolean(evading)
-        self.logUtil:putF(tostring(stringBuffer), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:doneMoving(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - done moving 0,0")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:closeEnough(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - close enough")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:movingLeft(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - allow movingLeft")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:movingRight(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - allow movingRight")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:movingUp(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - allow movingUp")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:movingDown(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - allow movingDown")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:currentMoveEnded(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - correct angle, but movement not needed for current deltas so reseting movement angle")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:evade(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - evade")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:rotateLeft(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - rotating left")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:rotateRight(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - rotating right")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:handle(associatedAdvancedRTSGameLayer, movementAngle)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - movementAngle: "):append(movementAngle.name):append(self.commonSeps.FORWARD_SLASH):appendshort(java_int(movementAngle:getValue()))), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:noRotation(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" steering - Do not rotate")), self, self.TRACKTO_TURNTO)
-end
-
-
-function RTSLayerSelectedLogHelper:notOnPath(associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList)
-        local stringUtil = StringUtil.getInstance()
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(CommonSeps.getInstance().SPACE):appendint(java_int(geographicMapCellHistory:getTotalVisited())):append(CommonSeps.getInstance().SPACE):append(stringUtil:toString(currentGeographicMapCellPosition)):append(" - trying to move but not on path: "):append(stringUtil:toString(pathList))), self, "turnTo")
-end
-
-RTSLayerSelectedLogHelper.instanceC = RTSLayerSelectedLogHelper.new()
-
-return RTSLayerSelectedLogHelper
 

@@ -1,43 +1,34 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class PathGeneratorInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_createList nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "PathGeneratorInterface"} jproto))
+    this))
 
--- Java interface
-local PathGeneratorInterface = {}
-PathGeneratorInterface.__index = PathGeneratorInterface
-PathGeneratorInterface.className = "PathGeneratorInterface"
+    
+(set jm_createList (fn jm_createList [this _geographicMapInterface _geographicMapCellHistory _pathFindingInfo _totalPaths]
+    (error (JR/newException "AbstractMethodError" "createList"))))
 
+(set jproto @{:jm_createList jm_createList})
 
--- throws Exception
-function PathGeneratorInterface:createList(geographicMapInterface, geographicMapCellHistory, pathFindingInfo, totalPaths)
-    error("abstract method createList")
-end
-
-return PathGeneratorInterface
 

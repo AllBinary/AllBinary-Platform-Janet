@@ -1,53 +1,39 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
 
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition :as GeographicMapCellPosition)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class GeologicalGeographicMapCellPosition
+(var jproto nil)
+(var jnew_7 nil)
+(var jm_getGeologicalResource nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_7 (fn jnew_7 [_column _row _columns _rows _width _height _geologicalResource]
+    (var this (table/setproto @{:jclass "GeologicalGeographicMapCellPosition" :f_geologicalResource nil} jproto))
+    
+        (JR/superInit this (GeographicMapCellPosition/jnew_6 _column _row _columns _rows _width _height))
+        (set (this :f_geologicalResource) _geologicalResource)
+    this))
+    
+(set jm_getGeologicalResource (fn jm_getGeologicalResource [this]
+    (label jreturn
+        (return jreturn (this :f_geologicalResource)))))
 
-local GeologicalGeographicMapCellPosition = {}
-GeologicalGeographicMapCellPosition.__index = GeologicalGeographicMapCellPosition
-GeologicalGeographicMapCellPosition.className = "GeologicalGeographicMapCellPosition"
-setmetatable(GeologicalGeographicMapCellPosition, {__index = GeographicMapCellPosition})
+(set jproto (table/setproto @{:jm_getGeologicalResource jm_getGeologicalResource} GeographicMapCellPosition/jproto))
 
-function GeologicalGeographicMapCellPosition:_init_fields()
-    self.geologicalResource = nil
-end
-
-
-function GeologicalGeographicMapCellPosition.new(column, row, columns, rows, width, height, geologicalResource)
-    local self = setmetatable(GeographicMapCellPosition.new(column, row, columns, rows, width, height), GeologicalGeographicMapCellPosition)
-    self:_init_fields()
-        -- super(...) made self above
-        self.geologicalResource = geologicalResource
-    return self
-end
-
-
-function GeologicalGeographicMapCellPosition:getGeologicalResource()
-        return self.geologicalResource
-end
-
-return GeologicalGeographicMapCellPosition
 

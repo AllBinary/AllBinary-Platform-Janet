@@ -1,87 +1,66 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
-local KeyValueDrawString = require("org.allbinary.graphics.draw.KeyValueDrawString")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- NullPathFindingLayer/jstatic_NULL_PATH_FINDING_LAYER [& args] (JR/call jfile "../../../../../org/allbinary/game/layer/NullPathFindingLayer" "jstatic_NULL_PATH_FINDING_LAYER" args))
+(import ../../../../../org/allbinary/game/layer/SelectionHudPaintable :as SelectionHudPaintable)
+(defn- KeyValueDrawString/jnew_2 [& args] (JR/call jfile "../../../../../org/allbinary/graphics/draw/KeyValueDrawString" "jnew_2" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class WaypointInfoHudPaintable
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_updateMeasurement nil)
+(var jm_updateSelectionInfo nil)
+(var jm_setRtsLayer nil)
+(var jm_getRtsLayer nil)
+(var jm_paint nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "WaypointInfoHudPaintable" :f_keyvalueDrawString nil :f_rtsLayerP nil :f_textLine2Y 0} jproto))
+    
+    (put this :f_rtsLayerP (NullPathFindingLayer/jstatic_NULL_PATH_FINDING_LAYER))
+    
+    (JR/superInit this (SelectionHudPaintable/jnew_0))
+        (set (this :f_keyvalueDrawString) (KeyValueDrawString/jnew_2 "Owner: " (this :f_textX)))
+    this))
+    
+(set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
+        ((get SelectionHudPaintable/jproto :jm_updateMeasurement) this _graphics)
+        (var _font (:jm_getFont _graphics))
+        (set (this :f_textLine2Y) (JR/i32 (+ (this :f_y) (:jm_getHeight _font))))))
+    
+(set jm_updateSelectionInfo (fn jm_updateSelectionInfo [this]
+        (var _rtsLayer (this :f_rtsLayerP))
+        (:jm_setName this (:jm_getName _rtsLayer))
+        (:jm_setAnimationInterface this (:jm_getVerticleBuildAnimationInterface _rtsLayer))
+        (:jm_update (this :f_keyvalueDrawString) (JR/className (:jm_getParentLayer _rtsLayer)))))
+    
+(set jm_setRtsLayer (fn jm_setRtsLayer [this _rtsLayer]
+        (set (this :f_rtsLayerP) _rtsLayer)))
+    
+(set jm_getRtsLayer (fn jm_getRtsLayer [this]
+    (label jreturn
+        (return jreturn (this :f_rtsLayerP)))))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        ((get SelectionHudPaintable/jproto :jm_paint) this _graphics)
+        (:jm_paint (this :f_keyvalueDrawString) _graphics (this :f_textLine2Y))
+        (JR/className (:jm_getAnimationInterface this))))
 
-local WaypointInfoHudPaintable = {}
-WaypointInfoHudPaintable.__index = WaypointInfoHudPaintable
-WaypointInfoHudPaintable.className = "WaypointInfoHudPaintable"
-setmetatable(WaypointInfoHudPaintable, {__index = SelectionHudPaintable})
+(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_updateSelectionInfo jm_updateSelectionInfo :jm_setRtsLayer jm_setRtsLayer :jm_getRtsLayer jm_getRtsLayer :jm_paint jm_paint} SelectionHudPaintable/jproto))
 
-function WaypointInfoHudPaintable:_init_fields()
-    self.keyvalueDrawString = nil
-    self.rtsLayerP = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.textLine2Y = 0
-end
-
-
-function WaypointInfoHudPaintable.new()
-    local self = setmetatable(SelectionHudPaintable.new(), WaypointInfoHudPaintable)
-    self:_init_fields()
-        self.keyvalueDrawString = KeyValueDrawString.new("Owner: ", self.textX)
-    return self
-end
-
-
-function WaypointInfoHudPaintable:updateMeasurement(graphics)
-        SelectionHudPaintable.updateMeasurement(self, graphics)
-        local font = graphics:getFont()
-        self.textLine2Y = (self.y + font:getHeight())
-end
-
-
-function WaypointInfoHudPaintable:updateSelectionInfo()
-        local rtsLayer = self.rtsLayerP
-        self:setName(rtsLayer:getName())
-        self:setAnimationInterface(rtsLayer:getVerticleBuildAnimationInterface())
-        self.keyvalueDrawString:update(rtsLayer:getParentLayer():getName())
-end
-
-
-function WaypointInfoHudPaintable:setRtsLayer(rtsLayer)
-        self.rtsLayerP = rtsLayer
-end
-
-
-function WaypointInfoHudPaintable:getRtsLayer()
-        return self.rtsLayerP
-end
-
-
-function WaypointInfoHudPaintable:paint(graphics)
-        SelectionHudPaintable.paint(self, graphics)
-        self.keyvalueDrawString:paint(graphics, self.textLine2Y)
-        self:getAnimationInterface():paintXY(graphics, self.imageX, self.y)
-end
-
-return WaypointInfoHudPaintable
 

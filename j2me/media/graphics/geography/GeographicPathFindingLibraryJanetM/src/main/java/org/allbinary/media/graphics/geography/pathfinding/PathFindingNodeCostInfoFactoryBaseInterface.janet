@@ -1,48 +1,38 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class PathFindingNodeCostInfoFactoryBaseInterface
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_create nil)
+(var jm_getTotalCost nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "PathFindingNodeCostInfoFactoryBaseInterface"} jproto))
+    this))
 
--- Java interface
-local PathFindingNodeCostInfoFactoryBaseInterface = {}
-PathFindingNodeCostInfoFactoryBaseInterface.__index = PathFindingNodeCostInfoFactoryBaseInterface
-PathFindingNodeCostInfoFactoryBaseInterface.className = "PathFindingNodeCostInfoFactoryBaseInterface"
+    
+(set jm_create (fn jm_create [this _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd]
+    (error (JR/newException "AbstractMethodError" "create"))))
+    
+(set jm_getTotalCost (fn jm_getTotalCost [this _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition]
+    (error (JR/newException "AbstractMethodError" "getTotalCost"))))
 
+(set jproto @{:jm_create jm_create :jm_getTotalCost jm_getTotalCost})
 
--- throws Exception
-function PathFindingNodeCostInfoFactoryBaseInterface:create(geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
-    error("abstract method create")
-end
-
-
--- throws Exception
-function PathFindingNodeCostInfoFactoryBaseInterface:getTotalCost(geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition)
-    error("abstract method getTotalCost")
-end
-
-return PathFindingNodeCostInfoFactoryBaseInterface
 

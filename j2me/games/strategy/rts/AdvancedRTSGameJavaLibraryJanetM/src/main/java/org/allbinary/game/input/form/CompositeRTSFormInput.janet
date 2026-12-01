@@ -1,151 +1,116 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Group = require("org.allbinary.game.identification.Group")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local ScrollSelectionForm = require("org.allbinary.graphics.form.ScrollSelectionForm")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
+(defn- CollidableDestroyableDamageableLayer/jm_getNullInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" "jm_getNullInstance" args))
+(defn- CommonLabels/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/string/CommonLabels" "jm_getInstance" args))
+(import ./RTSFormInput :as RTSFormInput)
+(defn- WaypointRTSFormInput/jnew_2 [& args] (JR/call jfile "./WaypointRTSFormInput" "jnew_2" args))
+(defn- UnitRTSFormInput/jnew_1 [& args] (JR/call jfile "./UnitRTSFormInput" "jnew_1" args))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+# Java class CompositeRTSFormInput
+(var jproto nil)
+(var jnew_3 nil)
+(var jm_setAllBinaryGameLayerManager nil)
+(var jm_processAtPoint nil)
+(var jm_processGameSpecific nil)
+(var jm_processSticky nil)
+(var jm_processStickyGameSpecific nil)
+(var jm_getSelectedStickyItemIndex nil)
+(var jm_isStickyItemSelected nil)
+(var jm_setStickyItemSelected nil)
+(var jm_getSelectedStickyItem nil)
+(var jm_setSelectedStickyItem nil)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+    
+(set jnew_3 (fn jnew_3 [_groupInterface _isPrimaryWaypointCreator _itemIndex]
+    (var this (table/setproto @{:jclass "CompositeRTSFormInput" :f_rtsFormInputArray nil :f_itemIndex nil :f_isPrimaryWaypointCreator false} jproto))
+    
+    
+    
+        (JR/superInit this (RTSFormInput/jnew_1 _groupInterface))
+        (set (this :f_itemIndex) _itemIndex)
+        (set (this :f_isPrimaryWaypointCreator) _isPrimaryWaypointCreator)
+        (set (this :f_rtsFormInputArray) (array/new-filled 2 nil))
+        (set ((this :f_rtsFormInputArray) 0) (WaypointRTSFormInput/jnew_2 (this :f_groupInterfaceArray) _isPrimaryWaypointCreator))
+        (set ((this :f_rtsFormInputArray) 1) (UnitRTSFormInput/jnew_1 (this :f_groupInterfaceArray)))
+    this))
+    
+(set jm_setAllBinaryGameLayerManager (fn jm_setAllBinaryGameLayerManager [this _allBinaryGameLayerManager]
+        ((get RTSFormInput/jproto :jm_setAllBinaryGameLayerManager) this _allBinaryGameLayerManager)
+        (var _geographicMapCompositeInterface _allBinaryGameLayerManager)
+        (var _geographicMapInterface ((:jm_getGeographicMapInterface _geographicMapCompositeInterface) 0))
+        (var _size (length (this :f_rtsFormInputArray)))
+        (do
+            (var _index 0)
+            (while (< _index _size)
+                (do
+            (JR/className ((this :f_rtsFormInputArray) _index)))
+                (do (set _index (JR/i32 (+ _index 1))))))))
+    
+(set jm_processAtPoint (fn jm_processAtPoint [this _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _point]
+        (var _scrollSelectionForm (:jm_getCurrentScrollSelectionForm _rtsPlayerLayerInterface))
+        (var _index (:jm_getSelectedIndexForPoint _scrollSelectionForm _point))
+        (if (and (:jm_isStickyItemSelected this) (= _associatedRtsLayer (CollidableDestroyableDamageableLayer/jm_getNullInstance)))
+            (do
+            (if (<= (:jm_getSelectedStickyItemIndex this) ((this :f_itemIndex) 0))
+                (do
+                (JR/className ((this :f_rtsFormInputArray) 0)))))
+            (if (> _index ((this :f_itemIndex) 0))
+            (do
+            (JR/className ((this :f_rtsFormInputArray) 1)))))))
+    
+(set jm_processGameSpecific (fn jm_processGameSpecific [this _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _index]
+        (var _commonStrings (CommonStrings/jm_getInstance))
+        (JR/className (this :f_logUtil))
+        (if (and (:jm_isStickyItemSelected this) (= _associatedRtsLayer (CollidableDestroyableDamageableLayer/jm_getNullInstance)))
+            (do
+            (if (<= (:jm_getSelectedStickyItemIndex this) ((this :f_itemIndex) 0))
+                (do
+                (JR/className ((this :f_rtsFormInputArray) 0)))))
+            (if (> _index ((this :f_itemIndex) 0))
+            (do
+            (JR/className ((this :f_rtsFormInputArray) 1)))))))
+    
+(set jm_processSticky (fn jm_processSticky [this _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _point]
+    (label jreturn
+        (return jreturn (JR/className ((this :f_rtsFormInputArray) 0))))))
+    
+(set jm_processStickyGameSpecific (fn jm_processStickyGameSpecific [this _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _index]
+        (JR/className ((this :f_rtsFormInputArray) 0))))
+    
+(set jm_getSelectedStickyItemIndex (fn jm_getSelectedStickyItemIndex [this]
+    (label jreturn
+        (return jreturn (JR/className ((this :f_rtsFormInputArray) 0))))))
+    
+(set jm_isStickyItemSelected (fn jm_isStickyItemSelected [this]
+    (label jreturn
+        (return jreturn (JR/className ((this :f_rtsFormInputArray) 0))))))
+    
+(set jm_setStickyItemSelected (fn jm_setStickyItemSelected [this _stickyItemSelected]
+        (JR/className ((this :f_rtsFormInputArray) 0))))
+    
+(set jm_getSelectedStickyItem (fn jm_getSelectedStickyItem [this]
+    (label jreturn
+        (return jreturn (JR/className ((this :f_rtsFormInputArray) 0))))))
+    
+(set jm_setSelectedStickyItem (fn jm_setSelectedStickyItem [this _selectedStickyItem]
+        (JR/className ((this :f_rtsFormInputArray) 0))))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jproto (table/setproto @{:jm_setAllBinaryGameLayerManager jm_setAllBinaryGameLayerManager :jm_processAtPoint jm_processAtPoint :jm_processGameSpecific jm_processGameSpecific :jm_processSticky jm_processSticky :jm_processStickyGameSpecific jm_processStickyGameSpecific :jm_getSelectedStickyItemIndex jm_getSelectedStickyItemIndex :jm_isStickyItemSelected jm_isStickyItemSelected :jm_setStickyItemSelected jm_setStickyItemSelected :jm_getSelectedStickyItem jm_getSelectedStickyItem :jm_setSelectedStickyItem jm_setSelectedStickyItem} RTSFormInput/jproto))
 
-local CompositeRTSFormInput = {}
-CompositeRTSFormInput.__index = CompositeRTSFormInput
-CompositeRTSFormInput.className = "CompositeRTSFormInput"
-setmetatable(CompositeRTSFormInput, {__index = RTSFormInput})
-
-function CompositeRTSFormInput:_init_fields()
-    self.rtsFormInputArray = nil
-    self.itemIndex = nil
-    self.isPrimaryWaypointCreator = nil
-end
-
-
-function CompositeRTSFormInput.new(groupInterface, isPrimaryWaypointCreator, itemIndex)
-    local self = setmetatable(RTSFormInput.new(groupInterface), CompositeRTSFormInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self.itemIndex = itemIndex
-        self.isPrimaryWaypointCreator = isPrimaryWaypointCreator
-        self.rtsFormInputArray = java_new_array(nil, 2)
-        self.rtsFormInputArray[1] = WaypointRTSFormInput.new(self.groupInterfaceArray, isPrimaryWaypointCreator)
-        self.rtsFormInputArray[2] = UnitRTSFormInput.new(self.groupInterfaceArray)
-    return self
-end
-
-
--- throws Exception
-function CompositeRTSFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        RTSFormInput.setAllBinaryGameLayerManager(self, allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = allBinaryGameLayerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        local size = (self.rtsFormInputArray.n or #self.rtsFormInputArray)
-        for index = 0, size - 1 do
-            self.rtsFormInputArray[index + 1]:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        end
-end
-
-
--- throws Exception
-function CompositeRTSFormInput:processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
-        local scrollSelectionForm = rtsPlayerLayerInterface:getCurrentScrollSelectionForm()
-        local index = scrollSelectionForm:getSelectedIndexForPoint(point)
-        if self:isStickyItemSelected() and associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance() then
-            if self:getSelectedStickyItemIndex() <= self.itemIndex[1] then
-                self.rtsFormInputArray[1]:processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
-            end
-        elseif index > self.itemIndex[1] then
-            self.rtsFormInputArray[2]:processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
-        end
-end
-
-
--- throws Exception
-function CompositeRTSFormInput:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-        local commonStrings = CommonStrings.getInstance()
-        self.logUtil:putF(tostring(CommonLabels.getInstance().INDEX_LABEL + index) .. " > " .. tostring(self.itemIndex[1]), self, commonStrings.PROCESS)
-        if self:isStickyItemSelected() and associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance() then
-            if self:getSelectedStickyItemIndex() <= self.itemIndex[1] then
-                self.rtsFormInputArray[1]:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-            end
-        elseif index > self.itemIndex[1] then
-            self.rtsFormInputArray[2]:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-        end
-end
-
-
--- throws Exception
-function CompositeRTSFormInput:processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
-        return self.rtsFormInputArray[1]:processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
-end
-
-
--- throws Exception
-function CompositeRTSFormInput:processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-        self.rtsFormInputArray[1]:processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-end
-
-
-function CompositeRTSFormInput:getSelectedStickyItemIndex()
-        return self.rtsFormInputArray[1]:getSelectedStickyItemIndex()
-end
-
-
-function CompositeRTSFormInput:isStickyItemSelected()
-        return self.rtsFormInputArray[1]:isStickyItemSelected()
-end
-
-
-function CompositeRTSFormInput:setStickyItemSelected(stickyItemSelected)
-        self.rtsFormInputArray[1]:setStickyItemSelected(stickyItemSelected)
-end
-
-
-function CompositeRTSFormInput:getSelectedStickyItem()
-        return self.rtsFormInputArray[1]:getSelectedStickyItem()
-end
-
-
-function CompositeRTSFormInput:setSelectedStickyItem(selectedStickyItem)
-        self.rtsFormInputArray[1]:setSelectedStickyItem(selectedStickyItem)
-end
-
-return CompositeRTSFormInput
 

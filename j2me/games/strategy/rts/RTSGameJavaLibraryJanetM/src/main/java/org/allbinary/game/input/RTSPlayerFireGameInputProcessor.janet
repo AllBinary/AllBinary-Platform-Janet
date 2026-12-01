@@ -1,50 +1,36 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local RTSPlayerGameInputProcessor = require("org.allbinary.game.input.RTSPlayerGameInputProcessor")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ./RTSPlayerGameInputProcessor :as RTSPlayerGameInputProcessor)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RTSPlayerFireGameInputProcessor
+(var jproto nil)
+(var jnew_1 nil)
+(var jm_processEvent nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_1 (fn jnew_1 [_rtsPlayerGameInput]
+    (var this (table/setproto @{:jclass "RTSPlayerFireGameInputProcessor"} jproto))
+        (JR/superInit this (RTSPlayerGameInputProcessor/jnew_1 _rtsPlayerGameInput))
+    this))
+    
+(set jm_processEvent (fn jm_processEvent [this _allbinaryLayerManager _gameKeyEvent]
+        (JR/className (this :f_rtsPlayerGameInput))))
 
-local RTSPlayerFireGameInputProcessor = {}
-RTSPlayerFireGameInputProcessor.__index = RTSPlayerFireGameInputProcessor
-RTSPlayerFireGameInputProcessor.className = "RTSPlayerFireGameInputProcessor"
-setmetatable(RTSPlayerFireGameInputProcessor, {__index = RTSPlayerGameInputProcessor})
+(set jproto (table/setproto @{:jm_processEvent jm_processEvent} RTSPlayerGameInputProcessor/jproto))
 
-
-function RTSPlayerFireGameInputProcessor.new(rtsPlayerGameInput)
-    local self = setmetatable(RTSPlayerGameInputProcessor.new(rtsPlayerGameInput), RTSPlayerFireGameInputProcessor)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function RTSPlayerFireGameInputProcessor:processEvent(allbinaryLayerManager, gameKeyEvent)
-        self.rtsPlayerGameInput:addForRemoval(gameKeyEvent)
-end
-
-return RTSPlayerFireGameInputProcessor
 

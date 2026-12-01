@@ -1,96 +1,91 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
+(import ../../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- GeographicMapCellType/jnew_2 [& args] (JR/call jfile "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellType" "jnew_2" args))
+(defn- GeographicMapCellType/jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE [& args] (JR/call jfile "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellType" "jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE" args))
+(import ../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory :as GeographicMapCellTypeFactory)
+(defn- RaceTrackGeographicMapCellTypes/jm_getInstance [& args] (JR/call jfile "./RaceTrackGeographicMapCellTypes" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RaceTrackGeographicMapCellTypeFactory
+(var jproto nil)
+(var jcell_instanceC :jnone)
+(var jstatic_instanceC nil)
+(var jsetstatic_instanceC nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getStartType nil)
+(var jm_getEndType nil)
+(var jm_getEmptyType nil)
+(var jm_isPath nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instanceC (fn jstatic_instanceC []
+  (when (= jcell_instanceC :jnone) (set jcell_instanceC (jnew_0)))
+  jcell_instanceC))
+(set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
-local RaceTrackGeographicMapCellTypeFactory = {}
-RaceTrackGeographicMapCellTypeFactory.__index = RaceTrackGeographicMapCellTypeFactory
-RaceTrackGeographicMapCellTypeFactory.className = "RaceTrackGeographicMapCellTypeFactory"
-setmetatable(RaceTrackGeographicMapCellTypeFactory, {__index = GeographicMapCellTypeFactory})
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instanceC)))))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "RaceTrackGeographicMapCellTypeFactory" :f_EMPTY_CELL_TYPE nil :f_EASY_CELL_TYPE nil :f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE nil :f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE nil :f_TOP_LEFT_TURN_ROAD_CELL_TYPE nil :f_TOP_RIGHT_TURN_ROAD_CELL_TYPE nil :f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE nil :f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE nil :f_START_LINE_ROAD_CELL_TYPE nil :f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE nil :f_FINISH_LINE_ROAD_CELL_TYPE nil} jproto))
+    (put this :f_EMPTY_CELL_TYPE (GeographicMapCellType/jnew_2 0 (JR/i32 (- 1))))
+    (put this :f_EASY_CELL_TYPE (this :f_EMPTY_CELL_TYPE))
+    
+    
+    
+    
+    
+    
+    
+    
+    (put this :f_FINISH_LINE_ROAD_CELL_TYPE (GeographicMapCellType/jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE))
+    (JR/superInit this (GeographicMapCellTypeFactory/jnew_0))
+        (var _raceTrackGeographicMapCellTypes (RaceTrackGeographicMapCellTypes/jm_getInstance))
+        (set (this :f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE) (_raceTrackGeographicMapCellTypes :f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE))
+        (set (this :f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE) (_raceTrackGeographicMapCellTypes :f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE))
+        (set (this :f_TOP_LEFT_TURN_ROAD_CELL_TYPE) (_raceTrackGeographicMapCellTypes :f_TOP_LEFT_TURN_ROAD_CELL_TYPE))
+        (set (this :f_TOP_RIGHT_TURN_ROAD_CELL_TYPE) (_raceTrackGeographicMapCellTypes :f_TOP_RIGHT_TURN_ROAD_CELL_TYPE))
+        (set (this :f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE) (_raceTrackGeographicMapCellTypes :f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE))
+        (set (this :f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE) (_raceTrackGeographicMapCellTypes :f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE))
+        (set (this :f_START_LINE_ROAD_CELL_TYPE) (_raceTrackGeographicMapCellTypes :f_START_LINE_ROAD_CELL_TYPE))
+        (set (this :f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE) (_raceTrackGeographicMapCellTypes :f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE))
+    this))
+    
+(set jm_getStartType (fn jm_getStartType [this]
+    (label jreturn
+        (return jreturn (:jm_getType (this :f_START_LINE_ROAD_CELL_TYPE))))))
+    
+(set jm_getEndType (fn jm_getEndType [this]
+    (label jreturn
+        (return jreturn (:jm_getType (this :f_FINISH_LINE_ROAD_CELL_TYPE))))))
+    
+(set jm_getEmptyType (fn jm_getEmptyType [this]
+    (label jreturn
+        (return jreturn (:jm_getType (this :f_EMPTY_CELL_TYPE))))))
+    
+(set jm_isPath (fn jm_isPath [this _cellType]
+    (label jreturn
+        (if (and (not= _cellType (this :f_EMPTY_CELL_TYPE)) (not= _cellType (this :f_EASY_CELL_TYPE)))
+            (do
+            (return jreturn true)))
+        (return jreturn false))))
 
-function RaceTrackGeographicMapCellTypeFactory:_init_fields()
-    self.EMPTY_CELL_TYPE = GeographicMapCellType.new(0, -1)
-    self.EASY_CELL_TYPE = self.EMPTY_CELL_TYPE
-    self.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = nil
-    self.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = nil
-    self.TOP_LEFT_TURN_ROAD_CELL_TYPE = nil
-    self.TOP_RIGHT_TURN_ROAD_CELL_TYPE = nil
-    self.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = nil
-    self.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = nil
-    self.START_LINE_ROAD_CELL_TYPE = nil
-    self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = nil
-    self.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
-end
+(set jproto (table/setproto @{:jm_getStartType jm_getStartType :jm_getEndType jm_getEndType :jm_getEmptyType jm_getEmptyType :jm_isPath jm_isPath} GeographicMapCellTypeFactory/jproto))
 
-
-function RaceTrackGeographicMapCellTypeFactory.getInstance()
-        return RaceTrackGeographicMapCellTypeFactory.instanceC
-end
-
-
-function RaceTrackGeographicMapCellTypeFactory.new()
-    local self = setmetatable(GeographicMapCellTypeFactory.new(), RaceTrackGeographicMapCellTypeFactory)
-    self:_init_fields()
-        local raceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance()
-        self.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
-        self.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
-        self.TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_LEFT_TURN_ROAD_CELL_TYPE
-        self.TOP_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_RIGHT_TURN_ROAD_CELL_TYPE
-        self.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE
-        self.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.VERTICAL_STRAIGHT_ROAD_CELL_TYPE
-        self.START_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.START_LINE_ROAD_CELL_TYPE
-        self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
-    return self
-end
-
-
-function RaceTrackGeographicMapCellTypeFactory:getStartType()
-        return self.START_LINE_ROAD_CELL_TYPE:getType()
-end
-
-
-function RaceTrackGeographicMapCellTypeFactory:getEndType()
-        return self.FINISH_LINE_ROAD_CELL_TYPE:getType()
-end
-
-
-function RaceTrackGeographicMapCellTypeFactory:getEmptyType()
-        return self.EMPTY_CELL_TYPE:getType()
-end
-
-
-function RaceTrackGeographicMapCellTypeFactory:isPath(cellType)
-        if cellType ~= self.EMPTY_CELL_TYPE and cellType ~= self.EASY_CELL_TYPE then
-            return true
-        end
-        return false
-end
-
-RaceTrackGeographicMapCellTypeFactory.instanceC = RaceTrackGeographicMapCellTypeFactory.new()
-
-return RaceTrackGeographicMapCellTypeFactory
 

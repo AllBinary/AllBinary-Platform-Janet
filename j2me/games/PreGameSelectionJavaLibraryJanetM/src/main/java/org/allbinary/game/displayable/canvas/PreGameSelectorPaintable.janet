@@ -1,74 +1,58 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local CanvasDrawLineString = require("org.allbinary.graphics.draw.CanvasDrawLineString")
-local InitUpdatePaintable = require("org.allbinary.graphics.paint.InitUpdatePaintable")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- BasicColorFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/color/BasicColorFactory" "jm_getInstance" args))
+(defn- DisplayInfoSingleton/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" "jm_getInstance" args))
+(defn- CanvasDrawLineString/jnew_2 [& args] (JR/call jfile "../../../../../org/allbinary/graphics/draw/CanvasDrawLineString" "jnew_2" args))
+(import ../../../../../org/allbinary/graphics/paint/InitUpdatePaintable :as InitUpdatePaintable)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class PreGameSelectorPaintable
+(var jproto nil)
+(var jnew_2 nil)
+(var jm_update nil)
+(var jm_paint nil)
+(var jm_getPreGameSelectionForm nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_2 (fn jnew_2 [_title _preGameScrollSelectionForm]
+    (var this (table/setproto @{:jclass "PreGameSelectorPaintable" :f_title nil :f_canvasDrawLineString nil :f_preGameScrollSelectionForm nil} jproto))
+    
+    
+    
+    (JR/superInit this (InitUpdatePaintable/jnew_0))
+        (set (this :f_title) _title)
+        (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
+        (set (this :f_canvasDrawLineString) (CanvasDrawLineString/jnew_2 (:jm_getLastHalfWidth _displayInfo) 0))
+        (set (this :f_preGameScrollSelectionForm) _preGameScrollSelectionForm)
+    this))
+    
+(set jm_update (fn jm_update [this]
+        (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
+        (set (this :f_canvasDrawLineString) (CanvasDrawLineString/jnew_2 (:jm_getLastHalfWidth _displayInfo) 0))))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        (:jm_setColor _graphics (JR/className ((BasicColorFactory/jm_getInstance) :f_WHITE)))
+        (:jm_paint (this :f_canvasDrawLineString) _graphics (this :f_title) 0)
+        (:jm_paint (:jm_getPreGameSelectionForm this) _graphics)))
+    
+(set jm_getPreGameSelectionForm (fn jm_getPreGameSelectionForm [this]
+    (label jreturn
+        (return jreturn (this :f_preGameScrollSelectionForm)))))
 
-local PreGameSelectorPaintable = {}
-PreGameSelectorPaintable.__index = PreGameSelectorPaintable
-PreGameSelectorPaintable.className = "PreGameSelectorPaintable"
-setmetatable(PreGameSelectorPaintable, {__index = InitUpdatePaintable})
+(set jproto (table/setproto @{:jm_update jm_update :jm_paint jm_paint :jm_getPreGameSelectionForm jm_getPreGameSelectionForm} InitUpdatePaintable/jproto))
 
-function PreGameSelectorPaintable:_init_fields()
-    self.title = nil
-    self.canvasDrawLineString = nil
-    self.preGameScrollSelectionForm = nil
-end
-
-
-function PreGameSelectorPaintable.new(title, preGameScrollSelectionForm)
-    local self = setmetatable(InitUpdatePaintable.new(), PreGameSelectorPaintable)
-    self:_init_fields()
-        self.title = title
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString.new(displayInfo:getLastHalfWidth(), 0)
-        self.preGameScrollSelectionForm = preGameScrollSelectionForm
-    return self
-end
-
-
-function PreGameSelectorPaintable:update()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString.new(displayInfo:getLastHalfWidth(), 0)
-end
-
-
-function PreGameSelectorPaintable:paint(graphics)
-        graphics:setColor(math.tointeger(BasicColorFactory.getInstance().WHITE // 1))
-        self.canvasDrawLineString:paint(graphics, self.title, 0)
-        self:getPreGameSelectionForm():paint(graphics)
-end
-
-
-function PreGameSelectorPaintable:getPreGameSelectionForm()
-        return self.preGameScrollSelectionForm
-end
-
-return PreGameSelectorPaintable
 

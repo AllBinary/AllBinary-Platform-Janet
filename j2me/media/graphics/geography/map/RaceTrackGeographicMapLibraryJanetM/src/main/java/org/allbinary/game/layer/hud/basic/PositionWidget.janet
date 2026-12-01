@@ -1,87 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.hud.basic
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud.basic
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicHud = require("org.allbinary.game.graphics.hud.BasicHud")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
+(defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
+(import ../../../../../../org/allbinary/game/graphics/hud/BasicHud :as BasicHud)
+(import ../../../../../../java/lang/Integer :as Integer)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+#super.paint(graphics, positionString, currentPostString, offset2, offset);
+# Java class PositionWidget
+(var jproto nil)
+(var jnew_4 nil)
+(var jm_get nil)
+(var jm_set nil)
+(var jm_paint nil)
+(var jm_toString_1 nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_4 (fn jnew_4 [_position _location _direction _basicColor]
+    (var this (table/setproto @{:jclass "PositionWidget" :f_position 0 :f_positionString nil} jproto))
+    
+    (put this :f_positionString ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
+        (JR/superInit this (BasicHud/jnew_4 _location _direction 2 _basicColor))
+        (set (this :f_updateMaxHeight) 10)
+        (set (this :f_updateMaxWidth) 40)
+    this))
+    
+(set jm_get (fn jm_get [this]
+    (label jreturn
+        (return jreturn (this :f_position)))))
+    
+(set jm_set (fn jm_set [this _position]
+        (set (this :f_position) _position)
+        (set (this :f_positionString) (jm_toString_1 (:jm_get this)))))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        ((get BasicHud/jproto :jm_paintString) this _graphics (this :f_positionString))))
+    
+(set jm_toString_1 (fn jm_toString_1 [_position]
+    (label jreturn
+        (var _stringBuffer (StringMaker/jnew_0))
+        (:jm_append _stringBuffer (JR/str _position))
+        (if (= _position 1)
+            (do
+            (:jm_append _stringBuffer "st"))
+            (if (= _position 2)
+            (do
+            (:jm_append _stringBuffer "nd"))
+            (if (= _position 3)
+            (do
+            (:jm_append _stringBuffer "rd"))
+            (do
+            (:jm_append _stringBuffer "th")))))
+        (return jreturn (:jm_toString _stringBuffer)))))
 
---super.paint(graphics, positionString, currentPostString, offset2, offset);
-local PositionWidget = {}
-PositionWidget.__index = PositionWidget
-PositionWidget.className = "PositionWidget"
-setmetatable(PositionWidget, {__index = BasicHud})
+(set jproto (table/setproto @{:jm_get jm_get :jm_set jm_set :jm_paint jm_paint} BasicHud/jproto))
 
-function PositionWidget:_init_fields()
-    self.position = 0
-    self.positionString = StringUtil.getInstance().EMPTY_STRING
-end
-
-
-function PositionWidget.new(position, location, direction, basicColor)
-    local self = setmetatable(BasicHud.new(location, direction, 2, basicColor), PositionWidget)
-    self:_init_fields()
-        -- super(...) made self above
-        self.updateMaxHeight = 10
-        self.updateMaxWidth = 40
-    return self
-end
-
-
-function PositionWidget:get()
-        return self.position
-end
-
-
-function PositionWidget:set(position)
-        self.position = position
-        self.positionString = PositionWidget.toString(self:get())
-end
-
-
-function PositionWidget:paint(graphics)
-        BasicHud.paintString(self, graphics, self.positionString)
-end
-
-
-function PositionWidget.toString(position)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(tostring(position))
-        if position == 1 then
-            stringBuffer:append("st")
-        elseif position == 2 then
-            stringBuffer:append("nd")
-        elseif position == 3 then
-            stringBuffer:append("rd")
-        else
-            stringBuffer:append("th")
-        end
-        return tostring(stringBuffer)
-end
-
-return PositionWidget
 

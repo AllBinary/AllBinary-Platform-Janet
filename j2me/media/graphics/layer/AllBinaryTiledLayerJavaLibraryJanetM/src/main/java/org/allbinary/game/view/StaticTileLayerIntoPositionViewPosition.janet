@@ -1,69 +1,69 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.view
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.view
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local Layer = require("org.allbinary.layer.Layer")
-local NullLayer = require("org.allbinary.layer.NullLayer")
-local ViewPosition = require("org.allbinary.view.ViewPosition")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER [& args] (JR/call jfile "../../../../org/allbinary/layer/AllBinaryLayer" "jstatic_NULL_ALLBINARY_LAYER" args))
+(defn- NullLayer/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/layer/NullLayer" "jm_getInstance" args))
+(import ../../../../org/allbinary/view/ViewPosition :as ViewPosition)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class StaticTileLayerIntoPositionViewPosition
+(var jproto nil)
+(var jcell_tiledLayer :jnone)
+(var jstatic_tiledLayer nil)
+(var jsetstatic_tiledLayer nil)
+(var jcell_layer :jnone)
+(var jstatic_layer nil)
+(var jsetstatic_layer nil)
+(var jnew_0 nil)
+(var jm_getX nil)
+(var jm_getY nil)
+(var jm_getZ nil)
+(var jm_setTiledLayer nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_tiledLayer (fn jstatic_tiledLayer []
+  (when (= jcell_tiledLayer :jnone) (set jcell_tiledLayer (NullLayer/jm_getInstance)))
+  jcell_tiledLayer))
+(set jsetstatic_tiledLayer (fn jsetstatic_tiledLayer [value] (set jcell_tiledLayer value)))
 
-local StaticTileLayerIntoPositionViewPosition = {}
-StaticTileLayerIntoPositionViewPosition.__index = StaticTileLayerIntoPositionViewPosition
-StaticTileLayerIntoPositionViewPosition.className = "StaticTileLayerIntoPositionViewPosition"
-setmetatable(StaticTileLayerIntoPositionViewPosition, {__index = ViewPosition})
+(set jstatic_layer (fn jstatic_layer []
+  (when (= jcell_layer :jnone) (set jcell_layer (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER)))
+  jcell_layer))
+(set jsetstatic_layer (fn jsetstatic_layer [value] (set jcell_layer value)))
 
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "StaticTileLayerIntoPositionViewPosition"} jproto))
+        (JR/superInit this (ViewPosition/jnew_3 0 0 0))
+    this))
+    
+(set jm_getX (fn jm_getX [this]
+    (label jreturn
+        (return jreturn (JR/i32 (- ((get ViewPosition/jproto :jm_getX) this) (JR/className (jstatic_tiledLayer))))))))
+    
+(set jm_getY (fn jm_getY [this]
+    (label jreturn
+        (return jreturn (JR/i32 (- ((get ViewPosition/jproto :jm_getY) this) (JR/className (jstatic_tiledLayer))))))))
+    
+(set jm_getZ (fn jm_getZ [this]
+    (label jreturn
+        (return jreturn (JR/i32 (- ((get ViewPosition/jproto :jm_getZ) this) (JR/className (jstatic_tiledLayer))))))))
+    
+(set jm_setTiledLayer (fn jm_setTiledLayer [_tiledLayer]
+        (set jcell_tiledLayer _tiledLayer)))
 
-function StaticTileLayerIntoPositionViewPosition.new()
-    local self = setmetatable(ViewPosition.new(0, 0, 0), StaticTileLayerIntoPositionViewPosition)
-        -- super(...) made self above
-    return self
-end
+(set jproto (table/setproto @{:jm_getX jm_getX :jm_getY jm_getY :jm_getZ jm_getZ} ViewPosition/jproto))
 
-
-function StaticTileLayerIntoPositionViewPosition:getX()
-        return ViewPosition.getX(self) - StaticTileLayerIntoPositionViewPosition.tiledLayer:getXP()
-end
-
-
-function StaticTileLayerIntoPositionViewPosition:getY()
-        return ViewPosition.getY(self) - StaticTileLayerIntoPositionViewPosition.tiledLayer:getYP()
-end
-
-
-function StaticTileLayerIntoPositionViewPosition:getZ()
-        return ViewPosition.getZ(self) - StaticTileLayerIntoPositionViewPosition.tiledLayer:getZP()
-end
-
-
-function StaticTileLayerIntoPositionViewPosition.setTiledLayer(tiledLayer)
-        StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer
-end
-
-StaticTileLayerIntoPositionViewPosition.tiledLayer = NullLayer.getInstance()
-StaticTileLayerIntoPositionViewPosition.layer = AllBinaryLayer.NULL_ALLBINARY_LAYER
-
-return StaticTileLayerIntoPositionViewPosition
 

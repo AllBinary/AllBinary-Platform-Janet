@@ -1,80 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.paint
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.paint
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local Anchor = require("org.allbinary.graphics.Anchor")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
-local Paintable = require("org.allbinary.graphics.paint.Paintable")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- Anchor/jstatic_TOP_LEFT [& args] (JR/call jfile "../../../../org/allbinary/graphics/Anchor" "jstatic_TOP_LEFT" args))
+(defn- DisplayInfoSingleton/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton" "jm_getInstance" args))
+(defn- MyFontProcessor/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/font/MyFontProcessor" "jm_getInstance" args))
+(defn- UpdateMyFontProcessor/jnew_1 [& args] (JR/call jfile "../../../../org/allbinary/graphics/font/UpdateMyFontProcessor" "jnew_1" args))
+(import ../../../../org/allbinary/graphics/paint/Paintable :as Paintable)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+#SwtToJ2ME
+# Java class FullScreenPaintable
+(var jproto nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_updateMeasurement nil)
+(var jm_paint nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jnew_0)))))
+    
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "FullScreenPaintable" :f_displayInfo nil :f_myFontProcessor nil :f_FULLSCREEN_TEXT nil :f_anchor 0 :f_Y 0 :f_beginWidth 0} jproto))
+    (put this :f_displayInfo (DisplayInfoSingleton/jm_getInstance))
+    (put this :f_myFontProcessor (UpdateMyFontProcessor/jnew_1 this))
+    (put this :f_FULLSCREEN_TEXT "F11 - Toggle Fullscreen")
+    (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
+    
+    
+    (JR/superInit this (Paintable/jnew_0))
+    this))
+    
+(set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
+        (var _font (:jm_getFont _graphics))
+        (set (this :f_Y) (JR/i32 (* 4 (:jm_getHeight _font))))
+        (set (this :f_beginWidth) (brshift (:jm_stringWidth _font (this :f_FULLSCREEN_TEXT)) 1))
+        (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
+    
+(set jm_paint (fn jm_paint [this _graphics]
+        (:jm_process (this :f_myFontProcessor) _graphics)
+        (var _halfWidth (:jm_getLastHalfWidth (this :f_displayInfo)))
+        (var _height (:jm_getLastHeight (this :f_displayInfo)))
+        (:jm_drawString _graphics (this :f_FULLSCREEN_TEXT) (JR/i32 (- _halfWidth (this :f_beginWidth))) (JR/i32 (- _height (this :f_Y))) (this :f_anchor))))
 
---SwtToJ2ME
-local FullScreenPaintable = {}
-FullScreenPaintable.__index = FullScreenPaintable
-FullScreenPaintable.className = "FullScreenPaintable"
-setmetatable(FullScreenPaintable, {__index = Paintable})
+(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_paint jm_paint} Paintable/jproto))
 
-function FullScreenPaintable:_init_fields()
-    self.displayInfo = DisplayInfoSingleton.getInstance()
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.FULLSCREEN_TEXT = "F11 - Toggle Fullscreen"
-    self.anchor = Anchor.TOP_LEFT
-    self.Y = 0
-    self.beginWidth = 0
-end
-
-
-function FullScreenPaintable.getInstance()
-        return FullScreenPaintable.new()
-end
-
-
-function FullScreenPaintable.new()
-    local self = setmetatable(Paintable.new(), FullScreenPaintable)
-    self:_init_fields()
-    return self
-end
-
-
-function FullScreenPaintable:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.Y = 4 * font:getHeight()
-        self.beginWidth = (((font:stringWidth(self.FULLSCREEN_TEXT)) // (1 << (1))))
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function FullScreenPaintable:paint(graphics)
-        self.myFontProcessor:process(graphics)
-        local halfWidth = self.displayInfo:getLastHalfWidth()
-        local height = self.displayInfo:getLastHeight()
-        graphics:drawString(self.FULLSCREEN_TEXT, halfWidth - self.beginWidth, height - self.Y, self.anchor)
-end
-
-return FullScreenPaintable
 

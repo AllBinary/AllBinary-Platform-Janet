@@ -1,114 +1,107 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local NamedAngle = require("org.allbinary.math.NamedAngle")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(import ../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class RTSLayerLogHelper
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_setClosestGeographicMapCellHistory nil)
+(var jm_trackTo nil)
+(var jm_turnTo nil)
+(var jm_doneMoving nil)
+(var jm_closeEnough nil)
+(var jm_movingLeft nil)
+(var jm_movingRight nil)
+(var jm_movingUp nil)
+(var jm_movingDown nil)
+(var jm_currentMoveEnded nil)
+(var jm_evade nil)
+(var jm_rotateLeft nil)
+(var jm_rotateRight nil)
+(var jm_handle nil)
+(var jm_noRotation nil)
+(var jm_notOnPath nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local RTSLayerLogHelper = {}
-RTSLayerLogHelper.__index = RTSLayerLogHelper
-RTSLayerLogHelper.className = "RTSLayerLogHelper"
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "RTSLayerLogHelper"} jproto))
+    this))
 
-function RTSLayerLogHelper.new()
-    local self = setmetatable({}, RTSLayerLogHelper)
-    return self
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_setClosestGeographicMapCellHistory (fn jm_setClosestGeographicMapCellHistory [this _associatedAdvancedRTSGameLayer _pathsList]
+    nil))
+    
+(set jm_trackTo (fn jm_trackTo [this _associatedAdvancedRTSGameLayer _nextUnvisitedPathGeographicMapCellPosition _dx _dy _reason]
+    nil))
+    
+(set jm_turnTo (fn jm_turnTo [this _associatedAdvancedRTSGameLayer _dx _dy _angleInfo _angle _movementAngle _evading _targetAngle]
+    nil))
+    
+(set jm_doneMoving (fn jm_doneMoving [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_closeEnough (fn jm_closeEnough [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_movingLeft (fn jm_movingLeft [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_movingRight (fn jm_movingRight [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_movingUp (fn jm_movingUp [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_movingDown (fn jm_movingDown [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_currentMoveEnded (fn jm_currentMoveEnded [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_evade (fn jm_evade [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_rotateLeft (fn jm_rotateLeft [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_rotateRight (fn jm_rotateRight [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_handle (fn jm_handle [this _associatedAdvancedRTSGameLayer _movementAngle]
+    nil))
+    
+(set jm_noRotation (fn jm_noRotation [this _associatedAdvancedRTSGameLayer]
+    nil))
+    
+(set jm_notOnPath (fn jm_notOnPath [this _associatedAdvancedRTSGameLayer _geographicMapCellHistory _currentGeographicMapCellPosition _pathList]
+    nil))
 
+(set jproto @{:jm_setClosestGeographicMapCellHistory jm_setClosestGeographicMapCellHistory :jm_trackTo jm_trackTo :jm_turnTo jm_turnTo :jm_doneMoving jm_doneMoving :jm_closeEnough jm_closeEnough :jm_movingLeft jm_movingLeft :jm_movingRight jm_movingRight :jm_movingUp jm_movingUp :jm_movingDown jm_movingDown :jm_currentMoveEnded jm_currentMoveEnded :jm_evade jm_evade :jm_rotateLeft jm_rotateLeft :jm_rotateRight jm_rotateRight :jm_handle jm_handle :jm_noRotation jm_noRotation :jm_notOnPath jm_notOnPath})
 
-function RTSLayerLogHelper.getInstance()
-        return RTSLayerLogHelper.instance
-end
-
-
-function RTSLayerLogHelper:setClosestGeographicMapCellHistory(associatedAdvancedRTSGameLayer, pathsList)
-end
-
-
-function RTSLayerLogHelper:trackTo(associatedAdvancedRTSGameLayer, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
-end
-
-
-function RTSLayerLogHelper:turnTo(associatedAdvancedRTSGameLayer, dx, dy, angleInfo, angle, movementAngle, evading, targetAngle)
-end
-
-
-function RTSLayerLogHelper:doneMoving(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:closeEnough(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:movingLeft(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:movingRight(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:movingUp(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:movingDown(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:currentMoveEnded(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:evade(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:rotateLeft(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:rotateRight(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:handle(associatedAdvancedRTSGameLayer, movementAngle)
-end
-
-
-function RTSLayerLogHelper:noRotation(associatedAdvancedRTSGameLayer)
-end
-
-
-function RTSLayerLogHelper:notOnPath(associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList)
-end
-
-RTSLayerLogHelper.instance = RTSLayerLogHelper.new()
-
-return RTSLayerLogHelper
 

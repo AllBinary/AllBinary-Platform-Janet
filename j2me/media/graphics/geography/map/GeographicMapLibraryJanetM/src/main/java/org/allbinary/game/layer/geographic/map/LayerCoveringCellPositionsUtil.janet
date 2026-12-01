@@ -1,77 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geographic.map
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geographic.map
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local CellPositionsUtil = require("org.allbinary.media.graphics.geography.map.CellPositionsUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(import ../../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(defn- CellPositionsUtil/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/media/graphics/geography/map/CellPositionsUtil" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class LayerCoveringCellPositionsUtil
+(var jproto nil)
+(var jcell_instance :jnone)
+(var jstatic_instance nil)
+(var jsetstatic_instance nil)
+(var jnew_0 nil)
+(var jm_getInstance nil)
+(var jm_getAllXY nil)
+(var jm_getAll nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(set jstatic_instance (fn jstatic_instance []
+  (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
+  jcell_instance))
+(set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-local LayerCoveringCellPositionsUtil = {}
-LayerCoveringCellPositionsUtil.__index = LayerCoveringCellPositionsUtil
-LayerCoveringCellPositionsUtil.className = "LayerCoveringCellPositionsUtil"
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "LayerCoveringCellPositionsUtil" :f_cellPositionsUtil nil} jproto))
+    (put this :f_cellPositionsUtil (CellPositionsUtil/jm_getInstance))
+    this))
 
-function LayerCoveringCellPositionsUtil:_init_fields()
-    self.cellPositionsUtil = CellPositionsUtil.getInstance()
-end
+    
+(set jm_getInstance (fn jm_getInstance []
+    (label jreturn
+        (return jreturn (jstatic_instance)))))
+    
+(set jm_getAllXY (fn jm_getAllXY [this _geographicMapInterface _layerInterface _x _y _reusableList]
+    (label jreturn
+        (var _topLeftGeographicMapCellPosition (:jm_getCellPositionAtXY _geographicMapInterface _x _y))
+        (return jreturn (:jm_getAll this _geographicMapInterface _topLeftGeographicMapCellPosition _layerInterface _reusableList)))))
+    
+(set jm_getAll (fn jm_getAll [this _geographicMapInterface _topLeftGeographicMapCellPosition _layerInterface _reusableList]
+    (label jreturn
+        (:jm_clear _reusableList)
+        (var _columns (JR/idiv (:jm_getWidth _layerInterface) (JR/className (:jm_getAllBinaryTiledLayer _geographicMapInterface))))
+        (var _rows (JR/idiv (:jm_getHeight _layerInterface) (JR/className (:jm_getAllBinaryTiledLayer _geographicMapInterface))))
+        (if (= _columns 0)
+            (do
+            (set _columns 1)))
+        (if (= _rows 0)
+            (do
+            (set _rows 1)))
+        (return jreturn (:jm_getAll (this :f_cellPositionsUtil) _geographicMapInterface _topLeftGeographicMapCellPosition _columns _rows _reusableList)))))
 
-function LayerCoveringCellPositionsUtil.new()
-    local self = setmetatable({}, LayerCoveringCellPositionsUtil)
-    self:_init_fields()
-    return self
-end
+(set jproto @{:jm_getAllXY jm_getAllXY :jm_getAll jm_getAll})
 
-
-function LayerCoveringCellPositionsUtil.getInstance()
-        return LayerCoveringCellPositionsUtil.instance
-end
-
-
--- throws Exception
-function LayerCoveringCellPositionsUtil:getAllXY(geographicMapInterface, layerInterface, x, y, reusableList)
-        local topLeftGeographicMapCellPosition = geographicMapInterface:getCellPositionAtXY(x, y)
-        return self:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
-end
-
-
--- throws Exception
-function LayerCoveringCellPositionsUtil:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
-        reusableList:clear()
-        local columns = layerInterface:getWidth() / geographicMapInterface:getAllBinaryTiledLayer():getCellWidth()
-        local rows = layerInterface:getHeight() / geographicMapInterface:getAllBinaryTiledLayer():getCellHeight()
-        if columns == 0 then
-            columns = 1
-        end
-        if rows == 0 then
-            rows = 1
-        end
-        return self.cellPositionsUtil:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
-end
-
-LayerCoveringCellPositionsUtil.instance = LayerCoveringCellPositionsUtil.new()
-
-return LayerCoveringCellPositionsUtil
 

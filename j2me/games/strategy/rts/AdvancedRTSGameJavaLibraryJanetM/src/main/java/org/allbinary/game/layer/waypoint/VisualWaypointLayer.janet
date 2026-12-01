@@ -1,62 +1,46 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local ProceduralAnimationInterfaceFactoryInterface = require("org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface")
-local Group = require("org.allbinary.game.identification.Group")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local RemoteInfo = require("org.allbinary.game.multiplayer.layer.RemoteInfo")
-local WaypointLayer = require("org.allbinary.game.layer.waypoint.WaypointLayer")
+(import ../../../../../allbinary_java :as JR)
+(def- jfile (dyn :current-file))
+(import ./WaypointLayer :as WaypointLayer)
+(defn- WaypointInfoHudPaintableSingleton/jm_getInstance [& args] (JR/call jfile "./WaypointInfoHudPaintableSingleton" "jm_getInstance" args))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+# Java class VisualWaypointLayer
+(var jproto nil)
+(var jnew_10 nil)
+(var jm_createHudPaintable nil)
+(var jm_getHudPaintable nil)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+    
+(set jnew_10 (fn jnew_10 [_remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y]
+    (var this (table/setproto @{:jclass "VisualWaypointLayer"} jproto))
+        (JR/superInit this (WaypointLayer/jnew_10 _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y))
+    this))
+    
+(set jm_createHudPaintable (fn jm_createHudPaintable [this]
+    (label jreturn
+        (var _rtsLayerHudPaintable (WaypointInfoHudPaintableSingleton/jm_getInstance))
+        (:jm_setBasicColorP _rtsLayerHudPaintable (JR/className (this :f_allBinaryGameLayerManagerP)))
+        (:jm_setRtsLayer _rtsLayerHudPaintable this)
+        (return jreturn _rtsLayerHudPaintable))))
+    
+(set jm_getHudPaintable (fn jm_getHudPaintable [this]
+    (label jreturn
+        (var _rtsLayerHudPaintable (WaypointInfoHudPaintableSingleton/jm_getInstance))
+        (return jreturn _rtsLayerHudPaintable))))
 
-local VisualWaypointLayer = {}
-VisualWaypointLayer.__index = VisualWaypointLayer
-VisualWaypointLayer.className = "VisualWaypointLayer"
-setmetatable(VisualWaypointLayer, {__index = WaypointLayer})
+(set jproto (table/setproto @{:jm_createHudPaintable jm_createHudPaintable :jm_getHudPaintable jm_getHudPaintable} WaypointLayer/jproto))
 
-
-function VisualWaypointLayer.new(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
-    local self = setmetatable(WaypointLayer.new(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y), VisualWaypointLayer)
-        -- super(...) made self above
-    return self
-end
-
-
-function VisualWaypointLayer:createHudPaintable()
-        local rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance()
-        rtsLayerHudPaintable:setBasicColorP(self.allBinaryGameLayerManagerP:getForegroundBasicColor())
-        rtsLayerHudPaintable:setRtsLayer(self)
-        return rtsLayerHudPaintable
-end
-
-
-function VisualWaypointLayer:getHudPaintable()
-        local rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance()
-        return rtsLayerHudPaintable
-end
-
-return VisualWaypointLayer
 
