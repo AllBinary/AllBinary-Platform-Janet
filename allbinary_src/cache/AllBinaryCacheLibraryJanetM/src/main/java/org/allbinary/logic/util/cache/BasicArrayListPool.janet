@@ -41,7 +41,7 @@
             (do
             (return jreturn (JR/className (this :f_buffers))))
             (do
-            (return jreturn (:jm_getInstance (this :f_cacheableInterfaceFactoryInterface) _key)))))))
+            (return jreturn (JR/className (this :f_cacheableInterfaceFactoryInterface))))))))
     
 (set jm_addAll (fn jm_addAll [this _usedList]
         (do

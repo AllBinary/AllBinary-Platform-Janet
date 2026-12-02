@@ -40,24 +40,23 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LockedFeatureNotificationUtil" :f_gameNotificationEvent nil} jproto))
-    (put this :f_gameNotificationEvent (GameNotificationEvent/jnew_5 this ((LicenseStrings/jm_getInstance) :f_LOCKED) (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 3) ((BasicColorFactory/jm_getInstance) :f_RED) ((BooleanFactory/jm_getInstance) :f_FALSE)))
+    (var this (JR/constructorTable @{:jclass "LockedFeatureNotificationUtil" :jname "org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil" :f_gameNotificationEvent nil} jproto))
+    (put this :f_gameNotificationEvent (GameNotificationEvent/jnew_5 this ((LicenseStrings/jm_getInstance) :f_LOCKED) (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_getAt 3) ((BasicColorFactory/jm_getInstance) :f_RED) ((BooleanFactory/jm_getInstance) :f_FALSE)))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_fire (fn jm_fire [this]
-        (:jm_add (PrimaryPlayerQueueFactory/jm_getInstance) (ErrorSound/jm_getInstance))
-        (:jm_fireEvent (GameNotificationEventHandler/jm_getInstance) (this :f_gameNotificationEvent))))
+        (JR/invoke (PrimaryPlayerQueueFactory/jm_getInstance) :jm_add (ErrorSound/jm_getInstance))
+        (JR/invoke (GameNotificationEventHandler/jm_getInstance) :jm_fireEvent (this :f_gameNotificationEvent))))
     
 (set jm_fireWithColor (fn jm_fireWithColor [this _basicColor]
-        (:jm_add (PrimaryPlayerQueueFactory/jm_getInstance) (ErrorSound/jm_getInstance))
-        (:jm_setBasicColorP (this :f_gameNotificationEvent) _basicColor)
-        (:jm_fireEvent (GameNotificationEventHandler/jm_getInstance) (this :f_gameNotificationEvent))))
+        (JR/invoke (PrimaryPlayerQueueFactory/jm_getInstance) :jm_add (ErrorSound/jm_getInstance))
+        (JR/invoke (this :f_gameNotificationEvent) :jm_setBasicColorP _basicColor)
+        (JR/invoke (GameNotificationEventHandler/jm_getInstance) :jm_fireEvent (this :f_gameNotificationEvent))))
 
-(set jproto @{:jm_fire jm_fire :jm_fireWithColor jm_fireWithColor})
+(set jproto @{:java-type "LockedFeatureNotificationUtil" :java-interfaces [] :jm_fire jm_fire :jm_fire_0 jm_fire :jm_fireWithColor jm_fireWithColor :types_jm_fireWithColor_1 ["Any" "BasicColor" ]  :jm_fireWithColor_1 jm_fireWithColor})
 
 

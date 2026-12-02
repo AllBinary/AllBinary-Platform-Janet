@@ -25,7 +25,7 @@
 (var jm_isInitialized nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SoundsFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "SoundsFactoryInterface" :jname "org.allbinary.media.audio.SoundsFactoryInterface"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_isInitialized (fn jm_isInitialized [this]
     (error (JR/newException "AbstractMethodError" "isInitialized"))))
 
-(set jproto @{:jm_init jm_init :jm_getSoundInterfaceArray jm_getSoundInterfaceArray :jm_setInitialized jm_setInitialized :jm_isInitialized jm_isInitialized})
+(set jproto @{:java-type "SoundsFactoryInterface" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_getSoundInterfaceArray jm_getSoundInterfaceArray :jm_getSoundInterfaceArray_0 jm_getSoundInterfaceArray :jm_setInitialized jm_setInitialized :jm_setInitialized_1 jm_setInitialized :jm_isInitialized jm_isInitialized :jm_isInitialized_0 jm_isInitialized})
 
 

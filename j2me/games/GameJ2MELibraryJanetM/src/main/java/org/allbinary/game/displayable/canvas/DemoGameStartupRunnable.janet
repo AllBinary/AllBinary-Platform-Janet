@@ -35,30 +35,29 @@
 
     
 (set jnew_1 (fn jnew_1 [_demoCanvas]
-    (var this (table/setproto @{:jclass "DemoGameStartupRunnable" :f_logUtil nil :f_demoCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoGameStartupRunnable" :jname "org.allbinary.game.displayable.canvas.DemoGameStartupRunnable" :f_logUtil nil :f_demoCanvas nil} jproto))
+    (JR/initReceiver this ABRunnable/jproto ABRunnable/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
-    (JR/superInit this (ABRunnable/jnew_0))
         (set (this :f_demoCanvas) _demoCanvas)
     this))
     
 (set jm_run (fn jm_run [this]
         (try
             (do
-            (:jm_setRunning this true)
-            (:jm_stopGameDemo (this :f_demoCanvas))
-            (:jm_create (this :f_demoCanvas))
-            (:jm_start (this :f_demoCanvas))
-            (:jm_setRunning this false))
-            ([_e] (do
-            (:jm_setRunning this false)
+            (JR/invoke this :jm_setRunning true)
+            (JR/invoke (this :f_demoCanvas) :jm_stopGameDemo)
+            (JR/invoke (this :f_demoCanvas) :jm_create)
+            (JR/invoke (this :f_demoCanvas) :jm_start)
+            (JR/invoke this :jm_setRunning false))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke this :jm_setRunning false)
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn (jstatic_TYPE)))))
+        (jstatic_TYPE)))
 
-(set jproto (table/setproto @{:jm_run jm_run :jm_getType jm_getType} ABRunnable/jproto))
+(set jproto (table/setproto @{:java-type "DemoGameStartupRunnable" :java-interfaces [] :jm_run jm_run :jm_run_0 jm_run :jm_getType jm_getType :jm_getType_0 jm_getType} ABRunnable/jproto))
 
 

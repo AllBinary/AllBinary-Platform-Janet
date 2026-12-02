@@ -32,11 +32,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SensorFeatureFactory" :f_NO_ORIENTATION nil :f_ORIENTATION_SENSORS nil :f_SIMULATED_ORIENTATION_SENSORS nil :f_YAW nil :f_YAW_MINUS_RIGHT_PLUS_LEFT nil :f_YAW_MINUS_LEFT_PLUS_RIGHT nil :f_PITCH nil :f_ROLL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SensorFeatureFactory" :jname "org.allbinary.game.configuration.feature.SensorFeatureFactory" :f_NO_ORIENTATION nil :f_ORIENTATION_SENSORS nil :f_SIMULATED_ORIENTATION_SENSORS nil :f_YAW nil :f_YAW_MINUS_RIGHT_PLUS_LEFT nil :f_YAW_MINUS_LEFT_PLUS_RIGHT nil :f_PITCH nil :f_ROLL nil} jproto))
     (put this :f_NO_ORIENTATION (SensorFeature/jnew_1 "No Orientation"))
     (put this :f_ORIENTATION_SENSORS (SensorFeature/jnew_1 "Orientation Sensors"))
     (put this :f_SIMULATED_ORIENTATION_SENSORS (SensorFeature/jnew_1 "Simulated Orientation Sensors"))
@@ -47,6 +46,6 @@
     (put this :f_ROLL (SensorFeature/jnew_1 "Roll"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "SensorFeatureFactory" :java-interfaces [] })
 
 

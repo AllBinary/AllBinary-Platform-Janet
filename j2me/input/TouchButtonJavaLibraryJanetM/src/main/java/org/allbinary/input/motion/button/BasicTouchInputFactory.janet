@@ -42,14 +42,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicTouchInputFactory" :f_logUtil nil :f_SPECIAL_BUTTON_SEVEN_TESTING_ONLY nil :f_SPECIAL_BUTTON_EIGHT_TESTING_ONLY nil :f_SPECIAL_BUTTON_SIX nil :f_SPECIAL_BUTTON_FIVE nil :f_SPECIAL_BUTTON_FOUR nil :f_SPECIAL_BUTTON_THREE nil :f_SPECIAL_BUTTON_TWO nil :f_SPECIAL_BUTTON_ONE nil :f_UP nil :f_LEFT nil :f_RIGHT nil :f_DOWN nil :f_NONE nil :f_initialized false :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicTouchInputFactory" :jname "org.allbinary.input.motion.button.BasicTouchInputFactory" :f_logUtil nil :f_SPECIAL_BUTTON_SEVEN_TESTING_ONLY nil :f_SPECIAL_BUTTON_EIGHT_TESTING_ONLY nil :f_SPECIAL_BUTTON_SIX nil :f_SPECIAL_BUTTON_FIVE nil :f_SPECIAL_BUTTON_FOUR nil :f_SPECIAL_BUTTON_THREE nil :f_SPECIAL_BUTTON_TWO nil :f_SPECIAL_BUTTON_ONE nil :f_UP nil :f_LEFT nil :f_RIGHT nil :f_DOWN nil :f_NONE nil :f_initialized false :f_list nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     
@@ -86,39 +85,38 @@
         (if (not (this :f_initialized))
             (do
             (set (this :f_initialized) true)
-            (:jm_add (this :f_list) (this :f_UP))
-            (:jm_add (this :f_list) (this :f_LEFT))
-            (:jm_add (this :f_list) (this :f_RIGHT))
-            (:jm_add (this :f_list) (this :f_DOWN))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_TWO))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_FOUR))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_THREE))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_ONE))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_FIVE))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_SIX))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_SIX))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_SEVEN_TESTING_ONLY))
-            (:jm_add (this :f_list) (this :f_SPECIAL_BUTTON_EIGHT_TESTING_ONLY))
-            (:jm_updateAllFromList this (this :f_list) _inputToGameKeyMapping)))))
+            (JR/invoke (this :f_list) :jm_add (this :f_UP))
+            (JR/invoke (this :f_list) :jm_add (this :f_LEFT))
+            (JR/invoke (this :f_list) :jm_add (this :f_RIGHT))
+            (JR/invoke (this :f_list) :jm_add (this :f_DOWN))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_TWO))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_FOUR))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_THREE))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_ONE))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_FIVE))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_SIX))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_SIX))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_SEVEN_TESTING_ONLY))
+            (JR/invoke (this :f_list) :jm_add (this :f_SPECIAL_BUTTON_EIGHT_TESTING_ONLY))
+            (JR/invoke this :jm_updateAllFromList (this :f_list) _inputToGameKeyMapping)))))
     
 (set jm_updateAll (fn jm_updateAll [this _inputToGameKeyMapping]
-        (:jm_updateAllFromList this (this :f_list) _inputToGameKeyMapping)))
+        (JR/invoke this :jm_updateAllFromList (this :f_list) _inputToGameKeyMapping)))
     
 (set jm_updateAllFromList (fn jm_updateAllFromList [this _list _inputToGameKeyMapping]
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_START_LABEL)) (:jm_size _list))) this "updateAll")
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_appendint (JR/invoke _list :jm_size)) :jm_toString) this "updateAll")
         (var _touchButtonInput nil)
         (do
-            (var _index (JR/i32 (- (:jm_size _list) 1)))
+            (var _index (JR/i32 (- (JR/invoke _list :jm_size) 1)))
             (while (>= _index 0)
                 (do
             (set _touchButtonInput ((_list :f_objectArray) _index))
-            (:jm_update _touchButtonInput _inputToGameKeyMapping))
+            (JR/invoke _touchButtonInput :jm_update _inputToGameKeyMapping))
                 (do (set _index (JR/i32 (- _index 1))))))))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
 
-(set jproto @{:jm_init jm_init :jm_updateAll jm_updateAll :jm_updateAllFromList jm_updateAllFromList :jm_getList jm_getList})
+(set jproto @{:java-type "BasicTouchInputFactory" :java-interfaces [] :jm_init jm_init :types_jm_init_1 ["Any" "InputToGameKeyMapping" ]  :jm_init_1 jm_init :jm_updateAll jm_updateAll :types_jm_updateAll_1 ["Any" "InputToGameKeyMapping" ]  :jm_updateAll_1 jm_updateAll :jm_updateAllFromList jm_updateAllFromList :types_jm_updateAllFromList_2 ["Any" "BasicArrayList" "InputToGameKeyMapping" ]  :jm_updateAllFromList_2 jm_updateAllFromList :jm_getList jm_getList :jm_getList_0 jm_getList})
 
 

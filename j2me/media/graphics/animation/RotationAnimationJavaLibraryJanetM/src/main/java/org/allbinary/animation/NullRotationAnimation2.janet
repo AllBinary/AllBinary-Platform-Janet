@@ -28,13 +28,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullRotationAnimation2"} jproto))
-        (JR/superInit this (NullRotationAnimation/jnew_3 (AngleInfo/jm_getInstance ((AngleFactory/jm_getInstance) :f_QUARTER_TOTAL_ANGLE)) (CircularIndexUtil/jm_createInstance 4) (IndexedAnimationBehavior/jnew_2 1 250)))
+    (var this (JR/constructorTable @{:jclass "NullRotationAnimation2" :jname "org.allbinary.animation.NullRotationAnimation2"} jproto))
+        (JR/initReceiver this NullRotationAnimation/jproto NullRotationAnimation/jnew_3 (AngleInfo/jm_getInstance ((AngleFactory/jm_getInstance) :f_QUARTER_TOTAL_ANGLE)) (CircularIndexUtil/jm_createInstance 4) (IndexedAnimationBehavior/jnew_2 1 250))
     this))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
     nil))
 
-(set jproto (table/setproto @{:jm_paintXY jm_paintXY} NullRotationAnimation/jproto))
+(set jproto (table/setproto @{:java-type "NullRotationAnimation2" :java-interfaces [] :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} NullRotationAnimation/jproto))
 
 

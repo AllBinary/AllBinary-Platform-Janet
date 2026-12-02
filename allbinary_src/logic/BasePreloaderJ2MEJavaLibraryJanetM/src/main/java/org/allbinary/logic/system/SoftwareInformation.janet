@@ -29,39 +29,35 @@
 
     
 (set jnew_3 (fn jnew_3 [_name _version _shortName]
-    (var this (table/setproto @{:jclass "SoftwareInformation" :f_name nil :f_shortName nil :f_version nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SoftwareInformation" :jname "org.allbinary.logic.system.SoftwareInformation" :f_name nil :f_shortName nil :f_version nil} jproto))
     
     
     
         (set (this :f_name) _name)
         (set (this :f_version) _version)
-        (set (this :f_shortName) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) _shortName) (KotlinUtil/jm_getShortName))))
+        (set (this :f_shortName) (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append _shortName) :jm_append (KotlinUtil/jm_getShortName)) :jm_toString))
     this))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_getVersion (fn jm_getVersion [this]
-    (label jreturn
-        (return jreturn (this :f_version)))))
+        (this :f_version)))
     
 (set jm_toShortString (fn jm_toShortString [this]
-    (label jreturn
-        (return jreturn (this :f_shortName)))))
+        (this :f_shortName)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _NAME "Name: ")
         (var _VERSION "Version: ")
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer _NAME)
-        (:jm_append _stringBuffer (:jm_getName this))
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer _VERSION)
-        (:jm_append _stringBuffer (:jm_getVersion this))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append _NAME)
+        (JR/invoke _stringBuffer :jm_append (JR/invoke this :jm_getName))
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append _VERSION)
+        (JR/invoke _stringBuffer :jm_append (JR/invoke this :jm_getVersion))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_getName jm_getName :jm_getVersion jm_getVersion :jm_toShortString jm_toShortString :jm_toString jm_toString})
+(set jproto @{:java-type "SoftwareInformation" :java-interfaces [] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getVersion jm_getVersion :jm_getVersion_0 jm_getVersion :jm_toShortString jm_toShortString :jm_toShortString_0 jm_toShortString :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

@@ -24,7 +24,7 @@
 (var jm_setFrame nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RotationAnimationInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "RotationAnimationInterfaceCompositeInterface" :jname "org.allbinary.animation.RotationAnimationInterfaceCompositeInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_setFrame (fn jm_setFrame [this _index]
     (error (JR/newException "AbstractMethodError" "setFrame"))))
 
-(set jproto @{:jm_getRotationAnimationInterface jm_getRotationAnimationInterface :jm_setFrame jm_setFrame})
+(set jproto @{:java-type "RotationAnimationInterfaceCompositeInterface" :java-interfaces ["IndexedAnimationInterfaceCompositeInterface" ] :jm_getRotationAnimationInterface jm_getRotationAnimationInterface :jm_getRotationAnimationInterface_0 jm_getRotationAnimationInterface :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame})
 
 

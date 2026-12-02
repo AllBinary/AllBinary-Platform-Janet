@@ -32,17 +32,15 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLFeatureUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLFeatureUtil" :jname "org.allbinary.graphics.opengles.OpenGLFeatureUtil"} jproto))
     this))
     
 (set jm_isAnyThreed (fn jm_isAnyThreed [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{:jm_isAnyThreed jm_isAnyThreed})
+(set jproto @{:java-type "OpenGLFeatureUtil" :java-interfaces [] :jm_isAnyThreed jm_isAnyThreed :jm_isAnyThreed_0 jm_isAnyThreed})
 
 

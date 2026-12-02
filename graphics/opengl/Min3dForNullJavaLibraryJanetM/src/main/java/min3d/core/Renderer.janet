@@ -24,7 +24,7 @@
 (var jm_onDrawFrame nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Renderer"} jproto))
+    (var this (JR/constructorTable @{:jclass "Renderer" :jname "min3d.core.Renderer"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_onDrawFrame (fn jm_onDrawFrame [this _gl]
     (error (JR/newException "AbstractMethodError" "onDrawFrame"))))
 
-(set jproto @{:jm_onSurfaceCreated jm_onSurfaceCreated :jm_onSurfaceChanged jm_onSurfaceChanged :jm_onDrawFrame jm_onDrawFrame})
+(set jproto @{:java-type "Renderer" :java-interfaces [] :jm_onSurfaceCreated jm_onSurfaceCreated :types_jm_onSurfaceCreated_2 ["Any" "GL10" "EGLConfig" ]  :jm_onSurfaceCreated_2 jm_onSurfaceCreated :jm_onSurfaceChanged jm_onSurfaceChanged :types_jm_onSurfaceChanged_3 ["Any" "GL10" "INT" "INT" ]  :jm_onSurfaceChanged_3 jm_onSurfaceChanged :jm_onDrawFrame jm_onDrawFrame :types_jm_onDrawFrame_1 ["Any" "GL10" ]  :jm_onDrawFrame_1 jm_onDrawFrame})
 
 

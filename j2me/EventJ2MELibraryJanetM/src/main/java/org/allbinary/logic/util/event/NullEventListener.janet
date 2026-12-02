@@ -30,13 +30,13 @@
 (set jsetstatic_NULL_EVENT_LISTENER (fn jsetstatic_NULL_EVENT_LISTENER [value] (set jcell_NULL_EVENT_LISTENER value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullEventListener" :jname "org.allbinary.logic.util.event.NullEventListener"} jproto))
     this))
 
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
     nil))
 
-(set jproto @{:jm_onEvent jm_onEvent})
+(set jproto @{:java-type "NullEventListener" :java-interfaces ["EventListenerInterface" ] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent})
 
 

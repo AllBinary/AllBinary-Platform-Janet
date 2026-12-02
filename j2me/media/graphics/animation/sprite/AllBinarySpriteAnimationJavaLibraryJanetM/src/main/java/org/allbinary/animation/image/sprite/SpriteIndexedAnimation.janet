@@ -44,22 +44,21 @@
 
     
 (set jnew_4 (fn jnew_4 [_sprite _image _basicColorArray _animationBehavior]
-    (var this (table/setproto @{:jclass "SpriteIndexedAnimation" :f_sprite nil :f_image nil :f_basicColorArray nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SpriteIndexedAnimation" :jname "org.allbinary.animation.image.sprite.SpriteIndexedAnimation" :f_sprite nil :f_image nil :f_basicColorArray nil} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     
     
     
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
         (set (this :f_sprite) _sprite)
         (set (this :f_image) _image)
         (set (this :f_basicColorArray) _basicColorArray)
-        (if (and (not= (length (this :f_basicColorArray)) 0) (not= (:jm_getSize this) (length (this :f_basicColorArray))))
+        (if (and (not= (length (this :f_basicColorArray)) 0) (not= (JR/invoke this :jm_getSize) (length (this :f_basicColorArray))))
             (do
-            (error (JR/newException "Exception" (:jm_toString (:jm_appendint (:jm_append (:jm_appendint (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_TOTAL_LABEL)) (:jm_getSize this)) "!=") (length (this :f_basicColorArray))))))))
+            (error (JR/newException "Exception" (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_TOTAL_LABEL)) :jm_appendint (JR/invoke this :jm_getSize)) :jm_append "!=") :jm_appendint (length (this :f_basicColorArray))) :jm_toString)))))
     this))
     
 (set jm_getAnimationSize (fn jm_getAnimationSize [this]
-    (label jreturn
-        (return jreturn (:jm_getSize this)))))
+        (JR/invoke this :jm_getSize)))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
         (do
@@ -69,65 +68,59 @@
                 (label jcontinue
             (if (= _basicColor ((this :f_basicColorArray) _index))
                 (do
-                (:jm_setFrame this _index)
+                (JR/invoke this :jm_setFrame _index)
                 (do (set jbreak true) (return jcontinue)))))
                 (unless jbreak (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_getBasicColorP (fn jm_getBasicColorP [this]
-    (label jreturn
-        (if (< (length (this :f_basicColorArray)) (:jm_getFrame this))
+        (if (< (length (this :f_basicColorArray)) (JR/invoke this :jm_getFrame))
             (do
-            (return jreturn ((this :f_basicColorArray) (:jm_getFrame this))))
+            (break ((this :f_basicColorArray) (JR/invoke this :jm_getFrame))))
             (do
-            (return jreturn ((BasicColorFactory/jm_getInstance) :f_WHITE)))))))
+            (break ((BasicColorFactory/jm_getInstance) :f_WHITE))))))
     
 (set jm_paintFrame (fn jm_paintFrame [this _graphics _frame _x _y]
-        (:jm_setFrame this _frame)
-        (:jm_setPosition (this :f_sprite) _x _y)
-        (:jm_paint (this :f_sprite) _graphics)))
+        (JR/invoke this :jm_setFrame _frame)
+        (JR/invoke (this :f_sprite) :jm_setPosition _x _y)
+        (JR/invoke (this :f_sprite) :jm_paint _graphics)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_setPosition (this :f_sprite) _x _y)
-        (:jm_paint (this :f_sprite) _graphics)))
+        (JR/invoke (this :f_sprite) :jm_setPosition _x _y)
+        (JR/invoke (this :f_sprite) :jm_paint _graphics)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint (this :f_sprite) _graphics)))
+        (JR/invoke (this :f_sprite) :jm_paint _graphics)))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
-        (:jm_nextFrame (this :f_sprite))))
+        (JR/invoke (this :f_sprite) :jm_nextFrame)))
     
 (set jm_previousFrame (fn jm_previousFrame [this]
-        (:jm_prevFrame (this :f_sprite))))
+        (JR/invoke (this :f_sprite) :jm_prevFrame)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn (:jm_getRawFrameCount (this :f_sprite))))))
+        (JR/invoke (this :f_sprite) :jm_getRawFrameCount)))
     
 (set jm_setFrame (fn jm_setFrame [this _frame]
-        (:jm_setFrame (this :f_sprite) _frame)))
+        (JR/invoke (this :f_sprite) :jm_setFrame _frame)))
     
 (set jm_getFrame (fn jm_getFrame [this]
-    (label jreturn
-        (return jreturn (:jm_getFrame (this :f_sprite))))))
+        (JR/invoke (this :f_sprite) :jm_getFrame)))
     
 (set jm_isLastFrame (fn jm_isLastFrame [this]
-    (label jreturn
-        (if (= (:jm_getFrame (this :f_sprite)) (JR/i32 (- (:jm_getSize this) 1)))
+        (if (= (JR/invoke (this :f_sprite) :jm_getFrame) (JR/i32 (- (JR/invoke this :jm_getSize) 1)))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_getLastFrame (fn jm_getLastFrame [this]
-    (label jreturn
-        (return jreturn (:jm_getSize this)))))
+        (JR/invoke this :jm_getSize)))
     
 (set jm_setSequence (fn jm_setSequence [this _sequence]
     nil))
     
 (set jm_getSequence (fn jm_getSequence [this]
-    (label jreturn
-        (return jreturn (PrimitiveIntUtil/jm_getArrayInstance)))))
+        (PrimitiveIntUtil/jm_getArrayInstance)))
     
 (set jm_close (fn jm_close [this]
     nil))
@@ -135,6 +128,6 @@
 (set jm_finalize (fn jm_finalize [this]
     nil))
 
-(set jproto (table/setproto @{:jm_getAnimationSize jm_getAnimationSize :jm_setBasicColorP jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_paintFrame jm_paintFrame :jm_paintXY jm_paintXY :jm_paint jm_paint :jm_nextFrame jm_nextFrame :jm_previousFrame jm_previousFrame :jm_getSize jm_getSize :jm_setFrame jm_setFrame :jm_getFrame jm_getFrame :jm_isLastFrame jm_isLastFrame :jm_getLastFrame jm_getLastFrame :jm_setSequence jm_setSequence :jm_getSequence jm_getSequence :jm_close jm_close :jm_finalize jm_finalize} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "SpriteIndexedAnimation" :java-interfaces ["ColorCompositeInterface" ] :jm_getAnimationSize jm_getAnimationSize :jm_getAnimationSize_0 jm_getAnimationSize :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_getBasicColorP_0 jm_getBasicColorP :jm_paintFrame jm_paintFrame :types_jm_paintFrame_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paintFrame_4 jm_paintFrame :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_previousFrame jm_previousFrame :jm_previousFrame_0 jm_previousFrame :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_getFrame jm_getFrame :jm_getFrame_0 jm_getFrame :jm_isLastFrame jm_isLastFrame :jm_isLastFrame_0 jm_isLastFrame :jm_getLastFrame jm_getLastFrame :jm_getLastFrame_0 jm_getLastFrame :jm_setSequence jm_setSequence :jm_setSequence_1 jm_setSequence :jm_getSequence jm_getSequence :jm_getSequence_0 jm_getSequence :jm_close jm_close :jm_close_0 jm_close :jm_finalize jm_finalize :jm_finalize_0 jm_finalize} IndexedAnimation/jproto))
 
 

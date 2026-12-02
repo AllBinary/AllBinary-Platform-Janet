@@ -39,7 +39,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "WindowsHardware"} jproto))
+    (var this (JR/constructorTable @{:jclass "WindowsHardware" :jname "org.allbinary.logic.system.hardware.windows.WindowsHardware"} jproto))
     this))
     
 (set jm_getMultimedia (fn jm_getMultimedia [this _index]
@@ -79,17 +79,14 @@
         (error (JR/newException "RuntimeException"))))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_compareTo (fn jm_compareTo [this _hardwareInterface]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_difference (fn jm_difference [this _hardwareInterface]
-    (label jreturn
-        (return jreturn ((StdUtil/jm_getInstance) :f_NULL_TABLE)))))
+        ((StdUtil/jm_getInstance) :f_NULL_TABLE)))
 
-(set jproto @{:jm_getMultimedia jm_getMultimedia :jm_getBridge jm_getBridge :jm_getCpu jm_getCpu :jm_getEthernet jm_getEthernet :jm_getFireWire jm_getFireWire :jm_getHardDriveController jm_getHardDriveController :jm_getHardDrive jm_getHardDrive :jm_getMachineAccessControlAddress jm_getMachineAccessControlAddress :jm_getMonitor jm_getMonitor :jm_getUsb jm_getUsb :jm_getVideo jm_getVideo :jm_getComponent jm_getComponent :jm_toString jm_toString :jm_compareTo jm_compareTo :jm_difference jm_difference})
+(set jproto @{:java-type "WindowsHardware" :java-interfaces ["HardwareInterface" ] :jm_getMultimedia jm_getMultimedia :jm_getMultimedia_1 jm_getMultimedia :jm_getBridge jm_getBridge :jm_getBridge_1 jm_getBridge :jm_getCpu jm_getCpu :jm_getCpu_1 jm_getCpu :jm_getEthernet jm_getEthernet :jm_getEthernet_1 jm_getEthernet :jm_getFireWire jm_getFireWire :jm_getFireWire_1 jm_getFireWire :jm_getHardDriveController jm_getHardDriveController :jm_getHardDriveController_1 jm_getHardDriveController :jm_getHardDrive jm_getHardDrive :jm_getHardDrive_1 jm_getHardDrive :jm_getMachineAccessControlAddress jm_getMachineAccessControlAddress :jm_getMachineAccessControlAddress_1 jm_getMachineAccessControlAddress :jm_getMonitor jm_getMonitor :jm_getMonitor_1 jm_getMonitor :jm_getUsb jm_getUsb :jm_getUsb_1 jm_getUsb :jm_getVideo jm_getVideo :jm_getVideo_1 jm_getVideo :jm_getComponent jm_getComponent :jm_getComponent_1 jm_getComponent :jm_toString jm_toString :jm_toString_0 jm_toString :jm_compareTo jm_compareTo :types_jm_compareTo_1 ["Any" "HardwareInterface" ]  :jm_compareTo_1 jm_compareTo :jm_difference jm_difference :types_jm_difference_1 ["Any" "HardwareInterface" ]  :jm_difference_1 jm_difference})
 
 

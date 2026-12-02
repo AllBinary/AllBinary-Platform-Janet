@@ -22,13 +22,13 @@
 (var jm_showGamePaintable nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoPaintableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoPaintableInterface" :jname "org.allbinary.game.displayable.canvas.DemoPaintableInterface"} jproto))
     this))
 
     
 (set jm_showGamePaintable (fn jm_showGamePaintable [this]
     (error (JR/newException "AbstractMethodError" "showGamePaintable"))))
 
-(set jproto @{:jm_showGamePaintable jm_showGamePaintable})
+(set jproto @{:java-type "DemoPaintableInterface" :java-interfaces [] :jm_showGamePaintable jm_showGamePaintable :jm_showGamePaintable_0 jm_showGamePaintable})
 
 

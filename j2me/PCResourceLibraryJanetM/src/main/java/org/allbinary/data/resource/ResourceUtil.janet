@@ -24,6 +24,7 @@
 (defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
 (defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
 (import ../../../../java/lang/Integer :as Integer)
+(import ../../../../java/lang/ClassLoader :as ClassLoader)
 
 #J2SE - PC
 # Java class ResourceUtil
@@ -79,7 +80,7 @@
         (var _inputStream (FileInputStream/jnew_1 (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) (this :f_path)) _resource) (this :f_ext)))))
         (if (not (nil? _inputStream))
             (do
-            (var _byteArray (array/new-filled (:jm_available _inputStream) 0))
+            (var _byteArray (JR/tagArray "B" (array/new-filled (:jm_available _inputStream) 0)))
             (:jm_getByteArray (StreamUtil/jm_getInstance) _inputStream (ByteArrayOutputStream/jnew_0) _byteArray)
             (return jreturn (ByteArrayInputStream/jnew_1 _byteArray))))
         (return jreturn _inputStream))))

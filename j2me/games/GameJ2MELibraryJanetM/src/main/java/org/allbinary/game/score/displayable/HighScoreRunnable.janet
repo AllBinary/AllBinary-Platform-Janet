@@ -29,9 +29,9 @@
 
     
 (set jnew_1 (fn jnew_1 [_highScoresCanvas]
-    (var this (table/setproto @{:jclass "HighScoreRunnable" :f_highScoresCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoreRunnable" :jname "org.allbinary.game.score.displayable.HighScoreRunnable" :f_highScoresCanvas nil} jproto))
+    (JR/initReceiver this ARunnable/jproto ARunnable/jnew_0)
     
-    (JR/superInit this (ARunnable/jnew_0))
         (set (this :f_highScoresCanvas) _highScoresCanvas)
     this))
     
@@ -51,21 +51,21 @@
                 (set (_highScoresCanvas :f_hasPainted) false)))
             (var _stringMaker (StringMaker/jnew_0))
             (var _systemWrapper (ABSystemWrapper/jm_getInstance))
-            (var _currentTimeMillis (:jm_currentTimeMillis _systemWrapper))
-            (:jm_putF _logUtil (:jm_toString (:jm_appendlong (:jm_append _stringMaker "HighScoresCanvas - Request repaint to be sure: ") _currentTimeMillis)) this (_commonStrings :f_RUN))
-            (JR/className (_highScoresCanvas :f_repaintBehavior))
+            (var _currentTimeMillis (JR/invoke _systemWrapper :jm_currentTimeMillis))
+            (JR/invoke _logUtil :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append "HighScoresCanvas - Request repaint to be sure: ") :jm_appendlong _currentTimeMillis) :jm_toString) this (_commonStrings :f_RUN))
+            (JR/invoke (_highScoresCanvas :f_repaintBehavior) :jm_onChangeRepaint _highScoresCanvas)
             (if (not _isHTML)
                 (do
                 (do
                     (while (not (_highScoresCanvas :f_hasPainted))
                         (do
                     nil)))))
-            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-            (:jm_putF _logUtil (:jm_toString (:jm_appendlong (:jm_append _stringMaker "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ") _currentTimeMillis)) this (_commonStrings :f_RUN))
-            (:jm_executeUpdate _highScoresCanvas))
-            ([_e] (do
-            (:jm_put _logUtil (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
+            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+            (JR/invoke _logUtil :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ") :jm_appendlong _currentTimeMillis) :jm_toString) this (_commonStrings :f_RUN))
+            (JR/invoke _highScoresCanvas :jm_executeUpdate))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke _logUtil :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
 
-(set jproto (table/setproto @{:jm_run jm_run} ARunnable/jproto))
+(set jproto (table/setproto @{:java-type "HighScoreRunnable" :java-interfaces [] :jm_run jm_run :jm_run_0 jm_run} ARunnable/jproto))
 
 

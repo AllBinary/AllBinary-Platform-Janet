@@ -39,21 +39,19 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlatformFormInputMappingFactory" :f_logUtil nil :f_inputToGameKeyMapping nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlatformFormInputMappingFactory" :jname "org.allbinary.game.input.PlatformFormInputMappingFactory" :f_logUtil nil :f_inputToGameKeyMapping nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_inputToGameKeyMapping (InputToGameKeyMapping/jm_getNullInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getOrCreate (fn jm_getOrCreate [this]
-    (label jreturn
         (try
             (do
             (if (= (this :f_inputToGameKeyMapping) (InputToGameKeyMapping/jm_getNullInstance))
@@ -62,21 +60,21 @@
                 (var _inputToGameKeyMapping (InputToGameKeyMapping/jnew_0))
                 (var _gameKeyFactory (GameKeyFactory/jm_getInstance))
                 (var _basicTouchInputFactory (BasicTouchInputFactory/jm_getInstance))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_UP) (_pcKeyFactory :f_DPAD_UP))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_DOWN) (_pcKeyFactory :f_DPAD_DOWN))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_LEFT) (_pcKeyFactory :f_DPAD_LEFT))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_RIGHT) (_pcKeyFactory :f_DPAD_RIGHT))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_KEY_NUM1) (_pcKeyFactory :f_ENTER))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_UP) (_basicTouchInputFactory :f_UP))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_LEFT) (_basicTouchInputFactory :f_LEFT))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_RIGHT) (_basicTouchInputFactory :f_RIGHT))
-                (:jm_add _inputToGameKeyMapping (_gameKeyFactory :f_DOWN) (_basicTouchInputFactory :f_DOWN))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_UP) (_pcKeyFactory :f_DPAD_UP))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_DOWN) (_pcKeyFactory :f_DPAD_DOWN))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_LEFT) (_pcKeyFactory :f_DPAD_LEFT))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_RIGHT) (_pcKeyFactory :f_DPAD_RIGHT))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_KEY_NUM1) (_pcKeyFactory :f_ENTER))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_UP) (_basicTouchInputFactory :f_UP))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_LEFT) (_basicTouchInputFactory :f_LEFT))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_RIGHT) (_basicTouchInputFactory :f_RIGHT))
+                (JR/invoke _inputToGameKeyMapping :jm_add (_gameKeyFactory :f_DOWN) (_basicTouchInputFactory :f_DOWN))
                 (set (this :f_inputToGameKeyMapping) _inputToGameKeyMapping))))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e))))
-        (return jreturn (this :f_inputToGameKeyMapping)))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e))))
+        (this :f_inputToGameKeyMapping)))
 
-(set jproto @{:jm_getOrCreate jm_getOrCreate})
+(set jproto @{:java-type "PlatformFormInputMappingFactory" :java-interfaces [] :jm_getOrCreate jm_getOrCreate :jm_getOrCreate_0 jm_getOrCreate})
 
 

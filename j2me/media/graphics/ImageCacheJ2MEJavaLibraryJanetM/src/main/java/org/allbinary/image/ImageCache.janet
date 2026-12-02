@@ -50,10 +50,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageCache" :f_commonStrings nil :f_tsUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageCache" :jname "org.allbinary.image.ImageCache" :f_commonStrings nil :f_tsUtil nil} jproto))
+    (JR/initReceiver this ImageCacheBase/jproto ImageCacheBase/jnew_0)
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_tsUtil (TsUtil/jm_getInstance))
-    (JR/superInit this (ImageCacheBase/jnew_0))
     this))
     
 (set jm_addListener (fn jm_addListener [this _renderer]
@@ -72,21 +72,20 @@
                 (do
                 (return jreturn _index))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (JR/className (this :f_logUtil))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "unable to find key: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _key)) :jm_toString) this ((this :f_commonStrings) :f_RUN))
         (error (JR/newException "RuntimeException")))))
     
 (set jm_get (fn jm_get [this _caller _width _height]
-    (label jreturn
-        (var _foundIndex (:jm_getIndexWH this _width _height))
-        (var _image (:jm_getFromAvailable this _foundIndex _width _height))
+        (var _foundIndex (JR/invoke this :jm_getIndexWH _width _height))
+        (var _image (JR/invoke this :jm_getFromAvailable _foundIndex _width _height))
         (if (= _image (NullImage/jstatic_NULL_IMAGE))
             (do
-            (set (this :f_volume) (JR/i32 (+ (this :f_volume) (JR/i32 (* _width _height)))))
+            (set (this :f_volume) (JR/add (this :f_volume) (JR/i32 (* _width _height)) true))
             (if (> (this :f_volume) 32000)
                 (do
-                (:jm_gc (this :f_tsUtil))
+                (JR/invoke (this :f_tsUtil) :jm_gc)
                 (set (this :f_volume) 0)))
-            (set _image (:jm_createImage this _caller _width _height))
+            (set _image (JR/invoke this :jm_createImage _caller _width _height))
             (var _widths (this :f_widths))
             (if (> (this :f_nextIndex) (JR/i32 (- (length _widths) 1)))
                 (do
@@ -96,37 +95,36 @@
                     (set (_widths (this :f_nextIndex)) _width)
                     (set ((this :f_heights) (this :f_nextIndex)) _height)
                     (set (this :f_nextIndex) (JR/i32 (+ (this :f_nextIndex) 1)))))
-                (JR/className ((this :f_listOfList) _foundIndex))))))
-        (return jreturn _image))))
+                (JR/invoke ((this :f_listOfList) _foundIndex) :jm_add _image)))))
+        _image))
     
 (set jm_getWithKey (fn jm_getWithKey [this _key]
-    (label jreturn
-        (var _image (:jm_getImage this _key))
+        (var _image (JR/invoke this :jm_getImage _key))
         (if (= _image (NullImage/jstatic_NULL_IMAGE))
             (do
             (var _resourceUtil (ResourceUtil/jm_getInstance))
-            (var _resourceInputStream (:jm_getResourceAsStream _resourceUtil _key))
+            (var _resourceInputStream (JR/invoke _resourceUtil :jm_getResourceAsStream _key))
             (if (nil? _resourceInputStream)
                 (do
-                (error (JR/newException "RuntimeException" (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Image resource is not available for key: ") (:jm_toString_1 (StringUtil/jm_getInstance) _key)))))))
+                (error (JR/newException "RuntimeException" (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Image resource is not available for key: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _key)) :jm_toString)))))
             (try
                 (do
-                (set _image (:jm_createImageFromInputStream this _key _resourceInputStream)))
-                ([_e] (do
-                (JR/className (this :f_logUtil))
-                (JR/className (this :f_logUtil))
-                (:jm_gc (this :f_tsUtil))
-                (:jm_gc (this :f_tsUtil))
-                (JR/className (this :f_logUtil))
+                (set _image (JR/invoke this :jm_createImageFromInputStream _key _resourceInputStream)))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put "Exception: Trying Again After GC" this ((this :f_commonStrings) :f_GET) _e)
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "InputStream: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _resourceInputStream)) :jm_toString) this ((this :f_commonStrings) :f_GET))
+                (JR/invoke (this :f_tsUtil) :jm_gc)
+                (JR/invoke (this :f_tsUtil) :jm_gc)
+                (JR/invoke (this :f_logUtil) :jm_putF (Memory/jm_getInfo) this ((this :f_commonStrings) :f_GET))
                 (Thread/jm_sleep 100)
-                (set _image (:jm_createImageFromInputStream this _key _resourceInputStream)))))
+                (set _image (JR/invoke this :jm_createImageFromInputStream _key _resourceInputStream)))))
             (if (J2MEUtil/jm_isHTML)
                 (do
                 nil)
                 (do
-                (:jm_close _resourceInputStream)))
-            (JR/className (this :f_hashtable))))
-        (return jreturn _image))))
+                (JR/invoke _resourceInputStream :jm_close)))
+            (JR/invoke (this :f_hashtable) :jm_put _key _image)))
+        _image))
     
 (set jm_loadImageForAnimation (fn jm_loadImageForAnimation [this]
     nil))
@@ -138,9 +136,8 @@
     nil))
     
 (set jm_isLazy (fn jm_isLazy [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto (table/setproto @{:jm_addListener jm_addListener :jm_getIndex jm_getIndex :jm_get jm_get :jm_getWithKey jm_getWithKey :jm_loadImageForAnimation jm_loadImageForAnimation :jm_progressEnded jm_progressEnded :jm_runTask jm_runTask :jm_isLazy jm_isLazy} ImageCacheBase/jproto))
+(set jproto (table/setproto @{:java-type "ImageCache" :java-interfaces [] :jm_addListener jm_addListener :types_jm_addListener_1 ["Any" "Any" ]  :jm_addListener_1 jm_addListener :jm_getIndex jm_getIndex :types_jm_getIndex_1 ["Any" "Any" ]  :jm_getIndex_1 jm_getIndex :jm_get jm_get :types_jm_get_3 ["Any" "String" "INT" "INT" ]  :jm_get_3 jm_get :jm_getWithKey jm_getWithKey :types_jm_getWithKey_1 ["Any" "Any" ]  :jm_getWithKey_1 jm_getWithKey :jm_loadImageForAnimation jm_loadImageForAnimation :jm_loadImageForAnimation_0 jm_loadImageForAnimation :jm_progressEnded jm_progressEnded :jm_progressEnded_0 jm_progressEnded :jm_runTask jm_runTask :jm_runTask_0 jm_runTask :jm_isLazy jm_isLazy :jm_isLazy_0 jm_isLazy} ImageCacheBase/jproto))
 
 

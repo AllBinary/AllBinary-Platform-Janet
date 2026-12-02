@@ -25,7 +25,7 @@
 (var jm_onDownKey nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DownKeyEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DownKeyEventListenerInterface" :jname "org.allbinary.game.input.event.DownKeyEventListenerInterface"} jproto))
     this))
 
     
@@ -35,6 +35,6 @@
 (set jm_onDownKey (fn jm_onDownKey [this _keyInteger]
     (error (JR/newException "AbstractMethodError" "onDownKey"))))
 
-(set jproto @{:jm_onDownKeyEvent jm_onDownKeyEvent :jm_onDownKey jm_onDownKey})
+(set jproto @{:java-type "DownKeyEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onDownKeyEvent jm_onDownKeyEvent :types_jm_onDownKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onDownKeyEvent_1 jm_onDownKeyEvent :jm_onDownKey jm_onDownKey :types_jm_onDownKey_1 ["Any" "Integer" ]  :jm_onDownKey_1 jm_onDownKey})
 
 

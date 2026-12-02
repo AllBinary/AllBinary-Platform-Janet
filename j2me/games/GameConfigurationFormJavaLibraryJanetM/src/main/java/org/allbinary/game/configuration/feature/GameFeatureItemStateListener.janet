@@ -40,7 +40,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameOptionsForm]
-    (var this (table/setproto @{:jclass "GameFeatureItemStateListener" :f_logUtil nil :f_gameOptionsForm nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFeatureItemStateListener" :jname "org.allbinary.game.configuration.feature.GameFeatureItemStateListener" :f_logUtil nil :f_gameOptionsForm nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
         (set (this :f_gameOptionsForm) _gameOptionsForm)
@@ -56,30 +56,30 @@
     this))
     
 (set jm_add (fn jm_add [_gameFeature]
-        (if (not (JR/className (jstatic_toggleList)))
+        (if (not (JR/invoke (jstatic_toggleList) :jm_contains _gameFeature))
             (do
-            (JR/className (jstatic_toggleList))))))
+            (JR/invoke (jstatic_toggleList) :jm_add _gameFeature)))))
     
 (set jm_itemStateChanged (fn jm_itemStateChanged [this _item]
         (try
             (do
-            (var _itemLabel (:jm_getLabel _item))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_ITEM_LABEL)) _itemLabel)) this "itemStateChanged")
-            (if (= (JR/className _item) "GameConfigurationGauge")
+            (var _itemLabel (JR/invoke _item :jm_getLabel))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_ITEM_LABEL)) :jm_append _itemLabel) :jm_toString) this "itemStateChanged")
+            (if (JR/instanceOf _item "GameConfigurationGauge")
                 (do
-                (:jm_change (GameConfigurationUtil/jm_getInstance) (this :f_gameOptionsForm) _item))
-                (if (= (JR/className _item) "ChoiceGroup")
+                (JR/invoke (GameConfigurationUtil/jm_getInstance) :jm_change (this :f_gameOptionsForm) _item))
+                (if (JR/instanceOf _item "ChoiceGroup")
                 (do
                 (var _gameFeatureUtil (GameFeatureUtil/jm_getInstance))
-                (if (:jm_isExclusive _gameFeatureUtil _itemLabel)
+                (if (JR/invoke _gameFeatureUtil :jm_isExclusive _itemLabel)
                     (do
-                    (:jm_updateExclusiveForChoiceGroup _gameFeatureUtil _item))
+                    (JR/invoke _gameFeatureUtil :jm_updateExclusiveForChoiceGroup _item))
                     (do
-                    (:jm_updateMultiple _gameFeatureUtil _item)))))))
-            ([_e] (do
+                    (JR/invoke _gameFeatureUtil :jm_updateMultiple _item)))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this "itemStateChanged" _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this "itemStateChanged" _e))))))
 
-(set jproto @{:jm_itemStateChanged jm_itemStateChanged})
+(set jproto @{:java-type "GameFeatureItemStateListener" :java-interfaces ["ItemStateListener" ] :jm_itemStateChanged jm_itemStateChanged :types_jm_itemStateChanged_1 ["Any" "Item" ]  :jm_itemStateChanged_1 jm_itemStateChanged})
 
 

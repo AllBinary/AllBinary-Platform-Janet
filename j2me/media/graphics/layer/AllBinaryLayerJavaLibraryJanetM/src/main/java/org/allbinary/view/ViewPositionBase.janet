@@ -35,25 +35,22 @@
 
     
 (set jnew_3 (fn jnew_3 [_x _y _z]
-    (var this (table/setproto @{:jclass "ViewPositionBase"} jproto))
-        (JR/superInit this (GPoint/jnew_3 _x _y _z))
+    (var this (JR/constructorTable @{:jclass "ViewPositionBase" :jname "org.allbinary.view.ViewPositionBase"} jproto))
+        (JR/initReceiver this GPoint/jproto GPoint/jnew_3 _x _y _z)
     this))
     
 (set jm_getX2 (fn jm_getX2 [this]
-    (label jreturn
-        (return jreturn (:jm_getX this)))))
+        (JR/invoke this :jm_getX)))
     
 (set jm_getY2 (fn jm_getY2 [this]
-    (label jreturn
-        (return jreturn (:jm_getY this)))))
+        (JR/invoke this :jm_getY)))
     
 (set jm_getZ2 (fn jm_getZ2 [this]
-    (label jreturn
-        (return jreturn (:jm_getZ this)))))
+        (JR/invoke this :jm_getZ)))
     
 (set jm_setAllbinaryLayer (fn jm_setAllbinaryLayer [this _allbinaryLayer]
     nil))
 
-(set jproto (table/setproto @{:jm_getX2 jm_getX2 :jm_getY2 jm_getY2 :jm_getZ2 jm_getZ2 :jm_setAllbinaryLayer jm_setAllbinaryLayer} GPoint/jproto))
+(set jproto (table/setproto @{:java-type "ViewPositionBase" :java-interfaces [] :jm_getX2 jm_getX2 :jm_getX2_0 jm_getX2 :jm_getY2 jm_getY2 :jm_getY2_0 jm_getY2 :jm_getZ2 jm_getZ2 :jm_getZ2_0 jm_getZ2 :jm_setAllbinaryLayer jm_setAllbinaryLayer :types_jm_setAllbinaryLayer_1 ["Any" "Any" ]  :jm_setAllbinaryLayer_1 jm_setAllbinaryLayer} GPoint/jproto))
 
 

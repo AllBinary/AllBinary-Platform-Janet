@@ -23,7 +23,7 @@
 (var jm_getGroupId nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GroupInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GroupInterface" :jname "org.allbinary.game.identification.GroupInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_getGroupId (fn jm_getGroupId [this]
     (error (JR/newException "AbstractMethodError" "getGroupId"))))
 
-(set jproto @{:jm_getGroupName jm_getGroupName :jm_getGroupId jm_getGroupId})
+(set jproto @{:java-type "GroupInterface" :java-interfaces [] :jm_getGroupName jm_getGroupName :jm_getGroupName_0 jm_getGroupName :jm_getGroupId jm_getGroupId :jm_getGroupId_0 jm_getGroupId})
 
 

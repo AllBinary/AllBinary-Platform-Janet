@@ -31,7 +31,7 @@
 (var jm_toString nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OperatingSystemInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "OperatingSystemInterface" :jname "org.allbinary.logic.system.os.OperatingSystemInterface"} jproto))
     this))
 
     
@@ -65,6 +65,6 @@
 (set jm_toString (fn jm_toString [this]
     (error (JR/newException "AbstractMethodError" "toString"))))
 
-(set jproto @{:jm_getName jm_getName :jm_getVersion jm_getVersion :jm_getArch jm_getArch :jm_getCharacterSet jm_getCharacterSet :jm_isOverScan jm_isOverScan :jm_getOverScanXPercent jm_getOverScanXPercent :jm_getOverScanYPercent jm_getOverScanYPercent :jm_isScalable jm_isScalable :jm_isAutoHide jm_isAutoHide :jm_toString jm_toString})
+(set jproto @{:java-type "OperatingSystemInterface" :java-interfaces [] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getVersion jm_getVersion :jm_getVersion_0 jm_getVersion :jm_getArch jm_getArch :jm_getArch_0 jm_getArch :jm_getCharacterSet jm_getCharacterSet :jm_getCharacterSet_0 jm_getCharacterSet :jm_isOverScan jm_isOverScan :jm_isOverScan_0 jm_isOverScan :jm_getOverScanXPercent jm_getOverScanXPercent :jm_getOverScanXPercent_0 jm_getOverScanXPercent :jm_getOverScanYPercent jm_getOverScanYPercent :jm_getOverScanYPercent_0 jm_getOverScanYPercent :jm_isScalable jm_isScalable :jm_isScalable_0 jm_isScalable :jm_isAutoHide jm_isAutoHide :jm_isAutoHide_0 jm_isAutoHide :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

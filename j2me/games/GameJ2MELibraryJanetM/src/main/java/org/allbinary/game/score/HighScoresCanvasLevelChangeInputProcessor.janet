@@ -36,29 +36,29 @@
 
     
 (set jnew_1 (fn jnew_1 [_highScoresCanvas]
-    (var this (table/setproto @{:jclass "HighScoresCanvasLevelChangeInputProcessor" :f_displayInfoSingleton nil :f_INSTRUCTIONS nil :f_myFontProcessor nil :f_anchor 0 :f_fontHeight 0} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresCanvasLevelChangeInputProcessor" :jname "org.allbinary.game.score.HighScoresCanvasLevelChangeInputProcessor" :f_displayInfoSingleton nil :f_INSTRUCTIONS nil :f_myFontProcessor nil :f_anchor 0 :f_fontHeight 0} jproto))
+        (JR/initReceiver this HighScoresCanvasInputProcessor/jproto HighScoresCanvasInputProcessor/jnew_1 _highScoresCanvas)
     (put this :f_displayInfoSingleton (DisplayInfoSingleton/jm_getInstance))
     (put this :f_INSTRUCTIONS "(Right = Next Track, Left = Previous Track)")
     (put this :f_myFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
     (put this :f_fontHeight 0)
-        (JR/superInit this (HighScoresCanvasInputProcessor/jnew_1 _highScoresCanvas))
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
-        (set (this :f_fontHeight) (:jm_getHeight _font))
+        (var _font (JR/invoke _graphics :jm_getFont))
+        (set (this :f_fontHeight) (JR/invoke _font :jm_getHeight))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
 (set jm_open (fn jm_open [this]
-        (:jm_addListener (GameKeyEventHandler/jm_getInstance) this)))
+        (JR/invoke (GameKeyEventHandler/jm_getInstance) :jm_addListener this)))
     
 (set jm_close (fn jm_close [this]
-        (:jm_removeListener (GameKeyEventHandler/jm_getInstance) this)))
+        (JR/invoke (GameKeyEventHandler/jm_getInstance) :jm_removeListener this)))
     
 (set jm_update (fn jm_update [this]
-        (var _list (:jm_getGameKeyEventList this))
-        (var _size (:jm_size _list))
+        (var _list (JR/invoke this :jm_getGameKeyEventList))
+        (var _size (JR/invoke _list :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
@@ -67,20 +67,20 @@
             (var _key (GameKeyEventUtil/jm_getKey _anyType))
             (if (= _key (Canvas/jstatic_RIGHT))
                 (do
-                (JR/className (JR/className (:jm_getHighScoresCanvas this))))
+                (JR/invoke (JR/invoke (JR/invoke this :jm_getHighScoresCanvas) :jm_getGameInfo) :jm_nextGameLevel))
                 (if (= _key (Canvas/jstatic_LEFT))
                 (do
-                (JR/className (JR/className (:jm_getHighScoresCanvas this))))))
-            (JR/className (:jm_getHighScoresCanvas this)))
+                (JR/invoke (JR/invoke (JR/invoke this :jm_getHighScoresCanvas) :jm_getGameInfo) :jm_previousGameLevel))))
+            (JR/invoke (JR/invoke this :jm_getHighScoresCanvas) :jm_executeUpdate))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_clear _list)))
+        (JR/invoke _list :jm_clear)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_process (this :f_myFontProcessor) _graphics)
-        (var _width (:jm_getLastWidth (this :f_displayInfoSingleton)))
-        (var _topScoresWidth (brshift (JR/className (:jm_getFont _graphics)) 1))
-        (:jm_drawString _graphics (this :f_INSTRUCTIONS) (JR/i32 (- (brshift _width 1) _topScoresWidth)) (JR/i32 (* (this :f_fontHeight) 2)) (this :f_anchor))))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (var _width (JR/invoke (this :f_displayInfoSingleton) :jm_getLastWidth))
+        (var _topScoresWidth (brshift (JR/invoke (JR/invoke _graphics :jm_getFont) :jm_stringWidth (this :f_INSTRUCTIONS)) 1))
+        (JR/invoke _graphics :jm_drawString (this :f_INSTRUCTIONS) (JR/i32 (- (brshift _width 1) _topScoresWidth)) (JR/i32 (* (this :f_fontHeight) 2)) (this :f_anchor))))
 
-(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_open jm_open :jm_close jm_close :jm_update jm_update :jm_paint jm_paint} HighScoresCanvasInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "HighScoresCanvasLevelChangeInputProcessor" :java-interfaces ["UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close :jm_update jm_update :jm_update_0 jm_update :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} HighScoresCanvasInputProcessor/jproto))
 
 

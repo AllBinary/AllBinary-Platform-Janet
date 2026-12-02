@@ -35,27 +35,24 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RandomRotationFactory" :f_myRandomFactory nil :f_angleFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RandomRotationFactory" :jname "org.allbinary.graphics.pipeline.RandomRotationFactory" :f_myRandomFactory nil :f_angleFactory nil} jproto))
     (put this :f_myRandomFactory (MyRandomFactory/jm_getInstance))
     (put this :f_angleFactory (AngleFactory/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInstanceList (fn jm_getInstanceList [this _vector _howMuch]
-    (label jreturn
         (var _graphicsPipe (BasicGraphicsPipeline/jnew_1 _vector))
-        (:jm_createMatrix _graphicsPipe)
-        (:jm_rotateToAngle _graphicsPipe (:jm_getAt (this :f_angleFactory) (:jm_getNextRandomAngle this _howMuch)))
-        (return jreturn (:jm_getMatrix _graphicsPipe)))))
+        (JR/invoke _graphicsPipe :jm_createMatrix)
+        (JR/invoke _graphicsPipe :jm_rotateToAngle (JR/invoke (this :f_angleFactory) :jm_getAt (JR/invoke this :jm_getNextRandomAngle _howMuch)))
+        (JR/invoke _graphicsPipe :jm_getMatrix)))
     
 (set jm_getNextRandomAngle (fn jm_getNextRandomAngle [this _howMuch]
-    (label jreturn
-        (return jreturn (:jm_getNextInt (this :f_myRandomFactory) (JR/i32 (* _howMuch 10)))))))
+        (JR/invoke (this :f_myRandomFactory) :jm_getNextInt (JR/i32 (* _howMuch 10)))))
 
-(set jproto @{:jm_getInstanceList jm_getInstanceList :jm_getNextRandomAngle jm_getNextRandomAngle})
+(set jproto @{:java-type "RandomRotationFactory" :java-interfaces [] :jm_getInstanceList jm_getInstanceList :types_jm_getInstanceList_2 ["Any" "BasicArrayList" "INT" ]  :jm_getInstanceList_2 jm_getInstanceList :jm_getNextRandomAngle jm_getNextRandomAngle :jm_getNextRandomAngle_1 jm_getNextRandomAngle})
 
 

@@ -35,11 +35,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "StringUtil" :f_INIT_STRING nil :f_NULL_STRING nil :f_EMPTY_STRING nil :f_ONE_EMPTY_STRING_ARRAY nil :f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS nil :f_stringArray nil} jproto))
+    (var this (JR/constructorTable @{:jclass "StringUtil" :jname "org.allbinary.logic.string.StringUtil" :f_INIT_STRING nil :f_NULL_STRING nil :f_EMPTY_STRING nil :f_ONE_EMPTY_STRING_ARRAY nil :f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS nil :f_stringArray nil} jproto))
     (put this :f_INIT_STRING "")
     (put this :f_NULL_STRING "null")
     (put this :f_EMPTY_STRING "")
@@ -49,15 +48,12 @@
     this))
     
 (set jm_getNonNull (fn jm_getNonNull [this _string]
-    (label jreturn
-        (return jreturn _string))))
+        _string))
     
 (set jm_getArrayInstance (fn jm_getArrayInstance [this]
-    (label jreturn
-        (return jreturn (this :f_stringArray)))))
+        (this :f_stringArray)))
     
 (set jm_count (fn jm_count [this _string _aChar]
-    (label jreturn
         (var _count 0)
         (var _size (length _string))
         (do
@@ -68,16 +64,15 @@
                 (do
                 (set _count (JR/i32 (+ _count 1))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _count))))
+        _count))
     
 (set jm_toString_1 (fn jm_toString_1 [this _anyType]
-    (label jreturn
         (if (not (nil? _anyType))
             (do
-            (return jreturn (JR/toString _anyType)))
+            (break (JR/toString _anyType)))
             (do
-            (return jreturn (this :f_NULL_STRING)))))))
+            (break (this :f_NULL_STRING))))))
 
-(set jproto @{:jm_getNonNull jm_getNonNull :jm_getArrayInstance jm_getArrayInstance :jm_count jm_count :jm_toString_1 jm_toString_1})
+(set jproto @{:java-type "StringUtil" :java-interfaces [] :jm_getNonNull jm_getNonNull :types_jm_getNonNull_1 ["Any" "String" ]  :jm_getNonNull_1 jm_getNonNull :jm_getArrayInstance jm_getArrayInstance :jm_getArrayInstance_0 jm_getArrayInstance :jm_count jm_count :types_jm_count_2 ["Any" "String" "CHAR" ]  :jm_count_2 jm_count :jm_toString_1 jm_toString_1 :types_jm_toString_1 ["Any" "Any" ] })
 
 

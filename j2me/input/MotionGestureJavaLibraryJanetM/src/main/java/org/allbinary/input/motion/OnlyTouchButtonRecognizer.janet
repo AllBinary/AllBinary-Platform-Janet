@@ -27,32 +27,31 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OnlyTouchButtonRecognizer" :f_touchButtonRecognizer nil :f_touchButtonProcessing false} jproto))
+    (var this (JR/constructorTable @{:jclass "OnlyTouchButtonRecognizer" :jname "org.allbinary.input.motion.OnlyTouchButtonRecognizer" :f_touchButtonRecognizer nil :f_touchButtonProcessing false} jproto))
+    (JR/initReceiver this MotionRecognizer/jproto MotionRecognizer/jnew_0)
     
     (put this :f_touchButtonProcessing false)
-    (JR/superInit this (MotionRecognizer/jnew_0))
         (set (this :f_touchButtonRecognizer) (TouchButtonRecognizer/jnew_0))
     this))
     
 (set jm_processStartMotionEvent (fn jm_processStartMotionEvent [this _x _y _deviceId _modifiers]
-        (if (:jm_pressTouchButtonInput (this :f_touchButtonRecognizer) _x _y _deviceId)
+        (if (JR/invoke (this :f_touchButtonRecognizer) :jm_pressTouchButtonInput _x _y _deviceId)
             (do
             (set (this :f_touchButtonProcessing) true)))))
     
 (set jm_processEndMotionEvent (fn jm_processEndMotionEvent [this _x _y _deviceId _modifiers]
-    (label jreturn
         (if (this :f_touchButtonProcessing)
             (do
             (set (this :f_touchButtonProcessing) false)))
-        (if (:jm_releaseTouchButtonInput (this :f_touchButtonRecognizer) _x _y _deviceId)
+        (if (JR/invoke (this :f_touchButtonRecognizer) :jm_releaseTouchButtonInput _x _y _deviceId)
             (do
-            (return jreturn))))))
+            (break)))))
     
 (set jm_processDraggedMotionEvent (fn jm_processDraggedMotionEvent [this _x _y _deviceId _modifiers]
         (if (this :f_touchButtonProcessing)
             (do
-            (:jm_pressTouchButtonInput (this :f_touchButtonRecognizer) _x _y _deviceId)))))
+            (JR/invoke (this :f_touchButtonRecognizer) :jm_pressTouchButtonInput _x _y _deviceId)))))
 
-(set jproto (table/setproto @{:jm_processStartMotionEvent jm_processStartMotionEvent :jm_processEndMotionEvent jm_processEndMotionEvent :jm_processDraggedMotionEvent jm_processDraggedMotionEvent} MotionRecognizer/jproto))
+(set jproto (table/setproto @{:java-type "OnlyTouchButtonRecognizer" :java-interfaces [] :jm_processStartMotionEvent jm_processStartMotionEvent :jm_processStartMotionEvent_4 jm_processStartMotionEvent :jm_processEndMotionEvent jm_processEndMotionEvent :jm_processEndMotionEvent_4 jm_processEndMotionEvent :jm_processDraggedMotionEvent jm_processDraggedMotionEvent :jm_processDraggedMotionEvent_4 jm_processDraggedMotionEvent} MotionRecognizer/jproto))
 
 

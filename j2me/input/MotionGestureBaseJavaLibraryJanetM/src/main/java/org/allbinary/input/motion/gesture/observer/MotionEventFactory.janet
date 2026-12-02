@@ -34,24 +34,23 @@
 
     
 (set jnew_2 (fn jnew_2 [_source _id]
-    (var this (table/setproto @{:jclass "MotionEventFactory" :f_source nil :f_id 0} jproto))
+    (var this (JR/constructorTable @{:jclass "MotionEventFactory" :jname "org.allbinary.input.motion.gesture.observer.MotionEventFactory" :f_source nil :f_id 0} jproto))
     
     
         (set (this :f_source) _source)
         (set (this :f_id) _id)
-        (set jcell_index (JR/className ((TouchMotionGestureFactory/jm_getInstance) :f_LAST_MOTION)))
+        (set jcell_index (JR/invoke ((TouchMotionGestureFactory/jm_getInstance) :f_LAST_MOTION) :jm_getId))
     this))
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
         (var _inputFactory (InputFactory/jm_getInstance))
-        (var _input (:jm_getInstanceById _inputFactory (do (def jold (jstatic_index)) (set jcell_index (JR/i32 (+ (jstatic_index) 1))) jold)))
+        (var _input (JR/invoke _inputFactory :jm_getInstanceById (do (def jold (jstatic_index)) (set jcell_index (JR/i32 (+ (jstatic_index) 1))) jold)))
         (if (= _input (_inputFactory :f_NO_INPUT))
             (do
-            (return jreturn (MotionGestureEvent/jnew_3 (this :f_source) (this :f_id) ((TouchMotionGestureFactory/jm_getInstance) :f_NO_MOTION))))
+            (break (MotionGestureEvent/jnew_3 (this :f_source) (this :f_id) ((TouchMotionGestureFactory/jm_getInstance) :f_NO_MOTION))))
             (do
-            (return jreturn (MotionGestureEvent/jnew_3 (this :f_source) (this :f_id) _input)))))))
+            (break (MotionGestureEvent/jnew_3 (this :f_source) (this :f_id) _input))))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "MotionEventFactory" :java-interfaces ["AllBinaryEventObjectFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

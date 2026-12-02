@@ -33,31 +33,29 @@
 (var jm_getId nil)
 
 (set jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY (fn jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY []
-  (when (= jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY :jnone) (set jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY (jnew_3 ((PickedUpLayerTypeFactory/jm_getInstance) :f_NONE) (IconLayer/jstatic_NULL_ICON_LAYER) (JR/className (NullAnimationFactory/jm_getFactoryInstance)))))
+  (when (= jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY :jnone) (set jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY (jnew_3 ((PickedUpLayerTypeFactory/jm_getInstance) :f_NONE) (IconLayer/jstatic_NULL_ICON_LAYER) (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0))))
   jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY))
 (set jsetstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY (fn jsetstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY [value] (set jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY value)))
 
     
 (set jnew_3 (fn jnew_3 [_pickeUpLayerType _iconLayer _animationInterface]
-    (var this (table/setproto @{:jclass "CountedPickedUpLayerInterfaceFactory" :f_id 0} jproto))
+    (var this (JR/constructorTable @{:jclass "CountedPickedUpLayerInterfaceFactory" :jname "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory" :f_id 0} jproto))
+        (JR/initReceiver this PickedUpLayerInterfaceFactory/jproto PickedUpLayerInterfaceFactory/jnew_3 _pickeUpLayerType _iconLayer _animationInterface)
     
-        (JR/superInit this (PickedUpLayerInterfaceFactory/jnew_3 _pickeUpLayerType _iconLayer _animationInterface))
-        (var _list (:jm_getList (CountedPickedUpLayerInterfaceFactoryPool/jm_getInstance)))
-        (set (this :f_id) (:jm_size _list))
-        (:jm_add _list this)
+        (var _list (JR/invoke (CountedPickedUpLayerInterfaceFactoryPool/jm_getInstance) :jm_getList))
+        (set (this :f_id) (JR/invoke _list :jm_size))
+        (JR/invoke _list :jm_add this)
     this))
     
 (set jm_getNextInstance (fn jm_getNextInstance [this _hashtable _x _y _z]
         (error (JR/newException "Exception" ((CommonStrings/jm_getInstance) :f_NOT_IMPLEMENTED)))))
     
 (set jm_getTotal (fn jm_getTotal [this]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn (this :f_id)))))
+        (this :f_id)))
 
-(set jproto (table/setproto @{:jm_getNextInstance jm_getNextInstance :jm_getTotal jm_getTotal :jm_getId jm_getId} PickedUpLayerInterfaceFactory/jproto))
+(set jproto (table/setproto @{:java-type "CountedPickedUpLayerInterfaceFactory" :java-interfaces ["CountedPickedUpLayerInterfaceFactoryInterface" ] :jm_getNextInstance jm_getNextInstance :types_jm_getNextInstance_4 ["Any" "ABHashtable" "INT" "INT" "INT" ]  :jm_getNextInstance_4 jm_getNextInstance :jm_getTotal jm_getTotal :jm_getTotal_0 jm_getTotal :jm_getId jm_getId :jm_getId_0 jm_getId} PickedUpLayerInterfaceFactory/jproto))
 
 

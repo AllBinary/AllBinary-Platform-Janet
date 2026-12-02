@@ -32,20 +32,19 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLESImageTranslate"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESImageTranslate" :jname "org.allbinary.image.opengles.OpenGLESImageTranslate"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_translate (fn jm_translate [this _gl _openGLESImage _x _y]
-        (JR/className (_openGLESImage :f_imageProcessor))))
+        (JR/invoke (_openGLESImage :f_imageProcessor) :jm_translate _gl _x _y)))
     
 (set jm_translate2 (fn jm_translate2 [this _gl _openGLESImage]
     nil))
 
-(set jproto @{:jm_translate jm_translate :jm_translate2 jm_translate2})
+(set jproto @{:java-type "OpenGLESImageTranslate" :java-interfaces [] :jm_translate jm_translate :types_jm_translate_4 ["Any" "GL10" "OpenGLESImage" "FLOAT" "FLOAT" ]  :jm_translate_4 jm_translate :jm_translate2 jm_translate2 :types_jm_translate2_2 ["Any" "GL10" "OpenGLESImage" ]  :jm_translate2_2 jm_translate2})
 
 

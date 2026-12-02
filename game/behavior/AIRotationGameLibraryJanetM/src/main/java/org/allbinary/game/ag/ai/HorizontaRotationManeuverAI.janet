@@ -36,73 +36,73 @@
 
     
 (set jnew_2 (fn jnew_2 [_ownerLayerInterface _gameInput]
-    (var this (table/setproto @{:jclass "HorizontaRotationManeuverAI" :f_circularIndexUtil nil :f_currentSpeedDivisor 0 :f_rotationAnimationInterface nil :f_baseVelocityInterface nil :f_velocityInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HorizontaRotationManeuverAI" :jname "org.allbinary.game.ag.ai.HorizontaRotationManeuverAI" :f_circularIndexUtil nil :f_currentSpeedDivisor 0 :f_rotationAnimationInterface nil :f_baseVelocityInterface nil :f_velocityInterface nil} jproto))
+        (JR/initReceiver this BasicAI/jproto BasicAI/jnew_2 _ownerLayerInterface _gameInput)
     (put this :f_circularIndexUtil (CircularIndexUtil/jm_createInstanceAt 10 (Integer/jstatic_MAX_VALUE)))
     (put this :f_currentSpeedDivisor 5)
     
     
     
-        (JR/superInit this (BasicAI/jnew_2 _ownerLayerInterface _gameInput))
-        (var _rotationAnimationInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-        (set (this :f_rotationAnimationInterface) (:jm_getRotationAnimationInterface _rotationAnimationInterfaceCompositeInterface))
-        (var _velocityInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-        (set (this :f_baseVelocityInterface) (:jm_getVelocityProperties _velocityInterfaceCompositeInterface))
+        (var _rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (set (this :f_rotationAnimationInterface) (JR/invoke _rotationAnimationInterfaceCompositeInterface :jm_getRotationAnimationInterface))
+        (var _velocityInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (set (this :f_baseVelocityInterface) (JR/invoke _velocityInterfaceCompositeInterface :jm_getVelocityProperties))
         (set (this :f_velocityInterface) (this :f_baseVelocityInterface))
         (var _rotationAnimationInterface (this :f_rotationAnimationInterface))
-        (var _angleIncrementInfo (JR/className (:jm_getAngleInfoP _rotationAnimationInterface)))
-        (:jm_setFrame _rotationAnimationInterfaceCompositeInterface (JR/className (_angleIncrementInfo :f_RIGHT_FRAME)))
+        (var _angleIncrementInfo (JR/invoke (JR/invoke _rotationAnimationInterface :jm_getAngleInfoP) :jm_getAngleIncrementInfo))
+        (JR/invoke _rotationAnimationInterfaceCompositeInterface :jm_setFrame (JR/invoke (_angleIncrementInfo :f_RIGHT_FRAME) :jm_intValue))
     this))
     
 (set jm_transition (fn jm_transition [this]
         (var _rotationAnimationInterface (this :f_rotationAnimationInterface))
-        (var _angleIncrementInfo (JR/className (:jm_getAngleInfoP _rotationAnimationInterface)))
-        (var _rotationAnimationInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-        (:jm_setFrame _rotationAnimationInterfaceCompositeInterface (JR/className (_angleIncrementInfo :f_RIGHT_FRAME)))
-        (var _allbinaryLayer (:jm_getOwnerLayerInterface this))
-        (:jm_setPosition _allbinaryLayer (:jm_getXP _allbinaryLayer) 1 (:jm_getZP _allbinaryLayer))))
+        (var _angleIncrementInfo (JR/invoke (JR/invoke _rotationAnimationInterface :jm_getAngleInfoP) :jm_getAngleIncrementInfo))
+        (var _rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (JR/invoke _rotationAnimationInterfaceCompositeInterface :jm_setFrame (JR/invoke (_angleIncrementInfo :f_RIGHT_FRAME) :jm_intValue))
+        (var _allbinaryLayer (JR/invoke this :jm_getOwnerLayerInterface))
+        (JR/invoke _allbinaryLayer :jm_setPosition (JR/invoke _allbinaryLayer :jm_getXP) 1 (JR/invoke _allbinaryLayer :jm_getZP))))
     
 (set jm_processAI (fn jm_processAI [this _allBinaryLayerManager]
         (var _rotationAnimationInterface (this :f_rotationAnimationInterface))
-        (var _angleIncrementInfo (JR/className (:jm_getAngleInfoP _rotationAnimationInterface)))
-        (var _frame (:jm_getFrame (this :f_rotationAnimationInterface)))
-        (var _ownerLayerInterface (:jm_getOwnerLayerInterface this))
-        (if (and (<= (JR/i32 (- (:jm_getXP _ownerLayerInterface) (:jm_getWidth _ownerLayerInterface))) 0) (= _frame (JR/className (_angleIncrementInfo :f_LEFT_FRAME))))
+        (var _angleIncrementInfo (JR/invoke (JR/invoke _rotationAnimationInterface :jm_getAngleInfoP) :jm_getAngleIncrementInfo))
+        (var _frame (JR/invoke (this :f_rotationAnimationInterface) :jm_getFrame))
+        (var _ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (if (and (<= (JR/i32 (- (JR/invoke _ownerLayerInterface :jm_getXP) (JR/invoke _ownerLayerInterface :jm_getWidth))) 0) (= _frame (JR/invoke (_angleIncrementInfo :f_LEFT_FRAME) :jm_intValue)))
             (do
-            (:jm_reverse this)
-            (:jm_drop this)))
+            (JR/invoke this :jm_reverse)
+            (JR/invoke this :jm_drop)))
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
-        (if (and (> (JR/i32 (+ (:jm_getX2 _ownerLayerInterface) (:jm_getWidth _ownerLayerInterface))) (:jm_getLastWidth _displayInfo)) (= _frame (JR/className (_angleIncrementInfo :f_RIGHT_FRAME))))
+        (if (and (> (JR/i32 (+ (JR/invoke _ownerLayerInterface :jm_getX2) (JR/invoke _ownerLayerInterface :jm_getWidth))) (JR/invoke _displayInfo :jm_getLastWidth)) (= _frame (JR/invoke (_angleIncrementInfo :f_RIGHT_FRAME) :jm_intValue)))
             (do
-            (:jm_reverse this)
-            (:jm_accelerate this)
-            (:jm_drop this)))
-        (var _index (:jm_getIndex (this :f_circularIndexUtil)))
+            (JR/invoke this :jm_reverse)
+            (JR/invoke this :jm_accelerate)
+            (JR/invoke this :jm_drop)))
+        (var _index (JR/invoke (this :f_circularIndexUtil) :jm_getIndex))
         (if (and (= (% _index (this :f_currentSpeedDivisor)) 0) (= (% _index 2) 0))
             (do
-            ((get BasicAI/jproto :jm_processKeyAI) this (Canvas/jstatic_UP))
-            (:jm_limitMaxXYVelocity (this :f_velocityInterface) (JR/idiv (:jm_getMaxForwardVelocity (this :f_velocityInterface)) (this :f_currentSpeedDivisor)))))
-        (:jm_next (this :f_circularIndexUtil))
-        (if (= _frame (JR/className (_angleIncrementInfo :f_LEFT_FRAME)))
+            (JR/invokeFrom BasicAI/jproto this :jm_processKeyAI (Canvas/jstatic_UP))
+            (JR/invoke (this :f_velocityInterface) :jm_limitMaxXYVelocity (JR/idiv (JR/invoke (this :f_velocityInterface) :jm_getMaxForwardVelocity) (this :f_currentSpeedDivisor)))))
+        (JR/invoke (this :f_circularIndexUtil) :jm_next)
+        (if (= _frame (JR/invoke (_angleIncrementInfo :f_LEFT_FRAME) :jm_intValue))
             (do
-            ((get BasicAI/jproto :jm_processKeyAI) this (Canvas/jstatic_KEY_NUM0)))
-            (if (= _frame (JR/className (_angleIncrementInfo :f_RIGHT_FRAME)))
+            (JR/invokeFrom BasicAI/jproto this :jm_processKeyAI (Canvas/jstatic_KEY_NUM0)))
+            (if (= _frame (JR/invoke (_angleIncrementInfo :f_RIGHT_FRAME) :jm_intValue))
             (do
-            ((get BasicAI/jproto :jm_processKeyAI) this (Canvas/jstatic_KEY_POUND)))))))
+            (JR/invokeFrom BasicAI/jproto this :jm_processKeyAI (Canvas/jstatic_KEY_POUND)))))))
     
 (set jm_reverse (fn jm_reverse [this]
         (var _rotationAnimationInterface (this :f_rotationAnimationInterface))
-        (var _angleIncrementInfo (JR/className (:jm_getAngleInfoP _rotationAnimationInterface)))
-        (var _frame (:jm_getFrame (this :f_rotationAnimationInterface)))
-        (if (= _frame (JR/className (_angleIncrementInfo :f_LEFT_FRAME)))
+        (var _angleIncrementInfo (JR/invoke (JR/invoke _rotationAnimationInterface :jm_getAngleInfoP) :jm_getAngleIncrementInfo))
+        (var _frame (JR/invoke (this :f_rotationAnimationInterface) :jm_getFrame))
+        (if (= _frame (JR/invoke (_angleIncrementInfo :f_LEFT_FRAME) :jm_intValue))
             (do
-            (var _rotationAnimationInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-            (:jm_setFrame _rotationAnimationInterfaceCompositeInterface (JR/className (_angleIncrementInfo :f_RIGHT_FRAME)))
-            (:jm_zero (this :f_baseVelocityInterface)))
-            (if (= _frame (JR/className (_angleIncrementInfo :f_RIGHT_FRAME)))
+            (var _rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+            (JR/invoke _rotationAnimationInterfaceCompositeInterface :jm_setFrame (JR/invoke (_angleIncrementInfo :f_RIGHT_FRAME) :jm_intValue))
+            (JR/invoke (this :f_baseVelocityInterface) :jm_zero))
+            (if (= _frame (JR/invoke (_angleIncrementInfo :f_RIGHT_FRAME) :jm_intValue))
             (do
-            (var _rotationAnimationInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-            (:jm_setFrame _rotationAnimationInterfaceCompositeInterface (JR/className (_angleIncrementInfo :f_LEFT_FRAME)))
-            (:jm_zero (this :f_baseVelocityInterface)))))))
+            (var _rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+            (JR/invoke _rotationAnimationInterfaceCompositeInterface :jm_setFrame (JR/invoke (_angleIncrementInfo :f_LEFT_FRAME) :jm_intValue))
+            (JR/invoke (this :f_baseVelocityInterface) :jm_zero))))))
     
 (set jm_accelerate (fn jm_accelerate [this]
         (if (> (this :f_currentSpeedDivisor) 1)
@@ -111,19 +111,18 @@
     
 (set jm_drop (fn jm_drop [this]
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
-        (var _ownerLayerInterface (:jm_getOwnerLayerInterface this))
-        (var _y (:jm_getYP _ownerLayerInterface))
-        (if (> (JR/i32 (+ (:jm_getY2 _ownerLayerInterface) (:jm_getHeight _ownerLayerInterface))) (:jm_getLastHeight _displayInfo))
+        (var _ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (var _y (JR/invoke _ownerLayerInterface :jm_getYP))
+        (if (> (JR/i32 (+ (JR/invoke _ownerLayerInterface :jm_getY2) (JR/invoke _ownerLayerInterface :jm_getHeight))) (JR/invoke _displayInfo :jm_getLastHeight))
             (do
             (set _y 0))
             (do
-            (set _y (JR/i32 (+ _y (JR/i32 (+ (:jm_getHeight _ownerLayerInterface) 1)))))))
-        (:jm_setPosition _ownerLayerInterface (:jm_getXP _ownerLayerInterface) _y (:jm_getZP _ownerLayerInterface))))
+            (set _y (JR/i32 (+ _y (JR/i32 (+ (JR/invoke _ownerLayerInterface :jm_getHeight) 1)))))))
+        (JR/invoke _ownerLayerInterface :jm_setPosition (JR/invoke _ownerLayerInterface :jm_getXP) _y (JR/invoke _ownerLayerInterface :jm_getZP))))
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn (ArtificialIntelligence/jstatic_AI_ID)))))
+        (ArtificialIntelligence/jstatic_AI_ID)))
 
-(set jproto (table/setproto @{:jm_transition jm_transition :jm_processAI jm_processAI :jm_reverse jm_reverse :jm_accelerate jm_accelerate :jm_drop jm_drop :jm_getId jm_getId} BasicAI/jproto))
+(set jproto (table/setproto @{:java-type "HorizontaRotationManeuverAI" :java-interfaces ["ArtificialIntelligenceTransitionInterface" ] :jm_transition jm_transition :jm_transition_0 jm_transition :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI :jm_reverse jm_reverse :jm_reverse_0 jm_reverse :jm_accelerate jm_accelerate :jm_accelerate_0 jm_accelerate :jm_drop jm_drop :jm_drop_0 jm_drop :jm_getId jm_getId :jm_getId_0 jm_getId} BasicAI/jproto))
 
 

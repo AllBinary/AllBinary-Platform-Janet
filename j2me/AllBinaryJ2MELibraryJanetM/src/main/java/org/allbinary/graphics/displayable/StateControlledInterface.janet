@@ -22,13 +22,13 @@
 (var jm_setState nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "StateControlledInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "StateControlledInterface" :jname "org.allbinary.graphics.displayable.StateControlledInterface"} jproto))
     this))
 
     
 (set jm_setState (fn jm_setState [this _state]
     (error (JR/newException "AbstractMethodError" "setState"))))
 
-(set jproto @{:jm_setState jm_setState})
+(set jproto @{:java-type "StateControlledInterface" :java-interfaces [] :jm_setState jm_setState :jm_setState_1 jm_setState})
 
 

@@ -31,18 +31,18 @@
 
     
 (set jnew_3 (fn jnew_3 [_hashtable _ownerLayerInterface _gameInput]
-    (var this (table/setproto @{:jclass "KeyPressesAI" :f_on false :f_keys nil} jproto))
+    (var this (JR/constructorTable @{:jclass "KeyPressesAI" :jname "org.allbinary.game.ag.ai.KeyPressesAI" :f_on false :f_keys nil} jproto))
+        (JR/initReceiver this BasicAI/jproto BasicAI/jnew_2 _ownerLayerInterface _gameInput)
     (put this :f_on true)
     
-        (JR/superInit this (BasicAI/jnew_2 _ownerLayerInterface _gameInput))
-        (set (this :f_keys) (array/new-filled (:jm_size _hashtable) nil))
-        (var _objectArray (:jm_getKeysAsArray (HashtableUtil/jm_getInstance) _hashtable))
+        (set (this :f_keys) (array/new-filled (JR/invoke _hashtable :jm_size) nil))
+        (var _objectArray (JR/invoke (HashtableUtil/jm_getInstance) :jm_getKeysAsArray _hashtable))
         (var _size (length _objectArray))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set ((this :f_keys) _index) (:jm_get _hashtable (_objectArray _index))))
+            (set ((this :f_keys) _index) (JR/invoke _hashtable :jm_get (_objectArray _index))))
                 (do (set _index (JR/i32 (+ _index 1))))))
     this))
     
@@ -53,29 +53,28 @@
                 (var _index 0)
                 (while (< _index (length (this :f_keys)))
                     (do
-                ((get BasicAI/jproto :jm_processKeyAI) this (JR/className ((this :f_keys) _index))))
+                (JR/invokeFrom BasicAI/jproto this :jm_processKeyAI (JR/invoke ((this :f_keys) _index) :jm_intValue)))
                     (do (set _index (JR/i32 (+ _index 1))))))))))
     
 (set jm_toggle (fn jm_toggle [this]
-        (if (:jm_isOn this)
+        (if (JR/invoke this :jm_isOn)
             (do
-            (:jm_setOn this false))
+            (JR/invoke this :jm_setOn false))
             (do
-            (:jm_setOn this true)))))
+            (JR/invoke this :jm_setOn true)))))
     
 (set jm_disable (fn jm_disable [this]
-        (:jm_setOn this false)))
+        (JR/invoke this :jm_setOn false)))
     
 (set jm_enable (fn jm_enable [this]
-        (:jm_setOn this true)))
+        (JR/invoke this :jm_setOn true)))
     
 (set jm_setOn (fn jm_setOn [this _on]
         (set (this :f_on) _on)))
     
 (set jm_isOn (fn jm_isOn [this]
-    (label jreturn
-        (return jreturn (this :f_on)))))
+        (this :f_on)))
 
-(set jproto (table/setproto @{:jm_processAI jm_processAI :jm_toggle jm_toggle :jm_disable jm_disable :jm_enable jm_enable :jm_setOn jm_setOn :jm_isOn jm_isOn} BasicAI/jproto))
+(set jproto (table/setproto @{:java-type "KeyPressesAI" :java-interfaces [] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI :jm_toggle jm_toggle :jm_toggle_0 jm_toggle :jm_disable jm_disable :jm_disable_0 jm_disable :jm_enable jm_enable :jm_enable_0 jm_enable :jm_setOn jm_setOn :jm_setOn_1 jm_setOn :jm_isOn jm_isOn :jm_isOn_0 jm_isOn} BasicAI/jproto))
 
 

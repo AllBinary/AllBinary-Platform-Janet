@@ -32,17 +32,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PostGameCommandFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "PostGameCommandFactory" :jname "org.allbinary.PostGameCommandFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_addCommands (fn jm_addCommands [this _canvas]
-        (:jm_addCommands (MultiPlayerGameFeatureFactory/jm_getInstance) _canvas)))
+        (JR/invoke (MultiPlayerGameFeatureFactory/jm_getInstance) :jm_addCommands _canvas)))
 
-(set jproto @{:jm_addCommands jm_addCommands})
+(set jproto @{:java-type "PostGameCommandFactory" :java-interfaces [] :jm_addCommands jm_addCommands :types_jm_addCommands_1 ["Any" "Canvas" ]  :jm_addCommands_1 jm_addCommands})
 
 

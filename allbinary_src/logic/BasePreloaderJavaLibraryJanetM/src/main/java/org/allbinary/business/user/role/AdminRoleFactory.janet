@@ -44,11 +44,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AdminRoleFactory" :f_adminRoles nil :f_storeAdminRoles nil :f_storeManagementRoles nil :f_productManagementRoles nil :f_reviewManagementRoles nil :f_customerManagementRoles nil :f_workflowManagementRoles nil :f_orderManagementRoles nil :f_adjusterManagementRoles nil :f_shippingManagementRoles nil :f_webManagementRoles nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AdminRoleFactory" :jname "org.allbinary.business.user.role.AdminRoleFactory" :f_adminRoles nil :f_storeAdminRoles nil :f_storeManagementRoles nil :f_productManagementRoles nil :f_reviewManagementRoles nil :f_customerManagementRoles nil :f_workflowManagementRoles nil :f_orderManagementRoles nil :f_adjusterManagementRoles nil :f_shippingManagementRoles nil :f_webManagementRoles nil} jproto))
     (put this :f_adminRoles (BasicArrayListD/jnew_0))
     (put this :f_storeAdminRoles (BasicArrayListD/jnew_0))
     (put this :f_storeManagementRoles (BasicArrayListD/jnew_0))
@@ -61,87 +60,76 @@
     (put this :f_shippingManagementRoles (BasicArrayListD/jnew_0))
     (put this :f_webManagementRoles (BasicArrayListD/jnew_0))
         (var _basicUserRoleFactory (BasicUserRoleFactory/jm_getInstance))
-        (:jm_add (this :f_adminRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_storeAdminRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_storeAdminRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_storeManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_storeManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_storeManagementRoles) (_basicUserRoleFactory :f_CUSTOMERMANAGER))
-        (:jm_add (this :f_storeManagementRoles) (_basicUserRoleFactory :f_ADJUSTER))
-        (:jm_add (this :f_storeManagementRoles) (_basicUserRoleFactory :f_PRODUCTMANAGER))
-        (:jm_add (this :f_storeManagementRoles) (_basicUserRoleFactory :f_REVIEWER))
-        (:jm_add (this :f_storeManagementRoles) (_basicUserRoleFactory :f_SHIPPING))
-        (:jm_add (this :f_productManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_productManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_productManagementRoles) (_basicUserRoleFactory :f_PRODUCTMANAGER))
-        (:jm_add (this :f_reviewManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_reviewManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_reviewManagementRoles) (_basicUserRoleFactory :f_REVIEWER))
-        (:jm_add (this :f_customerManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_customerManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_customerManagementRoles) (_basicUserRoleFactory :f_CUSTOMERMANAGER))
-        (:jm_add (this :f_workflowManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_workflowManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_workflowManagementRoles) (_basicUserRoleFactory :f_WORKFLOWEDITOR))
-        (:jm_add (this :f_orderManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_orderManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_adjusterManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_adjusterManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_adjusterManagementRoles) (_basicUserRoleFactory :f_ADJUSTER))
-        (:jm_add (this :f_shippingManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_shippingManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_shippingManagementRoles) (_basicUserRoleFactory :f_SHIPPING))
-        (:jm_add (this :f_webManagementRoles) (_basicUserRoleFactory :f_ADMINISTRATOR))
-        (:jm_add (this :f_webManagementRoles) (_basicUserRoleFactory :f_STOREMANAGER))
-        (:jm_add (this :f_webManagementRoles) (_basicUserRoleFactory :f_WEBMANAGER))
-        (:jm_add (this :f_webManagementRoles) (_basicUserRoleFactory :f_WORKFLOWEDITOR))
-        (:jm_add (this :f_webManagementRoles) (_basicUserRoleFactory :f_VIEWEDITOR))
+        (JR/invoke (this :f_adminRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_storeAdminRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_storeAdminRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_storeManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_storeManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_storeManagementRoles) :jm_add (_basicUserRoleFactory :f_CUSTOMERMANAGER))
+        (JR/invoke (this :f_storeManagementRoles) :jm_add (_basicUserRoleFactory :f_ADJUSTER))
+        (JR/invoke (this :f_storeManagementRoles) :jm_add (_basicUserRoleFactory :f_PRODUCTMANAGER))
+        (JR/invoke (this :f_storeManagementRoles) :jm_add (_basicUserRoleFactory :f_REVIEWER))
+        (JR/invoke (this :f_storeManagementRoles) :jm_add (_basicUserRoleFactory :f_SHIPPING))
+        (JR/invoke (this :f_productManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_productManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_productManagementRoles) :jm_add (_basicUserRoleFactory :f_PRODUCTMANAGER))
+        (JR/invoke (this :f_reviewManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_reviewManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_reviewManagementRoles) :jm_add (_basicUserRoleFactory :f_REVIEWER))
+        (JR/invoke (this :f_customerManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_customerManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_customerManagementRoles) :jm_add (_basicUserRoleFactory :f_CUSTOMERMANAGER))
+        (JR/invoke (this :f_workflowManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_workflowManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_workflowManagementRoles) :jm_add (_basicUserRoleFactory :f_WORKFLOWEDITOR))
+        (JR/invoke (this :f_orderManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_orderManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_adjusterManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_adjusterManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_adjusterManagementRoles) :jm_add (_basicUserRoleFactory :f_ADJUSTER))
+        (JR/invoke (this :f_shippingManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_shippingManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_shippingManagementRoles) :jm_add (_basicUserRoleFactory :f_SHIPPING))
+        (JR/invoke (this :f_webManagementRoles) :jm_add (_basicUserRoleFactory :f_ADMINISTRATOR))
+        (JR/invoke (this :f_webManagementRoles) :jm_add (_basicUserRoleFactory :f_STOREMANAGER))
+        (JR/invoke (this :f_webManagementRoles) :jm_add (_basicUserRoleFactory :f_WEBMANAGER))
+        (JR/invoke (this :f_webManagementRoles) :jm_add (_basicUserRoleFactory :f_WORKFLOWEDITOR))
+        (JR/invoke (this :f_webManagementRoles) :jm_add (_basicUserRoleFactory :f_VIEWEDITOR))
     this))
     
 (set jm_getProductManagementRoles (fn jm_getProductManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_productManagementRoles)))))
+        (this :f_productManagementRoles)))
     
 (set jm_getAdminRoles (fn jm_getAdminRoles [this]
-    (label jreturn
-        (return jreturn (this :f_adminRoles)))))
+        (this :f_adminRoles)))
     
 (set jm_getStoreAdminRoles (fn jm_getStoreAdminRoles [this]
-    (label jreturn
-        (return jreturn (this :f_storeAdminRoles)))))
+        (this :f_storeAdminRoles)))
     
 (set jm_getStoreManagementRoles (fn jm_getStoreManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_storeManagementRoles)))))
+        (this :f_storeManagementRoles)))
     
 (set jm_getReviewManagementRoles (fn jm_getReviewManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_reviewManagementRoles)))))
+        (this :f_reviewManagementRoles)))
     
 (set jm_getCustomerManagementRoles (fn jm_getCustomerManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_customerManagementRoles)))))
+        (this :f_customerManagementRoles)))
     
 (set jm_getWorkflowManagementRoles (fn jm_getWorkflowManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_workflowManagementRoles)))))
+        (this :f_workflowManagementRoles)))
     
 (set jm_getWebManagementRoles (fn jm_getWebManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_webManagementRoles)))))
+        (this :f_webManagementRoles)))
     
 (set jm_getShippingManagementRoles (fn jm_getShippingManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_shippingManagementRoles)))))
+        (this :f_shippingManagementRoles)))
     
 (set jm_getAdjusterManagementRoles (fn jm_getAdjusterManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_adjusterManagementRoles)))))
+        (this :f_adjusterManagementRoles)))
     
 (set jm_getOrderManagementRoles (fn jm_getOrderManagementRoles [this]
-    (label jreturn
-        (return jreturn (this :f_orderManagementRoles)))))
+        (this :f_orderManagementRoles)))
 
-(set jproto @{:jm_getProductManagementRoles jm_getProductManagementRoles :jm_getAdminRoles jm_getAdminRoles :jm_getStoreAdminRoles jm_getStoreAdminRoles :jm_getStoreManagementRoles jm_getStoreManagementRoles :jm_getReviewManagementRoles jm_getReviewManagementRoles :jm_getCustomerManagementRoles jm_getCustomerManagementRoles :jm_getWorkflowManagementRoles jm_getWorkflowManagementRoles :jm_getWebManagementRoles jm_getWebManagementRoles :jm_getShippingManagementRoles jm_getShippingManagementRoles :jm_getAdjusterManagementRoles jm_getAdjusterManagementRoles :jm_getOrderManagementRoles jm_getOrderManagementRoles})
+(set jproto @{:java-type "AdminRoleFactory" :java-interfaces [] :jm_getProductManagementRoles jm_getProductManagementRoles :jm_getProductManagementRoles_0 jm_getProductManagementRoles :jm_getAdminRoles jm_getAdminRoles :jm_getAdminRoles_0 jm_getAdminRoles :jm_getStoreAdminRoles jm_getStoreAdminRoles :jm_getStoreAdminRoles_0 jm_getStoreAdminRoles :jm_getStoreManagementRoles jm_getStoreManagementRoles :jm_getStoreManagementRoles_0 jm_getStoreManagementRoles :jm_getReviewManagementRoles jm_getReviewManagementRoles :jm_getReviewManagementRoles_0 jm_getReviewManagementRoles :jm_getCustomerManagementRoles jm_getCustomerManagementRoles :jm_getCustomerManagementRoles_0 jm_getCustomerManagementRoles :jm_getWorkflowManagementRoles jm_getWorkflowManagementRoles :jm_getWorkflowManagementRoles_0 jm_getWorkflowManagementRoles :jm_getWebManagementRoles jm_getWebManagementRoles :jm_getWebManagementRoles_0 jm_getWebManagementRoles :jm_getShippingManagementRoles jm_getShippingManagementRoles :jm_getShippingManagementRoles_0 jm_getShippingManagementRoles :jm_getAdjusterManagementRoles jm_getAdjusterManagementRoles :jm_getAdjusterManagementRoles_0 jm_getAdjusterManagementRoles :jm_getOrderManagementRoles jm_getOrderManagementRoles :jm_getOrderManagementRoles_0 jm_getOrderManagementRoles})
 
 

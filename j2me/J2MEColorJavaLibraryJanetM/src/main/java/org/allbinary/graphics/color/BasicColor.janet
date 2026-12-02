@@ -32,7 +32,7 @@
 
     
 (set jnew_3 (fn jnew_3 [_alphaValue _value _name]
-    (var this (table/setproto @{:jclass "BasicColor" :f_name nil :f_value 0 :f_redComponent 0.0 :f_greenComponent 0.0 :f_blueComponent 0.0 :f_alphaComponent 0.0 :f_red 0 :f_green 0 :f_blue 0 :f_alpha 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicColor" :jname "org.allbinary.graphics.color.BasicColor" :f_name nil :f_value 0 :f_redComponent 0.0 :f_greenComponent 0.0 :f_blueComponent 0.0 :f_alphaComponent 0.0 :f_red 0 :f_green 0 :f_blue 0 :f_alpha 0} jproto))
     
     
     
@@ -50,70 +50,62 @@
             (do
             (if (_basicColorUtil :f_ffOpaque)
                 (do
-                (set _tempValue (bor _alphaValue _value)))
+                (set _tempValue (JR/bitOr _alphaValue _value)))
                 (do
-                (set _tempValue (bor 0x00000000 _value)))))
+                (set _tempValue (JR/bitOr 0x00000000 _value)))))
             (do
             (set _tempValue _value)))
-        (var _alphaInt (band (brshift _tempValue 24) 255))
+        (var _alphaInt (JR/bitAnd (brshift _tempValue 24) 255))
         (set (this :f_alpha) (JR/i16 _alphaInt))
         (set (this :f_alphaComponent) (/ _alphaInt 255))
-        (var _redInt (band (brshift _tempValue 16) 255))
+        (var _redInt (JR/bitAnd (brshift _tempValue 16) 255))
         (set (this :f_red) (JR/i16 _redInt))
         (set (this :f_redComponent) (/ _redInt 255))
-        (var _greenInt (band (brshift _tempValue 8) 255))
+        (var _greenInt (JR/bitAnd (brshift _tempValue 8) 255))
         (set (this :f_green) (JR/i16 _greenInt))
         (set (this :f_greenComponent) (/ _greenInt 255))
-        (var _blueInt (band _tempValue 255))
+        (var _blueInt (JR/bitAnd _tempValue 255))
         (set (this :f_blue) (JR/i16 _blueInt))
         (set (this :f_blueComponent) (/ _blueInt 255))
         (set (this :f_value) _tempValue)
     this))
     
 (set jm_intValue (fn jm_intValue [this]
-    (label jreturn
-        (return jreturn (this :f_value)))))
+        (this :f_value)))
     
 (set jm_toInt (fn jm_toInt [this]
-    (label jreturn
-        (return jreturn (this :f_value)))))
+        (this :f_value)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "BasicColor: ")
-        (:jm_append _stringBuffer "Alpha: ")
-        (:jm_appendshort _stringBuffer (this :f_alpha))
-        (:jm_append _stringBuffer " Red: ")
-        (:jm_appendshort _stringBuffer (this :f_red))
-        (:jm_append _stringBuffer " Green: ")
-        (:jm_appendshort _stringBuffer (this :f_green))
-        (:jm_append _stringBuffer " Blue: ")
-        (:jm_appendshort _stringBuffer (this :f_blue))
-        (:jm_append _stringBuffer " Value: ")
-        (:jm_appendint _stringBuffer (this :f_value))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "BasicColor: ")
+        (JR/invoke _stringBuffer :jm_append "Alpha: ")
+        (JR/invoke _stringBuffer :jm_appendshort (this :f_alpha))
+        (JR/invoke _stringBuffer :jm_append " Red: ")
+        (JR/invoke _stringBuffer :jm_appendshort (this :f_red))
+        (JR/invoke _stringBuffer :jm_append " Green: ")
+        (JR/invoke _stringBuffer :jm_appendshort (this :f_green))
+        (JR/invoke _stringBuffer :jm_append " Blue: ")
+        (JR/invoke _stringBuffer :jm_appendshort (this :f_blue))
+        (JR/invoke _stringBuffer :jm_append " Value: ")
+        (JR/invoke _stringBuffer :jm_appendint (this :f_value))
+        (JR/invoke _stringBuffer :jm_toString)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_getRedComponent (fn jm_getRedComponent [this]
-    (label jreturn
-        (return jreturn (this :f_redComponent)))))
+        (this :f_redComponent)))
     
 (set jm_getGreenComponent (fn jm_getGreenComponent [this]
-    (label jreturn
-        (return jreturn (this :f_greenComponent)))))
+        (this :f_greenComponent)))
     
 (set jm_getBlueComponent (fn jm_getBlueComponent [this]
-    (label jreturn
-        (return jreturn (this :f_blueComponent)))))
+        (this :f_blueComponent)))
     
 (set jm_getAlphaComponent (fn jm_getAlphaComponent [this]
-    (label jreturn
-        (return jreturn (this :f_alphaComponent)))))
+        (this :f_alphaComponent)))
 
-(set jproto @{:jm_intValue jm_intValue :jm_toInt jm_toInt :jm_toString jm_toString :jm_getName jm_getName :jm_getRedComponent jm_getRedComponent :jm_getGreenComponent jm_getGreenComponent :jm_getBlueComponent jm_getBlueComponent :jm_getAlphaComponent jm_getAlphaComponent})
+(set jproto @{:java-type "BasicColor" :java-interfaces [] :jm_intValue jm_intValue :jm_intValue_0 jm_intValue :jm_toInt jm_toInt :jm_toInt_0 jm_toInt :jm_toString jm_toString :jm_toString_0 jm_toString :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getRedComponent jm_getRedComponent :jm_getRedComponent_0 jm_getRedComponent :jm_getGreenComponent jm_getGreenComponent :jm_getGreenComponent_0 jm_getGreenComponent :jm_getBlueComponent jm_getBlueComponent :jm_getBlueComponent_0 jm_getBlueComponent :jm_getAlphaComponent jm_getAlphaComponent :jm_getAlphaComponent_0 jm_getAlphaComponent})
 
 

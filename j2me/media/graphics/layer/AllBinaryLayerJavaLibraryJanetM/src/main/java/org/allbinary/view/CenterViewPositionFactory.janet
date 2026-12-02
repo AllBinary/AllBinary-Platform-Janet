@@ -22,11 +22,11 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CenterViewPositionFactory"} jproto))
-    (JR/superInit this (CenterStaticViewPositionFactory/jnew_0))
+    (var this (JR/constructorTable @{:jclass "CenterViewPositionFactory" :jname "org.allbinary.view.CenterViewPositionFactory"} jproto))
+    (JR/initReceiver this CenterStaticViewPositionFactory/jproto CenterStaticViewPositionFactory/jnew_0)
     this))
 
 
-(set jproto (table/setproto @{} CenterStaticViewPositionFactory/jproto))
+(set jproto (table/setproto @{:java-type "CenterViewPositionFactory" :java-interfaces [] } CenterStaticViewPositionFactory/jproto))
 
 

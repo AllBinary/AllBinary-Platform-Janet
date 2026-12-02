@@ -39,43 +39,40 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageRotationUtil" :f_imageSwtRotationUtil nil :f_features nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageRotationUtil" :jname "org.allbinary.media.image.ImageRotationUtil" :f_imageSwtRotationUtil nil :f_features nil} jproto))
     (put this :f_imageSwtRotationUtil (ImageSwtRotationUtil/jm_getInstance))
     (put this :f_features (Features/jm_getInstance))
     this))
     
 (set jm_rotateImage (fn jm_rotateImage [this _originalImage _image _totalAngle]
-    (label jreturn
         (var _originalImage2 _originalImage)
-        (if (:jm_isFeature (this :f_features) ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
+        (if (JR/invoke (this :f_features) :jm_isFeature ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
             (do
-            (if (>= (:jm_getType _image) (OpenGLESImage/jstatic_TYPE))
+            (if (>= (JR/invoke _image :jm_getType) (OpenGLESImage/jstatic_TYPE))
                 (do
                 (var _openGLESImage (SwtOpenGLESImageBridge/jm_getOpenGLESImage _image))
                 (set ((_openGLESImage :f_openGLESImageProperties) :f_angle) _totalAngle)
-                (return jreturn))
+                (break))
                 (do
-                (PreLogUtil/jm_put (string (string (string "OpenGL but image is: " (JR/str _image)) " type: ") (JR/str (:jm_getType _image))) this "rotateImage")))))
-        (var _originalSwtImage (:jm_getImage _originalImage2))
+                (PreLogUtil/jm_put (string (string (string "OpenGL but image is: " (JR/str _image)) " type: ") (JR/str (JR/invoke _image :jm_getType))) this "rotateImage")))))
+        (var _originalSwtImage (JR/invoke _originalImage2 :jm_getImage))
         (var _gc nil)
         (var _copySwtImage nil)
-        (if (:jm_isMutable _image)
+        (if (JR/invoke _image :jm_isMutable)
             (do
             (var _swtImage _image)
-            (set _copySwtImage (:jm_getImage _swtImage))
-            (set _gc (:jm_getGc _swtImage))
-            (:jm_rotateImage (this :f_imageSwtRotationUtil) _originalSwtImage _copySwtImage _gc _totalAngle))
+            (set _copySwtImage (JR/invoke _swtImage :jm_getImage))
+            (set _gc (JR/invoke _swtImage :jm_getGc))
+            (JR/invoke (this :f_imageSwtRotationUtil) :jm_rotateImage _originalSwtImage _copySwtImage _gc _totalAngle))
             (do
-            (PreLogUtil/jm_put (string "No rotation for: " (:jm_toString _image)) this "rotateImage"))))))
+            (PreLogUtil/jm_put (string "No rotation for: " (JR/invoke _image :jm_toString)) this "rotateImage")))))
     
 (set jm_createRotatedImage (fn jm_createRotatedImage [this _originalImage _rotationInDegrees]
-    (label jreturn
-        (return jreturn _originalImage))))
+        _originalImage))
 
-(set jproto @{:jm_rotateImage jm_rotateImage :jm_createRotatedImage jm_createRotatedImage})
+(set jproto @{:java-type "ImageRotationUtil" :java-interfaces [] :jm_rotateImage jm_rotateImage :types_jm_rotateImage_3 ["Any" "Image" "Image" "INT" ]  :jm_rotateImage_3 jm_rotateImage :jm_createRotatedImage jm_createRotatedImage :types_jm_createRotatedImage_2 ["Any" "Image" "INT" ]  :jm_createRotatedImage_2 jm_createRotatedImage})
 
 

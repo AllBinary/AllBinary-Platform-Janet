@@ -33,14 +33,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_GAME_PERSISTANCE)))))
+        (jstatic_GAME_PERSISTANCE)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameConfigurationPersistanceSingleton"} jproto))
-        (JR/superInit this (KeyValuePersistance/jnew_1 ((GamePersistanceStrings/jm_getInstance) :f_SAVED_GAME_CONFIGURATION_RECORD_ID)))
+    (var this (JR/constructorTable @{:jclass "GameConfigurationPersistanceSingleton" :jname "org.allbinary.game.configuration.persistance.GameConfigurationPersistanceSingleton"} jproto))
+        (JR/initReceiver this KeyValuePersistance/jproto KeyValuePersistance/jnew_1 ((GamePersistanceStrings/jm_getInstance) :f_SAVED_GAME_CONFIGURATION_RECORD_ID))
     this))
 
-(set jproto (table/setproto @{} KeyValuePersistance/jproto))
+(set jproto (table/setproto @{:java-type "GameConfigurationPersistanceSingleton" :java-interfaces [] } KeyValuePersistance/jproto))
 
 

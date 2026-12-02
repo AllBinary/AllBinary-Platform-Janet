@@ -36,21 +36,19 @@
 (set jsetstatic_PROGRESS_FORM_SCREEN (fn jsetstatic_PROGRESS_FORM_SCREEN [value] (set jcell_PROGRESS_FORM_SCREEN value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ProgressCanvasFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ProgressCanvasFactory" :jname "org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_PROGRESS_FORM_SCREEN) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_PROGRESS_FORM_SCREEN (ProgressCanvas/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((BasicColorFactory/jm_getInstance) :f_BLACK) ((BasicColorFactory/jm_getInstance) :f_WHITE)))))
-        (return jreturn (jstatic_PROGRESS_FORM_SCREEN)))))
+        (jstatic_PROGRESS_FORM_SCREEN)))
     
 (set jm_getLazyInstance (fn jm_getLazyInstance []
-    (label jreturn
-        (return jreturn (NullPaintable/jm_getInstance)))))
+        (NullPaintable/jm_getInstance)))
 
-(set jproto @{})
+(set jproto @{:java-type "ProgressCanvasFactory" :java-interfaces [] })
 
 

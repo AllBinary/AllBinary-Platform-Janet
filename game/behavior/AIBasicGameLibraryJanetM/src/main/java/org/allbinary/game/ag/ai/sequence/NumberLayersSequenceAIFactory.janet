@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NumberLayersSequenceAIFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "NumberLayersSequenceAIFactory" :jname "org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAIFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput]
-    (label jreturn
-        (return jreturn (NumberLayersSequenceAI/jnew_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))
+        (NumberLayersSequenceAI/jnew_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "NumberLayersSequenceAIFactory" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_4 ["Any" "INT" "[ArtificialIntelligenceInterface" "AllBinaryLayer" "GameInput" ]  :jm_getInstance_4 jm_getInstance})
 
 

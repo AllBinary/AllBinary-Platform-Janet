@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ViewPositionFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ViewPositionFactory" :jname "org.allbinary.view.ViewPositionFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (ViewPosition/jm_getInstanceD)))))
+        (ViewPosition/jm_getInstanceD)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "ViewPositionFactory" :java-interfaces ["ViewPositionFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

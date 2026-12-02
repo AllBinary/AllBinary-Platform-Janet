@@ -26,26 +26,22 @@
 (var jm_isTestingMode nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "UrlGlobalsInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "UrlGlobalsInterface" :jname "org.allbinary.globals.UrlGlobalsInterface"} jproto))
     this))
 
     
 (set jm_getMainPath (fn jm_getMainPath [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_getTestHtmlPath (fn jm_getTestHtmlPath [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_getWebappPath (fn jm_getWebappPath [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_isTestingMode (fn jm_isTestingMode [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{:jm_getMainPath jm_getMainPath :jm_getTestHtmlPath jm_getTestHtmlPath :jm_getWebappPath jm_getWebappPath :jm_isTestingMode jm_isTestingMode})
+(set jproto @{:java-type "UrlGlobalsInterface" :java-interfaces [] :jm_getMainPath jm_getMainPath :jm_getMainPath_0 jm_getMainPath :jm_getTestHtmlPath jm_getTestHtmlPath :jm_getTestHtmlPath_0 jm_getTestHtmlPath :jm_getWebappPath jm_getWebappPath :jm_getWebappPath_0 jm_getWebappPath :jm_isTestingMode jm_isTestingMode :jm_isTestingMode_0 jm_isTestingMode})
 
 

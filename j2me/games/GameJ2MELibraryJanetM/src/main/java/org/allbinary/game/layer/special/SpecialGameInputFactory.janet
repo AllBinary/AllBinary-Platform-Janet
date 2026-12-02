@@ -30,10 +30,10 @@
 (set jsetstatic_NO_SPECIAL_GAME_INPUT (fn jsetstatic_NO_SPECIAL_GAME_INPUT [value] (set jcell_NO_SPECIAL_GAME_INPUT value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SpecialGameInputFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "SpecialGameInputFactory" :jname "org.allbinary.game.layer.special.SpecialGameInputFactory"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "SpecialGameInputFactory" :java-interfaces [] })
 
 

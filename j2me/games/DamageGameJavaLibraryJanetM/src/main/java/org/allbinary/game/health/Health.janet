@@ -69,66 +69,62 @@
 
     
 (set jnew_1 (fn jnew_1 [_maxHealth]
-    (var this (table/setproto @{:jclass "Health" :f_health 0 :f_maxHealth 0 :f_healthListenerInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Health" :jname "org.allbinary.game.health.Health" :f_health 0 :f_maxHealth 0 :f_healthListenerInterface nil} jproto))
     
     
     (put this :f_healthListenerInterface (NullHealthListener/jstatic_NULL_HEALTH_LISTENER))
-        (:jm_setMaxHealth this _maxHealth)
-        (:jm_setHealth this _maxHealth)
+        (JR/invoke this :jm_setMaxHealth _maxHealth)
+        (JR/invoke this :jm_setHealth _maxHealth)
     this))
     
 (set jm_heal (fn jm_heal [this _ahealth]
-        (var _newHealth (JR/i32 (+ (:jm_getHealth this) _ahealth)))
-        (if (> _newHealth (:jm_getMaxHealth this))
+        (var _newHealth (JR/i32 (+ (JR/invoke this :jm_getHealth) _ahealth)))
+        (if (> _newHealth (JR/invoke this :jm_getMaxHealth))
             (do
-            (:jm_setHealth this (:jm_getMaxHealth this)))
+            (JR/invoke this :jm_setHealth (JR/invoke this :jm_getMaxHealth)))
             (do
-            (:jm_setHealth this _newHealth)))))
+            (JR/invoke this :jm_setHealth _newHealth)))))
     
 (set jm_healMax (fn jm_healMax [this]
-        (:jm_setHealth this (:jm_getMaxHealth this))))
+        (JR/invoke this :jm_setHealth (JR/invoke this :jm_getMaxHealth))))
     
 (set jm_isDamaged (fn jm_isDamaged [this]
-    (label jreturn
-        (if (not= (:jm_getHealth this) (:jm_getMaxHealth this))
+        (if (not= (JR/invoke this :jm_getHealth) (JR/invoke this :jm_getMaxHealth))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_damage (fn jm_damage [this _ahealth]
-    (label jreturn
         (if (< _ahealth 0)
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer "******* Trying to heal when damaging. Damage: ")
-            (:jm_appendint _stringBuffer _ahealth)
-            (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-            (:jm_append _stringBuffer (:jm_toString this))
-            (ForcedLogUtil/jm_log (:jm_toString _stringBuffer) this)
-            (return jreturn)))
-        (var _health (JR/i32 (- (:jm_getHealth this) _ahealth)))
-        (:jm_setHealth this _health))))
+            (JR/invoke _stringBuffer :jm_append "******* Trying to heal when damaging. Damage: ")
+            (JR/invoke _stringBuffer :jm_appendint _ahealth)
+            (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+            (JR/invoke _stringBuffer :jm_append (JR/invoke this :jm_toString))
+            (ForcedLogUtil/jm_log (JR/invoke _stringBuffer :jm_toString) this)
+            (break)))
+        (var _health (JR/i32 (- (JR/invoke this :jm_getHealth) _ahealth)))
+        (JR/invoke this :jm_setHealth _health)))
     
 (set jm_isAlive (fn jm_isAlive [this]
-    (label jreturn
-        (if (<= (:jm_getHealth this) 0)
+        (if (<= (JR/invoke this :jm_getHealth) 0)
             (do
-            (return jreturn false))
+            (break false))
             (do
-            (return jreturn true))))))
+            (break true)))))
     
 (set jm_getMaxHealth (fn jm_getMaxHealth [this]
-    (label jreturn
-        (return jreturn (this :f_maxHealth)))))
+        (this :f_maxHealth)))
     
 (set jm_setMaxHealth (fn jm_setMaxHealth [this _maxHealth]
         (set (this :f_maxHealth) _maxHealth)))
     
 (set jm_setHealth (fn jm_setHealth [this _health]
-        (if (> _health (:jm_getMaxHealth this))
+        (if (> _health (JR/invoke this :jm_getMaxHealth))
             (do
-            (set (this :f_health) (:jm_getMaxHealth this)))
+            (set (this :f_health) (JR/invoke this :jm_getMaxHealth)))
             (if (< _health 0)
             (do
             (set (this :f_health) 0))
@@ -136,24 +132,22 @@
             (set (this :f_health) _health))))
         (if (not (nil? (this :f_healthListenerInterface)))
             (do
-            (:jm_onHealthChange (this :f_healthListenerInterface))))))
+            (JR/invoke (this :f_healthListenerInterface) :jm_onHealthChange)))))
     
 (set jm_getHealth (fn jm_getHealth [this]
-    (label jreturn
-        (return jreturn (this :f_health)))))
+        (this :f_health)))
     
 (set jm_addListener (fn jm_addListener [this _healthGraphic]
         (set (this :f_healthListenerInterface) _healthGraphic)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer (jstatic_HEALTH_LABEL))
-        (:jm_appendint _stringBuffer (this :f_health))
-        (:jm_append _stringBuffer (jstatic_MAX_HEALTH_LABEL))
-        (:jm_appendint _stringBuffer (this :f_maxHealth))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append (jstatic_HEALTH_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (this :f_health))
+        (JR/invoke _stringBuffer :jm_append (jstatic_MAX_HEALTH_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (this :f_maxHealth))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_heal jm_heal :jm_healMax jm_healMax :jm_isDamaged jm_isDamaged :jm_damage jm_damage :jm_isAlive jm_isAlive :jm_getMaxHealth jm_getMaxHealth :jm_setMaxHealth jm_setMaxHealth :jm_setHealth jm_setHealth :jm_getHealth jm_getHealth :jm_addListener jm_addListener :jm_toString jm_toString})
+(set jproto @{:java-type "Health" :java-interfaces ["HealthInterface" ] :jm_heal jm_heal :jm_heal_1 jm_heal :jm_healMax jm_healMax :jm_healMax_0 jm_healMax :jm_isDamaged jm_isDamaged :jm_isDamaged_0 jm_isDamaged :jm_damage jm_damage :jm_damage_1 jm_damage :jm_isAlive jm_isAlive :jm_isAlive_0 jm_isAlive :jm_getMaxHealth jm_getMaxHealth :jm_getMaxHealth_0 jm_getMaxHealth :jm_setMaxHealth jm_setMaxHealth :jm_setMaxHealth_1 jm_setMaxHealth :jm_setHealth jm_setHealth :jm_setHealth_1 jm_setHealth :jm_getHealth jm_getHealth :jm_getHealth_0 jm_getHealth :jm_addListener jm_addListener :types_jm_addListener_1 ["Any" "HealthListenerInterface" ]  :jm_addListener_1 jm_addListener :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

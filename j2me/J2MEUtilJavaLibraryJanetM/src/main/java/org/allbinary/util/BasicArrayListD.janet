@@ -23,10 +23,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicArrayListD"} jproto))
-        (JR/superInit this (BasicArrayListS/jnew_1 7))
+    (var this (JR/constructorTable @{:jclass "BasicArrayListD" :jname "org.allbinary.util.BasicArrayListD"} jproto))
+        (JR/initReceiver this BasicArrayListS/jproto BasicArrayListS/jnew_1 7)
     this))
 
-(set jproto (table/setproto @{} BasicArrayListS/jproto))
+(set jproto (table/setproto @{:java-type "BasicArrayListD" :java-interfaces [] } BasicArrayListS/jproto))
 
 

@@ -46,45 +46,41 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ThreadFactoryUtil" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ThreadFactoryUtil" :jname "org.allbinary.thread.ThreadFactoryUtil" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInstanceGameCanvasRunnable (fn jm_getInstanceGameCanvasRunnable [this _runnable]
-    (label jreturn
-        (return jreturn (:jm_getInstanceType this _runnable (:jm_getType _runnable))))))
+        (JR/invoke this :jm_getInstanceType _runnable (JR/invoke _runnable :jm_getType))))
     
 (set jm_getInstanceForRunnable (fn jm_getInstanceForRunnable [this _runnable]
-    (label jreturn
-        (return jreturn (:jm_getInstanceType this _runnable (:jm_getType _runnable))))))
+        (JR/invoke this :jm_getInstanceType _runnable (JR/invoke _runnable :jm_getType))))
     
 (set jm_getInstanceType (fn jm_getInstanceType [this _runnable _type]
-    (label jreturn
         (var _commonStrings (CommonStrings/jm_getInstance))
         (if (J2MEUtil/jm_isHTML)
             (do
             (if (or (= _type (DemoCanvas/jstatic_TYPE)) (= _type (AllBinaryGameCanvas/jstatic_TYPE)))
                 (do
                 (var _demoGameSingleThreadStartRunnable (RunnableCanvasSingleThreadStartRunnable/jnew_1 _runnable))
-                (PreLogUtil/jm_put (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ") (:jm_toString_1 (StringUtil/jm_getInstance) _runnable))) this (_commonStrings :f_CONSTRUCTOR))
+                (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _runnable)) :jm_toString) this (_commonStrings :f_CONSTRUCTOR))
                 (var _primaryThreadPool (PrimaryThreadPool/jm_getInstance))
-                (:jm_runTask _primaryThreadPool _demoGameSingleThreadStartRunnable))
+                (JR/invoke _primaryThreadPool :jm_runTask _demoGameSingleThreadStartRunnable))
                 (do
-                (PreLogUtil/jm_put (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Using Pseudo Thread for Runnable under PlayN/HTML5: ") (:jm_toString_1 (StringUtil/jm_getInstance) _runnable))) this (_commonStrings :f_CONSTRUCTOR))
+                (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Using Pseudo Thread for Runnable under PlayN/HTML5: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _runnable)) :jm_toString) this (_commonStrings :f_CONSTRUCTOR))
                 (var _primaryThreadPool (PrimaryThreadPool/jm_getInstance))
-                (:jm_runTask _primaryThreadPool _runnable)))))
-        (var _thread (Thread/jnew_2 _runnable (:jm_toString _runnable)))
-        (:jm_putF (this :f_logUtil) (:jm_toString _thread) this (_commonStrings :f_CONSTRUCTOR))
-        (return jreturn _thread))))
+                (JR/invoke _primaryThreadPool :jm_runTask _runnable)))))
+        (var _thread (Thread/jnew_2 _runnable (JR/invoke _runnable :jm_toString)))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _thread :jm_toString) this (_commonStrings :f_CONSTRUCTOR))
+        _thread))
     
 (set jm_start (fn jm_start [this _thread]
-        (:jm_start _thread)))
+        (JR/invoke _thread :jm_start)))
 
-(set jproto @{:jm_getInstanceGameCanvasRunnable jm_getInstanceGameCanvasRunnable :jm_getInstanceForRunnable jm_getInstanceForRunnable :jm_getInstanceType jm_getInstanceType :jm_start jm_start})
+(set jproto @{:java-type "ThreadFactoryUtil" :java-interfaces [] :jm_getInstanceGameCanvasRunnable jm_getInstanceGameCanvasRunnable :types_jm_getInstanceGameCanvasRunnable_1 ["Any" "GameCanvasRunnableInterface" ]  :jm_getInstanceGameCanvasRunnable_1 jm_getInstanceGameCanvasRunnable :jm_getInstanceForRunnable jm_getInstanceForRunnable :types_jm_getInstanceForRunnable_1 ["Any" "ABRunnable" ]  :jm_getInstanceForRunnable_1 jm_getInstanceForRunnable :jm_getInstanceType jm_getInstanceType :types_jm_getInstanceType_2 ["Any" "Runnable" "INT" ]  :jm_getInstanceType_2 jm_getInstanceType :jm_start jm_start :types_jm_start_1 ["Any" "Thread" ]  :jm_start_1 jm_start})
 
 

@@ -103,7 +103,7 @@
     
 (set jm_main (fn jm_main [_args]
         (var _TOTAL 3)
-        (var _data (array/new-filled _TOTAL 0))
+        (var _data (JR/tagArray "I" (array/new-filled _TOTAL 0)))
         (do
             (var _i 0)
             (while (< _i _TOTAL)

@@ -27,7 +27,7 @@
 (var jm_getType nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ABRunnable" :f_running false} jproto))
+    (var this (JR/constructorTable @{:jclass "ABRunnable" :jname "org.allbinary.thread.ABRunnable" :f_running false} jproto))
     (put this :f_running false)
     this))
 
@@ -36,8 +36,7 @@
     nil))
     
 (set jm_isRunning (fn jm_isRunning [this]
-    (label jreturn
-        (return jreturn (this :f_running)))))
+        (this :f_running)))
     
 (set jm_setRunning (fn jm_setRunning [this _running]
         (set (this :f_running) _running)))
@@ -46,9 +45,8 @@
     nil))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
 
-(set jproto @{:jm_setThread jm_setThread :jm_isRunning jm_isRunning :jm_setRunning jm_setRunning :jm_run jm_run :jm_getType jm_getType})
+(set jproto @{:java-type "ABRunnable" :java-interfaces ["RunnableInterface" ] :jm_setThread jm_setThread :types_jm_setThread_1 ["Any" "Thread" ]  :jm_setThread_1 jm_setThread :jm_isRunning jm_isRunning :jm_isRunning_0 jm_isRunning :jm_setRunning jm_setRunning :jm_setRunning_1 jm_setRunning :jm_run jm_run :jm_run_0 jm_run :jm_getType jm_getType :jm_getType_0 jm_getType})
 
 

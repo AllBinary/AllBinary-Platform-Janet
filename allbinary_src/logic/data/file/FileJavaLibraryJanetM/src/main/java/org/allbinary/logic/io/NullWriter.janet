@@ -37,22 +37,22 @@
 (set jsetstatic_NULL_WRITER (fn jsetstatic_NULL_WRITER [value] (set jcell_NULL_WRITER value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullWriter"} jproto))
-    (JR/superInit this (Writer/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NullWriter" :jname "org.allbinary.logic.io.NullWriter"} jproto))
+    (JR/initReceiver this Writer/jproto Writer/jnew_0)
     this))
 
     
-(set jm_write_1 (fn jm_write_1 [this _c]
-    nil))
+(set jm_write_1 (JR/overload jm_write_1 ["Any" "INT" ] (fn  [this _c]
+    nil)))
     
-(set jm_write_3 (fn jm_write_3 [this _cbuf _off _len]
-    nil))
+(set jm_write_3 (JR/overload jm_write_3 ["Any" "[C" "INT" "INT" ] (fn  [this _cbuf _off _len]
+    nil)))
     
-(set jm_write_1 (fn jm_write_1 [this _str]
-    nil))
+(set jm_write_1 (JR/overload jm_write_1 ["Any" "String" ] (fn  [this _str]
+    nil)))
     
-(set jm_write_3 (fn jm_write_3 [this _str _off _len]
-    nil))
+(set jm_write_3 (JR/overload jm_write_3 ["Any" "String" "INT" "INT" ] (fn  [this _str _off _len]
+    nil)))
     
 (set jm_flush (fn jm_flush [this]
     nil))
@@ -60,6 +60,6 @@
 (set jm_close (fn jm_close [this]
     nil))
 
-(set jproto (table/setproto @{:jm_write_1 jm_write_1 :jm_write_3 jm_write_3 :jm_write_1 jm_write_1 :jm_write_3 jm_write_3 :jm_flush jm_flush :jm_close jm_close} Writer/jproto))
+(set jproto (table/setproto @{:java-type "NullWriter" :java-interfaces [] :jm_write_1 jm_write_1 :jm_write_3 jm_write_3 :jm_write_1 jm_write_1 :jm_write_3 jm_write_3 :jm_flush jm_flush :jm_flush_0 jm_flush :jm_close jm_close :jm_close_0 jm_close} Writer/jproto))
 
 

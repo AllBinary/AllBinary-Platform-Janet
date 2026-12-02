@@ -24,16 +24,16 @@
 
     
 (set jnew_2 (fn jnew_2 [_allbinaryLayerFactoryInterface _total]
-    (var this (table/setproto @{:jclass "PointsLayerCircularStaticPool"} jproto))
-    (JR/superInit this (AllBinaryLayerCircularPool/jnew_0))
-        ((get AllBinaryLayerCircularPool/jproto :jm_initAllBinaryLayerCircularPool) this _allbinaryLayerFactoryInterface _total)
+    (var this (JR/constructorTable @{:jclass "PointsLayerCircularStaticPool" :jname "org.allbinary.game.ag.layer.pickup.points.PointsLayerCircularStaticPool"} jproto))
+    (JR/initReceiver this AllBinaryLayerCircularPool/jproto AllBinaryLayerCircularPool/jnew_0)
+        (JR/invokeFrom AllBinaryLayerCircularPool/jproto this :jm_initAllBinaryLayerCircularPool _allbinaryLayerFactoryInterface _total)
     this))
     
 (set jm_visit (fn jm_visit [this _sourceLayerInterface]
-        (var _pointsLayer (:jm_getNextInstance this))
+        (var _pointsLayer (JR/invoke this :jm_getNextInstance))
         (var _scoreableInterface _sourceLayerInterface)
-        (:jm_visit _pointsLayer _scoreableInterface)))
+        (JR/invoke _pointsLayer :jm_visit _scoreableInterface)))
 
-(set jproto (table/setproto @{:jm_visit jm_visit} AllBinaryLayerCircularPool/jproto))
+(set jproto (table/setproto @{:java-type "PointsLayerCircularStaticPool" :java-interfaces [] :jm_visit jm_visit :types_jm_visit_1 ["Any" "AllBinaryLayer" ]  :jm_visit_1 jm_visit} AllBinaryLayerCircularPool/jproto))
 
 

@@ -25,23 +25,21 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameLayerUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameLayerUtil" :jname "org.allbinary.game.layer.GameLayerUtil"} jproto))
     this))
     
 (set jm_isOnScreen (fn jm_isOnScreen [_layer]
-    (label jreturn
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
-        (var _viewPosition (:jm_getViewPosition _layer))
-        (return jreturn (jm_isInside (:jm_getX _viewPosition) (:jm_getY _viewPosition) (:jm_getX2 _viewPosition) (:jm_getY2 _viewPosition) 0 0 (:jm_getLastWidth _displayInfo) (:jm_getLastHeight _displayInfo))))))
+        (var _viewPosition (JR/invoke _layer :jm_getViewPosition))
+        (jm_isInside (JR/invoke _viewPosition :jm_getX) (JR/invoke _viewPosition :jm_getY) (JR/invoke _viewPosition :jm_getX2) (JR/invoke _viewPosition :jm_getY2) 0 0 (JR/invoke _displayInfo :jm_getLastWidth) (JR/invoke _displayInfo :jm_getLastHeight))))
     
 (set jm_isInside (fn jm_isInside [_rectX1 _rectY1 _rectX2 _rectY2 _rect2X1 _rect2Y1 _rect2X2 _rect2Y2]
-    (label jreturn
         (if (and (and (and (> _rectX1 _rect2X1) (< _rectX2 _rect2X2)) (> _rectY1 _rect2Y1)) (< _rectY2 _rect2Y2))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
 
-(set jproto @{})
+(set jproto @{:java-type "GameLayerUtil" :java-interfaces [] })
 
 

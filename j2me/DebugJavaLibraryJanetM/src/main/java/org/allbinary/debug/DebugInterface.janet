@@ -26,7 +26,7 @@
 (var jm_isRunning nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DebugInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DebugInterface" :jname "org.allbinary.debug.DebugInterface"} jproto))
     this))
 
     
@@ -45,6 +45,6 @@
 (set jm_isRunning (fn jm_isRunning [this]
     (error (JR/newException "AbstractMethodError" "isRunning"))))
 
-(set jproto @{:jm_start jm_start :jm_stop jm_stop :jm_getStartTime jm_getStartTime :jm_getMaxTime jm_getMaxTime :jm_isRunning jm_isRunning})
+(set jproto @{:java-type "DebugInterface" :java-interfaces [] :jm_start jm_start :jm_start_0 jm_start :jm_stop jm_stop :jm_stop_0 jm_stop :jm_getStartTime jm_getStartTime :jm_getStartTime_0 jm_getStartTime :jm_getMaxTime jm_getMaxTime :jm_getMaxTime_0 jm_getMaxTime :jm_isRunning jm_isRunning :jm_isRunning_0 jm_isRunning})
 
 

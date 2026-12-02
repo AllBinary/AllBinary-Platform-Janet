@@ -30,15 +30,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MidletStrings" :f_COMMAND_ACTION nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MidletStrings" :jname "org.allbinary.midlet.MidletStrings" :f_COMMAND_ACTION nil} jproto))
     (put this :f_COMMAND_ACTION "commandAction")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "MidletStrings" :java-interfaces [] })
 
 

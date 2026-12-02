@@ -39,37 +39,34 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_SINGLETON) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_SINGLETON (jnew_0))))
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FileStreamFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "FileStreamFactory" :jname "org.allbinary.logic.io.FileStreamFactory"} jproto))
     this))
     
 (set jm_getFileInputStreamInstance (fn jm_getFileInputStreamInstance [this _path _fileName]
-    (label jreturn
         (var _FILEABPATH (AbPath/jnew_2 _path _fileName))
         (var _file (AbFile/jm_createAbFileFromAbPath _FILEABPATH))
-        (return jreturn (AbFileInputStream/jm_createFromAbFile _file)))))
+        (AbFileInputStream/jm_createFromAbFile _file)))
     
 (set jm_getFileOutputStreamInstance (fn jm_getFileOutputStreamInstance [this _path _fileName]
-    (label jreturn
         (var _FILEABPATH (AbPath/jnew_2 _path _fileName))
         (var _file (AbFile/jm_createAbFileFromAbPath _FILEABPATH))
-        (if (:jm_exists _file)
+        (if (JR/invoke _file :jm_exists)
             (do
-            (:jm_delete _file)
-            (:jm_createNewFile _file)))
-        (return jreturn (AbFileOutputStream/jm_createFromAbFile _file)))))
+            (JR/invoke _file :jm_delete)
+            (JR/invoke _file :jm_createNewFile)))
+        (AbFileOutputStream/jm_createFromAbFile _file)))
     
 (set jm_delete (fn jm_delete [this _path _fileName]
         (var _FILEABPATH (AbPath/jnew_2 _path _fileName))
         (var _file (AbFile/jm_createAbFileFromAbPath _FILEABPATH))
-        (:jm_delete _file)))
+        (JR/invoke _file :jm_delete)))
 
-(set jproto @{:jm_getFileInputStreamInstance jm_getFileInputStreamInstance :jm_getFileOutputStreamInstance jm_getFileOutputStreamInstance :jm_delete jm_delete})
+(set jproto @{:java-type "FileStreamFactory" :java-interfaces [] :jm_getFileInputStreamInstance jm_getFileInputStreamInstance :types_jm_getFileInputStreamInstance_2 ["Any" "String" "String" ]  :jm_getFileInputStreamInstance_2 jm_getFileInputStreamInstance :jm_getFileOutputStreamInstance jm_getFileOutputStreamInstance :types_jm_getFileOutputStreamInstance_2 ["Any" "String" "String" ]  :jm_getFileOutputStreamInstance_2 jm_getFileOutputStreamInstance :jm_delete jm_delete :types_jm_delete_2 ["Any" "String" "String" ]  :jm_delete_2 jm_delete})
 
 

@@ -23,13 +23,13 @@
 (var jm_onDisplayChangeEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DisplayChangeEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "DisplayChangeEventListener" :jname "org.allbinary.graphics.displayable.event.DisplayChangeEventListener"} jproto))
     this))
 
     
 (set jm_onDisplayChangeEvent (fn jm_onDisplayChangeEvent [this _displayChangeEvent]
     (error (JR/newException "AbstractMethodError" "onDisplayChangeEvent"))))
 
-(set jproto @{:jm_onDisplayChangeEvent jm_onDisplayChangeEvent})
+(set jproto @{:java-type "DisplayChangeEventListener" :java-interfaces ["EventListenerInterface" ] :jm_onDisplayChangeEvent jm_onDisplayChangeEvent :types_jm_onDisplayChangeEvent_1 ["Any" "DisplayChangeEvent" ]  :jm_onDisplayChangeEvent_1 jm_onDisplayChangeEvent})
 
 

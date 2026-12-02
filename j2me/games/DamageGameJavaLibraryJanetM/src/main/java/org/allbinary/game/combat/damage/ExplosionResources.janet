@@ -31,17 +31,16 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ExplosionResources" :f_EXPLOSION_90_RESOURCE nil :f_EXPLOSION_60_RESOURCE nil :f_HALF_EXPLOSION_RESOURCE nil :f_THIRD_EXPLOSION_RESOURCE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ExplosionResources" :jname "org.allbinary.game.combat.damage.ExplosionResources" :f_EXPLOSION_90_RESOURCE nil :f_EXPLOSION_60_RESOURCE nil :f_HALF_EXPLOSION_RESOURCE nil :f_THIRD_EXPLOSION_RESOURCE nil} jproto))
     (put this :f_EXPLOSION_90_RESOURCE "/explosion_sprite_90_by_90.png")
     (put this :f_EXPLOSION_60_RESOURCE "/explosion_sprite_60_by_60.png")
     (put this :f_HALF_EXPLOSION_RESOURCE "/explosion_sprite_30_by_30.png")
     (put this :f_THIRD_EXPLOSION_RESOURCE "/explosion_sprite_15_by_15.png")
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "ExplosionResources" :java-interfaces [] })
 
 

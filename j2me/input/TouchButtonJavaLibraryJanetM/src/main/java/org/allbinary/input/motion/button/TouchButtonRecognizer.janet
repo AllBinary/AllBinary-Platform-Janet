@@ -35,7 +35,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchButtonRecognizer" :f_logUtil nil :f_rectangleCollisionUtil nil :f_upGameKeyEventHandler nil :f_downGameKeyEventHandler nil :f_lastPressedTouchButtonInput nil :f_currentlyPressedTouchButtonSingleton nil :f_releaseHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchButtonRecognizer" :jname "org.allbinary.input.motion.button.TouchButtonRecognizer" :f_logUtil nil :f_rectangleCollisionUtil nil :f_upGameKeyEventHandler nil :f_downGameKeyEventHandler nil :f_lastPressedTouchButtonInput nil :f_currentlyPressedTouchButtonSingleton nil :f_releaseHelper nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_rectangleCollisionUtil (RectangleCollisionUtil/jm_getInstance))
     (put this :f_upGameKeyEventHandler (UpGameKeyEventHandler/jm_getInstance))
@@ -43,7 +43,7 @@
     (put this :f_lastPressedTouchButtonInput ((BasicTouchInputFactory/jm_getInstance) :f_NONE))
     (put this :f_currentlyPressedTouchButtonSingleton (CurrentlyPressedTouchButtonSingleton/jm_getInstance))
     
-        (if (:jm_isMultiTouch (TouchScreenFactory/jm_getInstance))
+        (if (JR/invoke (TouchScreenFactory/jm_getInstance) :jm_isMultiTouch)
             (do
             (set (this :f_releaseHelper) (MultitouchReleaseHelper/jnew_1 this)))
             (do
@@ -51,70 +51,70 @@
     this))
     
 (set jm_processRelease (fn jm_processRelease [this _touchButtonInput _deviceId]
-        (:jm_release (this :f_releaseHelper) _touchButtonInput _deviceId)
-        (var _gameKeyEvent (:jm_getGameKeyEvent _touchButtonInput))
-        (:jm_fireEvent (this :f_upGameKeyEventHandler) _gameKeyEvent)
-        (JR/className (:jm_getInstanceForDevice (this :f_upGameKeyEventHandler) _deviceId))
-        (:jm_remove (this :f_currentlyPressedTouchButtonSingleton) _touchButtonInput)))
+        (JR/invoke (this :f_releaseHelper) :jm_release _touchButtonInput _deviceId)
+        (var _gameKeyEvent (JR/invoke _touchButtonInput :jm_getGameKeyEvent))
+        (JR/invoke (this :f_upGameKeyEventHandler) :jm_fireEvent _gameKeyEvent)
+        (JR/invoke (JR/invoke (this :f_upGameKeyEventHandler) :jm_getInstanceForDevice _deviceId) :jm_fireEvent _gameKeyEvent)
+        (JR/invoke (this :f_currentlyPressedTouchButtonSingleton) :jm_remove _touchButtonInput)))
     
 (set jm_releaseTouchButtonInput (fn jm_releaseTouchButtonInput [this _x _y _deviceId]
     (label jreturn
         (var _touchButtonInput (this :f_lastPressedTouchButtonInput))
-        (if (:jm_contains (this :f_currentlyPressedTouchButtonSingleton) _touchButtonInput)
+        (if (JR/invoke (this :f_currentlyPressedTouchButtonSingleton) :jm_contains _touchButtonInput)
             (do
             (set (this :f_lastPressedTouchButtonInput) ((BasicTouchInputFactory/jm_getInstance) :f_NONE))
-            (:jm_processRelease this _touchButtonInput _deviceId)
+            (JR/invoke this :jm_processRelease _touchButtonInput _deviceId)
             (return jreturn true))
             (do
-            (var _list (:jm_getList (TouchButtonFactory/jm_getInstance)))
+            (var _list (JR/invoke (TouchButtonFactory/jm_getInstance) :jm_getList))
             (var _rectangle nil)
             (var _point nil)
             (var _touchButton nil)
             (do
-                (var _index (JR/i32 (- (:jm_size _list) 1)))
+                (var _index (JR/i32 (- (JR/invoke _list :jm_size) 1)))
                 (while (>= _index 0)
                     (do
                 (set _touchButton ((_list :f_objectArray) _index))
-                (set _rectangle (:jm_getRectangle _touchButton))
-                (set _point (:jm_getPoint _rectangle))
-                (if (:jm_isInside (this :f_rectangleCollisionUtil) (:jm_getX _point) (:jm_getY _point) (:jm_getMaxX _rectangle) (:jm_getMaxY _rectangle) _x _y)
+                (set _rectangle (JR/invoke _touchButton :jm_getRectangle))
+                (set _point (JR/invoke _rectangle :jm_getPoint))
+                (if (JR/invoke (this :f_rectangleCollisionUtil) :jm_isInside (JR/invoke _point :jm_getX) (JR/invoke _point :jm_getY) (JR/invoke _rectangle :jm_getMaxX) (JR/invoke _rectangle :jm_getMaxY) _x _y)
                     (do
-                    (set _touchButtonInput (:jm_getTouchButtonInput _touchButton))
-                    (:jm_processRelease this _touchButtonInput _deviceId)
+                    (set _touchButtonInput (JR/invoke _touchButton :jm_getTouchButtonInput))
+                    (JR/invoke this :jm_processRelease _touchButtonInput _deviceId)
                     (return jreturn true))))
                     (do (set _index (JR/i32 (- _index 1))))))))
         (return jreturn false))))
     
 (set jm_pressTouchButtonInput (fn jm_pressTouchButtonInput [this _x _y _deviceId]
     (label jreturn
-        (var _list (:jm_getList (TouchButtonFactory/jm_getInstance)))
+        (var _list (JR/invoke (TouchButtonFactory/jm_getInstance) :jm_getList))
         (var _rectangle nil)
         (var _point nil)
         (var _touchButton nil)
         (var _touchButtonInput nil)
         (var _gameKeyEvent nil)
         (do
-            (var _index (JR/i32 (- (:jm_size _list) 1)))
+            (var _index (JR/i32 (- (JR/invoke _list :jm_size) 1)))
             (while (>= _index 0)
                 (do
             (set _touchButton ((_list :f_objectArray) _index))
-            (set _rectangle (:jm_getRectangle _touchButton))
-            (set _point (:jm_getPoint _rectangle))
-            (if (:jm_isInside (this :f_rectangleCollisionUtil) (:jm_getX _point) (:jm_getY _point) (:jm_getMaxX _rectangle) (:jm_getMaxY _rectangle) _x _y)
+            (set _rectangle (JR/invoke _touchButton :jm_getRectangle))
+            (set _point (JR/invoke _rectangle :jm_getPoint))
+            (if (JR/invoke (this :f_rectangleCollisionUtil) :jm_isInside (JR/invoke _point :jm_getX) (JR/invoke _point :jm_getY) (JR/invoke _rectangle :jm_getMaxX) (JR/invoke _rectangle :jm_getMaxY) _x _y)
                 (do
-                (set _touchButtonInput (:jm_getTouchButtonInput _touchButton))
-                (if (not (:jm_contains (this :f_currentlyPressedTouchButtonSingleton) _touchButtonInput))
+                (set _touchButtonInput (JR/invoke _touchButton :jm_getTouchButtonInput))
+                (if (not (JR/invoke (this :f_currentlyPressedTouchButtonSingleton) :jm_contains _touchButtonInput))
                     (do
-                    (:jm_release (this :f_releaseHelper) _touchButtonInput _deviceId)
+                    (JR/invoke (this :f_releaseHelper) :jm_release _touchButtonInput _deviceId)
                     (set (this :f_lastPressedTouchButtonInput) _touchButtonInput)
-                    (:jm_add (this :f_currentlyPressedTouchButtonSingleton) _touchButtonInput)
-                    (set _gameKeyEvent (:jm_getGameKeyEvent _touchButtonInput))
-                    (:jm_fireEvent (this :f_downGameKeyEventHandler) _gameKeyEvent)
-                    (JR/className (:jm_getInstanceForDevice (this :f_downGameKeyEventHandler) _deviceId))))
+                    (JR/invoke (this :f_currentlyPressedTouchButtonSingleton) :jm_add _touchButtonInput)
+                    (set _gameKeyEvent (JR/invoke _touchButtonInput :jm_getGameKeyEvent))
+                    (JR/invoke (this :f_downGameKeyEventHandler) :jm_fireEvent _gameKeyEvent)
+                    (JR/invoke (JR/invoke (this :f_downGameKeyEventHandler) :jm_getInstanceForDevice _deviceId) :jm_fireEvent _gameKeyEvent)))
                 (return jreturn true))))
                 (do (set _index (JR/i32 (- _index 1))))))
         (return jreturn false))))
 
-(set jproto @{:jm_processRelease jm_processRelease :jm_releaseTouchButtonInput jm_releaseTouchButtonInput :jm_pressTouchButtonInput jm_pressTouchButtonInput})
+(set jproto @{:java-type "TouchButtonRecognizer" :java-interfaces [] :jm_processRelease jm_processRelease :types_jm_processRelease_2 ["Any" "TouchButtonInput" "INT" ]  :jm_processRelease_2 jm_processRelease :jm_releaseTouchButtonInput jm_releaseTouchButtonInput :jm_releaseTouchButtonInput_3 jm_releaseTouchButtonInput :jm_pressTouchButtonInput jm_pressTouchButtonInput :jm_pressTouchButtonInput_3 jm_pressTouchButtonInput})
 
 

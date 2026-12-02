@@ -22,13 +22,13 @@
 (var jm_repaint nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScreenRepaintUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScreenRepaintUtil" :jname "org.allbinary.graphics.displayable.screen.ScreenRepaintUtil"} jproto))
     this))
 
     
 (set jm_repaint (fn jm_repaint [_displayable]
     nil))
 
-(set jproto @{})
+(set jproto @{:java-type "ScreenRepaintUtil" :java-interfaces [] })
 
 

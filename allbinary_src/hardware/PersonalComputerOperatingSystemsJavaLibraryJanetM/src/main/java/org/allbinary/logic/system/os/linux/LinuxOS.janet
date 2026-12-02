@@ -24,15 +24,14 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LinuxOS"} jproto))
-    (JR/superInit this (GenericOperatingSystem/jnew_0))
+    (var this (JR/constructorTable @{:jclass "LinuxOS" :jname "org.allbinary.logic.system.os.linux.LinuxOS"} jproto))
+    (JR/initReceiver this GenericOperatingSystem/jproto GenericOperatingSystem/jnew_0)
         (set (this :f_scalable) true)
     this))
     
 (set jm_isAutoHide (fn jm_isAutoHide [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto (table/setproto @{:jm_isAutoHide jm_isAutoHide} GenericOperatingSystem/jproto))
+(set jproto (table/setproto @{:java-type "LinuxOS" :java-interfaces [] :jm_isAutoHide jm_isAutoHide :jm_isAutoHide_0 jm_isAutoHide} GenericOperatingSystem/jproto))
 
 

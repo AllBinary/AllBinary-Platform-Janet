@@ -36,16 +36,14 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ByteUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "ByteUtil" :jname "org.allbinary.logic.java.byteutil.ByteUtil"} jproto))
     this))
     
 (set jm_xor (fn jm_xor [this _array _mask]
-    (label jreturn
-        (var _bytes (array/new-filled (length _array) 0))
+        (var _bytes (JR/tagArray "B" (array/new-filled (length _array) 0)))
         (var _size (length _array))
         (var _index 0)
         (var _currentByte 0)
@@ -53,13 +51,12 @@
             (while (< _index _size)
                 (do
             (set _currentByte (_array _index))
-            (set (_bytes _index) (JR/i8 (bxor _currentByte _mask)))
+            (set (_bytes _index) (JR/i8 (JR/bitXor _currentByte _mask)))
             (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _bytes))))
+        _bytes))
     
 (set jm_not (fn jm_not [this _array]
-    (label jreturn
-        (var _bytes (array/new-filled (length _array) 0))
+        (var _bytes (JR/tagArray "B" (array/new-filled (length _array) 0)))
         (var _size (length _array))
         (var _index 0)
         (do
@@ -67,10 +64,9 @@
                 (do
             (set (_bytes _index) (JR/i8 (bnot (_array _index))))
             (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _bytes))))
+        _bytes))
     
 (set jm_xorByte (fn jm_xorByte [this _array _index]
-    (label jreturn
         (var _mask 0)
         (if (= _index 0)
             (do
@@ -96,7 +92,7 @@
         (if (= _index 7)
             (do
             (set _mask (JR/i8 (JR/i32 (- 127))))))
-        (return jreturn (:jm_xor this _array _mask)))))
+        (JR/invoke this :jm_xor _array _mask)))
     
 (set jm_compare (fn jm_compare [this _newByteArray _oldByteArray]
     (label jreturn
@@ -139,6 +135,6 @@
                 (do (set _index (JR/i32 (+ _index 1))))))
         (return jreturn true))))
 
-(set jproto @{:jm_xor jm_xor :jm_not jm_not :jm_xorByte jm_xorByte :jm_compare jm_compare :jm_compareWithStats jm_compareWithStats})
+(set jproto @{:java-type "ByteUtil" :java-interfaces [] :jm_xor jm_xor :jm_xor_2 jm_xor :jm_not jm_not :jm_not_1 jm_not :jm_xorByte jm_xorByte :jm_xorByte_2 jm_xorByte :jm_compare jm_compare :jm_compare_2 jm_compare :jm_compareWithStats jm_compareWithStats :jm_compareWithStats_4 jm_compareWithStats})
 
 

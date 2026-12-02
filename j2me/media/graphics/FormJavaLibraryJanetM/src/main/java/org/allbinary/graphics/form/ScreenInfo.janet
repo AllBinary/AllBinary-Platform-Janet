@@ -18,7 +18,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScreenInfo" :f_SMALL_WIDTH 0 :f_SMALL_HEIGHT 0 :f_MEDIUM_WIDTH 0 :f_MEDIUM_HEIGHT 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ScreenInfo" :jname "org.allbinary.graphics.form.ScreenInfo" :f_SMALL_WIDTH 0 :f_SMALL_HEIGHT 0 :f_MEDIUM_WIDTH 0 :f_MEDIUM_HEIGHT 0} jproto))
     (put this :f_SMALL_WIDTH 320)
     (put this :f_SMALL_HEIGHT 240)
     (put this :f_MEDIUM_WIDTH 800)
@@ -27,9 +27,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "ScreenInfo" :java-interfaces [] })
 
 

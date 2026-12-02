@@ -22,13 +22,12 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLGLU"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLGLU" :jname "org.platform.opengl.OpenGLGLU"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_gluLookAt (fn jm_gluLookAt [this _gl _eyeX _eyeY _eyeZ _centerX _centerY _centerZ _upX _upY _upZ]
         (error (JR/newException "RuntimeException"))))
@@ -42,6 +41,6 @@
 (set jm_glFrustumf (fn jm_glFrustumf [this _gl _lt _rt _btm _top _zNear _zFar]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto @{:jm_gluLookAt jm_gluLookAt :jm_gluProject jm_gluProject :jm_gluUnProject jm_gluUnProject :jm_glFrustumf jm_glFrustumf})
+(set jproto @{:java-type "OpenGLGLU" :java-interfaces [] :jm_gluLookAt jm_gluLookAt :types_jm_gluLookAt_10 ["Any" "GL10" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" ]  :jm_gluLookAt_10 jm_gluLookAt :jm_gluProject jm_gluProject :types_jm_gluProject_12 ["Any" "GL10" "FLOAT" "FLOAT" "FLOAT" "[F" "INT" "[F" "INT" "[I" "INT" "[F" "INT" ]  :jm_gluProject_12 jm_gluProject :jm_gluUnProject jm_gluUnProject :types_jm_gluUnProject_12 ["Any" "GL10" "FLOAT" "FLOAT" "FLOAT" "[F" "INT" "[F" "INT" "[I" "INT" "[F" "INT" ]  :jm_gluUnProject_12 jm_gluUnProject :jm_glFrustumf jm_glFrustumf :types_jm_glFrustumf_7 ["Any" "GL10" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" ]  :jm_glFrustumf_7 jm_glFrustumf})
 
 

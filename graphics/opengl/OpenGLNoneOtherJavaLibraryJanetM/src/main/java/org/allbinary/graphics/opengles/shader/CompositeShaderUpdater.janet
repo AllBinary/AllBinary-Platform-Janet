@@ -31,19 +31,18 @@
 (var jm_onSurfaceDestroyed nil)
 
 (set jstatic_instanceC (fn jstatic_instanceC []
-  (when (= jcell_instanceC :jnone) (set jcell_instanceC (jnew_4 (:jm_getArrayInstance (StringUtil/jm_getInstance)) (:jm_getArrayInstance (StringUtil/jm_getInstance)) (:jm_getArrayInstance (StringUtil/jm_getInstance)) ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY))))
+  (when (= jcell_instanceC :jnone) (set jcell_instanceC (jnew_4 (JR/invoke (StringUtil/jm_getInstance) :jm_getArrayInstance) (JR/invoke (StringUtil/jm_getInstance) :jm_getArrayInstance) (JR/invoke (StringUtil/jm_getInstance) :jm_getArrayInstance) ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY))))
   jcell_instanceC))
 (set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instanceC)))))
+        (jstatic_instanceC)))
     
 (set jnew_4 (fn jnew_4 [_uniformBlockArray _uniformArray _attributeArray _attributeHandleArray]
-    (var this (table/setproto @{:jclass "CompositeShaderUpdater" :f_commonSeps nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CompositeShaderUpdater" :jname "org.allbinary.graphics.opengles.shader.CompositeShaderUpdater" :f_commonSeps nil} jproto))
+    (JR/initReceiver this ShaderUpdater/jproto ShaderUpdater/jnew_0)
     (put this :f_commonSeps (CommonSeps/jm_getInstance))
-    (JR/superInit this (ShaderUpdater/jnew_0))
     this))
     
 (set jm_onSurfaceCreated (fn jm_onSurfaceCreated [this _gl _eglConfig _programHandle]
@@ -52,6 +51,6 @@
 (set jm_onSurfaceDestroyed (fn jm_onSurfaceDestroyed [this _gl]
     nil))
 
-(set jproto (table/setproto @{:jm_onSurfaceCreated jm_onSurfaceCreated :jm_onSurfaceDestroyed jm_onSurfaceDestroyed} ShaderUpdater/jproto))
+(set jproto (table/setproto @{:java-type "CompositeShaderUpdater" :java-interfaces [] :jm_onSurfaceCreated jm_onSurfaceCreated :types_jm_onSurfaceCreated_3 ["Any" "GL10" "EGLConfig" "INT" ]  :jm_onSurfaceCreated_3 jm_onSurfaceCreated :jm_onSurfaceDestroyed jm_onSurfaceDestroyed :types_jm_onSurfaceDestroyed_1 ["Any" "GL10" ]  :jm_onSurfaceDestroyed_1 jm_onSurfaceDestroyed} ShaderUpdater/jproto))
 
 

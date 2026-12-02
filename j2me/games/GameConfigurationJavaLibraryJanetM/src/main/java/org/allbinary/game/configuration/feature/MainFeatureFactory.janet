@@ -31,7 +31,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MainFeatureFactory" :f_FULL_SCREEN nil :f_TITLE_BAR nil :f_STATIC nil :f_LOAD_ONDEMAND nil :f_LOAD_ALL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MainFeatureFactory" :jname "org.allbinary.game.configuration.feature.MainFeatureFactory" :f_FULL_SCREEN nil :f_TITLE_BAR nil :f_STATIC nil :f_LOAD_ONDEMAND nil :f_LOAD_ALL nil} jproto))
     (put this :f_FULL_SCREEN (Feature/jnew_1 "Full Screen"))
     (put this :f_TITLE_BAR (Feature/jnew_1 "Title Bar"))
     (put this :f_STATIC (Feature/jnew_1 "Static Dependent Feature"))
@@ -41,9 +41,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "MainFeatureFactory" :java-interfaces [] })
 
 

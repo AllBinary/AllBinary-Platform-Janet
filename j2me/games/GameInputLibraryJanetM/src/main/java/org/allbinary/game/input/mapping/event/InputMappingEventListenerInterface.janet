@@ -23,13 +23,13 @@
 (var jm_onInputMappingEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InputMappingEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "InputMappingEventListenerInterface" :jname "org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onInputMappingEvent (fn jm_onInputMappingEvent [this _inputMappingEvent]
     (error (JR/newException "AbstractMethodError" "onInputMappingEvent"))))
 
-(set jproto @{:jm_onInputMappingEvent jm_onInputMappingEvent})
+(set jproto @{:java-type "InputMappingEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onInputMappingEvent jm_onInputMappingEvent :types_jm_onInputMappingEvent_1 ["Any" "InputMappingEvent" ]  :jm_onInputMappingEvent_1 jm_onInputMappingEvent})
 
 

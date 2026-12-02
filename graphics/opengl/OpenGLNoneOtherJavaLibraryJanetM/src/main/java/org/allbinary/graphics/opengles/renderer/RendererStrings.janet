@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RendererStrings" :f_ON_SURFACE_CREATED nil :f_ON_SURFACE_CHANGED nil :f_ON_DRAW_FRAME nil :f_ON_DRAW_FRAME_THREED nil :f_ON_DRAW_FRAME_2D nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RendererStrings" :jname "org.allbinary.graphics.opengles.renderer.RendererStrings" :f_ON_SURFACE_CREATED nil :f_ON_SURFACE_CHANGED nil :f_ON_DRAW_FRAME nil :f_ON_DRAW_FRAME_THREED nil :f_ON_DRAW_FRAME_2D nil} jproto))
     (put this :f_ON_SURFACE_CREATED "onSurfaceCreated")
     (put this :f_ON_SURFACE_CHANGED "onSurfaceChanged")
     (put this :f_ON_DRAW_FRAME "onDrawFrame")
@@ -40,9 +40,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "RendererStrings" :java-interfaces [] })
 
 

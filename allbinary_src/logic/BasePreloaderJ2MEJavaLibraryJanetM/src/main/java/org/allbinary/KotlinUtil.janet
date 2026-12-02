@@ -12,18 +12,16 @@
 (var jm_getShortName nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "KotlinUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "KotlinUtil" :jname "org.allbinary.KotlinUtil"} jproto))
     this))
 
     
 (set jm_isKotlin (fn jm_isKotlin []
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getShortName (fn jm_getShortName []
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
 
-(set jproto @{})
+(set jproto @{:java-type "KotlinUtil" :java-interfaces [] })
 
 

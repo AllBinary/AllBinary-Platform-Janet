@@ -28,7 +28,7 @@
 (var jm_onSurfaceCreated nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "EmulatorCustomRenderer" :f_logUtil nil :f_commonStrings nil :f_renderStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "EmulatorCustomRenderer" :jname "org.allbinary.graphics.opengles.renderer.EmulatorCustomRenderer" :f_logUtil nil :f_commonStrings nil :f_renderStrings nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_renderStrings (RendererStrings/jm_getInstance))
@@ -36,21 +36,21 @@
 
     
 (set jm_onSurfaceCreated (fn jm_onSurfaceCreated [this _gl _eglConfig]
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_renderStrings) :f_ON_SURFACE_CREATED))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_renderStrings) :f_ON_SURFACE_CREATED))
         (var _initEmulatorFactory (InitEmulatorFactory/jm_getInstance))
-        (if (not (:jm_isInitEmulator _initEmulatorFactory))
+        (if (not (JR/invoke _initEmulatorFactory :jm_isInitEmulator))
             (do
             (try
                 (do
                 (var _WAIT_FOR_EMULATOR "Waiting on Emulator Initialization")
                 (do
-                    (while (not (:jm_isInitEmulator _initEmulatorFactory))
+                    (while (not (JR/invoke _initEmulatorFactory :jm_isInitEmulator))
                         (do
                     (PreLogUtil/jm_put _WAIT_FOR_EMULATOR this ((this :f_renderStrings) :f_ON_SURFACE_CREATED))
                     (Thread/jm_sleep 180)))))
-                ([_e] (do
-                (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_renderStrings) :f_ON_SURFACE_CREATED) _e))))))))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_renderStrings) :f_ON_SURFACE_CREATED) _e))))))))
 
-(set jproto @{:jm_onSurfaceCreated jm_onSurfaceCreated})
+(set jproto @{:java-type "EmulatorCustomRenderer" :java-interfaces [] :jm_onSurfaceCreated jm_onSurfaceCreated :types_jm_onSurfaceCreated_2 ["Any" "GL10" "EGLConfig" ]  :jm_onSurfaceCreated_2 jm_onSurfaceCreated})
 
 

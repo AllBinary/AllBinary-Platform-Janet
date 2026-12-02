@@ -37,20 +37,19 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DestroyedLayerProcessor"} jproto))
-    (JR/superInit this (BasicLayerProcessor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "DestroyedLayerProcessor" :jname "org.allbinary.game.combat.destroy.DestroyedLayerProcessor"} jproto))
+    (JR/initReceiver this BasicLayerProcessor/jproto BasicLayerProcessor/jnew_0)
     this))
     
 (set jm_init (fn jm_init []
         (set jcell_DESTROYED_LAYER_PROCESSOR (jnew_0))))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_DESTROYED_LAYER_PROCESSOR)))))
+        (jstatic_DESTROYED_LAYER_PROCESSOR)))
     
 (set jm_process (fn jm_process [this _allBinaryLayerManager]
-        (var _list (:jm_getList this))
-        (var _size (:jm_size _list))
+        (var _list (JR/invoke this :jm_getList))
+        (var _size (JR/invoke _list :jm_size))
         (var _destroyedEventHandler (DestroyedEventHandler/jm_getInstance))
         (var _destroyEventCircularStaticPool (DestroyEventCircularStaticPool/jm_getInstance))
         (var _destroyedEvent nil)
@@ -63,14 +62,14 @@
             (if (not (nil? _layerInterfaceCanBeNull))
                 (do
                 (set _layerInterface _layerInterfaceCanBeNull)
-                (:jm_remove _allBinaryLayerManager _layerInterface)
-                (set _destroyedEvent (:jm_getInstanceForLayer _destroyEventCircularStaticPool _layerInterface))
-                (:jm_fireEvent _destroyedEventHandler _destroyedEvent))
+                (JR/invoke _allBinaryLayerManager :jm_remove _layerInterface)
+                (set _destroyedEvent (JR/invoke _destroyEventCircularStaticPool :jm_getInstanceForLayer _layerInterface))
+                (JR/invoke _destroyedEventHandler :jm_fireEvent _destroyedEvent))
                 (do
                 (var _commonStrings (CommonStrings/jm_getInstance)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_clear _list)))
+        (JR/invoke _list :jm_clear)))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicLayerProcessor/jproto))
+(set jproto (table/setproto @{:java-type "DestroyedLayerProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryLayerManager" ]  :jm_process_1 jm_process} BasicLayerProcessor/jproto))
 
 

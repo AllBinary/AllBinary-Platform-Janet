@@ -24,13 +24,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "StatePaintable"} jproto))
-    (JR/superInit this (Paintable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "StatePaintable" :jname "org.allbinary.graphics.paint.StatePaintable"} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     this))
     
 (set jm_setState (fn jm_setState [this _state]
     nil))
 
-(set jproto (table/setproto @{:jm_setState jm_setState} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "StatePaintable" :java-interfaces ["StateControlledInterface" ] :jm_setState jm_setState :jm_setState_1 jm_setState} Paintable/jproto))
 
 

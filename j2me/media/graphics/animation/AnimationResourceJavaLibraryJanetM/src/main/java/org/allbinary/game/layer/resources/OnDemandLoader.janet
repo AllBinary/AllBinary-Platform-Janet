@@ -32,7 +32,7 @@
 
     
 (set jnew_3 (fn jnew_3 [_onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory]
-    (var this (table/setproto @{:jclass "OnDemandLoader" :f_onDemandResourcesFactory nil :f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory nil :f_resourceAnimationInterfaceFactoryInterfaceFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OnDemandLoader" :jname "org.allbinary.game.layer.resources.OnDemandLoader" :f_onDemandResourcesFactory nil :f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory nil :f_resourceAnimationInterfaceFactoryInterfaceFactory nil} jproto))
     
     
     
@@ -42,48 +42,47 @@
     this))
     
 (set jm_init (fn jm_init [this _imageCache _level _loadingString]
-    (label jreturn
         (var _resourceLoadingLevelFactory (ResourceLoadingLevelFactory/jm_getInstance))
-        (if (:jm_isFeature (Features/jm_getInstance) ((MainFeatureFactory/jm_getInstance) :f_LOAD_ALL))
+        (if (JR/invoke (Features/jm_getInstance) :jm_isFeature ((MainFeatureFactory/jm_getInstance) :f_LOAD_ALL))
             (do
-            (if (:jm_isInitialized (this :f_resourceAnimationInterfaceFactoryInterfaceFactory))
+            (if (JR/invoke (this :f_resourceAnimationInterfaceFactoryInterfaceFactory) :jm_isInitialized)
                 (do
-                (return jreturn)))
-            (:jm_initAll this _imageCache _loadingString))
-            (if (not= _level (JR/className (_resourceLoadingLevelFactory :f_LOAD_ALL)))
+                (break)))
+            (JR/invoke this :jm_initAll _imageCache _loadingString))
+            (if (not= _level (JR/invoke (_resourceLoadingLevelFactory :f_LOAD_ALL) :jm_getLevel))
             (do
-            (var _layerPlacementInterfaceBasicArrayListFactoryInterface (:jm_getInstance (this :f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory) _level))
-            (:jm_initLevel this _layerPlacementInterfaceBasicArrayListFactoryInterface _imageCache _level _loadingString)))))))
+            (var _layerPlacementInterfaceBasicArrayListFactoryInterface (JR/invoke (this :f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory) :jm_getInstance _level))
+            (JR/invoke this :jm_initLevel _layerPlacementInterfaceBasicArrayListFactoryInterface _imageCache _level _loadingString))))))
     
 (set jm_initAll (fn jm_initAll [this _imageCache _loadingString]
         (var _index 0)
         (var _portion 120)
         (var _onDemandResources nil)
         (do
-            (var _onDemandIndex (:jm_size (this :f_onDemandResourcesFactory)))
+            (var _onDemandIndex (JR/invoke (this :f_onDemandResourcesFactory) :jm_size))
             (while (>= (set _onDemandIndex (JR/i32 (- _onDemandIndex 1))) 0)
                 (do
-            (set _onDemandResources (:jm_remove (this :f_onDemandResourcesFactory) _onDemandIndex))
+            (set _onDemandResources (JR/invoke (this :f_onDemandResourcesFactory) :jm_remove _onDemandIndex))
             (if (not= _onDemandResources (OnDemandResources/jstatic_NULL_ON_DEMAND_RESOURCES))
                 (do
-                (set _index (:jm_initAt _onDemandResources _imageCache (this :f_resourceAnimationInterfaceFactoryInterfaceFactory) _portion _loadingString _index)))))))))
+                (set _index (JR/invoke _onDemandResources :jm_initAt _imageCache (this :f_resourceAnimationInterfaceFactoryInterfaceFactory) _portion _loadingString _index)))))))))
     
 (set jm_initLevel (fn jm_initLevel [this _layerPlacementInterfaceBasicArrayListFactoryInterface _imageCache _level _loadingString]
         (var _commonStrings (CommonStrings/jm_getInstance))
         (var _portion 120)
         (var _index 0)
-        (var _onDemandArray (:jm_getOnDemandResources _layerPlacementInterfaceBasicArrayListFactoryInterface))
-        (PreLogUtil/jm_put (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) (_commonStrings :f_START)) (length _onDemandArray))) this "initLevel")
+        (var _onDemandArray (JR/invoke _layerPlacementInterfaceBasicArrayListFactoryInterface :jm_getOnDemandResources))
+        (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (_commonStrings :f_START)) :jm_appendint (length _onDemandArray)) :jm_toString) this "initLevel")
         (var _onDemandResources nil)
         (do
             (var _onDemandIndex (length _onDemandArray))
             (while (>= (set _onDemandIndex (JR/i32 (- _onDemandIndex 1))) 0)
                 (do
-            (set _onDemandResources (:jm_remove (this :f_onDemandResourcesFactory) (_onDemandArray _onDemandIndex)))
+            (set _onDemandResources (JR/invoke (this :f_onDemandResourcesFactory) :jm_remove (_onDemandArray _onDemandIndex)))
             (if (not= _onDemandResources (OnDemandResources/jstatic_NULL_ON_DEMAND_RESOURCES))
                 (do
-                (set _index (:jm_initAt _onDemandResources _imageCache (this :f_resourceAnimationInterfaceFactoryInterfaceFactory) _portion _loadingString _index)))))))))
+                (set _index (JR/invoke _onDemandResources :jm_initAt _imageCache (this :f_resourceAnimationInterfaceFactoryInterfaceFactory) _portion _loadingString _index)))))))))
 
-(set jproto @{:jm_init jm_init :jm_initAll jm_initAll :jm_initLevel jm_initLevel})
+(set jproto @{:java-type "OnDemandLoader" :java-interfaces [] :jm_init jm_init :types_jm_init_3 ["Any" "ImageCache" "INT" "String" ]  :jm_init_3 jm_init :jm_initAll jm_initAll :types_jm_initAll_2 ["Any" "ImageCache" "String" ]  :jm_initAll_2 jm_initAll :jm_initLevel jm_initLevel :types_jm_initLevel_4 ["Any" "LayerPlacementInterfaceBasicArrayListFactoryInterface" "ImageCache" "INT" "String" ]  :jm_initLevel_4 jm_initLevel})
 
 

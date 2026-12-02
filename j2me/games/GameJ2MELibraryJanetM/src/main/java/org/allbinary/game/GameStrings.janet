@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameStrings" :f_PROCESS_TICK nil :f_ON_GAME_INITIALIZED nil :f_UPDATESURFACE nil :f_ON_SET_DISPLAYABLE nil :f_UNPAUSE nil :f_TOGGLE_MENU nil :f_SET_GAME_OVER nil :f_GAME_STATE nil :f_SET_GAME_STATE nil :f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameStrings" :jname "org.allbinary.game.GameStrings" :f_PROCESS_TICK nil :f_ON_GAME_INITIALIZED nil :f_UPDATESURFACE nil :f_ON_SET_DISPLAYABLE nil :f_UNPAUSE nil :f_TOGGLE_MENU nil :f_SET_GAME_OVER nil :f_GAME_STATE nil :f_SET_GAME_STATE nil :f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE nil} jproto))
     (put this :f_PROCESS_TICK "processTick")
     (put this :f_ON_GAME_INITIALIZED "onGameInitialized")
     (put this :f_UPDATESURFACE "updateSurface")
@@ -45,9 +45,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GameStrings" :java-interfaces [] })
 
 

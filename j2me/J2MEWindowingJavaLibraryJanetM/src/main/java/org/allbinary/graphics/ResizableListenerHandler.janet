@@ -33,13 +33,12 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResizableListenerHandler"} jproto))
+    (var this (JR/constructorTable @{:jclass "ResizableListenerHandler" :jname "org.allbinary.graphics.ResizableListenerHandler"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setListener (fn jm_setListener [this _resizableListenerInterface]
     nil))
@@ -50,6 +49,6 @@
 (set jm_fireEvent (fn jm_fireEvent [this _value]
     nil))
 
-(set jproto @{:jm_setListener jm_setListener :jm_fire jm_fire :jm_fireEvent jm_fireEvent})
+(set jproto @{:java-type "ResizableListenerHandler" :java-interfaces [] :jm_setListener jm_setListener :types_jm_setListener_1 ["Any" "ResizableListenerInterface" ]  :jm_setListener_1 jm_setListener :jm_fire jm_fire :jm_fire_1 jm_fire :jm_fireEvent jm_fireEvent :jm_fireEvent_1 jm_fireEvent})
 
 

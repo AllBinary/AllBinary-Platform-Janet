@@ -31,17 +31,16 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NotificationUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "NotificationUtil" :jname "org.allbinary.content.NotificationUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_notify (fn jm_notify [this _command _resource _message]
     nil))
 
-(set jproto @{:jm_notify jm_notify})
+(set jproto @{:java-type "NotificationUtil" :java-interfaces [] :jm_notify jm_notify :types_jm_notify_3 ["Any" "Command" "String" "String" ]  :jm_notify_3 jm_notify})
 
 

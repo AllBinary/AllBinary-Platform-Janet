@@ -45,11 +45,11 @@
         (try
             (do
             (return jreturn (jnew_2 (JR/i16 0) (JR/i16 0))))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error (JR/newException "RuntimeException"))))))))
     
 (set jnew_2 (fn jnew_2 [_lives _maxlives]
-    (var this (table/setproto @{:jclass "Life" :f_lives 0 :f_startLives 0 :f_maxlives 0} jproto))
+    (var this (JR/constructorTable @{:jclass "Life" :jname "org.allbinary.game.ag.life.Life" :f_lives 0 :f_startLives 0 :f_maxlives 0} jproto))
     
     
     
@@ -62,8 +62,7 @@
     this))
     
 (set jm_get (fn jm_get [this]
-    (label jreturn
-        (return jreturn (this :f_lives)))))
+        (this :f_lives)))
     
 (set jm_set (fn jm_set [this _lives]
         (set (this :f_lives) _lives)))
@@ -72,36 +71,33 @@
         (set (this :f_lives) (this :f_startLives))))
     
 (set jm_add (fn jm_add [this _lives]
-        (if (not (:jm_reachedLimit this))
+        (if (not (JR/invoke this :jm_reachedLimit))
             (do
-            (if (<= (JR/i32 (+ (this :f_lives) _lives)) (:jm_getMaxlives this))
+            (if (<= (JR/i32 (+ (this :f_lives) _lives)) (JR/invoke this :jm_getMaxlives))
                 (do
                 (set (this :f_lives) (JR/i16 (JR/i32 (+ (this :f_lives) _lives)))))
                 (do
-                (set (this :f_lives) (:jm_getMaxlives this))))))))
+                (set (this :f_lives) (JR/invoke this :jm_getMaxlives))))))))
     
 (set jm_isAlive (fn jm_isAlive [this]
-    (label jreturn
         (if (<= (this :f_lives) 0)
             (do
-            (return jreturn false))
+            (break false))
             (do
-            (return jreturn true))))))
+            (break true)))))
     
 (set jm_getMaxlives (fn jm_getMaxlives [this]
-    (label jreturn
-        (return jreturn (this :f_maxlives)))))
+        (this :f_maxlives)))
     
 (set jm_reachedLimit (fn jm_reachedLimit [this]
-    (label jreturn
         (if (or (> (this :f_lives) (this :f_maxlives)) (< (this :f_lives) 0))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_deaths (fn jm_deaths [this _lives]
-        (if (not (:jm_reachedLimit this))
+        (if (not (JR/invoke this :jm_reachedLimit))
             (do
             (if (>= (JR/i32 (- (this :f_lives) _lives)) 0)
                 (do
@@ -110,12 +106,11 @@
                 (set (this :f_lives) 0)))))))
     
 (set jm_getStartLives (fn jm_getStartLives [this]
-    (label jreturn
-        (return jreturn (this :f_startLives)))))
+        (this :f_startLives)))
     
 (set jm_setStartLives (fn jm_setStartLives [this _startLives]
         (set (this :f_startLives) _startLives)))
 
-(set jproto @{:jm_get jm_get :jm_set jm_set :jm_reset jm_reset :jm_add jm_add :jm_isAlive jm_isAlive :jm_getMaxlives jm_getMaxlives :jm_reachedLimit jm_reachedLimit :jm_deaths jm_deaths :jm_getStartLives jm_getStartLives :jm_setStartLives jm_setStartLives})
+(set jproto @{:java-type "Life" :java-interfaces ["LifeInterface" ] :jm_get jm_get :jm_get_0 jm_get :jm_set jm_set :jm_set_1 jm_set :jm_reset jm_reset :jm_reset_0 jm_reset :jm_add jm_add :jm_add_1 jm_add :jm_isAlive jm_isAlive :jm_isAlive_0 jm_isAlive :jm_getMaxlives jm_getMaxlives :jm_getMaxlives_0 jm_getMaxlives :jm_reachedLimit jm_reachedLimit :jm_reachedLimit_0 jm_reachedLimit :jm_deaths jm_deaths :jm_deaths_1 jm_deaths :jm_getStartLives jm_getStartLives :jm_getStartLives_0 jm_getStartLives :jm_setStartLives jm_setStartLives :jm_setStartLives_1 jm_setStartLives})
 
 

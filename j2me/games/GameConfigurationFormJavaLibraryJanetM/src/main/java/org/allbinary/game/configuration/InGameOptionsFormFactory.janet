@@ -37,34 +37,32 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InGameOptionsFormFactory" :f_logUtil nil :f_SINGLETON nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InGameOptionsFormFactory" :jname "org.allbinary.game.configuration.InGameOptionsFormFactory" :f_logUtil nil :f_SINGLETON nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_SINGLETON (CommandForm/jm_getNullCommandForm))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this _commandListener _initInterface _title _backgrounBasicColor _foregroundBasicColor]
         (try
             (do
             (if (= (this :f_SINGLETON) (CommandForm/jm_getNullCommandForm))
                 (do
-                (:jm_init _initInterface)
+                (JR/invoke _initInterface :jm_init)
                 (set (this :f_SINGLETON) (InGameOptionsForm/jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)))))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_INIT) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_INIT) _e))))))
     
 (set jm_get (fn jm_get [this]
-    (label jreturn
-        (return jreturn (this :f_SINGLETON)))))
+        (this :f_SINGLETON)))
 
-(set jproto @{:jm_init jm_init :jm_get jm_get})
+(set jproto @{:java-type "InGameOptionsFormFactory" :java-interfaces [] :jm_init jm_init :types_jm_init_5 ["Any" "CommandListener" "Init" "String" "BasicColor" "BasicColor" ]  :jm_init_5 jm_init :jm_get jm_get :jm_get_0 jm_get})
 
 

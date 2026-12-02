@@ -23,7 +23,7 @@
 (var jm_getEndLevelIntermissionInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "IntermissionCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "IntermissionCompositeInterface" :jname "org.allbinary.game.IntermissionCompositeInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_getEndLevelIntermissionInterface (fn jm_getEndLevelIntermissionInterface [this]
     (error (JR/newException "AbstractMethodError" "getEndLevelIntermissionInterface"))))
 
-(set jproto @{:jm_getStartIntermissionInterface jm_getStartIntermissionInterface :jm_getEndLevelIntermissionInterface jm_getEndLevelIntermissionInterface})
+(set jproto @{:java-type "IntermissionCompositeInterface" :java-interfaces [] :jm_getStartIntermissionInterface jm_getStartIntermissionInterface :jm_getStartIntermissionInterface_0 jm_getStartIntermissionInterface :jm_getEndLevelIntermissionInterface jm_getEndLevelIntermissionInterface :jm_getEndLevelIntermissionInterface_0 jm_getEndLevelIntermissionInterface})
 
 

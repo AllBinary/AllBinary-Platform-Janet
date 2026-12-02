@@ -48,7 +48,7 @@
 (var jm_toURI nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AbFileInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AbFileInterface" :jname "org.allbinary.logic.io.file.AbFileInterface"} jproto))
     this))
 
     
@@ -124,6 +124,6 @@
 (set jm_toURI (fn jm_toURI [this]
     (error (JR/newException "AbstractMethodError" "toURI"))))
 
-(set jproto @{:jm_canRead jm_canRead :jm_canWrite jm_canWrite :jm_createNewFile jm_createNewFile :jm_delete jm_delete :jm_deleteOnExit jm_deleteOnExit :jm_exists jm_exists :jm_getAbsolutePath jm_getAbsolutePath :jm_getCanonicalPath jm_getCanonicalPath :jm_getParent jm_getParent :jm_getPath jm_getPath :jm_isAbsolute jm_isAbsolute :jm_isDirectory jm_isDirectory :jm_isFile jm_isFile :jm_isHidden jm_isHidden :jm_lastModified jm_lastModified :jm_length jm_length :jm_list jm_list :jm_listWithFilter jm_listWithFilter :jm_mkdir jm_mkdir :jm_mkdirs jm_mkdirs :jm_setLastModified jm_setLastModified :jm_setReadOnly jm_setReadOnly :jm_toString jm_toString :jm_toURI jm_toURI})
+(set jproto @{:java-type "AbFileInterface" :java-interfaces [] :jm_canRead jm_canRead :jm_canRead_0 jm_canRead :jm_canWrite jm_canWrite :jm_canWrite_0 jm_canWrite :jm_createNewFile jm_createNewFile :jm_createNewFile_0 jm_createNewFile :jm_delete jm_delete :jm_delete_0 jm_delete :jm_deleteOnExit jm_deleteOnExit :jm_deleteOnExit_0 jm_deleteOnExit :jm_exists jm_exists :jm_exists_0 jm_exists :jm_getAbsolutePath jm_getAbsolutePath :jm_getAbsolutePath_0 jm_getAbsolutePath :jm_getCanonicalPath jm_getCanonicalPath :jm_getCanonicalPath_0 jm_getCanonicalPath :jm_getParent jm_getParent :jm_getParent_0 jm_getParent :jm_getPath jm_getPath :jm_getPath_0 jm_getPath :jm_isAbsolute jm_isAbsolute :jm_isAbsolute_0 jm_isAbsolute :jm_isDirectory jm_isDirectory :jm_isDirectory_0 jm_isDirectory :jm_isFile jm_isFile :jm_isFile_0 jm_isFile :jm_isHidden jm_isHidden :jm_isHidden_0 jm_isHidden :jm_lastModified jm_lastModified :jm_lastModified_0 jm_lastModified :jm_length jm_length :jm_length_0 jm_length :jm_list jm_list :jm_list_0 jm_list :jm_listWithFilter jm_listWithFilter :types_jm_listWithFilter_1 ["Any" "FilenameFilter" ]  :jm_listWithFilter_1 jm_listWithFilter :jm_mkdir jm_mkdir :jm_mkdir_0 jm_mkdir :jm_mkdirs jm_mkdirs :jm_mkdirs_0 jm_mkdirs :jm_setLastModified jm_setLastModified :jm_setLastModified_1 jm_setLastModified :jm_setReadOnly jm_setReadOnly :jm_setReadOnly_0 jm_setReadOnly :jm_toString jm_toString :jm_toString_0 jm_toString :jm_toURI jm_toURI :jm_toURI_0 jm_toURI})
 
 

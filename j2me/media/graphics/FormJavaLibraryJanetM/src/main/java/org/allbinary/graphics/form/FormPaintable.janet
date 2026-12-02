@@ -25,19 +25,18 @@
 
     
 (set jnew_1 (fn jnew_1 [_form]
-    (var this (table/setproto @{:jclass "FormPaintable" :f_form nil} jproto))
+    (var this (JR/constructorTable @{:jclass "FormPaintable" :jname "org.allbinary.graphics.form.FormPaintable" :f_form nil} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_form) _form)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint (this :f_form) _graphics)))
+        (JR/invoke (this :f_form) :jm_paint _graphics)))
     
 (set jm_getForm (fn jm_getForm [this]
-    (label jreturn
-        (return jreturn (this :f_form)))))
+        (this :f_form)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint :jm_getForm jm_getForm} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "FormPaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_getForm jm_getForm :jm_getForm_0 jm_getForm} Paintable/jproto))
 
 

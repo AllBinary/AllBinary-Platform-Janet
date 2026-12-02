@@ -30,9 +30,9 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MineVectorData"} jproto))
+    (var this (JR/constructorTable @{:jclass "MineVectorData" :jname "org.allbinary.game.ag.vector.MineVectorData"} jproto))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "MineVectorData" :java-interfaces [] })
 
 

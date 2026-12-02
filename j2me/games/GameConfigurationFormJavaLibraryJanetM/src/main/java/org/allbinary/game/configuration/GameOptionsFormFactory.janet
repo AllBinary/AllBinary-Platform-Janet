@@ -36,24 +36,23 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameOptionsFormFactory" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameOptionsFormFactory" :jname "org.allbinary.game.configuration.GameOptionsFormFactory" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this _commandListener _title _backgrounBasicColor _foregroundBasicColor]
     (label jreturn
         (try
             (do
             (return jreturn (GameOptionsForm/jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_INIT) _e)
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_INIT) _e)
             (return jreturn (CommandForm/jm_getNullCommandForm))))))))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "GameOptionsFormFactory" :java-interfaces [] :jm_init jm_init :types_jm_init_4 ["Any" "CommandListener" "String" "BasicColor" "BasicColor" ]  :jm_init_4 jm_init})
 
 

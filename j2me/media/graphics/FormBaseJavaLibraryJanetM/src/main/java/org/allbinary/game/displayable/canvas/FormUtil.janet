@@ -34,21 +34,19 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FormUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "FormUtil" :jname "org.allbinary.game.displayable.canvas.FormUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_createFormRectangle (fn jm_createFormRectangle [this]
-    (label jreturn
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
         (var _pointFactory (PointFactory/jm_getInstance))
-        (var _rectangle (Rectangle/jnew_3 (:jm_createXY _pointFactory 30 10) (JR/i32 (- (:jm_getLastWidth _displayInfo) 30)) (JR/i32 (- (:jm_getLastHeight _displayInfo) 35))))
-        (return jreturn _rectangle))))
+        (var _rectangle (Rectangle/jnew_3 (JR/invoke _pointFactory :jm_createXY 30 10) (JR/i32 (- (JR/invoke _displayInfo :jm_getLastWidth) 30)) (JR/i32 (- (JR/invoke _displayInfo :jm_getLastHeight) 35))))
+        _rectangle))
 
-(set jproto @{:jm_createFormRectangle jm_createFormRectangle})
+(set jproto @{:java-type "FormUtil" :java-interfaces [] :jm_createFormRectangle jm_createFormRectangle :jm_createFormRectangle_0 jm_createFormRectangle})
 
 

@@ -44,12 +44,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getMin (fn jm_getMin [this]
-    (label jreturn
-        (var _minAllowed (:jm_getMinAllowed this))
+        (var _minAllowed (JR/invoke this :jm_getMinAllowed))
         (if (<= (this :f_MIN) _minAllowed)
             (do
             (if (J2MEUtil/jm_isJ2ME)
@@ -58,29 +56,28 @@
                 (if (AndroidUtil/jm_isAndroid)
                 (do
                 (var _logUtil (LogUtil/jm_getInstance))
-                (:jm_putF _logUtil (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "Android InputFactory was initialized before GameMidlet: ") (this :f_MIN))) this "getMin")
-                (:jm_initWithRange this 0x291 6))
+                (JR/invoke _logUtil :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Android InputFactory was initialized before GameMidlet: ") :jm_appendint (this :f_MIN)) :jm_toString) this "getMin")
+                (JR/invoke this :jm_initWithRange 0x291 6))
                 (do
                 (var _logUtil (LogUtil/jm_getInstance))
-                (:jm_putF _logUtil (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ") (this :f_MIN))) this "getMin")
-                (:jm_initWithRange this 0x2D0 6))))))
+                (JR/invoke _logUtil :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ") :jm_appendint (this :f_MIN)) :jm_toString) this "getMin")
+                (JR/invoke this :jm_initWithRange 0x2D0 6))))))
         (if (<= (this :f_MIN) _minAllowed)
             (do
             (var _logUtil (LogUtil/jm_getInstance))
-            (:jm_put _logUtil "This means you loaded the InputFactory before determining the platform input size requirements." this "getMin" (JR/newException "Exception"))))
-        (return jreturn (this :f_MIN)))))
+            (JR/invoke _logUtil :jm_put "This means you loaded the InputFactory before determining the platform input size requirements." this "getMin" (JR/newException "Exception"))))
+        (this :f_MIN)))
     
 (set jm_getMinAllowed (fn jm_getMinAllowed [this]
-    (label jreturn
         (if (J2MEUtil/jm_isJ2ME)
             (do
-            (return jreturn 0))
+            (break 0))
             (do
             (if (AndroidUtil/jm_isAndroid)
                 (do
-                (return jreturn 0x101))
+                (break 0x101))
                 (do
-                (return jreturn 23))))))))
+                (break 23)))))))
     
 (set jm_initWithRange (fn jm_initWithRange [this _value _negativeValue]
         (do
@@ -123,7 +120,7 @@
             (set (this :f_lastNegativeMin) (this :f_NEGATIVE_MAX))))))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SmallIntegerSingletonFactory" :f_NEGATIVE_MAX 0 :f_POSITIVE_MAX 0 :f_INTEGER_ARRAY nil :f_STRING_ARRAY nil :f_MIN 0 :f_lastMin 0 :f_lastNegativeMin 0} jproto))
+    (var this (JR/constructorTable @{:jclass "SmallIntegerSingletonFactory" :jname "org.allbinary.logic.math.SmallIntegerSingletonFactory" :f_NEGATIVE_MAX 0 :f_POSITIVE_MAX 0 :f_INTEGER_ARRAY nil :f_STRING_ARRAY nil :f_MIN 0 :f_lastMin 0 :f_lastNegativeMin 0} jproto))
     (put this :f_NEGATIVE_MAX 500)
     (put this :f_POSITIVE_MAX 0x2D1)
     (put this :f_INTEGER_ARRAY (array/new-filled (JR/i32 (+ (this :f_NEGATIVE_MAX) (this :f_POSITIVE_MAX))) nil))
@@ -131,36 +128,32 @@
     (put this :f_MIN 0)
     (put this :f_lastMin 0)
     (put this :f_lastNegativeMin 0)
-        (:jm_initWithRange this 23 0)
+        (JR/invoke this :jm_initWithRange 23 0)
     this))
     
 (set jm_getAt (fn jm_getAt [this _index]
-    (label jreturn
-        (return jreturn ((this :f_INTEGER_ARRAY) (JR/i32 (+ _index (this :f_NEGATIVE_MAX))))))))
+        ((this :f_INTEGER_ARRAY) (JR/i32 (+ _index (this :f_NEGATIVE_MAX))))))
     
 (set jm_getAtNoThrow (fn jm_getAtNoThrow [this _index]
-    (label jreturn
         (if (> (JR/i32 (+ _index (this :f_NEGATIVE_MAX))) (JR/i32 (- (length (this :f_INTEGER_ARRAY)) 1)))
             (do
-            (return jreturn ((this :f_INTEGER_ARRAY) (JR/i32 (+ (JR/i32 (- 1)) (this :f_NEGATIVE_MAX)))))))
-        (return jreturn ((this :f_INTEGER_ARRAY) (JR/i32 (+ _index (this :f_NEGATIVE_MAX))))))))
+            (break ((this :f_INTEGER_ARRAY) (JR/i32 (+ (JR/i32 (- 1)) (this :f_NEGATIVE_MAX)))))))
+        (break ((this :f_INTEGER_ARRAY) (JR/i32 (+ _index (this :f_NEGATIVE_MAX)))))))
     
 (set jm_createInstance (fn jm_createInstance [this _index]
-    (label jreturn
-        (var _integer (:jm_getAt this _index))
+        (var _integer (JR/invoke this :jm_getAt _index))
         (if (nil? _integer)
             (do
             (set _integer _index)))
-        (return jreturn _integer))))
+        _integer))
     
 (set jm_getString (fn jm_getString [this _index]
-    (label jreturn
         (var _i (JR/i32 (+ _index (this :f_NEGATIVE_MAX))))
         (if (nil? ((this :f_STRING_ARRAY) _i))
             (do
             (set ((this :f_STRING_ARRAY) _i) (JR/toString ((this :f_INTEGER_ARRAY) _i)))))
-        (return jreturn ((this :f_STRING_ARRAY) _i)))))
+        ((this :f_STRING_ARRAY) _i)))
 
-(set jproto @{:jm_getMin jm_getMin :jm_getMinAllowed jm_getMinAllowed :jm_initWithRange jm_initWithRange :jm_init jm_init :jm_getAt jm_getAt :jm_getAtNoThrow jm_getAtNoThrow :jm_createInstance jm_createInstance :jm_getString jm_getString})
+(set jproto @{:java-type "SmallIntegerSingletonFactory" :java-interfaces [] :jm_getMin jm_getMin :jm_getMin_0 jm_getMin :jm_getMinAllowed jm_getMinAllowed :jm_getMinAllowed_0 jm_getMinAllowed :jm_initWithRange jm_initWithRange :jm_initWithRange_2 jm_initWithRange :jm_init jm_init :jm_init_0 jm_init :jm_getAt jm_getAt :jm_getAt_1 jm_getAt :jm_getAtNoThrow jm_getAtNoThrow :jm_getAtNoThrow_1 jm_getAtNoThrow :jm_createInstance jm_createInstance :jm_createInstance_1 jm_createInstance :jm_getString jm_getString :jm_getString_1 jm_getString})
 
 

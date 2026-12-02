@@ -55,7 +55,7 @@
 (set jsetstatic_DESTROY (fn jsetstatic_DESTROY [value] (set jcell_DESTROY value)))
 
 (set jstatic_ICON_BUILD (fn jstatic_ICON_BUILD []
-  (when (= jcell_ICON_BUILD :jnone) (set jcell_ICON_BUILD (string "_icon" (JR/str (jstatic_BUILD)))))
+  (when (= jcell_ICON_BUILD :jnone) (set jcell_ICON_BUILD (string "_icon" (jstatic_BUILD))))
   jcell_ICON_BUILD))
 (set jsetstatic_ICON_BUILD (fn jsetstatic_ICON_BUILD [value] (set jcell_ICON_BUILD value)))
 

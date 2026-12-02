@@ -53,9 +53,9 @@
     
     (JR/superInit this (ShaderUpdater/jnew_0))
         (set (this :f_uniformBlockArray) _uniformBlockArray)
-        (set (this :f_uniformBlockHandleArray) (array/new-filled (length (this :f_uniformBlockArray)) 0))
+        (set (this :f_uniformBlockHandleArray) (JR/tagArray "I" (array/new-filled (length (this :f_uniformBlockArray)) 0)))
         (set (this :f_uniformArray) _uniformArray)
-        (set (this :f_uniformHandleArray) (array/new-filled (length (this :f_uniformArray)) 0))
+        (set (this :f_uniformHandleArray) (JR/tagArray "I" (array/new-filled (length (this :f_uniformArray)) 0)))
         (set (this :f_attributeArray) _attributeArray)
         (set (this :f_attributeHandleArray) _attributeHandleArray)
     this))

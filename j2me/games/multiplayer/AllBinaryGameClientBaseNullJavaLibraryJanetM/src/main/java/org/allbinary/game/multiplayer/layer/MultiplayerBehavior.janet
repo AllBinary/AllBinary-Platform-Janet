@@ -34,7 +34,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_username]
-    (var this (table/setproto @{:jclass "MultiplayerBehavior"} jproto))
+    (var this (JR/constructorTable @{:jclass "MultiplayerBehavior" :jname "org.allbinary.game.multiplayer.layer.MultiplayerBehavior"} jproto))
     this))
     
 (set jm_startTick (fn jm_startTick [this]
@@ -44,9 +44,8 @@
     nil))
     
 (set jm_getApproximateElapsed (fn jm_getApproximateElapsed [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_startTick jm_startTick :jm_endTick jm_endTick :jm_getApproximateElapsed jm_getApproximateElapsed})
+(set jproto @{:java-type "MultiplayerBehavior" :java-interfaces [] :jm_startTick jm_startTick :jm_startTick_0 jm_startTick :jm_endTick jm_endTick :jm_endTick_0 jm_endTick :jm_getApproximateElapsed jm_getApproximateElapsed :jm_getApproximateElapsed_0 jm_getApproximateElapsed})
 
 

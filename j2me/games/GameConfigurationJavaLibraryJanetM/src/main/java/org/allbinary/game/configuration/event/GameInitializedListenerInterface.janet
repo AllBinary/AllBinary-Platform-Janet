@@ -23,13 +23,13 @@
 (var jm_onGameInitialized nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInitializedListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInitializedListenerInterface" :jname "org.allbinary.game.configuration.event.GameInitializedListenerInterface"} jproto))
     this))
 
     
 (set jm_onGameInitialized (fn jm_onGameInitialized [this _gameInitializedEvent]
     (error (JR/newException "AbstractMethodError" "onGameInitialized"))))
 
-(set jproto @{:jm_onGameInitialized jm_onGameInitialized})
+(set jproto @{:java-type "GameInitializedListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onGameInitialized jm_onGameInitialized :types_jm_onGameInitialized_1 ["Any" "GameInitializedEvent" ]  :jm_onGameInitialized_1 jm_onGameInitialized})
 
 

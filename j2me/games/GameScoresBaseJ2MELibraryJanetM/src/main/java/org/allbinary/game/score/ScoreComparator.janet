@@ -36,15 +36,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_isHighestBest]
-    (var this (table/setproto @{:jclass "ScoreComparator" :f_logUtil nil :f_isHighestBest false} jproto))
+    (var this (JR/constructorTable @{:jclass "ScoreComparator" :jname "org.allbinary.game.score.ScoreComparator" :f_logUtil nil :f_isHighestBest false} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
         (set (this :f_isHighestBest) _isHighestBest)
     this))
     
 (set jm_getBestScore (fn jm_getBestScore [this]
-    (label jreturn
-        (return jreturn (if (this :f_isHighestBest) (Long/jstatic_MAX_VALUE) 0)))))
+        (if (this :f_isHighestBest) (Long/jstatic_MAX_VALUE) 0)))
     
 (set jm_compare (fn jm_compare [this _recordOne _recordTwo]
     (label jreturn
@@ -56,41 +55,39 @@
         (var _scoreTwo 0)
         (try
             (do
-            (:jm_readUTF _inputStreamOne)
-            (:jm_readUTF _inputStreamTwo)
-            (set _scoreOne (:jm_readLong _inputStreamOne))
-            (set _scoreTwo (:jm_readLong _inputStreamTwo)))
-            ([_e] (do
+            (JR/invoke _inputStreamOne :jm_readUTF)
+            (JR/invoke _inputStreamTwo :jm_readUTF)
+            (set _scoreOne (JR/invoke _inputStreamOne :jm_readLong))
+            (set _scoreTwo (JR/invoke _inputStreamTwo :jm_readLong)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this "compare" _e))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this "compare" _e))))
         (if (this :f_isHighestBest)
             (do
-            (return jreturn (:jm_getHighTooLow this _scoreOne _scoreTwo)))
+            (return jreturn (JR/invoke this :jm_getHighTooLow _scoreOne _scoreTwo)))
             (do
-            (return jreturn (:jm_getLowTooHigh this _scoreOne _scoreTwo)))))))
+            (return jreturn (JR/invoke this :jm_getLowTooHigh _scoreOne _scoreTwo)))))))
     
 (set jm_getHighTooLow (fn jm_getHighTooLow [this _scoreOne _scoreTwo]
-    (label jreturn
         (if (> _scoreOne _scoreTwo)
             (do
-            (return jreturn (RecordComparator/jstatic_PRECEDES)))
+            (break (RecordComparator/jstatic_PRECEDES)))
             (if (< _scoreOne _scoreTwo)
             (do
-            (return jreturn (RecordComparator/jstatic_FOLLOWS)))
+            (break (RecordComparator/jstatic_FOLLOWS)))
             (do
-            (return jreturn (RecordComparator/jstatic_EQUIVALENT))))))))
+            (break (RecordComparator/jstatic_EQUIVALENT)))))))
     
 (set jm_getLowTooHigh (fn jm_getLowTooHigh [this _scoreOne _scoreTwo]
-    (label jreturn
         (if (< _scoreOne _scoreTwo)
             (do
-            (return jreturn (RecordComparator/jstatic_PRECEDES)))
+            (break (RecordComparator/jstatic_PRECEDES)))
             (if (> _scoreOne _scoreTwo)
             (do
-            (return jreturn (RecordComparator/jstatic_FOLLOWS)))
+            (break (RecordComparator/jstatic_FOLLOWS)))
             (do
-            (return jreturn (RecordComparator/jstatic_EQUIVALENT))))))))
+            (break (RecordComparator/jstatic_EQUIVALENT)))))))
 
-(set jproto @{:jm_getBestScore jm_getBestScore :jm_compare jm_compare :jm_getHighTooLow jm_getHighTooLow :jm_getLowTooHigh jm_getLowTooHigh})
+(set jproto @{:java-type "ScoreComparator" :java-interfaces ["RecordComparator" ] :jm_getBestScore jm_getBestScore :jm_getBestScore_0 jm_getBestScore :jm_compare jm_compare :jm_compare_2 jm_compare :jm_getHighTooLow jm_getHighTooLow :jm_getHighTooLow_2 jm_getHighTooLow :jm_getLowTooHigh jm_getLowTooHigh :jm_getLowTooHigh_2 jm_getLowTooHigh})
 
 

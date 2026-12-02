@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShaderStrings" :f_NO_PROGRAM_HANDLE nil :f_UNIFORM_BLOCK_HANDLE nil :f_UNIFORM_HANDLE nil :f_UNIFORM_ATTRIBUTE_HANDLE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ShaderStrings" :jname "org.allbinary.graphics.opengles.shader.ShaderStrings" :f_NO_PROGRAM_HANDLE nil :f_UNIFORM_BLOCK_HANDLE nil :f_UNIFORM_HANDLE nil :f_UNIFORM_ATTRIBUTE_HANDLE nil} jproto))
     (put this :f_NO_PROGRAM_HANDLE "No program handle")
     (put this :f_UNIFORM_BLOCK_HANDLE "Uniform Block Handle: ")
     (put this :f_UNIFORM_HANDLE "Uniform Handle: ")
@@ -39,9 +39,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "ShaderStrings" :java-interfaces [] })
 
 

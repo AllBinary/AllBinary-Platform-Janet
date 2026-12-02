@@ -24,17 +24,17 @@
 
     
 (set jnew_5 (fn jnew_5 [_currentPoints _basicColor _dx _dy _animationBehavior]
-    (var this (table/setproto @{:jclass "AdjustedVectorAnimation" :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AdjustedVectorAnimation" :jname "org.allbinary.animation.AdjustedVectorAnimation" :f_dx 0 :f_dy 0} jproto))
+        (JR/initReceiver this VectorAnimation/jproto VectorAnimation/jnew_3 _currentPoints _basicColor _animationBehavior)
     
     
-        (JR/superInit this (VectorAnimation/jnew_3 _currentPoints _basicColor _animationBehavior))
         (set (this :f_dx) _dx)
         (set (this :f_dy) _dy)
     this))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        ((get VectorAnimation/jproto :jm_paintXY) this _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
+        (JR/invokeFrom VectorAnimation/jproto this :jm_paintXY _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
 
-(set jproto (table/setproto @{:jm_paintXY jm_paintXY} VectorAnimation/jproto))
+(set jproto (table/setproto @{:java-type "AdjustedVectorAnimation" :java-interfaces [] :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} VectorAnimation/jproto))
 
 

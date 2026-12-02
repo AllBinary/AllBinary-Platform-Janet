@@ -28,7 +28,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Intermission" :f_enabled false :f_timeElapsedHelper nil :f_intermissionEnableListener nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Intermission" :jname "org.allbinary.game.Intermission" :f_enabled false :f_timeElapsedHelper nil :f_intermissionEnableListener nil} jproto))
     
     (put this :f_timeElapsedHelper (TimeDelayHelper/jnew_1 0))
     (put this :f_intermissionEnableListener (NullIntermissionEnableListener/jm_getInstance))
@@ -38,20 +38,18 @@
         (set (this :f_intermissionEnableListener) _enableListener)))
     
 (set jm_getTimeDelayHelper (fn jm_getTimeDelayHelper [this]
-    (label jreturn
-        (return jreturn (this :f_timeElapsedHelper)))))
+        (this :f_timeElapsedHelper)))
     
 (set jm_setEnabled (fn jm_setEnabled [this _enabled]
         (set (this :f_enabled) _enabled)
-        (if (:jm_isEnabled this)
+        (if (JR/invoke this :jm_isEnabled)
             (do
-            (:jm_setStartTimeTNT (:jm_getTimeDelayHelper this))))
-        (:jm_notifyIntermission (this :f_intermissionEnableListener) _enabled)))
+            (JR/invoke (JR/invoke this :jm_getTimeDelayHelper) :jm_setStartTimeTNT)))
+        (JR/invoke (this :f_intermissionEnableListener) :jm_notifyIntermission _enabled)))
     
 (set jm_isEnabled (fn jm_isEnabled [this]
-    (label jreturn
-        (return jreturn (this :f_enabled)))))
+        (this :f_enabled)))
 
-(set jproto @{:jm_setListener jm_setListener :jm_getTimeDelayHelper jm_getTimeDelayHelper :jm_setEnabled jm_setEnabled :jm_isEnabled jm_isEnabled})
+(set jproto @{:java-type "Intermission" :java-interfaces ["IntermissionInterface" ] :jm_setListener jm_setListener :types_jm_setListener_1 ["Any" "IntermissionEnableListenerInterface" ]  :jm_setListener_1 jm_setListener :jm_getTimeDelayHelper jm_getTimeDelayHelper :jm_getTimeDelayHelper_0 jm_getTimeDelayHelper :jm_setEnabled jm_setEnabled :jm_setEnabled_1 jm_setEnabled :jm_isEnabled jm_isEnabled :jm_isEnabled_0 jm_isEnabled})
 
 

@@ -24,7 +24,7 @@
 (var jm_removePoints nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScoreableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScoreableInterface" :jname "org.allbinary.game.score.ScoreableInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_removePoints (fn jm_removePoints [this _points]
     (error (JR/newException "AbstractMethodError" "removePoints"))))
 
-(set jproto @{:jm_getPoints jm_getPoints :jm_addPoints jm_addPoints :jm_removePoints jm_removePoints})
+(set jproto @{:java-type "ScoreableInterface" :java-interfaces [] :jm_getPoints jm_getPoints :jm_getPoints_0 jm_getPoints :jm_addPoints jm_addPoints :jm_addPoints_1 jm_addPoints :jm_removePoints jm_removePoints :jm_removePoints_1 jm_removePoints})
 
 

@@ -35,28 +35,26 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlatformInputMappingFactory" :f_logUtil nil :f_inputToGameKeyMapping nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlatformInputMappingFactory" :jname "org.allbinary.game.input.PlatformInputMappingFactory" :f_logUtil nil :f_inputToGameKeyMapping nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_inputToGameKeyMapping (PersistentInputMapping/jm_getNullInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getPersistentInputMappingInstance (fn jm_getPersistentInputMappingInstance [this]
-    (label jreturn
         (try
             (do
             (if (= (this :f_inputToGameKeyMapping) (PersistentInputMapping/jm_getNullInstance))
                 (do
                 (set (this :f_inputToGameKeyMapping) (MotionLaptopGameInputMapping/jnew_0)))))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e))))
-        (return jreturn (this :f_inputToGameKeyMapping)))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e))))
+        (this :f_inputToGameKeyMapping)))
 
-(set jproto @{:jm_getPersistentInputMappingInstance jm_getPersistentInputMappingInstance})
+(set jproto @{:java-type "PlatformInputMappingFactory" :java-interfaces [] :jm_getPersistentInputMappingInstance jm_getPersistentInputMappingInstance :jm_getPersistentInputMappingInstance_0 jm_getPersistentInputMappingInstance})
 
 

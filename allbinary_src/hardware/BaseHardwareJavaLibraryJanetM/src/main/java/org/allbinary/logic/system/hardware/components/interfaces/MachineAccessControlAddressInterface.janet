@@ -21,10 +21,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MachineAccessControlAddressInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "MachineAccessControlAddressInterface" :jname "org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "MachineAccessControlAddressInterface" :java-interfaces [] })
 
 

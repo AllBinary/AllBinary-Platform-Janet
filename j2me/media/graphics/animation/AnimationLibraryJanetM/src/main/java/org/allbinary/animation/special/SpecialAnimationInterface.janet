@@ -24,7 +24,7 @@
 (var jm_isComplete nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SpecialAnimationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "SpecialAnimationInterface" :jname "org.allbinary.animation.special.SpecialAnimationInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_isComplete (fn jm_isComplete [this]
     (error (JR/newException "AbstractMethodError" "isComplete"))))
 
-(set jproto @{:jm_setLastFrame jm_setLastFrame :jm_isComplete jm_isComplete})
+(set jproto @{:java-type "SpecialAnimationInterface" :java-interfaces ["IndexedAnimationInterface" ] :jm_setLastFrame jm_setLastFrame :jm_setLastFrame_0 jm_setLastFrame :jm_isComplete jm_isComplete :jm_isComplete_0 jm_isComplete})
 
 

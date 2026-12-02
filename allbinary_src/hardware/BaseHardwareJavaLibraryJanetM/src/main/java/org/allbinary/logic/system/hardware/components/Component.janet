@@ -23,15 +23,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_componentName]
-    (var this (table/setproto @{:jclass "Component" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Component" :jname "org.allbinary.logic.system.hardware.components.Component" :f_name nil} jproto))
     
         (set (this :f_name) _componentName)
     this))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
 
-(set jproto @{:jm_toString jm_toString})
+(set jproto @{:java-type "Component" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

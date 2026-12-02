@@ -36,8 +36,8 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoCompleteMotionGestureInputEventListener"} jproto))
-    (JR/superInit this (CompleteMotionGestureInputEventListener/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NoCompleteMotionGestureInputEventListener" :jname "org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener"} jproto))
+    (JR/initReceiver this CompleteMotionGestureInputEventListener/jproto CompleteMotionGestureInputEventListener/jnew_0)
     this))
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
@@ -47,9 +47,8 @@
     nil))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto (table/setproto @{:jm_onEvent jm_onEvent :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent} CompleteMotionGestureInputEventListener/jproto))
+(set jproto (table/setproto @{:java-type "NoCompleteMotionGestureInputEventListener" :java-interfaces [] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent :types_jm_onCompleteMotionGestureInputEvent_1 ["Any" "CompleteMotionGestureInputEvent" ]  :jm_onCompleteMotionGestureInputEvent_1 jm_onCompleteMotionGestureInputEvent} CompleteMotionGestureInputEventListener/jproto))
 
 

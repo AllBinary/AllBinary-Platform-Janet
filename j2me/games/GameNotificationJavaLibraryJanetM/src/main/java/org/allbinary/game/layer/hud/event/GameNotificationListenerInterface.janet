@@ -23,13 +23,13 @@
 (var jm_onGameNotificationEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameNotificationListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameNotificationListenerInterface" :jname "org.allbinary.game.layer.hud.event.GameNotificationListenerInterface"} jproto))
     this))
 
     
 (set jm_onGameNotificationEvent (fn jm_onGameNotificationEvent [this _gameNotificationEvent]
     (error (JR/newException "AbstractMethodError" "onGameNotificationEvent"))))
 
-(set jproto @{:jm_onGameNotificationEvent jm_onGameNotificationEvent})
+(set jproto @{:java-type "GameNotificationListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onGameNotificationEvent jm_onGameNotificationEvent :types_jm_onGameNotificationEvent_1 ["Any" "GameNotificationEvent" ]  :jm_onGameNotificationEvent_1 jm_onGameNotificationEvent})
 
 

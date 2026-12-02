@@ -26,18 +26,17 @@
 
     
 (set jnew_1 (fn jnew_1 [_anyType]
-    (var this (table/setproto @{:jclass "InputMappingEvent" :f_inputToGameKeyMapping nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InputMappingEvent" :jname "org.allbinary.game.input.mapping.event.InputMappingEvent" :f_inputToGameKeyMapping nil} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _anyType)
     (put this :f_inputToGameKeyMapping (InputToGameKeyMapping/jm_getNullInstance))
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
     this))
     
 (set jm_setInputToGameKeyMapping (fn jm_setInputToGameKeyMapping [this _inputToGameKeyMapping]
         (set (this :f_inputToGameKeyMapping) _inputToGameKeyMapping)))
     
 (set jm_getInputToGameKeyMapping (fn jm_getInputToGameKeyMapping [this]
-    (label jreturn
-        (return jreturn (this :f_inputToGameKeyMapping)))))
+        (this :f_inputToGameKeyMapping)))
 
-(set jproto (table/setproto @{:jm_setInputToGameKeyMapping jm_setInputToGameKeyMapping :jm_getInputToGameKeyMapping jm_getInputToGameKeyMapping} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "InputMappingEvent" :java-interfaces [] :jm_setInputToGameKeyMapping jm_setInputToGameKeyMapping :types_jm_setInputToGameKeyMapping_1 ["Any" "InputToGameKeyMapping" ]  :jm_setInputToGameKeyMapping_1 jm_setInputToGameKeyMapping :jm_getInputToGameKeyMapping jm_getInputToGameKeyMapping :jm_getInputToGameKeyMapping_0 jm_getInputToGameKeyMapping} AllBinaryEventObject/jproto))
 
 

@@ -34,11 +34,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CommonButtons" :f_STANDARD_BUTTON_SIZE 0 :f_NORMAL_BUTTON nil :f_LARGE_BUTTON nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommonButtons" :jname "org.allbinary.input.motion.button.CommonButtons" :f_STANDARD_BUTTON_SIZE 0 :f_NORMAL_BUTTON nil :f_LARGE_BUTTON nil} jproto))
     
     
     
@@ -48,8 +47,8 @@
             (var jbreak false)
             (while (and (not jbreak) (> _commonButtonSize 64))
                 (label jcontinue
-            (var _totalColumns (JR/idiv (:jm_getLastWidth _displayInfo) _commonButtonSize))
-            (var _totalRows (JR/idiv (:jm_getLastHeight _displayInfo) _commonButtonSize))
+            (var _totalColumns (JR/idiv (JR/invoke _displayInfo :jm_getLastWidth) _commonButtonSize))
+            (var _totalRows (JR/idiv (JR/invoke _displayInfo :jm_getLastHeight) _commonButtonSize))
             (var _max _totalColumns)
             (if (> _totalRows _max)
                 (do
@@ -63,6 +62,6 @@
         (set (this :f_LARGE_BUTTON) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) (JR/i32 (blshift (this :f_STANDARD_BUTTON_SIZE) 1)) (JR/i32 (blshift (this :f_STANDARD_BUTTON_SIZE) 1))))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "CommonButtons" :java-interfaces [] })
 
 

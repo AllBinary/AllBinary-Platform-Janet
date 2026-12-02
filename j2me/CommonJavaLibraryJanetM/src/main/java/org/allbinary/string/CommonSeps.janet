@@ -31,7 +31,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CommonSeps" :f_NEW_LINE nil :f_SEMICOLON nil :f_EQUALS nil :f_SPACE nil :f_COMMA nil :f_COLON nil :f_PERIOD nil :f_UNDERSCORE nil :f_COLON_SEP nil :f_COMMA_SEP nil :f_PARENTHESIS_OPEN nil :f_PARENTHESIS_CLOSE nil :f_BRACE_OPEN nil :f_BRACE_CLOSE nil :f_BRACKET_OPEN nil :f_BRACKET_CLOSE nil :f_DASH nil :f_PERCENT nil :f_AMPERSAND nil :f_FORWARD_SLASH nil :f_BACK_SLASH nil :f_QUESTION nil :f_QUOTE nil :f_QUOTE_END nil :f_COMMENT nil :f_INDENT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommonSeps" :jname "org.allbinary.string.CommonSeps" :f_NEW_LINE nil :f_SEMICOLON nil :f_EQUALS nil :f_SPACE nil :f_COMMA nil :f_COLON nil :f_PERIOD nil :f_UNDERSCORE nil :f_COLON_SEP nil :f_COMMA_SEP nil :f_PARENTHESIS_OPEN nil :f_PARENTHESIS_CLOSE nil :f_BRACE_OPEN nil :f_BRACE_CLOSE nil :f_BRACKET_OPEN nil :f_BRACKET_CLOSE nil :f_DASH nil :f_PERCENT nil :f_AMPERSAND nil :f_FORWARD_SLASH nil :f_BACK_SLASH nil :f_QUESTION nil :f_QUOTE nil :f_QUOTE_END nil :f_COMMENT nil :f_INDENT nil} jproto))
     (put this :f_NEW_LINE "\n")
     (put this :f_SEMICOLON ";")
     (put this :f_EQUALS "=")
@@ -40,8 +40,8 @@
     (put this :f_COLON ":")
     (put this :f_PERIOD ".")
     (put this :f_UNDERSCORE "_")
-    (put this :f_COLON_SEP (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (this :f_COLON)) (this :f_SPACE))))
-    (put this :f_COMMA_SEP (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) (this :f_COMMA)) (this :f_SPACE))))
+    (put this :f_COLON_SEP (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (this :f_COLON)) :jm_append (this :f_SPACE)) :jm_toString))
+    (put this :f_COMMA_SEP (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (this :f_COMMA)) :jm_append (this :f_SPACE)) :jm_toString))
     (put this :f_PARENTHESIS_OPEN "(")
     (put this :f_PARENTHESIS_CLOSE ")")
     (put this :f_BRACE_OPEN "{")
@@ -62,9 +62,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "CommonSeps" :java-interfaces [] })
 
 

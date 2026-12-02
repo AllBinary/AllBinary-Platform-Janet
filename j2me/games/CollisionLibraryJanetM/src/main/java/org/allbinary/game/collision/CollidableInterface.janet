@@ -26,7 +26,7 @@
 (var jm_getCollisionTypeWith nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollidableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableInterface" :jname "org.allbinary.game.collision.CollidableInterface"} jproto))
     this))
 
     
@@ -42,6 +42,6 @@
 (set jm_getCollisionTypeWith (fn jm_getCollisionTypeWith [this _layerInterface]
     (error (JR/newException "AbstractMethodError" "getCollisionTypeWith"))))
 
-(set jproto @{:jm_isCollidable jm_isCollidable :jm_isCollision jm_isCollision :jm_collide jm_collide :jm_getCollisionTypeWith jm_getCollisionTypeWith})
+(set jproto @{:java-type "CollidableInterface" :java-interfaces ["NamedInterface" ] :jm_isCollidable jm_isCollidable :types_jm_isCollidable_1 ["Any" "CollidableCompositeLayer" ]  :jm_isCollidable_1 jm_isCollidable :jm_isCollision jm_isCollision :types_jm_isCollision_2 ["Any" "CollidableCompositeLayer" "CollidableCompositeLayer" ]  :jm_isCollision_2 jm_isCollision :jm_collide jm_collide :types_jm_collide_2 ["Any" "CollidableCompositeLayer" "CollidableCompositeLayer" ]  :jm_collide_2 jm_collide :jm_getCollisionTypeWith jm_getCollisionTypeWith :types_jm_getCollisionTypeWith_1 ["Any" "AllBinaryLayer" ]  :jm_getCollisionTypeWith_1 jm_getCollisionTypeWith})
 
 

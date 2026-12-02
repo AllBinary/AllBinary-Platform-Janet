@@ -32,11 +32,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HttpData" :f_EQUALS nil :f_PARAM_SEP nil :f_URL_PARAM_SEP nil :f_URL_LABEL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HttpData" :jname "org.allbinary.logic.communication.http.HttpData" :f_EQUALS nil :f_PARAM_SEP nil :f_URL_PARAM_SEP nil :f_URL_LABEL nil} jproto))
     
     
     
@@ -47,6 +46,6 @@
         (set (this :f_URL_PARAM_SEP) (_commonSeps :f_QUESTION))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "HttpData" :java-interfaces [] })
 
 

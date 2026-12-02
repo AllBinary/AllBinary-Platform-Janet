@@ -34,7 +34,6 @@
 (defn- CommonSeps/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/string/CommonSeps" "jm_getInstance" args))
 (defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
 (import ./TrueTypeFontUtilBase :as TrueTypeFontUtilBase)
-(defn- SWT/jstatic_IMAGE_PNG [& args] (JR/call jfile "./SWT" "jstatic_IMAGE_PNG" args))
 
 #TTF
 # Java class TrueTypeFontUtil
@@ -112,7 +111,7 @@
         (var _imageLoader (ImageLoader/jnew_0))
         (var _width (:jm_getWidth _image))
         (var _height (:jm_getHeight _image))
-        (var _pixels (array/new-filled (JR/i32 (* _width _height)) 0))
+        (var _pixels (JR/tagArray "I" (array/new-filled (JR/i32 (* _width _height)) 0)))
         (:jm_getRGB _image _pixels 0 _width 0 0 _width _height)
         (var _imageData (ImageData/jnew_4 _width _height 32 (PaletteData/jnew_3 0xFF0000 0xFF00 0xFF)))
         (do

@@ -25,7 +25,7 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerPlacementInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerPlacementInterface" :jname "org.allbinary.game.layer.LayerPlacementInterface"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_getInstance (fn jm_getInstance [this]
     (error (JR/newException "AbstractMethodError" "getInstance"))))
 
-(set jproto @{:jm_getWidth jm_getWidth :jm_getHeight jm_getHeight :jm_getLayerType jm_getLayerType :jm_getInstance jm_getInstance})
+(set jproto @{:java-type "LayerPlacementInterface" :java-interfaces [] :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth :jm_getHeight jm_getHeight :jm_getHeight_0 jm_getHeight :jm_getLayerType jm_getLayerType :jm_getLayerType_0 jm_getLayerType :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

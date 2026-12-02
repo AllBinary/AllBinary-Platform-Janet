@@ -25,15 +25,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_midlet]
-    (var this (table/setproto @{:jclass "MidletExitProcessor" :f_midlet nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MidletExitProcessor" :jname "org.allbinary.midlet.MidletExitProcessor" :f_midlet nil} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     
-    (JR/superInit this (Processor/jnew_0))
         (set (this :f_midlet) _midlet)
     this))
     
 (set jm_process (fn jm_process [this]
         (System/jm_exit 0)))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "MidletExitProcessor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

@@ -24,17 +24,16 @@
 
     
 (set jnew_1 (fn jnew_1 [_layerInterface]
-    (var this (table/setproto @{:jclass "SourceCollisionHelper"} jproto))
-        (JR/superInit this (CollisionHelper/jnew_1 _layerInterface))
+    (var this (JR/constructorTable @{:jclass "SourceCollisionHelper" :jname "org.allbinary.game.collision.SourceCollisionHelper"} jproto))
+        (JR/initReceiver this CollisionHelper/jproto CollisionHelper/jnew_1 _layerInterface)
     this))
     
 (set jm_isCollidable (fn jm_isCollidable [this _layerInterface]
-    (label jreturn
         (if (not= (this :f_sourceLayerInterface) _layerInterface)
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
 
-(set jproto (table/setproto @{:jm_isCollidable jm_isCollidable} CollisionHelper/jproto))
+(set jproto (table/setproto @{:java-type "SourceCollisionHelper" :java-interfaces [] :jm_isCollidable jm_isCollidable :types_jm_isCollidable_1 ["Any" "CollidableCompositeLayer" ]  :jm_isCollidable_1 jm_isCollidable} CollisionHelper/jproto))
 
 

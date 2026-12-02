@@ -25,10 +25,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_file]
-    (var this (table/setproto @{:jclass "AbFileLocalInputStream"} jproto))
-        (JR/superInit this (AbFileInputStream/jnew_1 (JR/className (AbFileNativeUtil/jm_get _file))))
+    (var this (JR/constructorTable @{:jclass "AbFileLocalInputStream" :jname "org.allbinary.logic.io.AbFileLocalInputStream"} jproto))
+        (JR/initReceiver this AbFileInputStream/jproto AbFileInputStream/jnew_1 (JR/invoke (AbFileNativeUtil/jm_get _file) :jm_getPath))
     this))
 
-(set jproto (table/setproto @{} AbFileInputStream/jproto))
+(set jproto (table/setproto @{:java-type "AbFileLocalInputStream" :java-interfaces [] } AbFileInputStream/jproto))
 
 

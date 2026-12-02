@@ -34,12 +34,11 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoScoreable"} jproto))
-        (JR/superInit this (Scoreable/jnew_1 0))
+    (var this (JR/constructorTable @{:jclass "NoScoreable" :jname "org.allbinary.game.score.NoScoreable"} jproto))
+        (JR/initReceiver this Scoreable/jproto Scoreable/jnew_1 0)
     this))
     
 (set jm_addPoints (fn jm_addPoints [this _points]
@@ -48,6 +47,6 @@
 (set jm_removePoints (fn jm_removePoints [this _points]
     nil))
 
-(set jproto (table/setproto @{:jm_addPoints jm_addPoints :jm_removePoints jm_removePoints} Scoreable/jproto))
+(set jproto (table/setproto @{:java-type "NoScoreable" :java-interfaces [] :jm_addPoints jm_addPoints :jm_addPoints_1 jm_addPoints :jm_removePoints jm_removePoints :jm_removePoints_1 jm_removePoints} Scoreable/jproto))
 
 

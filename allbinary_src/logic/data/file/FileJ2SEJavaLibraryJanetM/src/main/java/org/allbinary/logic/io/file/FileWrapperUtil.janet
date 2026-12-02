@@ -27,7 +27,7 @@
 (var jm_wrapFile nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FileWrapperUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "FileWrapperUtil" :jname "org.allbinary.logic.io.file.FileWrapperUtil"} jproto))
     this))
 
     
@@ -43,7 +43,7 @@
                 (set (_abFileArray _index) (AbFile/jnew_1 (_files _index))))
                     (do (set _index (JR/i32 (- _index 1))))))
             (return jreturn _abFileArray))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putSE "Exception Wrapping Files" "FileWrapperUtil" "wrapFiles" _e)
             (return jreturn (array/new-filled 0 nil))))))))
     
@@ -52,10 +52,10 @@
         (try
             (do
             (return jreturn (AbFile/jnew_1 _file)))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putSE "Exception Wrapping File" "FileWrapperUtil" "wrapFile" _e)
             (return jreturn (AbFile/jstatic_NULL_FILE))))))))
 
-(set jproto @{})
+(set jproto @{:java-type "FileWrapperUtil" :java-interfaces [] })
 
 

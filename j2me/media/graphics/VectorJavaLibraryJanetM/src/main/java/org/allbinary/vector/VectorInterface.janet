@@ -23,7 +23,7 @@
 (var jm_setPoints nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VectorInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorInterface" :jname "org.allbinary.vector.VectorInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_setPoints (fn jm_setPoints [this _currentPoints]
     (error (JR/newException "AbstractMethodError" "setPoints"))))
 
-(set jproto @{:jm_getPoints jm_getPoints :jm_setPoints jm_setPoints})
+(set jproto @{:java-type "VectorInterface" :java-interfaces [] :jm_getPoints jm_getPoints :jm_getPoints_1 jm_getPoints :jm_setPoints jm_setPoints :jm_setPoints_1 jm_setPoints})
 
 

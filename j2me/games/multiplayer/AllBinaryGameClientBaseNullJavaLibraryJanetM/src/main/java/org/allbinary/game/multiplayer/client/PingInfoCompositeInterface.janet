@@ -22,13 +22,13 @@
 (var jm_setPingInfo nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PingInfoCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PingInfoCompositeInterface" :jname "org.allbinary.game.multiplayer.client.PingInfoCompositeInterface"} jproto))
     this))
 
     
 (set jm_setPingInfo (fn jm_setPingInfo [this _show]
     (error (JR/newException "AbstractMethodError" "setPingInfo"))))
 
-(set jproto @{:jm_setPingInfo jm_setPingInfo})
+(set jproto @{:java-type "PingInfoCompositeInterface" :java-interfaces [] :jm_setPingInfo jm_setPingInfo :jm_setPingInfo_1 jm_setPingInfo})
 
 

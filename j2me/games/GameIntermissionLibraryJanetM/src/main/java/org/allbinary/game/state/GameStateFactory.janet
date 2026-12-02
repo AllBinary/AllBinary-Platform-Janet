@@ -34,25 +34,23 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameStateFactory" :f_index 0 :f_NO_GAME_STATE nil :f_PLAYING_GAME_STATE nil :f_SHOW_END_RESULT_GAME_STATE nil :f_SHOW_HIGH_SCORE_GAME_STATE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameStateFactory" :jname "org.allbinary.game.state.GameStateFactory" :f_index 0 :f_NO_GAME_STATE nil :f_PLAYING_GAME_STATE nil :f_SHOW_END_RESULT_GAME_STATE nil :f_SHOW_HIGH_SCORE_GAME_STATE nil} jproto))
     (put this :f_index 0)
-    (put this :f_NO_GAME_STATE (:jm_createGameState this "NO_GAME_STATE"))
-    (put this :f_PLAYING_GAME_STATE (:jm_createGameState this "PLAYING_GAME_STATE"))
-    (put this :f_SHOW_END_RESULT_GAME_STATE (:jm_createGameState this "SHOW_END_RESULT_GAME_STATE"))
-    (put this :f_SHOW_HIGH_SCORE_GAME_STATE (:jm_createGameState this "SHOW_HIGH_SCORE_GAME_STATE"))
+    (put this :f_NO_GAME_STATE (JR/invoke this :jm_createGameState "NO_GAME_STATE"))
+    (put this :f_PLAYING_GAME_STATE (JR/invoke this :jm_createGameState "PLAYING_GAME_STATE"))
+    (put this :f_SHOW_END_RESULT_GAME_STATE (JR/invoke this :jm_createGameState "SHOW_END_RESULT_GAME_STATE"))
+    (put this :f_SHOW_HIGH_SCORE_GAME_STATE (JR/invoke this :jm_createGameState "SHOW_HIGH_SCORE_GAME_STATE"))
     this))
     
 (set jm_createGameState (fn jm_createGameState [this _name]
-    (label jreturn
-        (return jreturn (GameState/jnew_2 _name (do (def jold (this :f_index)) (set (this :f_index) (JR/i32 (+ (this :f_index) 1))) jold))))))
+        (GameState/jnew_2 _name (do (def jold (this :f_index)) (set (this :f_index) (JR/i32 (+ (this :f_index) 1))) jold))))
 
-(set jproto @{:jm_createGameState jm_createGameState})
+(set jproto @{:java-type "GameStateFactory" :java-interfaces [] :jm_createGameState jm_createGameState :types_jm_createGameState_1 ["Any" "String" ]  :jm_createGameState_1 jm_createGameState})
 
 

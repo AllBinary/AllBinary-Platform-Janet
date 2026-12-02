@@ -30,11 +30,11 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoDragVelocityBehavior"} jproto))
-    (JR/superInit this (VelocityBehaviorBase/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NoDragVelocityBehavior" :jname "org.allbinary.game.physics.velocity.NoDragVelocityBehavior"} jproto))
+    (JR/initReceiver this VelocityBehaviorBase/jproto VelocityBehaviorBase/jnew_0)
     this))
 
 
-(set jproto (table/setproto @{} VelocityBehaviorBase/jproto))
+(set jproto (table/setproto @{:java-type "NoDragVelocityBehavior" :java-interfaces [] } VelocityBehaviorBase/jproto))
 
 

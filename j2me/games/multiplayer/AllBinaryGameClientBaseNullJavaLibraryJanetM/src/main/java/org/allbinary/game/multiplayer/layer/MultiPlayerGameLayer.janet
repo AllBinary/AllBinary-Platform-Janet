@@ -28,13 +28,12 @@
 
     
 (set jnew_5 (fn jnew_5 [_remoteInfo _groupInterface _name _layerInfo _viewPosition]
-    (var this (table/setproto @{:jclass "MultiPlayerGameLayer"} jproto))
-        (JR/superInit this (CollidableDestroyableDamageableLayer/jnew_4 _groupInterface _name _layerInfo _viewPosition))
+    (var this (JR/constructorTable @{:jclass "MultiPlayerGameLayer" :jname "org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer"} jproto))
+        (JR/initReceiver this CollidableDestroyableDamageableLayer/jproto CollidableDestroyableDamageableLayer/jnew_4 _groupInterface _name _layerInfo _viewPosition)
     this))
     
 (set jm_getMultiplayerBehavior (fn jm_getMultiplayerBehavior [this]
-    (label jreturn
-        (return jreturn (MultiplayerBehavior/jstatic_NULL_MULTIPLAYER_BEHAVIOR)))))
+        (MultiplayerBehavior/jstatic_NULL_MULTIPLAYER_BEHAVIOR)))
     
 (set jm_setPingInfo (fn jm_setPingInfo [this _show]
     nil))
@@ -43,9 +42,8 @@
     nil))
     
 (set jm_getFiring (fn jm_getFiring [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto (table/setproto @{:jm_getMultiplayerBehavior jm_getMultiplayerBehavior :jm_setPingInfo jm_setPingInfo :jm_setFiring jm_setFiring :jm_getFiring jm_getFiring} CollidableDestroyableDamageableLayer/jproto))
+(set jproto (table/setproto @{:java-type "MultiPlayerGameLayer" :java-interfaces ["MultiPlayerGameLayerInterface" ] :jm_getMultiplayerBehavior jm_getMultiplayerBehavior :jm_getMultiplayerBehavior_0 jm_getMultiplayerBehavior :jm_setPingInfo jm_setPingInfo :jm_setPingInfo_1 jm_setPingInfo :jm_setFiring jm_setFiring :jm_setFiring_1 jm_setFiring :jm_getFiring jm_getFiring :jm_getFiring_0 jm_getFiring} CollidableDestroyableDamageableLayer/jproto))
 
 

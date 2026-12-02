@@ -29,20 +29,20 @@
 
     
 (set jnew_4 (fn jnew_4 [_layerInterface _animationInterfaceArray _dx _dy]
-    (var this (table/setproto @{:jclass "AnimationDamageFloaters" :f_logUtil nil :f_layerInterface nil :f_animationInterfaceArray nil :f_circularIndexUtil nil :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationDamageFloaters" :jname "org.allbinary.game.combat.damage.AnimationDamageFloaters" :f_logUtil nil :f_layerInterface nil :f_animationInterfaceArray nil :f_circularIndexUtil nil :f_dx 0 :f_dy 0} jproto))
+    (JR/initReceiver this DamageFloaters/jproto DamageFloaters/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     
     
     
     
-    (JR/superInit this (DamageFloaters/jnew_0))
         (set (this :f_animationInterfaceArray) _animationInterfaceArray)
         (do
             (var _index (JR/i32 (- (length (this :f_animationInterfaceArray)) 1)))
             (while (>= _index 0)
                 (do
-            (JR/className ((this :f_animationInterfaceArray) _index)))
+            (JR/invoke ((this :f_animationInterfaceArray) _index) :jm_setFrame (JR/i32 (- (JR/invoke ((this :f_animationInterfaceArray) _index) :jm_getSize) 1))))
                 (do (set _index (JR/i32 (- _index 1))))))
         (set (this :f_layerInterface) _layerInterface)
         (set (this :f_circularIndexUtil) (CircularIndexUtil/jm_createInstance (length (this :f_animationInterfaceArray))))
@@ -51,32 +51,32 @@
     this))
     
 (set jm_add (fn jm_add [this _damage]
-        (var _i (:jm_getIndex (this :f_circularIndexUtil)))
-        (JR/className ((this :f_animationInterfaceArray) _i))
-        (:jm_next (this :f_circularIndexUtil))))
+        (var _i (JR/invoke (this :f_circularIndexUtil) :jm_getIndex))
+        (JR/invoke ((this :f_animationInterfaceArray) _i) :jm_setFrame 0)
+        (JR/invoke (this :f_circularIndexUtil) :jm_next)))
     
 (set jm_paint (fn jm_paint [this _graphics]
         (try
             (do
-            (var _viewPosition (:jm_getViewPosition (this :f_layerInterface)))
-            (var _x (:jm_getX _viewPosition))
-            (var _y (:jm_getY _viewPosition))
+            (var _viewPosition (JR/invoke (this :f_layerInterface) :jm_getViewPosition))
+            (var _x (JR/invoke _viewPosition :jm_getX))
+            (var _y (JR/invoke _viewPosition :jm_getY))
             (do
                 (var _index 0)
                 (while (< _index (length (this :f_animationInterfaceArray)))
                     (do
                 (var _animationInterface ((this :f_animationInterfaceArray) _index))
-                (if (< (:jm_getFrame _animationInterface) (JR/i32 (- (:jm_getAnimationSize _animationInterface) 1)))
+                (if (< (JR/invoke _animationInterface :jm_getFrame) (JR/i32 (- (JR/invoke _animationInterface :jm_getAnimationSize) 1)))
                     (do
-                    (var _delta (JR/i32 (* (:jm_getFrame _animationInterface) 20)))
-                    (:jm_paintXY _animationInterface _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ (JR/i32 (- _y _delta)) (this :f_dy))))
-                    (:jm_nextFrame _animationInterface))))
+                    (var _delta (JR/i32 (* (JR/invoke _animationInterface :jm_getFrame) 20)))
+                    (JR/invoke _animationInterface :jm_paintXY _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ (JR/i32 (- _y _delta)) (this :f_dy))))
+                    (JR/invoke _animationInterface :jm_nextFrame))))
                     (do (set _index (JR/i32 (+ _index 1)))))))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
             (var _canvasStrings (CanvasStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_canvasStrings :f_PAINT) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_canvasStrings :f_PAINT) _e))))))
 
-(set jproto (table/setproto @{:jm_add jm_add :jm_paint jm_paint} DamageFloaters/jproto))
+(set jproto (table/setproto @{:java-type "AnimationDamageFloaters" :java-interfaces [] :jm_add jm_add :jm_add_1 jm_add :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} DamageFloaters/jproto))
 
 

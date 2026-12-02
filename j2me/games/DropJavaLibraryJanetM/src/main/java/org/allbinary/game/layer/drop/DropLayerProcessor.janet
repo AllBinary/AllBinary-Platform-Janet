@@ -33,17 +33,16 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DropLayerProcessor"} jproto))
-    (JR/superInit this (BasicLayerProcessor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "DropLayerProcessor" :jname "org.allbinary.game.layer.drop.DropLayerProcessor"} jproto))
+    (JR/initReceiver this BasicLayerProcessor/jproto BasicLayerProcessor/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_LAYER_PROCESSOR)))))
+        (jstatic_LAYER_PROCESSOR)))
     
 (set jm_process (fn jm_process [this _allBinaryLayerManager]
-        (var _list (:jm_getList this))
-        (var _size (:jm_size _list))
+        (var _list (JR/invoke this :jm_getList))
+        (var _size (JR/invoke _list :jm_size))
         (var _layerInterface nil)
         (var _dropLayerInterface nil)
         (do
@@ -52,11 +51,11 @@
                 (do
             (set _layerInterface ((_list :f_objectArray) _index))
             (set _dropLayerInterface _layerInterface)
-            (set _layerInterface (:jm_getDroppedLayer _dropLayerInterface))
-            (:jm_append _allBinaryLayerManager _layerInterface))
+            (set _layerInterface (JR/invoke _dropLayerInterface :jm_getDroppedLayer))
+            (JR/invoke _allBinaryLayerManager :jm_append _layerInterface))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_clear _list)))
+        (JR/invoke _list :jm_clear)))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicLayerProcessor/jproto))
+(set jproto (table/setproto @{:java-type "DropLayerProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryLayerManager" ]  :jm_process_1 jm_process} BasicLayerProcessor/jproto))
 
 

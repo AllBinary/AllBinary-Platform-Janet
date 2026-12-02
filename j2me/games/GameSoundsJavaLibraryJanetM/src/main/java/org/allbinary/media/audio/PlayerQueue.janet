@@ -40,7 +40,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_max]
-    (var this (table/setproto @{:jclass "PlayerQueue" :f_commonStrings nil :f_list nil :f_max 0} jproto))
+    (var this (JR/constructorTable @{:jclass "PlayerQueue" :jname "org.allbinary.media.audio.PlayerQueue" :f_commonStrings nil :f_list nil :f_max 0} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_list (BasicArrayListD/jnew_0))
     
@@ -50,10 +50,10 @@
 (set jm_add (fn jm_add [this _sound]
         (try
             (do
-            (if (not (:jm_contains (this :f_list) _sound))
+            (if (not (JR/invoke (this :f_list) :jm_contains _sound))
                 (do
-                (:jm_add (this :f_list) _sound))))
-            ([_e] (do
+                (JR/invoke (this :f_list) :jm_add _sound))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_ADD)))))))
     
 (set jm_process (fn jm_process [this]
@@ -62,33 +62,32 @@
         (try
             (do
             (var _played false)
-            (if (> (:jm_size (this :f_list)) 0)
+            (if (> (JR/invoke (this :f_list) :jm_size) 0)
                 (do
-                (set _sound (:jm_removeAt (this :f_list) 0))
+                (set _sound (JR/invoke (this :f_list) :jm_removeAt 0))
                 (if (not (nil? _sound))
                     (do
-                    (JR/className (:jm_getPlayerP _sound))))
+                    (JR/invoke (JR/invoke _sound :jm_getPlayerP) :jm_start)))
                 (do
-                    (while (> (:jm_size (this :f_list)) (this :f_max))
+                    (while (> (JR/invoke (this :f_list) :jm_size) (this :f_max))
                         (do
-                    (:jm_removeAt (this :f_list) 0))))
+                    (JR/invoke (this :f_list) :jm_removeAt 0))))
                 (set _played true)))
             (return jreturn _played))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _resource ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
             (if (not (nil? _sound))
                 (do
-                (set _resource (:jm_getResource _sound))))
-            (PreLogUtil/jm_put (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((this :f_commonStrings) :f_EXCEPTION_LABEL)) _resource)) this ((this :f_commonStrings) :f_PROCESS))
+                (set _resource (JR/invoke _sound :jm_getResource))))
+            (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_commonStrings) :f_EXCEPTION_LABEL)) :jm_append _resource) :jm_toString) this ((this :f_commonStrings) :f_PROCESS))
             (return jreturn false)))))))
     
 (set jm_clear (fn jm_clear [this]
-        (:jm_clear (this :f_list))))
+        (JR/invoke (this :f_list) :jm_clear)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) (jstatic_TOTAL)) (:jm_size (this :f_list))))))))
+        (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (jstatic_TOTAL)) :jm_appendint (JR/invoke (this :f_list) :jm_size)) :jm_toString)))
 
-(set jproto @{:jm_add jm_add :jm_process jm_process :jm_clear jm_clear :jm_toString jm_toString})
+(set jproto @{:java-type "PlayerQueue" :java-interfaces [] :jm_add jm_add :types_jm_add_1 ["Any" "Sound" ]  :jm_add_1 jm_add :jm_process jm_process :jm_process_0 jm_process :jm_clear jm_clear :jm_clear_0 jm_clear :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

@@ -31,17 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PaintableToImageUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "PaintableToImageUtil" :jname "org.allbinary.image.PaintableToImageUtil"} jproto))
     this))
 
     
 (set jm_getImage (fn jm_getImage [_paintableInterface _width _height]
-    (label jreturn
-        (var _image (:jm_get (GameFeatureImageCacheFactory/jm_getInstance) (JR/className (jstatic_instance)) _width _height))
-        (var _graphics (:jm_getGraphics _image))
-        (:jm_paint _paintableInterface _graphics)
-        (return jreturn _image))))
+        (var _image (JR/invoke (GameFeatureImageCacheFactory/jm_getInstance) :jm_get (JR/invoke (JR/classOf (jstatic_instance)) :jm_getName) _width _height))
+        (var _graphics (JR/invoke _image :jm_getGraphics))
+        (JR/invoke _paintableInterface :jm_paint _graphics)
+        _image))
 
-(set jproto @{})
+(set jproto @{:java-type "PaintableToImageUtil" :java-interfaces [] })
 
 

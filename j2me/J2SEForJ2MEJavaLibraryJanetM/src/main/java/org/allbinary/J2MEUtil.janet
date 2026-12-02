@@ -25,21 +25,18 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "J2MEUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "J2MEUtil" :jname "org.allbinary.J2MEUtil"} jproto))
     this))
     
 (set jm_isJ2ME (fn jm_isJ2ME []
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_isJ2SE (fn jm_isJ2SE []
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_isHTML (fn jm_isHTML []
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{})
+(set jproto @{:java-type "J2MEUtil" :java-interfaces [] })
 
 

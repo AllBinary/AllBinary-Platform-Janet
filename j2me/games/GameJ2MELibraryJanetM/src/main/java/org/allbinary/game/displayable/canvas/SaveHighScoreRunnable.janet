@@ -27,7 +27,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_isLast _textBox]
-    (var this (table/setproto @{:jclass "SaveHighScoreRunnable" :f_progressCanvas nil :f_isLast false :f_textBox nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SaveHighScoreRunnable" :jname "org.allbinary.game.displayable.canvas.SaveHighScoreRunnable" :f_progressCanvas nil :f_isLast false :f_textBox nil} jproto))
     (put this :f_progressCanvas (ProgressCanvasFactory/jm_getInstance))
     
     
@@ -41,14 +41,14 @@
             (do
             (if (this :f_isLast)
                 (do
-                (:jm_submit (this :f_textBox)))
+                (JR/invoke (this :f_textBox) :jm_submit))
                 (do
-                (:jm_saveHighScore (this :f_textBox)))))
-            ([_e] (do
+                (JR/invoke (this :f_textBox) :jm_saveHighScore))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put _logUtil (_commonStrings :f_EXCEPTION) this "run" _e)
-            (:jm_end (this :f_progressCanvas)))))))
+            (JR/invoke _logUtil :jm_put (_commonStrings :f_EXCEPTION) this "run" _e)
+            (JR/invoke (this :f_progressCanvas) :jm_end))))))
 
-(set jproto @{:jm_run jm_run})
+(set jproto @{:java-type "SaveHighScoreRunnable" :java-interfaces ["Runnable" ] :jm_run jm_run :jm_run_0 jm_run})
 
 

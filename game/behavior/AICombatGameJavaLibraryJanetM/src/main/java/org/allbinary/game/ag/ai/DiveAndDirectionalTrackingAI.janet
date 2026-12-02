@@ -62,7 +62,8 @@
 
     
 (set jnew_4 (fn jnew_4 [_ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor]
-    (var this (table/setproto @{:jclass "DiveAndDirectionalTrackingAI" :f_mathUtil nil :f_directionFactory nil :f_gameTickTimeDelayHelper nil :f_timeDelayHelper nil :f_list nil :f_directionalInterface nil :f_velocityInterface nil :f_directionToKeyMap nil :f_initialDropped false :f_diveP false :f_directionOfTarget nil :f_MIN_DISTANCE 0 :f_lastTrackingLayerInterface nil :f_artificialIntelligenceInterface nil :f_aiVistor nil :f_lastDirection nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DiveAndDirectionalTrackingAI" :jname "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI" :f_mathUtil nil :f_directionFactory nil :f_gameTickTimeDelayHelper nil :f_timeDelayHelper nil :f_list nil :f_directionalInterface nil :f_velocityInterface nil :f_directionToKeyMap nil :f_initialDropped false :f_diveP false :f_directionOfTarget nil :f_MIN_DISTANCE 0 :f_lastTrackingLayerInterface nil :f_artificialIntelligenceInterface nil :f_aiVistor nil :f_lastDirection nil} jproto))
+        (JR/initReceiver this BasicAI/jproto BasicAI/jnew_2 _ownerLayerInterface _gameInput)
     (put this :f_mathUtil (MathUtil/jm_getInstance))
     (put this :f_directionFactory (DirectionFactory/jm_getInstance))
     (put this :f_gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory/jm_getInstance))
@@ -79,55 +80,53 @@
     
     
     (put this :f_lastDirection ((DirectionFactory/jm_getInstance) :f_NO_DIRECTION))
-        (JR/superInit this (BasicAI/jnew_2 _ownerLayerInterface _gameInput))
         (set (this :f_aiVistor) _visitor)
         (set (this :f_artificialIntelligenceInterface) _artificialIntelligenceInterface)
-        (var _directionalCompositeInterface (:jm_getOwnerLayerInterface this))
-        (set (this :f_directionalInterface) (:jm_getDirectionalInterface _directionalCompositeInterface))
-        (var _velocityInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-        (set (this :f_velocityInterface) (:jm_getVelocityProperties _velocityInterfaceCompositeInterface))
-        (:jm_addListenerInterface (DestroyedEventHandler/jm_getInstance) this)
-        (:jm_init this)
+        (var _directionalCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (set (this :f_directionalInterface) (JR/invoke _directionalCompositeInterface :jm_getDirectionalInterface))
+        (var _velocityInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (set (this :f_velocityInterface) (JR/invoke _velocityInterfaceCompositeInterface :jm_getVelocityProperties))
+        (JR/invoke (DestroyedEventHandler/jm_getInstance) :jm_addListenerInterface this)
+        (JR/invoke this :jm_init)
     this))
     
 (set jm_processAI (fn jm_processAI [this _allBinaryLayerManager]
-        (if (:jm_isBeyondTarget this)
+        (if (JR/invoke this :jm_isBeyondTarget)
             (do
-            (:jm_init this)
-            (:jm_zero (this :f_velocityInterface))))
+            (JR/invoke this :jm_init)
+            (JR/invoke (this :f_velocityInterface) :jm_zero)))
         (if (not (this :f_diveP))
             (do
-            (:jm_target this _allBinaryLayerManager))
+            (JR/invoke this :jm_target _allBinaryLayerManager))
             (do
-            (:jm_dive this)
-            (:jm_attack this)))
-        (:jm_clear (this :f_list))))
+            (JR/invoke this :jm_dive)
+            (JR/invoke this :jm_attack)))
+        (JR/invoke (this :f_list) :jm_clear)))
     
 (set jm_init (fn jm_init [this]
         (set (this :f_diveP) false)
         (set (this :f_directionOfTarget) ((DirectionFactory/jm_getInstance) :f_NOT_BORDERED_WITH))
-        (:jm_addListenerInterface (TrackingEventHandler/jm_getInstance) this)))
+        (JR/invoke (TrackingEventHandler/jm_getInstance) :jm_addListenerInterface this)))
     
 (set jm_target (fn jm_target [this _allBinaryLayerManager]
-    (label jreturn
-        (if (= (:jm_size (this :f_list)) 0)
+        (if (= (JR/invoke (this :f_list) :jm_size) 0)
             (do
-            (return jreturn)))
-        (var _lastTrackingEvent (:jm_removeAt (this :f_list) 0))
-        (set (this :f_lastTrackingLayerInterface) (:jm_getLayerInterface _lastTrackingEvent))
+            (break)))
+        (var _lastTrackingEvent (JR/invoke (this :f_list) :jm_removeAt 0))
+        (set (this :f_lastTrackingLayerInterface) (JR/invoke _lastTrackingEvent :jm_getLayerInterface))
         (var _layerInterface (this :f_lastTrackingLayerInterface))
-        (var _ownerLayerInterface (:jm_getOwnerLayerInterface this))
-        (var _groupArray (:jm_getGroupInterface _layerInterface))
-        (var _ownerGroupArray (:jm_getGroupInterface _ownerLayerInterface))
+        (var _ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (var _groupArray (JR/invoke _layerInterface :jm_getGroupInterface))
+        (var _ownerGroupArray (JR/invoke _ownerLayerInterface :jm_getGroupInterface))
         (if (= _groupArray _ownerGroupArray)
             (do
-            (return jreturn)))
-        (var _x (:jm_getXP (this :f_lastTrackingLayerInterface)))
-        (var _y (:jm_getYP (this :f_lastTrackingLayerInterface)))
-        (var _yDistance (JR/i32 (- (JR/i32 (- (:jm_getYP _ownerLayerInterface) _y)) (:jm_getHeight _ownerLayerInterface))))
-        (var _xDistance (JR/i32 (- (JR/i32 (- (:jm_getXP _ownerLayerInterface) _x)) (:jm_getWidth _ownerLayerInterface))))
+            (break)))
+        (var _x (JR/invoke (this :f_lastTrackingLayerInterface) :jm_getXP))
+        (var _y (JR/invoke (this :f_lastTrackingLayerInterface) :jm_getYP))
+        (var _yDistance (JR/i32 (- (JR/i32 (- (JR/invoke _ownerLayerInterface :jm_getYP) _y)) (JR/invoke _ownerLayerInterface :jm_getHeight))))
+        (var _xDistance (JR/i32 (- (JR/i32 (- (JR/invoke _ownerLayerInterface :jm_getXP) _x)) (JR/invoke _ownerLayerInterface :jm_getWidth))))
         (var _directionFactory (DirectionFactory/jm_getInstance))
-        (if (> (:jm_abs (this :f_mathUtil) _yDistance) (:jm_abs (this :f_mathUtil) _xDistance))
+        (if (> (JR/invoke (this :f_mathUtil) :jm_abs _yDistance) (JR/invoke (this :f_mathUtil) :jm_abs _xDistance))
             (do
             (if (> _yDistance (this :f_MIN_DISTANCE))
                 (do
@@ -144,159 +143,156 @@
                 (set (this :f_directionOfTarget) (_directionFactory :f_RIGHT)))))))
         (if (and (not (this :f_initialDropped)) (not= (this :f_directionOfTarget) (_directionFactory :f_NOT_BORDERED_WITH)))
             (do
-            (:jm_drop this)))
+            (JR/invoke this :jm_drop)))
         (if (this :f_initialDropped)
             (do
             (if (or (= (this :f_directionOfTarget) (_directionFactory :f_UP)) (= (this :f_directionOfTarget) (_directionFactory :f_DOWN)))
                 (do
-                (:jm_verticalTargeting this _x))
+                (JR/invoke this :jm_verticalTargeting _x))
                 (if (or (= (this :f_directionOfTarget) (_directionFactory :f_LEFT)) (= (this :f_directionOfTarget) (_directionFactory :f_RIGHT)))
                 (do
-                (:jm_horizontalTargeting this _y))
+                (JR/invoke this :jm_horizontalTargeting _y))
                 (do
-                (:jm_processAI (this :f_artificialIntelligenceInterface) _allBinaryLayerManager)))))))))
+                (JR/invoke (this :f_artificialIntelligenceInterface) :jm_processAI _allBinaryLayerManager))))))))
     
 (set jm_verticalTargeting (fn jm_verticalTargeting [this _x]
-        (var _ownerLayerInterface (:jm_getOwnerLayerInterface this))
-        (if (< (:jm_getXP _ownerLayerInterface) _x)
+        (var _ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (if (< (JR/invoke _ownerLayerInterface :jm_getXP) _x)
             (do
-            (:jm_moveRight this)))
-        (if (> (:jm_getXP _ownerLayerInterface) _x)
+            (JR/invoke this :jm_moveRight)))
+        (if (> (JR/invoke _ownerLayerInterface :jm_getXP) _x)
             (do
-            (:jm_moveLeft this)))
-        (if (and (> (:jm_getXP _ownerLayerInterface) (JR/i32 (- _x 3))) (< (:jm_getXP _ownerLayerInterface) (JR/i32 (+ _x 3))))
+            (JR/invoke this :jm_moveLeft)))
+        (if (and (> (JR/invoke _ownerLayerInterface :jm_getXP) (JR/i32 (- _x 3))) (< (JR/invoke _ownerLayerInterface :jm_getXP) (JR/i32 (+ _x 3))))
             (do
-            (:jm_setDive this)))))
+            (JR/invoke this :jm_setDive)))))
     
 (set jm_horizontalTargeting (fn jm_horizontalTargeting [this _y]
-        (var _ownerLayerInterface (:jm_getOwnerLayerInterface this))
-        (if (< (:jm_getYP _ownerLayerInterface) _y)
+        (var _ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (if (< (JR/invoke _ownerLayerInterface :jm_getYP) _y)
             (do
-            (:jm_moveDown this)))
-        (if (> (:jm_getYP _ownerLayerInterface) _y)
+            (JR/invoke this :jm_moveDown)))
+        (if (> (JR/invoke _ownerLayerInterface :jm_getYP) _y)
             (do
-            (:jm_moveUp this)))
-        (if (and (> (:jm_getYP _ownerLayerInterface) (JR/i32 (- _y 3))) (< (:jm_getYP _ownerLayerInterface) (JR/i32 (+ _y 3))))
+            (JR/invoke this :jm_moveUp)))
+        (if (and (> (JR/invoke _ownerLayerInterface :jm_getYP) (JR/i32 (- _y 3))) (< (JR/invoke _ownerLayerInterface :jm_getYP) (JR/i32 (+ _y 3))))
             (do
-            (:jm_setDive this)))))
+            (JR/invoke this :jm_setDive)))))
     
 (set jm_setDive (fn jm_setDive [this]
         (set (this :f_diveP) true)
-        (:jm_zero (this :f_velocityInterface))
-        (:jm_removeListener (TrackingEventHandler/jm_getInstance) this)))
+        (JR/invoke (this :f_velocityInterface) :jm_zero)
+        (JR/invoke (TrackingEventHandler/jm_getInstance) :jm_removeListener this)))
     
 (set jm_moveRight (fn jm_moveRight [this]
-        (:jm_setLastDirection this ((this :f_directionFactory) :f_RIGHT))
-        (:jm_setFrameByDirection (this :f_directionalInterface) (this :f_lastDirection))
-        (:jm_visit (this :f_aiVistor) this)))
+        (JR/invoke this :jm_setLastDirection ((this :f_directionFactory) :f_RIGHT))
+        (JR/invoke (this :f_directionalInterface) :jm_setFrameByDirection (this :f_lastDirection))
+        (JR/invoke (this :f_aiVistor) :jm_visit this)))
     
 (set jm_moveLeft (fn jm_moveLeft [this]
-        (:jm_setLastDirection this ((this :f_directionFactory) :f_LEFT))
-        (:jm_setFrameByDirection (this :f_directionalInterface) (this :f_lastDirection))
-        (:jm_visit (this :f_aiVistor) this)))
+        (JR/invoke this :jm_setLastDirection ((this :f_directionFactory) :f_LEFT))
+        (JR/invoke (this :f_directionalInterface) :jm_setFrameByDirection (this :f_lastDirection))
+        (JR/invoke (this :f_aiVistor) :jm_visit this)))
     
 (set jm_moveDown (fn jm_moveDown [this]
-        (:jm_setLastDirection this ((this :f_directionFactory) :f_DOWN))
-        (:jm_setFrameByDirection (this :f_directionalInterface) (this :f_lastDirection))
-        (:jm_visit (this :f_aiVistor) this)))
+        (JR/invoke this :jm_setLastDirection ((this :f_directionFactory) :f_DOWN))
+        (JR/invoke (this :f_directionalInterface) :jm_setFrameByDirection (this :f_lastDirection))
+        (JR/invoke (this :f_aiVistor) :jm_visit this)))
     
 (set jm_moveUp (fn jm_moveUp [this]
-        (:jm_setLastDirection this ((this :f_directionFactory) :f_UP))
-        (:jm_setFrameByDirection (this :f_directionalInterface) (this :f_lastDirection))
-        (:jm_visit (this :f_aiVistor) this)))
+        (JR/invoke this :jm_setLastDirection ((this :f_directionFactory) :f_UP))
+        (JR/invoke (this :f_directionalInterface) :jm_setFrameByDirection (this :f_lastDirection))
+        (JR/invoke (this :f_aiVistor) :jm_visit this)))
     
 (set jm_dive (fn jm_dive [this]
-        (:jm_setFrameByDirection (this :f_directionalInterface) (this :f_directionOfTarget))
-        (:jm_visit (this :f_aiVistor) this)))
+        (JR/invoke (this :f_directionalInterface) :jm_setFrameByDirection (this :f_directionOfTarget))
+        (JR/invoke (this :f_aiVistor) :jm_visit this)))
     
 (set jm_attack (fn jm_attack [this]
-        ((get BasicAI/jproto :jm_processKeyAI) this (Canvas/jstatic_KEY_NUM1))))
+        (JR/invokeFrom BasicAI/jproto this :jm_processKeyAI (Canvas/jstatic_KEY_NUM1))))
     
 (set jm_drop (fn jm_drop [this]
-        (if (:jm_isTime (this :f_timeDelayHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime))
+        (if (JR/invoke (this :f_timeDelayHelper) :jm_isTime ((this :f_gameTickTimeDelayHelper) :f_startTime))
             (do
             (set (this :f_initialDropped) true)
-            (:jm_visit (this :f_aiVistor) this)))))
+            (JR/invoke (this :f_aiVistor) :jm_visit this)))))
     
 (set jm_isBeyondTarget (fn jm_isBeyondTarget [this]
-    (label jreturn
         (if (= (this :f_directionOfTarget) ((this :f_directionFactory) :f_DOWN))
             (do
-            (if (> (JR/className (:jm_getOwnerLayerInterface this)) (JR/i32 (+ (:jm_getYP (this :f_lastTrackingLayerInterface)) (this :f_MIN_DISTANCE))))
+            (if (> (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface) :jm_getYP) (JR/i32 (+ (JR/invoke (this :f_lastTrackingLayerInterface) :jm_getYP) (this :f_MIN_DISTANCE))))
                 (do
-                (return jreturn true))
+                (break true))
                 (do
-                (return jreturn false))))
+                (break false))))
             (if (= (this :f_directionOfTarget) ((this :f_directionFactory) :f_UP))
             (do
-            (if (< (JR/className (:jm_getOwnerLayerInterface this)) (JR/i32 (+ (:jm_getYP (this :f_lastTrackingLayerInterface)) (this :f_MIN_DISTANCE))))
+            (if (< (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface) :jm_getYP) (JR/i32 (+ (JR/invoke (this :f_lastTrackingLayerInterface) :jm_getYP) (this :f_MIN_DISTANCE))))
                 (do
-                (return jreturn true))
+                (break true))
                 (do
-                (return jreturn false))))
+                (break false))))
             (if (= (this :f_directionOfTarget) ((this :f_directionFactory) :f_RIGHT))
             (do
-            (if (> (JR/className (:jm_getOwnerLayerInterface this)) (JR/i32 (+ (:jm_getXP (this :f_lastTrackingLayerInterface)) (this :f_MIN_DISTANCE))))
+            (if (> (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface) :jm_getXP) (JR/i32 (+ (JR/invoke (this :f_lastTrackingLayerInterface) :jm_getXP) (this :f_MIN_DISTANCE))))
                 (do
-                (return jreturn true))
+                (break true))
                 (do
-                (return jreturn false))))
+                (break false))))
             (if (= (this :f_directionOfTarget) ((this :f_directionFactory) :f_LEFT))
             (do
-            (if (< (JR/className (:jm_getOwnerLayerInterface this)) (JR/i32 (+ (:jm_getXP (this :f_lastTrackingLayerInterface)) (this :f_MIN_DISTANCE))))
+            (if (< (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface) :jm_getXP) (JR/i32 (+ (JR/invoke (this :f_lastTrackingLayerInterface) :jm_getXP) (this :f_MIN_DISTANCE))))
                 (do
-                (return jreturn true))
+                (break true))
                 (do
-                (return jreturn false))))
+                (break false))))
             (do
-            (return jreturn false)))))))))
+            (break false))))))))
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
         (ForcedLogUtil/jm_log ((EventStrings/jm_getInstance) :f_PERFORMANCE_MESSAGE) this)))
     
 (set jm_onMovement (fn jm_onMovement [this _trackingEvent]
-        (:jm_add (this :f_list) _trackingEvent)))
+        (JR/invoke (this :f_list) :jm_add _trackingEvent)))
     
 (set jm_onDestroyed (fn jm_onDestroyed [this _destroyedEvent]
-        (if (= (:jm_getOwnerLayerInterface this) (:jm_getLayerInterface _destroyedEvent))
+        (if (= (JR/invoke this :jm_getOwnerLayerInterface) (JR/invoke _destroyedEvent :jm_getLayerInterface))
             (do
-            (:jm_removeListener (TrackingEventHandler/jm_getInstance) this)
-            (:jm_removeListener (DestroyedEventHandler/jm_getInstance) this)))))
+            (JR/invoke (TrackingEventHandler/jm_getInstance) :jm_removeListener this)
+            (JR/invoke (DestroyedEventHandler/jm_getInstance) :jm_removeListener this)))))
     
 (set jm_setLastDirection (fn jm_setLastDirection [this _lastDirection]
         (set (this :f_lastDirection) _lastDirection)
-        (var _value (:jm_getValue (:jm_getLastDirection this)))
+        (var _value (JR/invoke (JR/invoke this :jm_getLastDirection) :jm_getValue))
         (if (< _value 4)
             (do
-            ((get BasicAI/jproto :jm_setLastKey) this ((this :f_directionToKeyMap) _value))))))
+            (JR/invokeFrom BasicAI/jproto this :jm_setLastKey ((this :f_directionToKeyMap) _value))))))
     
 (set jm_setLastKey (fn jm_setLastKey [this _lastKey]
-        ((get BasicAI/jproto :jm_setLastKey) this _lastKey)
-        (if (= (:jm_getLastKey this) (Canvas/jstatic_LEFT))
+        (JR/invokeFrom BasicAI/jproto this :jm_setLastKey _lastKey)
+        (if (= (JR/invoke this :jm_getLastKey) (Canvas/jstatic_LEFT))
             (do
             (set (this :f_lastDirection) ((DirectionFactory/jm_getInstance) :f_LEFT)))
-            (if (= (:jm_getLastKey this) (Canvas/jstatic_DOWN))
+            (if (= (JR/invoke this :jm_getLastKey) (Canvas/jstatic_DOWN))
             (do
             (set (this :f_lastDirection) ((DirectionFactory/jm_getInstance) :f_DOWN)))
-            (if (= (:jm_getLastKey this) (Canvas/jstatic_UP))
+            (if (= (JR/invoke this :jm_getLastKey) (Canvas/jstatic_UP))
             (do
             (set (this :f_lastDirection) ((DirectionFactory/jm_getInstance) :f_UP)))
-            (if (= (:jm_getLastKey this) (Canvas/jstatic_RIGHT))
+            (if (= (JR/invoke this :jm_getLastKey) (Canvas/jstatic_RIGHT))
             (do
             (set (this :f_lastDirection) ((DirectionFactory/jm_getInstance) :f_RIGHT)))))))))
     
 (set jm_getLastDirection (fn jm_getLastDirection [this]
-    (label jreturn
-        (return jreturn (this :f_lastDirection)))))
+        (this :f_lastDirection)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer ((get BasicAI/jproto :jm_toString) this))
-        (:jm_append _stringBuffer " LastDirection: ")
-        (:jm_append _stringBuffer (:jm_toString_1 (StringUtil/jm_getInstance) (:jm_getLastDirection this)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append (JR/invokeFrom BasicAI/jproto this :jm_toString))
+        (JR/invoke _stringBuffer :jm_append " LastDirection: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (JR/invoke this :jm_getLastDirection)))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_processAI jm_processAI :jm_init jm_init :jm_target jm_target :jm_verticalTargeting jm_verticalTargeting :jm_horizontalTargeting jm_horizontalTargeting :jm_setDive jm_setDive :jm_moveRight jm_moveRight :jm_moveLeft jm_moveLeft :jm_moveDown jm_moveDown :jm_moveUp jm_moveUp :jm_dive jm_dive :jm_attack jm_attack :jm_drop jm_drop :jm_isBeyondTarget jm_isBeyondTarget :jm_onEvent jm_onEvent :jm_onMovement jm_onMovement :jm_onDestroyed jm_onDestroyed :jm_setLastDirection jm_setLastDirection :jm_setLastKey jm_setLastKey :jm_getLastDirection jm_getLastDirection :jm_toString jm_toString} BasicAI/jproto))
+(set jproto (table/setproto @{:java-type "DiveAndDirectionalTrackingAI" :java-interfaces ["TrackingEventListenerInterface" "DestroyedEventListenerInterface" ] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI :jm_init jm_init :jm_init_0 jm_init :jm_target jm_target :types_jm_target_1 ["Any" "AllBinaryLayerManager" ]  :jm_target_1 jm_target :jm_verticalTargeting jm_verticalTargeting :jm_verticalTargeting_1 jm_verticalTargeting :jm_horizontalTargeting jm_horizontalTargeting :jm_horizontalTargeting_1 jm_horizontalTargeting :jm_setDive jm_setDive :jm_setDive_0 jm_setDive :jm_moveRight jm_moveRight :jm_moveRight_0 jm_moveRight :jm_moveLeft jm_moveLeft :jm_moveLeft_0 jm_moveLeft :jm_moveDown jm_moveDown :jm_moveDown_0 jm_moveDown :jm_moveUp jm_moveUp :jm_moveUp_0 jm_moveUp :jm_dive jm_dive :jm_dive_0 jm_dive :jm_attack jm_attack :jm_attack_0 jm_attack :jm_drop jm_drop :jm_drop_0 jm_drop :jm_isBeyondTarget jm_isBeyondTarget :jm_isBeyondTarget_0 jm_isBeyondTarget :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onMovement jm_onMovement :types_jm_onMovement_1 ["Any" "TrackingEvent" ]  :jm_onMovement_1 jm_onMovement :jm_onDestroyed jm_onDestroyed :types_jm_onDestroyed_1 ["Any" "DestroyedEvent" ]  :jm_onDestroyed_1 jm_onDestroyed :jm_setLastDirection jm_setLastDirection :types_jm_setLastDirection_1 ["Any" "Direction" ]  :jm_setLastDirection_1 jm_setLastDirection :jm_setLastKey jm_setLastKey :jm_setLastKey_1 jm_setLastKey :jm_getLastDirection jm_getLastDirection :jm_getLastDirection_0 jm_getLastDirection :jm_toString jm_toString :jm_toString_0 jm_toString} BasicAI/jproto))
 
 

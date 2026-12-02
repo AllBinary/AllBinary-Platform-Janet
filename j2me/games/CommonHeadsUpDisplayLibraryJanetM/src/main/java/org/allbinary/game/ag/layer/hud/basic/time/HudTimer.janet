@@ -32,7 +32,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_maxTime]
-    (var this (table/setproto @{:jclass "HudTimer" :f_startTime 0 :f_hundredthTime 0 :f_maxTime 0 :f_modifier 0 :f_hundrethsString nil :f_totalDigits 0 :f_primitiveLongUtil nil :f_MAX nil :f_gameTickTimeDelayHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HudTimer" :jname "org.allbinary.game.ag.layer.hud.basic.time.HudTimer" :f_startTime 0 :f_hundredthTime 0 :f_maxTime 0 :f_modifier 0 :f_hundrethsString nil :f_totalDigits 0 :f_primitiveLongUtil nil :f_MAX nil :f_gameTickTimeDelayHelper nil} jproto))
     (put this :f_startTime (JR/i32 (- 1)))
     
     
@@ -51,12 +51,11 @@
         (set (this :f_startTime) ((this :f_gameTickTimeDelayHelper) :f_startTime))))
     
 (set jm_get (fn jm_get [this]
-    (label jreturn
-        (return jreturn (this :f_hundredthTime)))))
+        (this :f_hundredthTime)))
     
 (set jm_update (fn jm_update [this]
         (var _lastLowerTime (this :f_hundredthTime))
-        (var _currentTime (- (+ (this :f_modifier) ((this :f_gameTickTimeDelayHelper) :f_startTime)) (this :f_startTime)))
+        (var _currentTime (- (JR/add (this :f_modifier) ((this :f_gameTickTimeDelayHelper) :f_startTime) false) (this :f_startTime)))
         (if (< _currentTime 0)
             (do
             (set _currentTime 0)))
@@ -68,8 +67,8 @@
                 (set (this :f_hundrethsString) (this :f_MAX)))))
             (if (not= _lastLowerTime (this :f_hundredthTime))
             (do
-            (set (this :f_hundrethsString) (:jm_getCharArray (this :f_primitiveLongUtil) (JR/i32 (this :f_hundredthTime))))
-            (set (this :f_totalDigits) (:jm_getCurrentTotalDigits (this :f_primitiveLongUtil))))))))
+            (set (this :f_hundrethsString) (JR/invoke (this :f_primitiveLongUtil) :jm_getCharArray (JR/i32 (this :f_hundredthTime))))
+            (set (this :f_totalDigits) (JR/invoke (this :f_primitiveLongUtil) :jm_getCurrentTotalDigits)))))))
     
 (set jm_reduce (fn jm_reduce [this _value]
         (set (this :f_modifier) (- (this :f_modifier) _value))))
@@ -78,13 +77,11 @@
         (set (this :f_modifier) (+ (this :f_modifier) _value))))
     
 (set jm_getTimeChars (fn jm_getTimeChars [this]
-    (label jreturn
-        (return jreturn (this :f_hundrethsString)))))
+        (this :f_hundrethsString)))
     
 (set jm_getCurrentTotalDigits (fn jm_getCurrentTotalDigits [this]
-    (label jreturn
-        (return jreturn (this :f_totalDigits)))))
+        (this :f_totalDigits)))
 
-(set jproto @{:jm_start jm_start :jm_get jm_get :jm_update jm_update :jm_reduce jm_reduce :jm_add jm_add :jm_getTimeChars jm_getTimeChars :jm_getCurrentTotalDigits jm_getCurrentTotalDigits})
+(set jproto @{:java-type "HudTimer" :java-interfaces [] :jm_start jm_start :jm_start_0 jm_start :jm_get jm_get :jm_get_0 jm_get :jm_update jm_update :jm_update_0 jm_update :jm_reduce jm_reduce :jm_reduce_1 jm_reduce :jm_add jm_add :jm_add_1 jm_add :jm_getTimeChars jm_getTimeChars :jm_getTimeChars_0 jm_getTimeChars :jm_getCurrentTotalDigits jm_getCurrentTotalDigits :jm_getCurrentTotalDigits_0 jm_getCurrentTotalDigits})
 
 

@@ -27,7 +27,7 @@
 (var jm_toString nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationFactoryInitializationVisitor" :f_width 0 :f_height 0 :f_dx 0 :f_dy 0 :f_originalDx 0 :f_originalDy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationFactoryInitializationVisitor" :jname "org.allbinary.animation.image.AnimationFactoryInitializationVisitor" :f_width 0 :f_height 0 :f_dx 0 :f_dy 0 :f_originalDx 0 :f_originalDy 0} jproto))
     
     
     
@@ -41,19 +41,18 @@
     nil))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _commonSeps (CommonSeps/jm_getInstance))
         (var _commonLabels (CommonLabels/jm_getInstance))
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_appendfloat (:jm_append _stringBuffer ((PositionStrings/jm_getInstance) :f_DX_LABEL)) (this :f_dx))
-        (:jm_appendfloat (:jm_append _stringBuffer ((PositionStrings/jm_getInstance) :f_DY_LABEL)) (this :f_dy))
-        (:jm_append _stringBuffer (_commonLabels :f_WIDTH_LABEL))
-        (:jm_appendint _stringBuffer (this :f_width))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_commonLabels :f_HEIGHT_LABEL))
-        (:jm_appendint _stringBuffer (this :f_height))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke (JR/invoke _stringBuffer :jm_append ((PositionStrings/jm_getInstance) :f_DX_LABEL)) :jm_appendfloat (this :f_dx))
+        (JR/invoke (JR/invoke _stringBuffer :jm_append ((PositionStrings/jm_getInstance) :f_DY_LABEL)) :jm_appendfloat (this :f_dy))
+        (JR/invoke _stringBuffer :jm_append (_commonLabels :f_WIDTH_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (this :f_width))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_commonLabels :f_HEIGHT_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (this :f_height))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_visit jm_visit :jm_toString jm_toString})
+(set jproto @{:java-type "AnimationFactoryInitializationVisitor" :java-interfaces [] :jm_visit jm_visit :jm_visit_0 jm_visit :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HorizontalManeuverAIFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "HorizontalManeuverAIFactory" :jname "org.allbinary.game.ag.ai.tactical.HorizontalManeuverAIFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _hashtable _ownerLayerInterface _gameInput]
-    (label jreturn
-        (return jreturn (HorizontalManeuverAI/jnew_2 _ownerLayerInterface _gameInput)))))
+        (HorizontalManeuverAI/jnew_2 _ownerLayerInterface _gameInput)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "HorizontalManeuverAIFactory" :java-interfaces ["ArtificialIntelligenceInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_3 ["Any" "ABHashtable" "AllBinaryLayer" "GameInput" ]  :jm_getInstance_3 jm_getInstance})
 
 

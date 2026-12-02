@@ -62,7 +62,7 @@
     
 (set jm_getRecord (fn jm_getRecord [this _anyType _recordId]
     (label jreturn
-        (return jreturn (array/new-filled 0 0)))))
+        (return jreturn (JR/tagArray "B" (array/new-filled 0 0))))))
     
 (set jm_compareTo (fn jm_compareTo [this _a _b]
     (label jreturn

@@ -33,14 +33,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameBeginSound"} jproto))
-        (JR/superInit this (CompositeSound/jnew_1 "resource:/wav/begin.wav"))
+    (var this (JR/constructorTable @{:jclass "GameBeginSound" :jname "org.allbinary.media.audio.GameBeginSound"} jproto))
+        (JR/initReceiver this CompositeSound/jproto CompositeSound/jnew_1 "resource:/wav/begin.wav")
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_soundInterface)))))
+        (jstatic_soundInterface)))
 
-(set jproto (table/setproto @{} CompositeSound/jproto))
+(set jproto (table/setproto @{:java-type "GameBeginSound" :java-interfaces [] } CompositeSound/jproto))
 
 

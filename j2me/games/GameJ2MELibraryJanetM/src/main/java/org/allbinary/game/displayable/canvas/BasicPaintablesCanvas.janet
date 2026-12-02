@@ -25,25 +25,25 @@
 
     
 (set jnew_4 (fn jnew_4 [_cmdListener _name _allBinaryGameLayerManager _paintableArray]
-    (var this (table/setproto @{:jclass "BasicPaintablesCanvas" :f_paintableArray nil :f_colorFillPaintable nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicPaintablesCanvas" :jname "org.allbinary.game.displayable.canvas.BasicPaintablesCanvas" :f_paintableArray nil :f_colorFillPaintable nil} jproto))
+        (JR/initReceiver this GameCommandCanvas/jproto GameCommandCanvas/jnew_4 _cmdListener _name (JR/invoke _allBinaryGameLayerManager :jm_getBackgroundBasicColor) (JR/invoke _allBinaryGameLayerManager :jm_getForegroundBasicColor))
     
     
-        (JR/superInit this (GameCommandCanvas/jnew_4 _cmdListener _name (:jm_getBackgroundBasicColor _allBinaryGameLayerManager) (:jm_getForegroundBasicColor _allBinaryGameLayerManager)))
         (set (this :f_paintableArray) _paintableArray)
-        (set (this :f_colorFillPaintable) (:jm_getInstance (ColorFillPaintableFactory/jm_getInstance) (:jm_getBackgroundBasicColor _allBinaryGameLayerManager) false))
+        (set (this :f_colorFillPaintable) (JR/invoke (ColorFillPaintableFactory/jm_getInstance) :jm_getInstance (JR/invoke _allBinaryGameLayerManager :jm_getBackgroundBasicColor) false))
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint (this :f_colorFillPaintable) _graphics)
-        (:jm_setColor _graphics (this :f_foregroundColor))
+        (JR/invoke (this :f_colorFillPaintable) :jm_paint _graphics)
+        (JR/invoke _graphics :jm_setColor (this :f_foregroundColor))
         (do
             (var _index (JR/i32 (- (length (this :f_paintableArray)) 1)))
             (while (>= _index 0)
                 (do
-            (JR/className ((this :f_paintableArray) _index)))
+            (JR/invoke ((this :f_paintableArray) _index) :jm_paint _graphics))
                 (do (set _index (JR/i32 (- _index 1))))))
-        ((get GameCommandCanvas/jproto :jm_paint) this _graphics)))
+        (JR/invokeFrom GameCommandCanvas/jproto this :jm_paint _graphics)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint} GameCommandCanvas/jproto))
+(set jproto (table/setproto @{:java-type "BasicPaintablesCanvas" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} GameCommandCanvas/jproto))
 
 

@@ -18,13 +18,13 @@
 (set jsetstatic_NULL_COMMAND_LISTENER (fn jsetstatic_NULL_COMMAND_LISTENER [value] (set jcell_NULL_COMMAND_LISTENER value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullCommandListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullCommandListener" :jname "javax.microedition.lcdui.NullCommandListener"} jproto))
     this))
 
     
 (set jm_commandAction (fn jm_commandAction [this _c _d]
     nil))
 
-(set jproto @{:jm_commandAction jm_commandAction})
+(set jproto @{:java-type "NullCommandListener" :java-interfaces ["CommandListener" ] :jm_commandAction jm_commandAction :types_jm_commandAction_2 ["Any" "Command" "Displayable" ]  :jm_commandAction_2 jm_commandAction})
 
 

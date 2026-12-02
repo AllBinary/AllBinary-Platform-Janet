@@ -23,13 +23,13 @@
 (var jm_processTick nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TickableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "TickableInterface" :jname "org.allbinary.game.tick.TickableInterface"} jproto))
     this))
 
     
 (set jm_processTick (fn jm_processTick [this _allBinaryLayerManager]
     (error (JR/newException "AbstractMethodError" "processTick"))))
 
-(set jproto @{:jm_processTick jm_processTick})
+(set jproto @{:java-type "TickableInterface" :java-interfaces ["NamedInterface" ] :jm_processTick jm_processTick :types_jm_processTick_1 ["Any" "AllBinaryLayerManager" ]  :jm_processTick_1 jm_processTick})
 
 

@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SoundStrings" :f_STOP_ALL nil :f_CLOSE_ALL nil :f_SOUND nil :f_INIT_SOUND nil :f_STOPPING_SOUND nil :f_CLOSING_SOUND nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SoundStrings" :jname "org.allbinary.media.audio.SoundStrings" :f_STOP_ALL nil :f_CLOSE_ALL nil :f_SOUND nil :f_INIT_SOUND nil :f_STOPPING_SOUND nil :f_CLOSING_SOUND nil} jproto))
     (put this :f_STOP_ALL "stopAll")
     (put this :f_CLOSE_ALL "closeAll")
     (put this :f_SOUND " Sound: ")
@@ -41,9 +41,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "SoundStrings" :java-interfaces [] })
 
 

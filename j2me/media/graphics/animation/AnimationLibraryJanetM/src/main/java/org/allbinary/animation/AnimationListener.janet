@@ -23,13 +23,13 @@
 (var jm_onEnd nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationListener" :jname "org.allbinary.animation.AnimationListener"} jproto))
     this))
 
     
 (set jm_onEnd (fn jm_onEnd [this]
     (error (JR/newException "AbstractMethodError" "onEnd"))))
 
-(set jproto @{:jm_onEnd jm_onEnd})
+(set jproto @{:java-type "AnimationListener" :java-interfaces ["EventListenerInterface" ] :jm_onEnd jm_onEnd :jm_onEnd_0 jm_onEnd})
 
 

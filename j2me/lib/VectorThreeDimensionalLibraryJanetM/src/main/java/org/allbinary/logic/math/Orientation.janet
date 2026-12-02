@@ -42,33 +42,31 @@
 
     
 (set jm_getInstance (fn jm_getInstance [_yaw _pitch _roll]
-    (label jreturn
-        (JR/className ((jstatic_SINGLETON) :f_yaw))
-        (JR/className ((jstatic_SINGLETON) :f_pitch))
-        (JR/className ((jstatic_SINGLETON) :f_roll))
-        (return jreturn (jstatic_SINGLETON)))))
+        (JR/invoke ((jstatic_SINGLETON) :f_yaw) :jm_setint _yaw)
+        (JR/invoke ((jstatic_SINGLETON) :f_pitch) :jm_setint _pitch)
+        (JR/invoke ((jstatic_SINGLETON) :f_roll) :jm_setint _roll)
+        (jstatic_SINGLETON)))
     
 (set jnew_3 (fn jnew_3 [_yaw _pitch _roll]
-    (var this (table/setproto @{:jclass "Orientation" :f_yaw nil :f_pitch nil :f_roll nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Orientation" :jname "org.allbinary.logic.math.Orientation" :f_yaw nil :f_pitch nil :f_roll nil} jproto))
     (put this :f_yaw (BasicDecimal/jnew_1 0))
     (put this :f_pitch (BasicDecimal/jnew_1 0))
     (put this :f_roll (BasicDecimal/jnew_1 0))
-        (:jm_setint (this :f_yaw) _yaw)
-        (:jm_setint (this :f_pitch) _pitch)
-        (:jm_setint (this :f_roll) _roll)
+        (JR/invoke (this :f_yaw) :jm_setint _yaw)
+        (JR/invoke (this :f_pitch) :jm_setint _pitch)
+        (JR/invoke (this :f_roll) :jm_setint _roll)
     this))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "Y: ")
-        (:jm_append _stringBuffer (:jm_toString (this :f_yaw)))
-        (:jm_append _stringBuffer " P: ")
-        (:jm_append _stringBuffer (:jm_toString (this :f_pitch)))
-        (:jm_append _stringBuffer " R: ")
-        (:jm_append _stringBuffer (:jm_toString (this :f_roll)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "Y: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_yaw) :jm_toString))
+        (JR/invoke _stringBuffer :jm_append " P: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_pitch) :jm_toString))
+        (JR/invoke _stringBuffer :jm_append " R: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_roll) :jm_toString))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_toString jm_toString})
+(set jproto @{:java-type "Orientation" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

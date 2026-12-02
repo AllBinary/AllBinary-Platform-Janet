@@ -40,16 +40,15 @@
 
     
 (set jm_getInstance_0 (fn jm_getInstance_0 []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VectorMirrorGenerator" :f_logUtil nil :f_vectorAnimationUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorMirrorGenerator" :jname "org.allbinary.animation.VectorMirrorGenerator" :f_logUtil nil :f_vectorAnimationUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance_0))
     (put this :f_vectorAnimationUtil (VectorAnimationUtil/jm_getInstance_0))
     this))
     
-(set jm_getInstance_2 (fn jm_getInstance_2 [this _points _width]
+(set jm_getInstance_2 (JR/overload jm_getInstance_2 ["Any" "[" "INT" ] (fn  [this _points _width]
     (label jreturn
         (try
             (do
@@ -70,30 +69,29 @@
                     (var _index 0)
                     (while (< _index _size2)
                         (do
-                    (:jm_add _pointBasicArrayList (:jm_createXY _pointFactory ((_nextPoints _index) 0) ((_nextPoints _index) 1))))
+                    (JR/invoke _pointBasicArrayList :jm_add (JR/invoke _pointFactory :jm_createXY ((_nextPoints _index) 0) ((_nextPoints _index) 1))))
                         (do (set _index (JR/i32 (+ _index 1))))))
-                (:jm_add _pointsBasicArrayList _pointBasicArrayList))
+                (JR/invoke _pointsBasicArrayList :jm_add _pointBasicArrayList))
                     (do (set _frame (JR/i32 (+ _frame 1))))))
             (do
                 (var _index 0)
                 (while (< _index (length _points))
                     (do
-                (:jm_add _pointsBasicArrayList (:jm_getInstance_2 this ((_pointsBasicArrayList :f_objectArray) _index) _width)))
+                (JR/invoke _pointsBasicArrayList :jm_add (JR/invoke this :jm_getInstance ((_pointsBasicArrayList :f_objectArray) _index) _width)))
                     (do (set _index (JR/i32 (+ _index 1))))))
-            (var _newPoints (:jm_toAnimationArrayFromListOfPointList (this :f_vectorAnimationUtil) _pointsBasicArrayList))
+            (var _newPoints (JR/invoke (this :f_vectorAnimationUtil) :jm_toAnimationArrayFromListOfPointList _pointsBasicArrayList))
             (return jreturn _newPoints))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance_0))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e)
-            (return jreturn ((NullUtil/jm_getInstance_0) :f_NULL_INT_ARRAY_ARRAY_ARRAY))))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e)
+            (return jreturn ((NullUtil/jm_getInstance_0) :f_NULL_INT_ARRAY_ARRAY_ARRAY)))))))))
     
-(set jm_getInstance_2 (fn jm_getInstance_2 [this _pointBasicArrayList _width]
-    (label jreturn
+(set jm_getInstance_2 (JR/overload jm_getInstance_2 ["Any" "BasicArrayList" "INT" ] (fn  [this _pointBasicArrayList _width]
         (var _graphicsPipe (BasicGraphicsPipeline/jnew_1 _pointBasicArrayList))
-        (:jm_createMatrix _graphicsPipe)
-        (:jm_mirror _graphicsPipe _width)
-        (return jreturn (:jm_getMatrix _graphicsPipe)))))
+        (JR/invoke _graphicsPipe :jm_createMatrix)
+        (JR/invoke _graphicsPipe :jm_mirror _width)
+        (JR/invoke _graphicsPipe :jm_getMatrix))))
 
-(set jproto @{:jm_getInstance_2 jm_getInstance_2 :jm_getInstance_2 jm_getInstance_2})
+(set jproto @{:java-type "VectorMirrorGenerator" :java-interfaces [] :jm_getInstance_2 jm_getInstance_2 :jm_getInstance_2 jm_getInstance_2})
 
 

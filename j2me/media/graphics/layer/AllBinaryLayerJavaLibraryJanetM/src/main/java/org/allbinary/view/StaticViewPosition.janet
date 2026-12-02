@@ -26,22 +26,19 @@
 
     
 (set jnew_3 (fn jnew_3 [_x _y _z]
-    (var this (table/setproto @{:jclass "StaticViewPosition"} jproto))
-        (JR/superInit this (ViewPosition/jnew_3 _x _y _z))
+    (var this (JR/constructorTable @{:jclass "StaticViewPosition" :jname "org.allbinary.view.StaticViewPosition"} jproto))
+        (JR/initReceiver this ViewPosition/jproto ViewPosition/jnew_3 _x _y _z)
     this))
     
 (set jm_getX (fn jm_getX [this]
-    (label jreturn
-        (return jreturn (:jm_getRawX this)))))
+        (JR/invoke this :jm_getRawX)))
     
 (set jm_getY (fn jm_getY [this]
-    (label jreturn
-        (return jreturn (:jm_getRawY this)))))
+        (JR/invoke this :jm_getRawY)))
     
 (set jm_getZ (fn jm_getZ [this]
-    (label jreturn
-        (return jreturn (:jm_getRawZ this)))))
+        (JR/invoke this :jm_getRawZ)))
 
-(set jproto (table/setproto @{:jm_getX jm_getX :jm_getY jm_getY :jm_getZ jm_getZ} ViewPosition/jproto))
+(set jproto (table/setproto @{:java-type "StaticViewPosition" :java-interfaces [] :jm_getX jm_getX :jm_getX_0 jm_getX :jm_getY jm_getY :jm_getY_0 jm_getY :jm_getZ jm_getZ :jm_getZ_0 jm_getZ} ViewPosition/jproto))
 
 

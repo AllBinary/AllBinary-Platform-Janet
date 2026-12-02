@@ -22,11 +22,11 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ABHashMap"} jproto))
-    (JR/superInit this (HashMap/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ABHashMap" :jname "org.allbinary.util.ABHashMap"} jproto))
+    (JR/initReceiver this HashMap/jproto HashMap/jnew_0)
     this))
 
 
-(set jproto (table/setproto @{} HashMap/jproto))
+(set jproto (table/setproto @{:java-type "ABHashMap" :java-interfaces [] } HashMap/jproto))
 
 

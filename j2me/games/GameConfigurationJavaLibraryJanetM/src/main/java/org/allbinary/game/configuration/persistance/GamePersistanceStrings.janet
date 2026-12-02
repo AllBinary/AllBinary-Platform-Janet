@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GamePersistanceStrings" :f_SAVED_GAME_RECORD_ID nil :f_SAVED_GAME_CONFIGURATION_RECORD_ID nil :f_DEFAULT_INPUT_MAPPING_RECORD_ID nil :f_SAVED_INPUT_CONFIGURATION_RECORD_ID nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GamePersistanceStrings" :jname "org.allbinary.game.configuration.persistance.GamePersistanceStrings" :f_SAVED_GAME_RECORD_ID nil :f_SAVED_GAME_CONFIGURATION_RECORD_ID nil :f_DEFAULT_INPUT_MAPPING_RECORD_ID nil :f_SAVED_INPUT_CONFIGURATION_RECORD_ID nil} jproto))
     (put this :f_SAVED_GAME_RECORD_ID "_SG")
     (put this :f_SAVED_GAME_CONFIGURATION_RECORD_ID "_SGC")
     (put this :f_DEFAULT_INPUT_MAPPING_RECORD_ID "_DIM")
@@ -39,9 +39,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GamePersistanceStrings" :java-interfaces [] })
 
 

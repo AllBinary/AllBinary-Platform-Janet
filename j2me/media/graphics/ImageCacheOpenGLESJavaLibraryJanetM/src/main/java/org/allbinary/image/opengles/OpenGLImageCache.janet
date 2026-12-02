@@ -39,14 +39,14 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLImageCache" :f_imageCache nil :f_preResourceImageUtil nil :f_gl nil :f_lock nil :f_list nil :f_renderer nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLImageCache" :jname "org.allbinary.image.opengles.OpenGLImageCache" :f_imageCache nil :f_preResourceImageUtil nil :f_gl nil :f_lock nil :f_list nil :f_renderer nil} jproto))
+    (JR/initReceiver this ImageCache/jproto ImageCache/jnew_0)
     (put this :f_imageCache (ImageCacheFactory/jm_getInstance))
     (put this :f_preResourceImageUtil (PreResourceImageUtil/jm_getInstance))
     (put this :f_gl (NullGL10/jstatic_NULL_GL10))
     (put this :f_lock (SynchObject/jnew_0))
     (put this :f_list (BasicArrayListD/jnew_0))
     (put this :f_renderer (AllBinaryRendererBase3/jnew_0))
-    (JR/superInit this (ImageCache/jnew_0))
     this))
     
 (set jm_addListener (fn jm_addListener [this _renderer]
@@ -56,19 +56,18 @@
         (set (this :f_gl) _gl)
         (do
             (do
-                (var _index (JR/i32 (- (:jm_size (this :f_list)) 1)))
+                (var _index (JR/i32 (- (JR/invoke (this :f_list) :jm_size) 1)))
                 (while (>= _index 0)
                     (do
                 (var _openGLESImage (((this :f_list) :f_objectArray) _index))
                 (if (not= _openGLESImage (OpenGLESImage/jstatic_NULL_OPENGL_IMAGE))
                     (do
-                    (:jm_set _openGLESImage _gl))))
+                    (JR/invoke _openGLESImage :jm_set _gl))))
                     (do (set _index (JR/i32 (- _index 1)))))))))
     
 (set jm_createImage (fn jm_createImage [this _caller _width _height]
     (var _width _width)
     (var _height _height)
-    (label jreturn
         (var _textureSize _width)
         (if (> _height _width)
             (do
@@ -79,40 +78,38 @@
             (set _textureSize (JR/i32 (+ _textureSize 1))))))
         (set _width _textureSize)
         (set _height _textureSize)
-        (var _image2 (:jm_get (this :f_imageCache) _caller _width _height))
-        (var _image (:jm_encapsulate (this :f_preResourceImageUtil) _image2))
+        (var _image2 (JR/invoke (this :f_imageCache) :jm_get _caller _width _height))
+        (var _image (JR/invoke (this :f_preResourceImageUtil) :jm_encapsulate _image2))
         (do
             (if (not= _image (NullImage/jstatic_NULL_IMAGE))
                 (do
-                (:jm_add (this :f_list) _image))))
-        (return jreturn _image))))
+                (JR/invoke (this :f_list) :jm_add _image))))
+        _image))
     
 (set jm_createImageFromInputStream (fn jm_createImageFromInputStream [this _key _inputStream]
-    (label jreturn
-        (var _cachedImage (:jm_getWithKey (this :f_imageCache) _key))
-        (var _image (:jm_encapsulate (this :f_preResourceImageUtil) _cachedImage))
+        (var _cachedImage (JR/invoke (this :f_imageCache) :jm_getWithKey _key))
+        (var _image (JR/invoke (this :f_preResourceImageUtil) :jm_encapsulate _cachedImage))
         (do
             (if (not= _image (NullImage/jstatic_NULL_IMAGE))
                 (do
-                (:jm_add (this :f_list) _image))))
-        (return jreturn _image))))
+                (JR/invoke (this :f_list) :jm_add _image))))
+        _image))
     
 (set jm_getGlP (fn jm_getGlP [this]
-    (label jreturn
-        (return jreturn (this :f_gl)))))
+        (this :f_gl)))
     
 (set jm_init (fn jm_init [this _image]
         (try
             (do
             (do
-                (if (:jm_contains (this :f_list) _image)
+                (if (JR/invoke (this :f_list) :jm_contains _image)
                     (do
                     (error (JR/newException "RuntimeException"))))
-                (:jm_add (this :f_list) _image))
-            (:jm_add (this :f_renderer) _image))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke (this :f_list) :jm_add _image))
+            (JR/invoke (this :f_renderer) :jm_add _image))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_INIT) _e))))))
 
-(set jproto (table/setproto @{:jm_addListener jm_addListener :jm_update jm_update :jm_createImage jm_createImage :jm_createImageFromInputStream jm_createImageFromInputStream :jm_getGlP jm_getGlP :jm_init jm_init} ImageCache/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLImageCache" :java-interfaces [] :jm_addListener jm_addListener :types_jm_addListener_1 ["Any" "Any" ]  :jm_addListener_1 jm_addListener :jm_update jm_update :types_jm_update_1 ["Any" "GL10" ]  :jm_update_1 jm_update :jm_createImage jm_createImage :types_jm_createImage_3 ["Any" "String" "INT" "INT" ]  :jm_createImage_3 jm_createImage :jm_createImageFromInputStream jm_createImageFromInputStream :types_jm_createImageFromInputStream_2 ["Any" "Any" "InputStream" ]  :jm_createImageFromInputStream_2 jm_createImageFromInputStream :jm_getGlP jm_getGlP :jm_getGlP_0 jm_getGlP :jm_init jm_init :types_jm_init_1 ["Any" "Image" ]  :jm_init_1 jm_init} ImageCache/jproto))
 
 

@@ -27,37 +27,37 @@
 
     
 (set jnew_4 (fn jnew_4 [_mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor]
-    (var this (table/setproto @{:jclass "GameScrollMenuPaintable"} jproto))
-        (JR/superInit this (BasicGameDemoPaintable/jnew_3 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface))
-        (:jm_setColor this _basicColor)
-        (:jm_addListenerInterface (ColorChangeEventHandler/jm_getInstance) this)
+    (var this (JR/constructorTable @{:jclass "GameScrollMenuPaintable" :jname "org.allbinary.game.paint.GameScrollMenuPaintable"} jproto))
+        (JR/initReceiver this BasicGameDemoPaintable/jproto BasicGameDemoPaintable/jnew_3 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
+        (JR/invoke this :jm_setColor _basicColor)
+        (JR/invoke (ColorChangeEventHandler/jm_getInstance) :jm_addListenerInterface this)
     this))
     
 (set jm_setState (fn jm_setState [this _state]
-        (:jm_setCurrentStatePaintable this (:jm_getMainDemoStatePaintable this))))
+        (JR/invoke this :jm_setCurrentStatePaintable (JR/invoke this :jm_getMainDemoStatePaintable))))
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
     nil))
     
 (set jm_setColor (fn jm_setColor [this _basicColor]
-        (var _mainGameDemoStatePaintable (:jm_getMainDemoStatePaintable this))
-        (var _formPaintable (:jm_getMenuPaintableInterface _mainGameDemoStatePaintable))
-        (var _scrollSelectionForm (:jm_getForm _formPaintable))
-        (JR/className (:jm_getOwnershipPaintableInterface _mainGameDemoStatePaintable))
-        (:jm_setButtonBasicColor _scrollSelectionForm _basicColor)
+        (var _mainGameDemoStatePaintable (JR/invoke this :jm_getMainDemoStatePaintable))
+        (var _formPaintable (JR/invoke _mainGameDemoStatePaintable :jm_getMenuPaintableInterface))
+        (var _scrollSelectionForm (JR/invoke _formPaintable :jm_getForm))
+        (JR/invoke (JR/invoke _mainGameDemoStatePaintable :jm_getOwnershipPaintableInterface) :jm_setBasicColorP _basicColor)
+        (JR/invoke _scrollSelectionForm :jm_setButtonBasicColor _basicColor)
         (var _item nil)
         (var _stringComponent nil)
         (do
-            (var _index (JR/i32 (- (:jm_size _scrollSelectionForm) 1)))
+            (var _index (JR/i32 (- (JR/invoke _scrollSelectionForm :jm_size) 1)))
             (while (>= _index 0)
                 (do
-            (set _item (:jm_get _scrollSelectionForm _index))
-            (set _stringComponent (:jm_getLabelStringComponent _item))
+            (set _item (JR/invoke _scrollSelectionForm :jm_get _index))
+            (set _stringComponent (JR/invoke _item :jm_getLabelStringComponent))
             (if (not (nil? _stringComponent))
                 (do
-                (:jm_setForegroundBasicColor _stringComponent _basicColor))))
+                (JR/invoke _stringComponent :jm_setForegroundBasicColor _basicColor))))
                 (do (set _index (JR/i32 (- _index 1))))))))
 
-(set jproto (table/setproto @{:jm_setState jm_setState :jm_onEvent jm_onEvent :jm_setColor jm_setColor} BasicGameDemoPaintable/jproto))
+(set jproto (table/setproto @{:java-type "GameScrollMenuPaintable" :java-interfaces ["ColorChangeListener" ] :jm_setState jm_setState :jm_setState_1 jm_setState :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_setColor jm_setColor :types_jm_setColor_1 ["Any" "BasicColor" ]  :jm_setColor_1 jm_setColor} BasicGameDemoPaintable/jproto))
 
 

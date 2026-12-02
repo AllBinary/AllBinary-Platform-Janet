@@ -25,22 +25,20 @@
 
     
 (set jnew_1 (fn jnew_1 [_sourceLayerInterface]
-    (var this (table/setproto @{:jclass "CollisionHelper" :f_sourceLayerInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CollisionHelper" :jname "org.allbinary.game.collision.CollisionHelper" :f_sourceLayerInterface nil} jproto))
     
         (set (this :f_sourceLayerInterface) _sourceLayerInterface)
     this))
     
 (set jm_isCollidable (fn jm_isCollidable [this _layerInterface]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_getOwnerLayerInterface (fn jm_getOwnerLayerInterface [this]
-    (label jreturn
-        (return jreturn (this :f_sourceLayerInterface)))))
+        (this :f_sourceLayerInterface)))
     
 (set jm_setOwnerLayerInterface (fn jm_setOwnerLayerInterface [this _sourceLayerInterface]
         (set (this :f_sourceLayerInterface) _sourceLayerInterface)))
 
-(set jproto @{:jm_isCollidable jm_isCollidable :jm_getOwnerLayerInterface jm_getOwnerLayerInterface :jm_setOwnerLayerInterface jm_setOwnerLayerInterface})
+(set jproto @{:java-type "CollisionHelper" :java-interfaces [] :jm_isCollidable jm_isCollidable :types_jm_isCollidable_1 ["Any" "CollidableCompositeLayer" ]  :jm_isCollidable_1 jm_isCollidable :jm_getOwnerLayerInterface jm_getOwnerLayerInterface :jm_getOwnerLayerInterface_0 jm_getOwnerLayerInterface :jm_setOwnerLayerInterface jm_setOwnerLayerInterface :types_jm_setOwnerLayerInterface_1 ["Any" "AllBinaryLayer" ]  :jm_setOwnerLayerInterface_1 jm_setOwnerLayerInterface})
 
 

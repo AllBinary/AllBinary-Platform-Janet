@@ -32,7 +32,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicGroupFactory" :f_NAME nil :f_NO_SUCH_GROUP nil :f_GOOD nil :f_ENEMY nil :f_ENEMY_ON_LEVEL nil :f_NONE nil :f_GOOD_ARRAY nil :f_ENEMY_ARRAY nil :f_ENEMY_ON_LEVEL_ARRAY nil :f_NONE_ARRAY nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicGroupFactory" :jname "org.allbinary.game.identification.BasicGroupFactory" :f_NAME nil :f_NO_SUCH_GROUP nil :f_GOOD nil :f_ENEMY nil :f_ENEMY_ON_LEVEL nil :f_NONE nil :f_GOOD_ARRAY nil :f_ENEMY_ARRAY nil :f_ENEMY_ON_LEVEL_ARRAY nil :f_NONE_ARRAY nil} jproto))
     (put this :f_NAME "GROUP_NAME")
     (put this :f_NO_SUCH_GROUP "No Such Group: ")
     (put this :f_GOOD (Group/jnew_2 "Good Guys" (JR/i16 0)))
@@ -47,12 +47,11 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "BasicGroupFactory" :java-interfaces [] })
 
 

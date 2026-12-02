@@ -32,19 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullABRunnable"} jproto))
-    (JR/superInit this (ABRunnable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NullABRunnable" :jname "org.allbinary.thread.NullABRunnable"} jproto))
+    (JR/initReceiver this ABRunnable/jproto ABRunnable/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_isRunning (fn jm_isRunning [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto (table/setproto @{:jm_isRunning jm_isRunning} ABRunnable/jproto))
+(set jproto (table/setproto @{:java-type "NullABRunnable" :java-interfaces [] :jm_isRunning jm_isRunning :jm_isRunning_0 jm_isRunning} ABRunnable/jproto))
 
 

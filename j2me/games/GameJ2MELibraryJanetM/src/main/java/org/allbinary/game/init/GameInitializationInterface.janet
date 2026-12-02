@@ -22,13 +22,13 @@
 (var jm_init nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInitializationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInitializationInterface" :jname "org.allbinary.game.init.GameInitializationInterface"} jproto))
     this))
 
     
 (set jm_init (fn jm_init [this _abeClientInformation _commandListener _level]
     (error (JR/newException "AbstractMethodError" "init"))))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "GameInitializationInterface" :java-interfaces [] :jm_init jm_init :types_jm_init_3 ["Any" "AbeClientInformationInterface" "CommandListener" "INT" ]  :jm_init_3 jm_init})
 
 

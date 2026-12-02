@@ -24,18 +24,16 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInfoCopyFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInfoCopyFactory" :jname "org.allbinary.game.GameInfoCopyFactory"} jproto))
     this))
 
     
 (set jm_getInstanceMaxLevel (fn jm_getInstanceMaxLevel [_gameInfo _maxLevel]
-    (label jreturn
-        (return jreturn (GameInfo/jnew_5 (:jm_getGameType _gameInfo) (:jm_getGameMode _gameInfo) (:jm_getPlayerType _gameInfo) _maxLevel (:jm_getCurrentLevel _gameInfo))))))
+        (GameInfo/jnew_5 (JR/invoke _gameInfo :jm_getGameType) (JR/invoke _gameInfo :jm_getGameMode) (JR/invoke _gameInfo :jm_getPlayerType) _maxLevel (JR/invoke _gameInfo :jm_getCurrentLevel))))
     
 (set jm_getInstance (fn jm_getInstance [_gameInfo]
-    (label jreturn
-        (return jreturn (GameInfo/jnew_5 (:jm_getGameType _gameInfo) (:jm_getGameMode _gameInfo) (:jm_getPlayerType _gameInfo) (:jm_getHighestLevel _gameInfo) (:jm_getCurrentLevel _gameInfo))))))
+        (GameInfo/jnew_5 (JR/invoke _gameInfo :jm_getGameType) (JR/invoke _gameInfo :jm_getGameMode) (JR/invoke _gameInfo :jm_getPlayerType) (JR/invoke _gameInfo :jm_getHighestLevel) (JR/invoke _gameInfo :jm_getCurrentLevel))))
 
-(set jproto @{})
+(set jproto @{:java-type "GameInfoCopyFactory" :java-interfaces [] })
 
 

@@ -31,31 +31,31 @@
 
     
 (set jnew_2 (fn jnew_2 [_resourceInitializationArray _portion]
-    (var this (table/setproto @{:jclass "CommonGameInitialization" :f_commonStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommonGameInitialization" :jname "org.allbinary.game.init.CommonGameInitialization" :f_commonStrings nil} jproto))
+        (JR/initReceiver this BaseGameInitialization/jproto BaseGameInitialization/jnew_2 _resourceInitializationArray _portion)
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
-        (JR/superInit this (BaseGameInitialization/jnew_2 _resourceInitializationArray _portion))
     this))
     
 (set jm_init (fn jm_init [this _abeClientInformation _commandListener _level]
-        ((get BaseGameInitialization/jproto :jm_init) this _abeClientInformation _commandListener _level)
+        (JR/invokeFrom BaseGameInitialization/jproto this :jm_init _abeClientInformation _commandListener _level)
         (var _resourceLoadingLevelFactory (ResourceLoadingLevelFactory/jm_getInstance))
-        (if (and (not (:jm_isGameInitialized this)) (= _level (JR/className (_resourceLoadingLevelFactory :f_LOAD_ALL))))
+        (if (and (not (JR/invoke this :jm_isGameInitialized)) (= _level (JR/invoke (_resourceLoadingLevelFactory :f_LOAD_ALL) :jm_getLevel)))
             (do
-            (:jm_setGameInitialized this true)
+            (JR/invoke this :jm_setGameInitialized true)
             (var _progressCanvas (ProgressCanvasFactory/jm_getInstance))
-            (:jm_init (SmallIntegerSingletonFactory/jm_getInstance))
-            (:jm_addNormalPortion _progressCanvas 50 "Integers")
-            (:jm_init (PointFactory/jm_getInstance))
-            (:jm_addNormalPortion _progressCanvas 50 "Points")
+            (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_init)
+            (JR/invoke _progressCanvas :jm_addNormalPortion 50 "Integers")
+            (JR/invoke (PointFactory/jm_getInstance) :jm_init)
+            (JR/invoke _progressCanvas :jm_addNormalPortion 50 "Points")
             (AngleFactory/jm_getInstance)
-            (:jm_addNormalPortion _progressCanvas 50 "Angles")
-            (:jm_initGame this)
-            (JR/className ((this :f_resourceInitializationArray) (this :f_GAME_RESOURCES)))))
-        ((get BaseGameInitialization/jproto :jm_resourceInitialization) this _level)))
+            (JR/invoke _progressCanvas :jm_addNormalPortion 50 "Angles")
+            (JR/invoke this :jm_initGame)
+            (JR/invoke ((this :f_resourceInitializationArray) (this :f_GAME_RESOURCES)) :jm_init)))
+        (JR/invokeFrom BaseGameInitialization/jproto this :jm_resourceInitialization _level)))
     
 (set jm_initGame (fn jm_initGame [this]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_initGame jm_initGame} BaseGameInitialization/jproto))
+(set jproto (table/setproto @{:java-type "CommonGameInitialization" :java-interfaces [] :jm_init jm_init :types_jm_init_3 ["Any" "AbeClientInformationInterface" "CommandListener" "INT" ]  :jm_init_3 jm_init :jm_initGame jm_initGame :jm_initGame_0 jm_initGame} BaseGameInitialization/jproto))
 
 

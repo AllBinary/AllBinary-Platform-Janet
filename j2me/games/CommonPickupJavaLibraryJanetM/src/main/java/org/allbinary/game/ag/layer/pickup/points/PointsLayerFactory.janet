@@ -24,15 +24,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_points]
-    (var this (table/setproto @{:jclass "PointsLayerFactory" :f_points 0} jproto))
+    (var this (JR/constructorTable @{:jclass "PointsLayerFactory" :jname "org.allbinary.game.ag.layer.pickup.points.PointsLayerFactory" :f_points 0} jproto))
     
         (set (this :f_points) _points)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (PointsLayer/jnew_1 (this :f_points))))))
+        (PointsLayer/jnew_1 (this :f_points))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "PointsLayerFactory" :java-interfaces ["AllBinaryLayerFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

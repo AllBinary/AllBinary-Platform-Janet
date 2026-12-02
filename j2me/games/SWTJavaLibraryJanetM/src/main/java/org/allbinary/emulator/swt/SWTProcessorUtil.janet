@@ -31,15 +31,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SWTProcessorUtil" :f_swtProcessor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SWTProcessorUtil" :jname "org.allbinary.emulator.swt.SWTProcessorUtil" :f_swtProcessor nil} jproto))
     (put this :f_swtProcessor (SWTProcessor/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "SWTProcessorUtil" :java-interfaces [] })
 
 

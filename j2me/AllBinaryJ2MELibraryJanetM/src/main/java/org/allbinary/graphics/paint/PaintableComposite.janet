@@ -25,9 +25,9 @@
 
     
 (set jnew_1 (fn jnew_1 [_paintableArray]
-    (var this (table/setproto @{:jclass "PaintableComposite" :f_paintableArray nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PaintableComposite" :jname "org.allbinary.graphics.paint.PaintableComposite" :f_paintableArray nil} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_paintableArray) _paintableArray)
     this))
     
@@ -36,7 +36,7 @@
             (var _index (JR/i32 (- (length (this :f_paintableArray)) 1)))
             (while (>= _index 0)
                 (do
-            (JR/className ((this :f_paintableArray) _index)))
+            (JR/invoke ((this :f_paintableArray) _index) :jm_paint _graphics))
                 (do (set _index (JR/i32 (- _index 1))))))))
     
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
@@ -44,9 +44,9 @@
             (var _index (JR/i32 (- (length (this :f_paintableArray)) 1)))
             (while (>= _index 0)
                 (do
-            (JR/className ((this :f_paintableArray) _index)))
+            (JR/invoke ((this :f_paintableArray) _index) :jm_paintThreed _graphics))
                 (do (set _index (JR/i32 (- _index 1))))))))
 
-(set jproto (table/setproto @{:jm_paint jm_paint :jm_paintThreed jm_paintThreed} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "PaintableComposite" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed} Paintable/jproto))
 
 

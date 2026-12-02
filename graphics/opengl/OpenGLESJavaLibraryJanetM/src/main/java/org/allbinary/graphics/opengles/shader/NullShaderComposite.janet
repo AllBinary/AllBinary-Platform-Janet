@@ -32,21 +32,21 @@
 (var jm_getInstance nil)
 
 (set jstatic_instance (fn jstatic_instance []
-  (when (= jcell_instance :jnone) (set jcell_instance (jnew_8 ((OpenGLCapabilities/jm_getInstance) :f_VERSION_2_0) @[(Shader/jnew_0) (Shader/jnew_0)] (CompositeShaderUpdater/jm_getInstance) (ShaderInitializer/jm_getInstance) (ModelViewProjection/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance))))
+  (when (= jcell_instance :jnone) (set jcell_instance (let [janonymousThis (jnew_8 ((OpenGLCapabilities/jm_getInstance) :f_VERSION_2_0) @[(Shader/jnew_0) (Shader/jnew_0)] (CompositeShaderUpdater/jm_getInstance) (ShaderInitializer/jm_getInstance) (ModelViewProjection/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance) (NullOpenGLProcessorFactory/jm_getInstance))] (put janonymousThis :jm_init_1 (fn [janonymousThis _gl]
+    nil)) (put janonymousThis :jm_init (get janonymousThis :jm_init_1)) janonymousThis)))
   jcell_instance))
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_8 (fn jnew_8 [_requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor]
-    (var this (table/setproto @{:jclass "NullShaderComposite"} jproto))
-        (JR/superInit this (ShaderComposite/jnew_8 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor))
+    (var this (JR/constructorTable @{:jclass "NullShaderComposite" :jname "org.allbinary.graphics.opengles.shader.NullShaderComposite"} jproto))
+        (JR/initReceiver this ShaderComposite/jproto ShaderComposite/jnew_8 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
         (set (this :f_useProgramShaderOpenGLProcessor) (NullOpenGLProcessorFactory/jm_getInstance))
     this))
 
-(set jproto (table/setproto @{} ShaderComposite/jproto))
+(set jproto (table/setproto @{:java-type "NullShaderComposite" :java-interfaces [] } ShaderComposite/jproto))
 
 

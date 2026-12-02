@@ -37,14 +37,14 @@
         (set (this :f_listener) _completeMotionGestureInputEventListenerInterface)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryOrientationSensor" :f_listener nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryOrientationSensor" :jname "org.allbinary.input.gyro.AllBinaryOrientationSensor" :f_listener nil} jproto))
+    (JR/initReceiver this AllBinarySensor/jproto AllBinarySensor/jnew_0)
     (put this :f_listener (NoCompleteMotionGestureInputEventListener/jm_getInstance))
-    (JR/superInit this (AllBinarySensor/jnew_0))
     this))
     
 (set jm_getOrientation (fn jm_getOrientation [this]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
 
-(set jproto (table/setproto @{:jm_setListener jm_setListener :jm_getOrientation jm_getOrientation} AllBinarySensor/jproto))
+(set jproto (table/setproto @{:java-type "AllBinaryOrientationSensor" :java-interfaces [] :jm_setListener jm_setListener :types_jm_setListener_1 ["Any" "CompleteMotionGestureInputEventListenerInterface" ]  :jm_setListener_1 jm_setListener :jm_getOrientation jm_getOrientation :jm_getOrientation_0 jm_getOrientation} AllBinarySensor/jproto))
 
 

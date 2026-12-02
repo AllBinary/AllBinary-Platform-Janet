@@ -24,7 +24,7 @@
 (var jm_toggleMenu nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PopupMenuInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PopupMenuInterface" :jname "org.allbinary.game.displayable.canvas.PopupMenuInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_toggleMenu (fn jm_toggleMenu [this]
     (error (JR/newException "AbstractMethodError" "toggleMenu"))))
 
-(set jproto @{:jm_popupMenu jm_popupMenu :jm_closeMenu jm_closeMenu :jm_toggleMenu jm_toggleMenu})
+(set jproto @{:java-type "PopupMenuInterface" :java-interfaces [] :jm_popupMenu jm_popupMenu :jm_popupMenu_0 jm_popupMenu :jm_closeMenu jm_closeMenu :jm_closeMenu_0 jm_closeMenu :jm_toggleMenu jm_toggleMenu :jm_toggleMenu_0 jm_toggleMenu})
 
 

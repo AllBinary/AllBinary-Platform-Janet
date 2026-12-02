@@ -31,19 +31,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CharArrayFactory" :f_zeroCharArray nil} jproto))
-    (put this :f_zeroCharArray (array/new-filled 0 0))
+    (var this (JR/constructorTable @{:jclass "CharArrayFactory" :jname "org.allbinary.logic.java.character.CharArrayFactory" :f_zeroCharArray nil} jproto))
+    (put this :f_zeroCharArray (JR/tagArray "C" (array/new-filled 0 0)))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getZeroCharArray (fn jm_getZeroCharArray [this]
-    (label jreturn
-        (return jreturn (this :f_zeroCharArray)))))
+        (this :f_zeroCharArray)))
 
-(set jproto @{:jm_getZeroCharArray jm_getZeroCharArray})
+(set jproto @{:java-type "CharArrayFactory" :java-interfaces [] :jm_getZeroCharArray jm_getZeroCharArray :jm_getZeroCharArray_0 jm_getZeroCharArray})
 
 

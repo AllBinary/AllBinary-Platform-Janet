@@ -45,10 +45,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "InputPersistance" :f_tsUtil nil :f_hashtableUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InputPersistance" :jname "org.allbinary.game.input.InputPersistance" :f_tsUtil nil :f_hashtableUtil nil} jproto))
+        (JR/initReceiver this BasicPersitance/jproto BasicPersitance/jnew_1 _name)
     (put this :f_tsUtil (TsUtil/jm_getInstance))
     (put this :f_hashtableUtil (HashtableUtil/jm_getInstance))
-        (JR/superInit this (BasicPersitance/jnew_1 _name))
     this))
     
 (set jm_loadAll (fn jm_loadAll [this _abeClientInformation]
@@ -57,11 +57,11 @@
             (if (not (nil? _recordStore))
                 (do
                 (PreLogUtil/jm_put ((this :f_persistanceStrings) :f_CLOSING_RECORDSTORE) this ((this :f_persistanceStrings) :f_LOAD_ALL))
-                (:jm_closeRecordStore _recordStore))))
+                (JR/invoke _recordStore :jm_closeRecordStore))))
             (try
             (do
-            (set _recordStore (RecordStore/jm_openRecordStore (:jm_getRecordId this _abeClientInformation) true))
-            (var _recordEnum (:jm_enumerateRecords _recordStore (NullRecordFilter/jstatic_NULL_RECORD_FILTER) (NullRecordComparator/jstatic_NULL_RECORD_COMPARATOR) true))
+            (set _recordStore (RecordStore/jm_openRecordStore (JR/invoke this :jm_getRecordId _abeClientInformation) true))
+            (var _recordEnum (JR/invoke _recordStore :jm_enumerateRecords (NullRecordFilter/jstatic_NULL_RECORD_FILTER) (NullRecordComparator/jstatic_NULL_RECORD_COMPARATOR) true))
             (var _gameActionInputId 0)
             (var _inputId 0)
             (var _gameActionInput nil)
@@ -76,55 +76,55 @@
             (var _byteArrayInputStream nil)
             (var _inputStream nil)
             (do
-                (while (:jm_hasNextElement _recordEnum)
+                (while (JR/invoke _recordEnum :jm_hasNextElement)
                     (do
-                (var _id (:jm_nextRecordId _recordEnum))
-                (:jm_delete _stringBuffer 0 (:jm_length _stringBuffer))
-                (JR/className (this :f_logUtil))
-                (set _recordAsBytes (:jm_getRecord (this :f_tsUtil) _recordStore _id))
+                (var _id (JR/invoke _recordEnum :jm_nextRecordId))
+                (JR/invoke _stringBuffer :jm_delete 0 (JR/invoke _stringBuffer :jm_length))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringBuffer :jm_append ((this :f_persistanceStrings) :f_LOADING_ID)) :jm_appendint _id) :jm_toString) this ((this :f_persistanceStrings) :f_LOAD_ALL))
+                (set _recordAsBytes (JR/invoke (this :f_tsUtil) :jm_getRecord _recordStore _id))
                 (if (not (nil? _recordAsBytes))
                     (do
                     (set _byteArrayInputStream (ByteArrayInputStream/jnew_1 _recordAsBytes))
                     (set _inputStream (DataInputStream/jnew_1 _byteArrayInputStream))
-                    (set _hashtable (:jm_createHashtable _stdUtil))
+                    (set _hashtable (JR/invoke _stdUtil :jm_createHashtable))
                     (var _value 0)
                     (do
-                        (while (> (:jm_available _inputStream) 0)
+                        (while (> (JR/invoke _inputStream :jm_available) 0)
                             (do
-                        (var _gameActionInputIdAsString (:jm_readUTF _inputStream))
+                        (var _gameActionInputIdAsString (JR/invoke _inputStream :jm_readUTF))
                         (set _value (Integer/jm_parseInt _gameActionInputIdAsString))
                         (set _gameActionInputId _value)
-                        (:jm_readUTF _inputStream)
-                        (set _value (Integer/jm_parseInt (:jm_readUTF _inputStream)))
+                        (JR/invoke _inputStream :jm_readUTF)
+                        (set _value (Integer/jm_parseInt (JR/invoke _inputStream :jm_readUTF)))
                         (set _inputId _value)
-                        (set _gameActionInput (:jm_getGameKey _gameKeyFactory (JR/i32 _gameActionInputId)))
-                        (set _input (:jm_getInstanceById _inputFactory (JR/i32 _inputId)))
+                        (set _gameActionInput (JR/invoke _gameKeyFactory :jm_getGameKey (JR/i32 _gameActionInputId)))
+                        (set _input (JR/invoke _inputFactory :jm_getInstanceById (JR/i32 _inputId)))
                         (if (or (= _input (_inputFactory :f_NO_INPUT)) (nil? _gameActionInput))
                             (do
-                            (:jm_delete _stringBuffer 0 (:jm_length _stringBuffer))
+                            (JR/invoke _stringBuffer :jm_delete 0 (JR/invoke _stringBuffer :jm_length))
                             (if (= _input (_inputFactory :f_NO_INPUT))
                                 (do
-                                (:jm_append _stringBuffer ((this :f_persistanceStrings) :f_ERROR_LOADING_ID))
-                                (:jm_appendlong _stringBuffer _inputId)
-                                (:jm_append _stringBuffer ((this :f_persistanceStrings) :f_GAME_ACTION_INPUT))
-                                (:jm_appendlong _stringBuffer _gameActionInputId)
-                                (PreLogUtil/jm_put (:jm_toString _stringBuffer) this ((this :f_persistanceStrings) :f_LOAD_ALL))))
+                                (JR/invoke _stringBuffer :jm_append ((this :f_persistanceStrings) :f_ERROR_LOADING_ID))
+                                (JR/invoke _stringBuffer :jm_appendlong _inputId)
+                                (JR/invoke _stringBuffer :jm_append ((this :f_persistanceStrings) :f_GAME_ACTION_INPUT))
+                                (JR/invoke _stringBuffer :jm_appendlong _gameActionInputId)
+                                (PreLogUtil/jm_put (JR/invoke _stringBuffer :jm_toString) this ((this :f_persistanceStrings) :f_LOAD_ALL))))
                             (if (nil? _gameActionInput)
                                 (do
-                                (:jm_delete _stringBuffer 0 (:jm_length _stringBuffer))
-                                (:jm_append _stringBuffer ((this :f_persistanceStrings) :f_ERROR_LOADING))
-                                (:jm_appendlong _stringBuffer _gameActionInputId)
-                                (:jm_append _stringBuffer ((this :f_persistanceStrings) :f_ID))
-                                (:jm_appendlong _stringBuffer _inputId)
-                                (PreLogUtil/jm_put (:jm_toString _stringBuffer) this ((this :f_persistanceStrings) :f_LOAD_ALL)))))
+                                (JR/invoke _stringBuffer :jm_delete 0 (JR/invoke _stringBuffer :jm_length))
+                                (JR/invoke _stringBuffer :jm_append ((this :f_persistanceStrings) :f_ERROR_LOADING))
+                                (JR/invoke _stringBuffer :jm_appendlong _gameActionInputId)
+                                (JR/invoke _stringBuffer :jm_append ((this :f_persistanceStrings) :f_ID))
+                                (JR/invoke _stringBuffer :jm_appendlong _inputId)
+                                (PreLogUtil/jm_put (JR/invoke _stringBuffer :jm_toString) this ((this :f_persistanceStrings) :f_LOAD_ALL)))))
                             (do
                             nil))
-                        (:jm_put _hashtable _input _gameActionInput))))
-                    (JR/className (this :f_valueList))
-                    (JR/className (this :f_idList)))
+                        (JR/invoke _hashtable :jm_put _input _gameActionInput))))
+                    (JR/invoke (this :f_valueList) :jm_add _hashtable)
+                    (JR/invoke (this :f_idList) :jm_add (JR/invoke _smallIntegerSingletonFactory :jm_getAt _id)))
                     (do
                     nil))))))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error _e)))))))
     
 (set jm_save (fn jm_save [this _abeClientInformation _hashtable]
@@ -133,12 +133,12 @@
             (if (not (nil? _recordStore))
                 (do
                 (PreLogUtil/jm_put ((this :f_persistanceStrings) :f_CLOSING_RECORDSTORE) this ((this :f_commonStrings) :f_SAVE))
-                (:jm_closeRecordStore _recordStore))))
+                (JR/invoke _recordStore :jm_closeRecordStore))))
             (try
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (PreLogUtil/jm_put (:jm_toString (:jm_append (:jm_append _stringBuffer ((this :f_persistanceStrings) :f_SAVING)) (:jm_toString_1 (StringUtil/jm_getInstance) _hashtable))) this ((this :f_commonStrings) :f_SAVE))
-            (set _recordStore (RecordStore/jm_openRecordStore (:jm_getRecordId this _abeClientInformation) true))
+            (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke _stringBuffer :jm_append ((this :f_persistanceStrings) :f_SAVING)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _hashtable)) :jm_toString) this ((this :f_commonStrings) :f_SAVE))
+            (set _recordStore (RecordStore/jm_openRecordStore (JR/invoke this :jm_getRecordId _abeClientInformation) true))
             (var _byteArrayOutputStream (ByteArrayOutputStream/jnew_0))
             (var _outputStream (DataOutputStream/jnew_1 _byteArrayOutputStream))
             (var _gameActionInput nil)
@@ -147,31 +147,31 @@
             (var _savedGameBytes nil)
             (var _commonSeps (CommonSeps/jm_getInstance))
             (var _smallIntegerSingletonFactory (SmallIntegerSingletonFactory/jm_getInstance))
-            (var _inputObjectArray (:jm_getKeysAsArray (this :f_hashtableUtil) _hashtable))
+            (var _inputObjectArray (JR/invoke (this :f_hashtableUtil) :jm_getKeysAsArray _hashtable))
             (var _size (length _inputObjectArray))
             (do
                 (var _index 0)
                 (while (< _index _size)
                     (do
                 (set _gameActionInput (_inputObjectArray _index))
-                (set _list (:jm_get _hashtable (_inputObjectArray _index)))
+                (set _list (JR/invoke _hashtable :jm_get (_inputObjectArray _index)))
                 (do
                     (var _index2 0)
-                    (while (< _index2 (:jm_size _list))
+                    (while (< _index2 (JR/invoke _list :jm_size))
                         (do
-                    (var _gameActionInputIdAsString (JR/toString (:jm_getAt _smallIntegerSingletonFactory (:jm_getId _gameActionInput))))
-                    (:jm_writeUTF _outputStream _gameActionInputIdAsString)
-                    (:jm_writeUTF _outputStream (_commonSeps :f_EQUALS))
+                    (var _gameActionInputIdAsString (JR/toString (JR/invoke _smallIntegerSingletonFactory :jm_getAt (JR/invoke _gameActionInput :jm_getId))))
+                    (JR/invoke _outputStream :jm_writeUTF _gameActionInputIdAsString)
+                    (JR/invoke _outputStream :jm_writeUTF (_commonSeps :f_EQUALS))
                     (set _input ((_list :f_objectArray) _index2))
-                    (var _inputIdAsString (JR/toString (:jm_getAt _smallIntegerSingletonFactory (:jm_getId _input))))
-                    (:jm_writeUTF _outputStream _inputIdAsString))
+                    (var _inputIdAsString (JR/toString (JR/invoke _smallIntegerSingletonFactory :jm_getAt (JR/invoke _input :jm_getId))))
+                    (JR/invoke _outputStream :jm_writeUTF _inputIdAsString))
                         (do (set _index2 (JR/i32 (+ _index2 1)))))))
                     (do (set _index (JR/i32 (+ _index 1))))))
-            (set _savedGameBytes (:jm_toByteArray _byteArrayOutputStream))
-            (:jm_addRecord _recordStore _savedGameBytes 0 (length _savedGameBytes)))
-            ([_e] (do
+            (set _savedGameBytes (JR/invoke _byteArrayOutputStream :jm_toByteArray))
+            (JR/invoke _recordStore :jm_addRecord _savedGameBytes 0 (length _savedGameBytes)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error _e)))))))
 
-(set jproto (table/setproto @{:jm_loadAll jm_loadAll :jm_save jm_save} BasicPersitance/jproto))
+(set jproto (table/setproto @{:java-type "InputPersistance" :java-interfaces [] :jm_loadAll jm_loadAll :types_jm_loadAll_1 ["Any" "AbeClientInformationInterface" ]  :jm_loadAll_1 jm_loadAll :jm_save jm_save :types_jm_save_2 ["Any" "AbeClientInformationInterface" "ABHashtable" ]  :jm_save_2 jm_save} BasicPersitance/jproto))
 
 

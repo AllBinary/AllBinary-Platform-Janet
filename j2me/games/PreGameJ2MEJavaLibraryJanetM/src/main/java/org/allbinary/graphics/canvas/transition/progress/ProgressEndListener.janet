@@ -30,13 +30,13 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ProgressEndListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "ProgressEndListener" :jname "org.allbinary.graphics.canvas.transition.progress.ProgressEndListener"} jproto))
     this))
 
     
 (set jm_onEndEvent (fn jm_onEndEvent [this]
     nil))
 
-(set jproto @{:jm_onEndEvent jm_onEndEvent})
+(set jproto @{:java-type "ProgressEndListener" :java-interfaces [] :jm_onEndEvent jm_onEndEvent :jm_onEndEvent_0 jm_onEndEvent})
 
 

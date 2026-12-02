@@ -23,13 +23,13 @@
 (var jm_onAnalogControllerConfigurationEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnalogControllerConfigurationEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnalogControllerConfigurationEventListenerInterface" :jname "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onAnalogControllerConfigurationEvent (fn jm_onAnalogControllerConfigurationEvent [this _analogControllerConfigurationEvent]
     (error (JR/newException "AbstractMethodError" "onAnalogControllerConfigurationEvent"))))
 
-(set jproto @{:jm_onAnalogControllerConfigurationEvent jm_onAnalogControllerConfigurationEvent})
+(set jproto @{:java-type "AnalogControllerConfigurationEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onAnalogControllerConfigurationEvent jm_onAnalogControllerConfigurationEvent :types_jm_onAnalogControllerConfigurationEvent_1 ["Any" "AnalogControllerConfigurationEvent" ]  :jm_onAnalogControllerConfigurationEvent_1 jm_onAnalogControllerConfigurationEvent})
 
 

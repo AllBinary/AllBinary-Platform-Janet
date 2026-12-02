@@ -33,18 +33,17 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScrollMapEventHandler"} jproto))
-    (JR/superInit this (BasicEventHandler/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ScrollMapEventHandler" :jname "org.allbinary.layer.event.ScrollMapEventHandler"} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_process (fn jm_process [this _eventObject _eventListenerInterface]
         (var _scrollMapEventListenerInterface _eventListenerInterface)
-        (:jm_onMoveEvent _scrollMapEventListenerInterface _eventObject)))
+        (JR/invoke _scrollMapEventListenerInterface :jm_onMoveEvent _eventObject)))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "ScrollMapEventHandler" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryEventObject" "EventListenerInterface" ]  :jm_process_2 jm_process} BasicEventHandler/jproto))
 
 

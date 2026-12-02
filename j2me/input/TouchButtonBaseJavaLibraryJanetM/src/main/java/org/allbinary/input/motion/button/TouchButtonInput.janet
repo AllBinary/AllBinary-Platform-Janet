@@ -31,33 +31,31 @@
 
     
 (set jnew_2 (fn jnew_2 [_id _name]
-    (var this (table/setproto @{:jclass "TouchButtonInput" :f_logUtil nil :f_gameKeyEventFactory nil :f_TOUCH_BUTTON_SOURCE_ID 0 :f_gameKeyEvent nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchButtonInput" :jname "org.allbinary.input.motion.button.TouchButtonInput" :f_logUtil nil :f_gameKeyEventFactory nil :f_TOUCH_BUTTON_SOURCE_ID 0 :f_gameKeyEvent nil} jproto))
+        (JR/initReceiver this Input/jproto Input/jnew_2 _id _name)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_gameKeyEventFactory (GameKeyEventFactory/jm_getInstance))
     (put this :f_TOUCH_BUTTON_SOURCE_ID ((this :f_gameKeyEventFactory) :f_TOUCH_BUTTON_SOURCE_ID))
     (put this :f_gameKeyEvent (GameKeyEvent/jstatic_NONE))
-        (JR/superInit this (Input/jnew_2 _id _name))
         (var _inputFactory (InputFactory/jm_getInstance))
-        (:jm_add _inputFactory (:jm_getId this) this)
+        (JR/invoke _inputFactory :jm_add (JR/invoke this :jm_getId) this)
     this))
     
 (set jm_update (fn jm_update [this _inputToGameKeyMapping]
         (try
             (do
-            (var _gameKey (:jm_getInstance _inputToGameKeyMapping (:jm_getId this)))
-            (set (this :f_gameKeyEvent) (:jm_getInstanceForInput (this :f_gameKeyEventFactory) this _gameKey)))
-            ([_e] (do
+            (var _gameKey (JR/invoke _inputToGameKeyMapping :jm_getInstance (JR/invoke this :jm_getId)))
+            (set (this :f_gameKeyEvent) (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForInput this _gameKey)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_UPDATE) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_UPDATE) _e))))))
     
 (set jm_getSourceId (fn jm_getSourceId [this]
-    (label jreturn
-        (return jreturn (this :f_TOUCH_BUTTON_SOURCE_ID)))))
+        (this :f_TOUCH_BUTTON_SOURCE_ID)))
     
 (set jm_getGameKeyEvent (fn jm_getGameKeyEvent [this]
-    (label jreturn
-        (return jreturn (this :f_gameKeyEvent)))))
+        (this :f_gameKeyEvent)))
 
-(set jproto (table/setproto @{:jm_update jm_update :jm_getSourceId jm_getSourceId :jm_getGameKeyEvent jm_getGameKeyEvent} Input/jproto))
+(set jproto (table/setproto @{:java-type "TouchButtonInput" :java-interfaces ["GameKeyEventSourceInterface" ] :jm_update jm_update :types_jm_update_1 ["Any" "InputToGameKeyMapping" ]  :jm_update_1 jm_update :jm_getSourceId jm_getSourceId :jm_getSourceId_0 jm_getSourceId :jm_getGameKeyEvent jm_getGameKeyEvent :jm_getGameKeyEvent_0 jm_getGameKeyEvent} Input/jproto))
 
 

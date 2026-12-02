@@ -93,14 +93,14 @@
 
     
 (set jm_getNullInstance (fn jm_getNullInstance []
-    (label jreturn
         (if (= (jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER (jnew_4 ((BasicGroupFactory/jm_getInstance) :f_NONE_ARRAY) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (RectangleFactory/jstatic_SINGLETON) (ViewPositionBase/jstatic_NULL_VIEW_POSITION)))))
-        (return jreturn (jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)))))
+        (jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)))
     
 (set jnew_4 (fn jnew_4 [_groupInterface _name _layerInfo _viewPosition]
-    (var this (table/setproto @{:jclass "CollidableDestroyableDamageableLayer" :f_groupInterface nil :f_readyForExplosion false :f_initWidth 0 :f_initHeight 0 :f_initX 0 :f_initY 0 :f_initZ 0 :f_partInterfaceArrayP nil :f_pickupBehavior nil :f_allBinaryGameLayerManagerP nil :f_isDraggable false :f_isDragged false :f_isDropped false} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableDestroyableDamageableLayer" :jname "org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer" :f_groupInterface nil :f_readyForExplosion false :f_initWidth 0 :f_initHeight 0 :f_initX 0 :f_initY 0 :f_initZ 0 :f_partInterfaceArrayP nil :f_pickupBehavior nil :f_allBinaryGameLayerManagerP nil :f_isDraggable false :f_isDragged false :f_isDropped false} jproto))
+        (JR/initReceiver this CollidableCompositeLayer/jproto CollidableCompositeLayer/jnew_4 _name _layerInfo _viewPosition (CollidableNeverCollideBehaviorFactory/jm_getInstance))
     
     
     
@@ -114,15 +114,14 @@
     (put this :f_isDraggable false)
     (put this :f_isDragged false)
     (put this :f_isDropped false)
-        (JR/superInit this (CollidableCompositeLayer/jnew_4 _name _layerInfo _viewPosition (CollidableNeverCollideBehaviorFactory/jm_getInstance)))
-        (set (this :f_initWidth) (:jm_getWidth _layerInfo))
-        (set (this :f_initHeight) (:jm_getHeight _layerInfo))
+        (set (this :f_initWidth) (JR/invoke _layerInfo :jm_getWidth))
+        (set (this :f_initHeight) (JR/invoke _layerInfo :jm_getHeight))
         (set (this :f_groupInterface) _groupInterface)
         (set (this :f_pickupBehavior) (PickupBehavior/jm_getNullInstance))
     this))
     
 (set jm_initPosition (fn jm_initPosition [this]
-        (:jm_setPosition this (this :f_initX) (this :f_initY) (this :f_initZ))))
+        (JR/invoke this :jm_setPosition (this :f_initX) (this :f_initY) (this :f_initZ))))
     
 (set jm_initPositionXYZ (fn jm_initPositionXYZ [this _x _y _z]
         (set (this :f_initX) _x)
@@ -130,7 +129,7 @@
         (set (this :f_initZ) _z)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        ((get CollidableCompositeLayer/jproto :jm_paint) this _graphics)))
+        (JR/invokeFrom CollidableCompositeLayer/jproto this :jm_paint _graphics)))
     
 (set jm_damage (fn jm_damage [this _damage _damageType]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
@@ -142,8 +141,7 @@
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
     
 (set jm_getGroupInterface (fn jm_getGroupInterface [this]
-    (label jreturn
-        (return jreturn (this :f_groupInterface)))))
+        (this :f_groupInterface)))
     
 (set jm_setGroupInterface (fn jm_setGroupInterface [this _teamInterface]
         (set (this :f_groupInterface) _teamInterface)))
@@ -155,27 +153,22 @@
             (error (JR/newException "RuntimeException"))))))
     
 (set jm_isReadyForExplosion (fn jm_isReadyForExplosion [this]
-    (label jreturn
-        (return jreturn (this :f_readyForExplosion)))))
+        (this :f_readyForExplosion)))
     
 (set jm_setReadyForExplosion (fn jm_setReadyForExplosion [this _isReadyForExplosion]
         (set (this :f_readyForExplosion) _isReadyForExplosion)))
     
 (set jm_getInitWidth (fn jm_getInitWidth [this]
-    (label jreturn
-        (return jreturn (this :f_initWidth)))))
+        (this :f_initWidth)))
     
 (set jm_getInitHeight (fn jm_getInitHeight [this]
-    (label jreturn
-        (return jreturn (this :f_initHeight)))))
+        (this :f_initHeight)))
     
 (set jm_getInitX (fn jm_getInitX [this]
-    (label jreturn
-        (return jreturn (this :f_initX)))))
+        (this :f_initX)))
     
 (set jm_getInitY (fn jm_getInitY [this]
-    (label jreturn
-        (return jreturn (this :f_initY)))))
+        (this :f_initY)))
     
 (set jm_up (fn jm_up [this]
     nil))
@@ -235,8 +228,7 @@
     nil))
     
 (set jm_getPickupBehavior (fn jm_getPickupBehavior [this]
-    (label jreturn
-        (return jreturn (this :f_pickupBehavior)))))
+        (this :f_pickupBehavior)))
     
 (set jm_setPickupBehavior (fn jm_setPickupBehavior [this _pickupBehavior]
         (set (this :f_pickupBehavior) _pickupBehavior)))
@@ -248,47 +240,45 @@
         (set (this :f_partInterfaceArrayP) _partInterfaceArray)))
     
 (set jm_getPartInterfaceArray (fn jm_getPartInterfaceArray [this]
-    (label jreturn
-        (return jreturn (this :f_partInterfaceArrayP)))))
+        (this :f_partInterfaceArrayP)))
     
 (set jm_toStringAppend (fn jm_toStringAppend [this _stringBuffer]
         (var _commonSeps (CommonSeps/jm_getInstance))
         (var _positionStrings (PositionStrings/jm_getInstance))
-        ((get CollidableCompositeLayer/jproto :jm_toStringAppend) this _stringBuffer)
-        (:jm_append _stringBuffer (_commonSeps :f_NEW_LINE))
-        (var _groupInterfaceArray (:jm_getGroupInterface this))
+        (JR/invokeFrom CollidableCompositeLayer/jproto this :jm_toStringAppend _stringBuffer)
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_NEW_LINE))
+        (var _groupInterfaceArray (JR/invoke this :jm_getGroupInterface))
         (var _size (length _groupInterfaceArray))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (:jm_append _stringBuffer (JR/toString (_groupInterfaceArray _index)))
-            (:jm_append _stringBuffer (_commonSeps :f_COMMA)))
+            (JR/invoke _stringBuffer :jm_append (JR/toString (_groupInterfaceArray _index)))
+            (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COMMA)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (var _pickupBehavior (:jm_getPickupBehavior this))
+        (var _pickupBehavior (JR/invoke this :jm_getPickupBehavior))
         (if (not (nil? _pickupBehavior))
             (do
-            (:jm_append _stringBuffer (_commonSeps :f_NEW_LINE))
-            (:jm_append _stringBuffer (:jm_toString _pickupBehavior))))
-        (:jm_append _stringBuffer (_commonSeps :f_NEW_LINE))
-        (:jm_append _stringBuffer (jstatic_READYFOREXPLOSION))
-        (:jm_appendboolean _stringBuffer (this :f_readyForExplosion))
-        (:jm_append _stringBuffer (_commonSeps :f_NEW_LINE))
-        (:jm_append _stringBuffer ((this :f_commonStrings) :f_INIT))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_X_LABEL))
-        (:jm_appendint _stringBuffer (this :f_initX))
-        (:jm_append _stringBuffer (_positionStrings :f_Y_LABEL))
-        (:jm_appendint _stringBuffer (this :f_initX))
-        (:jm_append _stringBuffer (_positionStrings :f_Z_LABEL))
-        (:jm_appendint _stringBuffer (this :f_initZ))))
+            (JR/invoke _stringBuffer :jm_append (_commonSeps :f_NEW_LINE))
+            (JR/invoke _stringBuffer :jm_append (JR/invoke _pickupBehavior :jm_toString))))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_NEW_LINE))
+        (JR/invoke _stringBuffer :jm_append (jstatic_READYFOREXPLOSION))
+        (JR/invoke _stringBuffer :jm_appendboolean (this :f_readyForExplosion))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_NEW_LINE))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonStrings) :f_INIT))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_X_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (this :f_initX))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Y_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (this :f_initX))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Z_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (this :f_initZ))))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_toStringAppend this _stringBuffer)
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke this :jm_toStringAppend _stringBuffer)
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_initPosition jm_initPosition :jm_initPositionXYZ jm_initPositionXYZ :jm_paint jm_paint :jm_damage jm_damage :jm_getDamage jm_getDamage :jm_isDestroyed jm_isDestroyed :jm_getGroupInterface jm_getGroupInterface :jm_setGroupInterface jm_setGroupInterface :jm_setAllBinaryGameLayerManager jm_setAllBinaryGameLayerManager :jm_isReadyForExplosion jm_isReadyForExplosion :jm_setReadyForExplosion jm_setReadyForExplosion :jm_getInitWidth jm_getInitWidth :jm_getInitHeight jm_getInitHeight :jm_getInitX jm_getInitX :jm_getInitY jm_getInitY :jm_up jm_up :jm_down jm_down :jm_right jm_right :jm_left jm_left :jm_strafeLeft jm_strafeLeft :jm_strafeRight jm_strafeRight :jm_fire jm_fire :jm_special1 jm_special1 :jm_special2 jm_special2 :jm_special3 jm_special3 :jm_special4 jm_special4 :jm_special5 jm_special5 :jm_upAnalog jm_upAnalog :jm_downAnalog jm_downAnalog :jm_rightAnalog jm_rightAnalog :jm_leftAnalog jm_leftAnalog :jm_rightTrigger jm_rightTrigger :jm_leftTrigger jm_leftTrigger :jm_onDestroyed jm_onDestroyed :jm_getPickupBehavior jm_getPickupBehavior :jm_setPickupBehavior jm_setPickupBehavior :jm_addPart jm_addPart :jm_setPartInterfaceArray jm_setPartInterfaceArray :jm_getPartInterfaceArray jm_getPartInterfaceArray :jm_toStringAppend jm_toStringAppend :jm_toString jm_toString} CollidableCompositeLayer/jproto))
+(set jproto (table/setproto @{:java-type "CollidableDestroyableDamageableLayer" :java-interfaces ["DestroyableInterface" "DamageableInterface" "PickupCompositeInterface" "SpecialGameInputInterface" ] :jm_initPosition jm_initPosition :jm_initPosition_0 jm_initPosition :jm_initPositionXYZ jm_initPositionXYZ :jm_initPositionXYZ_3 jm_initPositionXYZ :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_damage jm_damage :jm_damage_2 jm_damage :jm_getDamage jm_getDamage :jm_getDamage_1 jm_getDamage :jm_isDestroyed jm_isDestroyed :jm_isDestroyed_0 jm_isDestroyed :jm_getGroupInterface jm_getGroupInterface :jm_getGroupInterface_0 jm_getGroupInterface :jm_setGroupInterface jm_setGroupInterface :jm_setGroupInterface_1 jm_setGroupInterface :jm_setAllBinaryGameLayerManager jm_setAllBinaryGameLayerManager :types_jm_setAllBinaryGameLayerManager_1 ["Any" "AllBinaryGameLayerManager" ]  :jm_setAllBinaryGameLayerManager_1 jm_setAllBinaryGameLayerManager :jm_isReadyForExplosion jm_isReadyForExplosion :jm_isReadyForExplosion_0 jm_isReadyForExplosion :jm_setReadyForExplosion jm_setReadyForExplosion :jm_setReadyForExplosion_1 jm_setReadyForExplosion :jm_getInitWidth jm_getInitWidth :jm_getInitWidth_0 jm_getInitWidth :jm_getInitHeight jm_getInitHeight :jm_getInitHeight_0 jm_getInitHeight :jm_getInitX jm_getInitX :jm_getInitX_0 jm_getInitX :jm_getInitY jm_getInitY :jm_getInitY_0 jm_getInitY :jm_up jm_up :jm_up_0 jm_up :jm_down jm_down :jm_down_0 jm_down :jm_right jm_right :jm_right_0 jm_right :jm_left jm_left :jm_left_0 jm_left :jm_strafeLeft jm_strafeLeft :jm_strafeLeft_0 jm_strafeLeft :jm_strafeRight jm_strafeRight :jm_strafeRight_0 jm_strafeRight :jm_fire jm_fire :types_jm_fire_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_fire_2 jm_fire :jm_special1 jm_special1 :types_jm_special1_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special1_2 jm_special1 :jm_special2 jm_special2 :types_jm_special2_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special2_2 jm_special2 :jm_special3 jm_special3 :types_jm_special3_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special3_2 jm_special3 :jm_special4 jm_special4 :types_jm_special4_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special4_2 jm_special4 :jm_special5 jm_special5 :types_jm_special5_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special5_2 jm_special5 :jm_upAnalog jm_upAnalog :jm_upAnalog_1 jm_upAnalog :jm_downAnalog jm_downAnalog :jm_downAnalog_1 jm_downAnalog :jm_rightAnalog jm_rightAnalog :jm_rightAnalog_1 jm_rightAnalog :jm_leftAnalog jm_leftAnalog :jm_leftAnalog_1 jm_leftAnalog :jm_rightTrigger jm_rightTrigger :types_jm_rightTrigger_3 ["Any" "AllBinaryLayerManager" "GameKeyEvent" "INT" ]  :jm_rightTrigger_3 jm_rightTrigger :jm_leftTrigger jm_leftTrigger :types_jm_leftTrigger_3 ["Any" "AllBinaryLayerManager" "GameKeyEvent" "INT" ]  :jm_leftTrigger_3 jm_leftTrigger :jm_onDestroyed jm_onDestroyed :types_jm_onDestroyed_1 ["Any" "DestroyedEvent" ]  :jm_onDestroyed_1 jm_onDestroyed :jm_getPickupBehavior jm_getPickupBehavior :jm_getPickupBehavior_0 jm_getPickupBehavior :jm_setPickupBehavior jm_setPickupBehavior :types_jm_setPickupBehavior_1 ["Any" "PickupBehavior" ]  :jm_setPickupBehavior_1 jm_setPickupBehavior :jm_addPart jm_addPart :types_jm_addPart_1 ["Any" "PickedUpLayerInterfaceFactoryInterface" ]  :jm_addPart_1 jm_addPart :jm_setPartInterfaceArray jm_setPartInterfaceArray :jm_setPartInterfaceArray_1 jm_setPartInterfaceArray :jm_getPartInterfaceArray jm_getPartInterfaceArray :jm_getPartInterfaceArray_0 jm_getPartInterfaceArray :jm_toStringAppend jm_toStringAppend :types_jm_toStringAppend_1 ["Any" "StringMaker" ]  :jm_toStringAppend_1 jm_toStringAppend :jm_toString jm_toString :jm_toString_0 jm_toString} CollidableCompositeLayer/jproto))
 
 

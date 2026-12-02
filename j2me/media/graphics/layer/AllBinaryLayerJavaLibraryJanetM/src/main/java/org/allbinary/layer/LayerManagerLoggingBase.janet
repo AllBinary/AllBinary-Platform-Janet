@@ -26,7 +26,7 @@
 (var jm_clear nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerManagerLoggingBase"} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerManagerLoggingBase" :jname "org.allbinary.layer.LayerManagerLoggingBase"} jproto))
     this))
 
     
@@ -45,6 +45,6 @@
 (set jm_clear (fn jm_clear [this]
     nil))
 
-(set jproto @{:jm_append jm_append :jm_appendAt jm_appendAt :jm_remove jm_remove :jm_removeResult jm_removeResult :jm_clear jm_clear})
+(set jproto @{:java-type "LayerManagerLoggingBase" :java-interfaces [] :jm_append jm_append :types_jm_append_1 ["Any" "AllBinaryLayer" ]  :jm_append_1 jm_append :jm_appendAt jm_appendAt :types_jm_appendAt_2 ["Any" "AllBinaryLayer" "INT" ]  :jm_appendAt_2 jm_appendAt :jm_remove jm_remove :types_jm_remove_1 ["Any" "AllBinaryLayer" ]  :jm_remove_1 jm_remove :jm_removeResult jm_removeResult :types_jm_removeResult_3 ["Any" "LayerManager" "AllBinaryLayer" "BOOLEAN" ]  :jm_removeResult_3 jm_removeResult :jm_clear jm_clear :jm_clear_0 jm_clear})
 
 

@@ -29,9 +29,9 @@
 
     
 (set jnew_1 (fn jnew_1 [_points]
-    (var this (table/setproto @{:jclass "PointsLayer" :f_points 0} jproto))
+    (var this (JR/constructorTable @{:jclass "PointsLayer" :jname "org.allbinary.game.ag.layer.pickup.points.PointsLayer" :f_points 0} jproto))
+        (JR/initReceiver this AllBinaryLayer/jproto AllBinaryLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 0 0) (ViewPosition/jm_getInstanceD))
     
-        (JR/superInit this (AllBinaryLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 0 0) (ViewPosition/jm_getInstanceD)))
         (set (this :f_points) _points)
     this))
     
@@ -39,8 +39,8 @@
     nil))
     
 (set jm_visit (fn jm_visit [this _scoreableInterface]
-        (:jm_addPoints _scoreableInterface (this :f_points))))
+        (JR/invoke _scoreableInterface :jm_addPoints (this :f_points))))
 
-(set jproto (table/setproto @{:jm_paint jm_paint :jm_visit jm_visit} AllBinaryLayer/jproto))
+(set jproto (table/setproto @{:java-type "PointsLayer" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_visit jm_visit :types_jm_visit_1 ["Any" "ScoreableInterface" ]  :jm_visit_1 jm_visit} AllBinaryLayer/jproto))
 
 

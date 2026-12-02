@@ -22,13 +22,13 @@
 (var jm_getMovement nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MovementCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "MovementCompositeInterface" :jname "org.allbinary.physics.movement.MovementCompositeInterface"} jproto))
     this))
 
     
 (set jm_getMovement (fn jm_getMovement [this]
     (error (JR/newException "AbstractMethodError" "getMovement"))))
 
-(set jproto @{:jm_getMovement jm_getMovement})
+(set jproto @{:java-type "MovementCompositeInterface" :java-interfaces [] :jm_getMovement jm_getMovement :jm_getMovement_0 jm_getMovement})
 
 

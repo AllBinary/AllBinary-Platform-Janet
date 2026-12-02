@@ -14,13 +14,13 @@
 (var jm_setWinner nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ChallengerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ChallengerInterface" :jname "org.allbinary.game.ChallengerInterface"} jproto))
     this))
 
     
 (set jm_setWinner (fn jm_setWinner [this _isWinner]
     (error (JR/newException "AbstractMethodError" "setWinner"))))
 
-(set jproto @{:jm_setWinner jm_setWinner})
+(set jproto @{:java-type "ChallengerInterface" :java-interfaces [] :jm_setWinner jm_setWinner :jm_setWinner_1 jm_setWinner})
 
 

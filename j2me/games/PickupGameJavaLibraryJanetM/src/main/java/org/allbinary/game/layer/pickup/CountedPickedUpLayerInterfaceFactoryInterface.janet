@@ -15,6 +15,7 @@
 
 (import ../../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../../../org/allbinary/layer/LayerInterfaceFactoryInterface :as LayerInterfaceFactoryInterface)
 (import ./PickedUpLayerInterfaceFactoryInterface :as PickedUpLayerInterfaceFactoryInterface)
 
 # Java class CountedPickedUpLayerInterfaceFactoryInterface
@@ -24,7 +25,7 @@
 (var jm_getTotal nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CountedPickedUpLayerInterfaceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CountedPickedUpLayerInterfaceFactoryInterface" :jname "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryInterface"} jproto))
     this))
 
     
@@ -34,6 +35,6 @@
 (set jm_getTotal (fn jm_getTotal [this]
     (error (JR/newException "AbstractMethodError" "getTotal"))))
 
-(set jproto @{:jm_getId jm_getId :jm_getTotal jm_getTotal})
+(set jproto @{:java-type "CountedPickedUpLayerInterfaceFactoryInterface" :java-interfaces ["PickedUpLayerInterfaceFactoryInterface" "LayerInterfaceFactoryInterface" ] :jm_getId jm_getId :jm_getId_0 jm_getId :jm_getTotal jm_getTotal :jm_getTotal_0 jm_getTotal})
 
 

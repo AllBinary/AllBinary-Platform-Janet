@@ -45,7 +45,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicVelocityProperties" :f_logUtil nil :f_velocityXBasicDecimal nil :f_velocityYBasicDecimal nil :f_velocityZBasicDecimal nil :f_axisMathVectorUtil nil :f_directionUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicVelocityProperties" :jname "org.allbinary.game.physics.velocity.BasicVelocityProperties" :f_logUtil nil :f_velocityXBasicDecimal nil :f_velocityYBasicDecimal nil :f_velocityZBasicDecimal nil :f_axisMathVectorUtil nil :f_directionUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     
@@ -58,89 +58,85 @@
     this))
     
 (set jm_zero (fn jm_zero [this]
-        (:jm_setint (this :f_velocityXBasicDecimal) 0)
-        (:jm_setint (this :f_velocityYBasicDecimal) 0)
-        (:jm_setint (this :f_velocityZBasicDecimal) 0)))
+        (JR/invoke (this :f_velocityXBasicDecimal) :jm_setint 0)
+        (JR/invoke (this :f_velocityYBasicDecimal) :jm_setint 0)
+        (JR/invoke (this :f_velocityZBasicDecimal) :jm_setint 0)))
     
 (set jm_getVelocityXBasicDecimalP (fn jm_getVelocityXBasicDecimalP [this]
-    (label jreturn
-        (return jreturn (this :f_velocityXBasicDecimal)))))
+        (this :f_velocityXBasicDecimal)))
     
 (set jm_getVelocityYBasicDecimalP (fn jm_getVelocityYBasicDecimalP [this]
-    (label jreturn
-        (return jreturn (this :f_velocityYBasicDecimal)))))
+        (this :f_velocityYBasicDecimal)))
     
 (set jm_getVelocityZBasicDecimalP (fn jm_getVelocityZBasicDecimalP [this]
-    (label jreturn
-        (return jreturn (this :f_velocityZBasicDecimal)))))
+        (this :f_velocityZBasicDecimal)))
     
 (set jm_setVelocityWithBigDecimalAndDirection (fn jm_setVelocityWithBigDecimalAndDirection [this _magnitudeBasicDecimal _direction _otherDirection]
-        (var _angle (:jm_getAngle (this :f_directionUtil) _direction))
-        (var _otherAngle (:jm_getAngle (this :f_directionUtil) _otherDirection))
-        (:jm_setVelocityWithBigDecimal this _magnitudeBasicDecimal _angle _otherAngle)))
+        (var _angle (JR/invoke (this :f_directionUtil) :jm_getAngle _direction))
+        (var _otherAngle (JR/invoke (this :f_directionUtil) :jm_getAngle _otherDirection))
+        (JR/invoke this :jm_setVelocityWithBigDecimal _magnitudeBasicDecimal _angle _otherAngle)))
     
 (set jm_setVelocityWithDirection (fn jm_setVelocityWithDirection [this _magnitude _direction _otherDirection]
-        (var _angle (:jm_getAngle (this :f_directionUtil) _direction))
-        (var _otherAngle (:jm_getAngle (this :f_directionUtil) _otherDirection))
-        (:jm_setVelocity this _magnitude _angle _otherAngle)))
+        (var _angle (JR/invoke (this :f_directionUtil) :jm_getAngle _direction))
+        (var _otherAngle (JR/invoke (this :f_directionUtil) :jm_getAngle _otherDirection))
+        (JR/invoke this :jm_setVelocity _magnitude _angle _otherAngle)))
     
 (set jm_addVelocityWithBigDecimalAndDirection (fn jm_addVelocityWithBigDecimalAndDirection [this _magnitudeBasicDecimal _direction _otherDirection]
-        (var _angle (:jm_getAngle (this :f_directionUtil) _direction))
-        (var _otherAngle (:jm_getAngle (this :f_directionUtil) _otherDirection))
-        (:jm_addVelocityWithBigDecimal this _magnitudeBasicDecimal _angle _otherAngle)))
+        (var _angle (JR/invoke (this :f_directionUtil) :jm_getAngle _direction))
+        (var _otherAngle (JR/invoke (this :f_directionUtil) :jm_getAngle _otherDirection))
+        (JR/invoke this :jm_addVelocityWithBigDecimal _magnitudeBasicDecimal _angle _otherAngle)))
     
 (set jm_addVelocityWithDirection (fn jm_addVelocityWithDirection [this _magnitude _direction _otherDirection]
-        (var _angle (:jm_getAngle (this :f_directionUtil) _direction))
-        (var _otherAngle (:jm_getAngle (this :f_directionUtil) _otherDirection))
-        (:jm_addVelocity this _magnitude _angle _otherAngle)))
+        (var _angle (JR/invoke (this :f_directionUtil) :jm_getAngle _direction))
+        (var _otherAngle (JR/invoke (this :f_directionUtil) :jm_getAngle _otherDirection))
+        (JR/invoke this :jm_addVelocity _magnitude _angle _otherAngle)))
     
 (set jm_setVelocityWithBigDecimal (fn jm_setVelocityWithBigDecimal [this _magnitudeBasicDecimal _angle _otherAngle]
-        (var _magnitude (:jm_getUnscaled _magnitudeBasicDecimal))
-        (:jm_setVelocity this _magnitude _angle _otherAngle)))
+        (var _magnitude (JR/invoke _magnitudeBasicDecimal :jm_getUnscaled))
+        (JR/invoke this :jm_setVelocity _magnitude _angle _otherAngle)))
     
 (set jm_addVelocityWithBigDecimal (fn jm_addVelocityWithBigDecimal [this _magnitudeBasicDecimal _angle _otherAngle]
-        (var _magnitude (:jm_getUnscaled _magnitudeBasicDecimal))
-        (:jm_addVelocity this _magnitude _angle _otherAngle)))
+        (var _magnitude (JR/invoke _magnitudeBasicDecimal :jm_getUnscaled))
+        (JR/invoke this :jm_addVelocity _magnitude _angle _otherAngle)))
     
 (set jm_setVelocity (fn jm_setVelocity [this _magnitude _angle _otherAngle]
-        (:jm_setVelocityi this _magnitude (:jm_getValue _angle) (:jm_getValue _otherAngle))))
+        (JR/invoke this :jm_setVelocityi _magnitude (JR/invoke _angle :jm_getValue) (JR/invoke _otherAngle :jm_getValue))))
     
 (set jm_addVelocity (fn jm_addVelocity [this _magnitude _angle _otherAngle]
-        (:jm_addVelocityi this _magnitude (:jm_getValue _angle) (:jm_getValue _otherAngle))))
+        (JR/invoke this :jm_addVelocityi _magnitude (JR/invoke _angle :jm_getValue) (JR/invoke _otherAngle :jm_getValue))))
     
 (set jm_setVelocityi (fn jm_setVelocityi [this _magnitude _angle _otherAngle]
-        (var _xVector (JR/idiv (:jm_calculateX (this :f_axisMathVectorUtil) _magnitude _angle) (:jm_getScaledFactorValue (this :f_velocityXBasicDecimal))))
-        (var _yVector (JR/idiv (:jm_calculateY (this :f_axisMathVectorUtil) _magnitude _angle) (:jm_getScaledFactorValue (this :f_velocityYBasicDecimal))))
-        (var _zVector (JR/idiv (:jm_calculateZ (this :f_axisMathVectorUtil) _magnitude _otherAngle) (:jm_getScaledFactorValue (this :f_velocityZBasicDecimal))))
-        (:jm_setlong (this :f_velocityXBasicDecimal) _xVector)
-        (:jm_setlong (this :f_velocityYBasicDecimal) _yVector)
-        (:jm_setlong (this :f_velocityZBasicDecimal) _zVector)))
+        (var _xVector (JR/ldiv (JR/invoke (this :f_axisMathVectorUtil) :jm_calculateX _magnitude _angle) (JR/invoke (this :f_velocityXBasicDecimal) :jm_getScaledFactorValue)))
+        (var _yVector (JR/ldiv (JR/invoke (this :f_axisMathVectorUtil) :jm_calculateY _magnitude _angle) (JR/invoke (this :f_velocityYBasicDecimal) :jm_getScaledFactorValue)))
+        (var _zVector (JR/ldiv (JR/invoke (this :f_axisMathVectorUtil) :jm_calculateZ _magnitude _otherAngle) (JR/invoke (this :f_velocityZBasicDecimal) :jm_getScaledFactorValue)))
+        (JR/invoke (this :f_velocityXBasicDecimal) :jm_setlong _xVector)
+        (JR/invoke (this :f_velocityYBasicDecimal) :jm_setlong _yVector)
+        (JR/invoke (this :f_velocityZBasicDecimal) :jm_setlong _zVector)))
     
 (set jm_addVelocityi (fn jm_addVelocityi [this _magnitude _angle _otherAngle]
-        (var _xVector (JR/idiv (:jm_calculateX (this :f_axisMathVectorUtil) _magnitude _angle) (:jm_getScaledFactorValue (this :f_velocityXBasicDecimal))))
-        (var _yVector (JR/idiv (:jm_calculateY (this :f_axisMathVectorUtil) _magnitude _angle) (:jm_getScaledFactorValue (this :f_velocityYBasicDecimal))))
-        (var _zVector (JR/idiv (:jm_calculateZ (this :f_axisMathVectorUtil) _magnitude _otherAngle) (:jm_getScaledFactorValue (this :f_velocityZBasicDecimal))))
-        (:jm_addlong (this :f_velocityXBasicDecimal) _xVector)
-        (:jm_addlong (this :f_velocityYBasicDecimal) _yVector)
-        (:jm_addlong (this :f_velocityZBasicDecimal) _zVector)))
+        (var _xVector (JR/ldiv (JR/invoke (this :f_axisMathVectorUtil) :jm_calculateX _magnitude _angle) (JR/invoke (this :f_velocityXBasicDecimal) :jm_getScaledFactorValue)))
+        (var _yVector (JR/ldiv (JR/invoke (this :f_axisMathVectorUtil) :jm_calculateY _magnitude _angle) (JR/invoke (this :f_velocityYBasicDecimal) :jm_getScaledFactorValue)))
+        (var _zVector (JR/ldiv (JR/invoke (this :f_axisMathVectorUtil) :jm_calculateZ _magnitude _otherAngle) (JR/invoke (this :f_velocityZBasicDecimal) :jm_getScaledFactorValue)))
+        (JR/invoke (this :f_velocityXBasicDecimal) :jm_addlong _xVector)
+        (JR/invoke (this :f_velocityYBasicDecimal) :jm_addlong _yVector)
+        (JR/invoke (this :f_velocityZBasicDecimal) :jm_addlong _zVector)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _commonSeps (CommonSeps/jm_getInstance))
         (var _positionStrings (PositionStrings/jm_getInstance))
         (var _stringBuffer (StringMaker/jnew_0))
         (var _stringUtil (StringUtil/jm_getInstance))
-        (:jm_append _stringBuffer "Velocity ")
-        (:jm_append _stringBuffer (_positionStrings :f_X_LABEL))
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (this :f_velocityXBasicDecimal)))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_Y_LABEL))
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (this :f_velocityYBasicDecimal)))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_Z_LABEL))
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (this :f_velocityZBasicDecimal)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "Velocity ")
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_X_LABEL))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (this :f_velocityXBasicDecimal)))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Y_LABEL))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (this :f_velocityYBasicDecimal)))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Z_LABEL))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (this :f_velocityZBasicDecimal)))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_zero jm_zero :jm_getVelocityXBasicDecimalP jm_getVelocityXBasicDecimalP :jm_getVelocityYBasicDecimalP jm_getVelocityYBasicDecimalP :jm_getVelocityZBasicDecimalP jm_getVelocityZBasicDecimalP :jm_setVelocityWithBigDecimalAndDirection jm_setVelocityWithBigDecimalAndDirection :jm_setVelocityWithDirection jm_setVelocityWithDirection :jm_addVelocityWithBigDecimalAndDirection jm_addVelocityWithBigDecimalAndDirection :jm_addVelocityWithDirection jm_addVelocityWithDirection :jm_setVelocityWithBigDecimal jm_setVelocityWithBigDecimal :jm_addVelocityWithBigDecimal jm_addVelocityWithBigDecimal :jm_setVelocity jm_setVelocity :jm_addVelocity jm_addVelocity :jm_setVelocityi jm_setVelocityi :jm_addVelocityi jm_addVelocityi :jm_toString jm_toString})
+(set jproto @{:java-type "BasicVelocityProperties" :java-interfaces ["BasicVelocityInterface" ] :jm_zero jm_zero :jm_zero_0 jm_zero :jm_getVelocityXBasicDecimalP jm_getVelocityXBasicDecimalP :jm_getVelocityXBasicDecimalP_0 jm_getVelocityXBasicDecimalP :jm_getVelocityYBasicDecimalP jm_getVelocityYBasicDecimalP :jm_getVelocityYBasicDecimalP_0 jm_getVelocityYBasicDecimalP :jm_getVelocityZBasicDecimalP jm_getVelocityZBasicDecimalP :jm_getVelocityZBasicDecimalP_0 jm_getVelocityZBasicDecimalP :jm_setVelocityWithBigDecimalAndDirection jm_setVelocityWithBigDecimalAndDirection :types_jm_setVelocityWithBigDecimalAndDirection_3 ["Any" "BasicDecimal" "Direction" "Direction" ]  :jm_setVelocityWithBigDecimalAndDirection_3 jm_setVelocityWithBigDecimalAndDirection :jm_setVelocityWithDirection jm_setVelocityWithDirection :types_jm_setVelocityWithDirection_3 ["Any" "LONG" "Direction" "Direction" ]  :jm_setVelocityWithDirection_3 jm_setVelocityWithDirection :jm_addVelocityWithBigDecimalAndDirection jm_addVelocityWithBigDecimalAndDirection :types_jm_addVelocityWithBigDecimalAndDirection_3 ["Any" "BasicDecimal" "Direction" "Direction" ]  :jm_addVelocityWithBigDecimalAndDirection_3 jm_addVelocityWithBigDecimalAndDirection :jm_addVelocityWithDirection jm_addVelocityWithDirection :types_jm_addVelocityWithDirection_3 ["Any" "LONG" "Direction" "Direction" ]  :jm_addVelocityWithDirection_3 jm_addVelocityWithDirection :jm_setVelocityWithBigDecimal jm_setVelocityWithBigDecimal :types_jm_setVelocityWithBigDecimal_3 ["Any" "BasicDecimal" "Angle" "Angle" ]  :jm_setVelocityWithBigDecimal_3 jm_setVelocityWithBigDecimal :jm_addVelocityWithBigDecimal jm_addVelocityWithBigDecimal :types_jm_addVelocityWithBigDecimal_3 ["Any" "BasicDecimal" "Angle" "Angle" ]  :jm_addVelocityWithBigDecimal_3 jm_addVelocityWithBigDecimal :jm_setVelocity jm_setVelocity :types_jm_setVelocity_3 ["Any" "LONG" "Angle" "Angle" ]  :jm_setVelocity_3 jm_setVelocity :jm_addVelocity jm_addVelocity :types_jm_addVelocity_3 ["Any" "LONG" "Angle" "Angle" ]  :jm_addVelocity_3 jm_addVelocity :jm_setVelocityi jm_setVelocityi :jm_setVelocityi_3 jm_setVelocityi :jm_addVelocityi jm_addVelocityi :jm_addVelocityi_3 jm_addVelocityi :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

@@ -57,14 +57,13 @@
 
     
 (set jm_getNullInstance (fn jm_getNullInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_1 ((GamePersistanceStrings/jm_getInstance) :f_SAVED_INPUT_CONFIGURATION_RECORD_ID)))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "PersistentInputMapping" :f_logUtil nil :f_commonStrings nil :f_enumerationUtil nil :f_inputMapping nil :f_inputMappingEventListenerInterface nil :f_inputPersistance nil :f_inputMappingEvent nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PersistentInputMapping" :jname "org.allbinary.game.input.mapping.PersistentInputMapping" :f_logUtil nil :f_commonStrings nil :f_enumerationUtil nil :f_inputMapping nil :f_inputMappingEventListenerInterface nil :f_inputPersistance nil :f_inputMappingEvent nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_enumerationUtil (EnumerationUtil/jm_getInstance))
@@ -76,46 +75,43 @@
     this))
     
 (set jm_getTotalMapped (fn jm_getTotalMapped [this]
-    (label jreturn
-        (return jreturn (JR/className (:jm_getHashtable (:jm_getInputMapping this)))))))
+        (JR/invoke (JR/invoke (JR/invoke this :jm_getInputMapping) :jm_getHashtable) :jm_size)))
     
 (set jm_isDefaultNew (fn jm_isDefaultNew [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getDefault (fn jm_getDefault [this]
-    (label jreturn
-        (return jreturn (InputToGameKeyMapping/jm_getNullInstance)))))
+        (InputToGameKeyMapping/jm_getNullInstance)))
     
 (set jm_setDefault (fn jm_setDefault [this _abeClientInformation]
-        (:jm_removeAll (:jm_getInputMapping this))
-        (:jm_addMapping (:jm_getInputMapping this) (:jm_getDefault this))
-        (:jm_save this _abeClientInformation)))
+        (JR/invoke (JR/invoke this :jm_getInputMapping) :jm_removeAll)
+        (JR/invoke (JR/invoke this :jm_getInputMapping) :jm_addMapping (JR/invoke this :jm_getDefault))
+        (JR/invoke this :jm_save _abeClientInformation)))
     
 (set jm_update (fn jm_update [this _abeClientInformation]
-        (:jm_deleteAll (this :f_inputPersistance) _abeClientInformation)
-        (:jm_save this _abeClientInformation)))
+        (JR/invoke (this :f_inputPersistance) :jm_deleteAll _abeClientInformation)
+        (JR/invoke this :jm_save _abeClientInformation)))
     
 (set jm_save (fn jm_save [this _abeClientInformation]
-        (:jm_save (this :f_inputPersistance) _abeClientInformation (:jm_getHashtable (:jm_getInputMapping this)))
-        (:jm_setInputToGameKeyMapping (this :f_inputMappingEvent) (:jm_getInputMapping this))
-        (if (not (nil? (:jm_getInputMappingEventListenerInterface this)))
+        (JR/invoke (this :f_inputPersistance) :jm_save _abeClientInformation (JR/invoke (JR/invoke this :jm_getInputMapping) :jm_getHashtable))
+        (JR/invoke (this :f_inputMappingEvent) :jm_setInputToGameKeyMapping (JR/invoke this :jm_getInputMapping))
+        (if (not (nil? (JR/invoke this :jm_getInputMappingEventListenerInterface)))
             (do
-            (:jm_onInputMappingEvent (:jm_getInputMappingEventListenerInterface this) (this :f_inputMappingEvent))))))
+            (JR/invoke (JR/invoke this :jm_getInputMappingEventListenerInterface) :jm_onInputMappingEvent (this :f_inputMappingEvent))))))
     
 (set jm_init (fn jm_init [this _abeClientInformation]
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_INIT))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_INIT))
         (try
             (do
-            (:jm_loadAll (this :f_inputPersistance) _abeClientInformation))
-            ([_e] (do
+            (JR/invoke (this :f_inputPersistance) :jm_loadAll _abeClientInformation))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_INIT) _e)
-            (:jm_deleteRecoreStore (this :f_inputPersistance) _abeClientInformation)
-            (:jm_setDefault this _abeClientInformation)
-            (:jm_loadAll (this :f_inputPersistance) _abeClientInformation))))
-        (var _list (:jm_getList (this :f_inputPersistance)))
+            (JR/invoke (this :f_inputPersistance) :jm_deleteRecoreStore _abeClientInformation)
+            (JR/invoke this :jm_setDefault _abeClientInformation)
+            (JR/invoke (this :f_inputPersistance) :jm_loadAll _abeClientInformation))))
+        (var _list (JR/invoke (this :f_inputPersistance) :jm_getList))
         (var _totalMappedTo 0)
-        (var _size (:jm_size _list))
+        (var _size (JR/invoke _list :jm_size))
         (var _hashtable nil)
         (var _enumeration nil)
         (var _mappedToInput nil)
@@ -125,32 +121,30 @@
             (while (< _index _size)
                 (do
             (set _hashtable ((_list :f_objectArray) _index))
-            (set _enumeration (:jm_keys _hashtable))
+            (set _enumeration (JR/invoke _hashtable :jm_keys))
             (do
-                (while (:jm_hasMoreElements (this :f_enumerationUtil) _enumeration)
+                (while (JR/invoke (this :f_enumerationUtil) :jm_hasMoreElements _enumeration)
                     (do
-                (set _mappedToInput (:jm_nextElement (this :f_enumerationUtil) _enumeration))
-                (set _gameActionInput (:jm_get _hashtable _mappedToInput))
+                (set _mappedToInput (JR/invoke (this :f_enumerationUtil) :jm_nextElement _enumeration))
+                (set _gameActionInput (JR/invoke _hashtable :jm_get _mappedToInput))
                 (set _totalMappedTo (JR/i32 (+ _totalMappedTo 1)))
-                (:jm_add (:jm_getInputMapping this) _gameActionInput _mappedToInput)))))
+                (JR/invoke (JR/invoke this :jm_getInputMapping) :jm_add _gameActionInput _mappedToInput)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "End - Total Loaded Keys Mapped: ")
-        (:jm_appendint _stringBuffer (:jm_getTotalMapped this))
-        (:jm_append _stringBuffer " to: ")
-        (:jm_appendint _stringBuffer _totalMappedTo)
-        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this ((this :f_commonStrings) :f_INIT))))
+        (JR/invoke _stringBuffer :jm_append "End - Total Loaded Keys Mapped: ")
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getTotalMapped))
+        (JR/invoke _stringBuffer :jm_append " to: ")
+        (JR/invoke _stringBuffer :jm_appendint _totalMappedTo)
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _stringBuffer :jm_toString) this ((this :f_commonStrings) :f_INIT))))
     
 (set jm_setInputMappingEventListenerInterface (fn jm_setInputMappingEventListenerInterface [this _inputMappingEventListenerInterface]
         (set (this :f_inputMappingEventListenerInterface) _inputMappingEventListenerInterface)))
     
 (set jm_getInputMappingEventListenerInterface (fn jm_getInputMappingEventListenerInterface [this]
-    (label jreturn
-        (return jreturn (this :f_inputMappingEventListenerInterface)))))
+        (this :f_inputMappingEventListenerInterface)))
     
 (set jm_getInputMapping (fn jm_getInputMapping [this]
-    (label jreturn
-        (return jreturn (this :f_inputMapping)))))
+        (this :f_inputMapping)))
     
 (set jm_isDelete (fn jm_isDelete [this _input]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
@@ -158,6 +152,6 @@
 (set jm_isSystemInput (fn jm_isSystemInput [this _input]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
 
-(set jproto @{:jm_getTotalMapped jm_getTotalMapped :jm_isDefaultNew jm_isDefaultNew :jm_getDefault jm_getDefault :jm_setDefault jm_setDefault :jm_update jm_update :jm_save jm_save :jm_init jm_init :jm_setInputMappingEventListenerInterface jm_setInputMappingEventListenerInterface :jm_getInputMappingEventListenerInterface jm_getInputMappingEventListenerInterface :jm_getInputMapping jm_getInputMapping :jm_isDelete jm_isDelete :jm_isSystemInput jm_isSystemInput})
+(set jproto @{:java-type "PersistentInputMapping" :java-interfaces [] :jm_getTotalMapped jm_getTotalMapped :jm_getTotalMapped_0 jm_getTotalMapped :jm_isDefaultNew jm_isDefaultNew :jm_isDefaultNew_0 jm_isDefaultNew :jm_getDefault jm_getDefault :jm_getDefault_0 jm_getDefault :jm_setDefault jm_setDefault :types_jm_setDefault_1 ["Any" "AbeClientInformationInterface" ]  :jm_setDefault_1 jm_setDefault :jm_update jm_update :types_jm_update_1 ["Any" "AbeClientInformationInterface" ]  :jm_update_1 jm_update :jm_save jm_save :types_jm_save_1 ["Any" "AbeClientInformationInterface" ]  :jm_save_1 jm_save :jm_init jm_init :types_jm_init_1 ["Any" "AbeClientInformationInterface" ]  :jm_init_1 jm_init :jm_setInputMappingEventListenerInterface jm_setInputMappingEventListenerInterface :types_jm_setInputMappingEventListenerInterface_1 ["Any" "InputMappingEventListenerInterface" ]  :jm_setInputMappingEventListenerInterface_1 jm_setInputMappingEventListenerInterface :jm_getInputMappingEventListenerInterface jm_getInputMappingEventListenerInterface :jm_getInputMappingEventListenerInterface_0 jm_getInputMappingEventListenerInterface :jm_getInputMapping jm_getInputMapping :jm_getInputMapping_0 jm_getInputMapping :jm_isDelete jm_isDelete :types_jm_isDelete_1 ["Any" "Input" ]  :jm_isDelete_1 jm_isDelete :jm_isSystemInput jm_isSystemInput :types_jm_isSystemInput_1 ["Any" "Input" ]  :jm_isSystemInput_1 jm_isSystemInput})
 
 

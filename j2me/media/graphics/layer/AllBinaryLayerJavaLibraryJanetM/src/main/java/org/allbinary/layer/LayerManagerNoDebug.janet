@@ -31,15 +31,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerManagerNoDebug"} jproto))
-    (JR/superInit this (LayerManagerLoggingBase/jnew_0))
+    (var this (JR/constructorTable @{:jclass "LayerManagerNoDebug" :jname "org.allbinary.layer.LayerManagerNoDebug"} jproto))
+    (JR/initReceiver this LayerManagerLoggingBase/jproto LayerManagerLoggingBase/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto (table/setproto @{} LayerManagerLoggingBase/jproto))
+(set jproto (table/setproto @{:java-type "LayerManagerNoDebug" :java-interfaces [] } LayerManagerLoggingBase/jproto))
 
 

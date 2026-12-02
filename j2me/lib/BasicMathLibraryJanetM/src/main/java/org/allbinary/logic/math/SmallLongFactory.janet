@@ -36,8 +36,7 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_initWithRange (fn jm_initWithRange [this _value _negativeValue]
         (do
@@ -81,7 +80,7 @@
                 (set (this :f_lastNegativeMin) (this :f_NEGATIVE_MAX))))))))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SmallLongFactory" :f_NEGATIVE_MAX 0 :f_POSITIVE_MAX 0 :f_INTEGER_ARRAY nil :f_STRING_ARRAY nil :f_MIN 0 :f_lastMin 0 :f_lastNegativeMin 0} jproto))
+    (var this (JR/constructorTable @{:jclass "SmallLongFactory" :jname "org.allbinary.logic.math.SmallLongFactory" :f_NEGATIVE_MAX 0 :f_POSITIVE_MAX 0 :f_INTEGER_ARRAY nil :f_STRING_ARRAY nil :f_MIN 0 :f_lastMin 0 :f_lastNegativeMin 0} jproto))
     (put this :f_NEGATIVE_MAX 500)
     (put this :f_POSITIVE_MAX 0x2D1)
     (put this :f_INTEGER_ARRAY (array/new-filled (JR/i32 (+ (this :f_NEGATIVE_MAX) (this :f_POSITIVE_MAX))) nil))
@@ -92,20 +91,18 @@
     this))
     
 (set jm_getInstanceNoThrow (fn jm_getInstanceNoThrow [this _index]
-    (label jreturn
         (if (> (+ _index (this :f_NEGATIVE_MAX)) (JR/i32 (- (length (this :f_INTEGER_ARRAY)) 1)))
             (do
-            (return jreturn ((this :f_INTEGER_ARRAY) (JR/i32 (+ (JR/i32 (- 1)) (this :f_NEGATIVE_MAX)))))))
-        (return jreturn ((this :f_INTEGER_ARRAY) (JR/i32 (+ (JR/i32 _index) (this :f_NEGATIVE_MAX))))))))
+            (break ((this :f_INTEGER_ARRAY) (JR/i32 (+ (JR/i32 (- 1)) (this :f_NEGATIVE_MAX)))))))
+        (break ((this :f_INTEGER_ARRAY) (JR/i32 (+ (JR/i32 _index) (this :f_NEGATIVE_MAX)))))))
     
 (set jm_getString (fn jm_getString [this _index]
-    (label jreturn
         (var _i (JR/i32 (+ _index (this :f_NEGATIVE_MAX))))
         (if (nil? ((this :f_STRING_ARRAY) _i))
             (do
             (set ((this :f_STRING_ARRAY) _i) (JR/toString ((this :f_INTEGER_ARRAY) _i)))))
-        (return jreturn ((this :f_STRING_ARRAY) _i)))))
+        ((this :f_STRING_ARRAY) _i)))
 
-(set jproto @{:jm_initWithRange jm_initWithRange :jm_init jm_init :jm_getInstanceNoThrow jm_getInstanceNoThrow :jm_getString jm_getString})
+(set jproto @{:java-type "SmallLongFactory" :java-interfaces [] :jm_initWithRange jm_initWithRange :jm_initWithRange_2 jm_initWithRange :jm_init jm_init :jm_init_0 jm_init :jm_getInstanceNoThrow jm_getInstanceNoThrow :jm_getInstanceNoThrow_1 jm_getInstanceNoThrow :jm_getString jm_getString :jm_getString_1 jm_getString})
 
 

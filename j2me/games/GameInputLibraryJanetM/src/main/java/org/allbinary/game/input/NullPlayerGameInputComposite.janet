@@ -35,13 +35,12 @@
 (set jsetstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE (fn jsetstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE [value] (set jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullPlayerGameInputComposite"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullPlayerGameInputComposite" :jname "org.allbinary.game.input.NullPlayerGameInputComposite"} jproto))
     this))
 
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_processInput (fn jm_processInput [this _layerManager]
     nil))
@@ -50,9 +49,8 @@
     nil))
     
 (set jm_getPlayerGameInput (fn jm_getPlayerGameInput [this]
-    (label jreturn
-        (return jreturn (NoPlayerGameInput/jm_getInstance)))))
+        (NoPlayerGameInput/jm_getInstance)))
 
-(set jproto @{:jm_getName jm_getName :jm_processInput jm_processInput :jm_initInputProcessors jm_initInputProcessors :jm_getPlayerGameInput jm_getPlayerGameInput})
+(set jproto @{:java-type "NullPlayerGameInputComposite" :java-interfaces ["PlayerGameInputCompositeInterface" ] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_processInput jm_processInput :types_jm_processInput_1 ["Any" "AllBinaryLayerManager" ]  :jm_processInput_1 jm_processInput :jm_initInputProcessors jm_initInputProcessors :jm_initInputProcessors_0 jm_initInputProcessors :jm_getPlayerGameInput jm_getPlayerGameInput :jm_getPlayerGameInput_0 jm_getPlayerGameInput})
 
 

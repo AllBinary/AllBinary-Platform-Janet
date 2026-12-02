@@ -29,10 +29,10 @@
 (set jsetstatic_points (fn jsetstatic_points [value] (set jcell_points value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HealthVectorData"} jproto))
+    (var this (JR/constructorTable @{:jclass "HealthVectorData" :jname "org.allbinary.ag.game.vector.HealthVectorData"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "HealthVectorData" :java-interfaces [] })
 
 

@@ -26,14 +26,14 @@
 
     
 (set jnew_6 (fn jnew_6 [_animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy]
-    (var this (table/setproto @{:jclass "CaptionAnimation" :f_animationInterface nil :f_overlayAnimationInterface nil :f_captionDx 0 :f_captionDy 0 :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "CaptionAnimation" :jname "org.allbinary.animation.caption.CaptionAnimation" :f_animationInterface nil :f_overlayAnimationInterface nil :f_captionDx 0 :f_captionDy 0 :f_dx 0 :f_dy 0} jproto))
+    (JR/initReceiver this Animation/jproto Animation/jnew_0)
     
     
     
     
     
     
-    (JR/superInit this (Animation/jnew_0))
         (set (this :f_animationInterface) _animationInterface)
         (set (this :f_overlayAnimationInterface) _overlayAnimationInterface)
         (set (this :f_captionDx) _captionDx)
@@ -46,13 +46,13 @@
     nil))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_paintXY (this :f_animationInterface) _graphics (JR/i32 (+ _x (this :f_captionDx))) (JR/i32 (+ _y (this :f_captionDy))))
-        (:jm_paintXY (this :f_overlayAnimationInterface) _graphics (JR/i32 (+ (JR/i32 (+ _x (this :f_captionDx))) (this :f_dx))) (JR/i32 (+ (JR/i32 (+ _y (this :f_captionDy))) (this :f_dy))))))
+        (JR/invoke (this :f_animationInterface) :jm_paintXY _graphics (JR/i32 (+ _x (this :f_captionDx))) (JR/i32 (+ _y (this :f_captionDy))))
+        (JR/invoke (this :f_overlayAnimationInterface) :jm_paintXY _graphics (JR/i32 (+ (JR/i32 (+ _x (this :f_captionDx))) (this :f_dx))) (JR/i32 (+ (JR/i32 (+ _y (this :f_captionDy))) (this :f_dy))))))
     
 (set jm_paintThreedXYZ (fn jm_paintThreedXYZ [this _graphics _x _y _z]
-        (:jm_paintThreedXYZ (this :f_animationInterface) _graphics (JR/i32 (+ _x (this :f_captionDx))) (JR/i32 (+ _y (this :f_captionDy))) _z)
-        (:jm_paintThreedXYZ (this :f_overlayAnimationInterface) _graphics (JR/i32 (+ (JR/i32 (+ _x (this :f_captionDx))) (this :f_dx))) (JR/i32 (+ (JR/i32 (+ _y (this :f_captionDy))) (this :f_dy))) _z)))
+        (JR/invoke (this :f_animationInterface) :jm_paintThreedXYZ _graphics (JR/i32 (+ _x (this :f_captionDx))) (JR/i32 (+ _y (this :f_captionDy))) _z)
+        (JR/invoke (this :f_overlayAnimationInterface) :jm_paintThreedXYZ _graphics (JR/i32 (+ (JR/i32 (+ _x (this :f_captionDx))) (this :f_dx))) (JR/i32 (+ (JR/i32 (+ _y (this :f_captionDy))) (this :f_dy))) _z)))
 
-(set jproto (table/setproto @{:jm_nextFrame jm_nextFrame :jm_paintXY jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ} Animation/jproto))
+(set jproto (table/setproto @{:java-type "CaptionAnimation" :java-interfaces [] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ :types_jm_paintThreedXYZ_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paintThreedXYZ_4 jm_paintThreedXYZ} Animation/jproto))
 
 

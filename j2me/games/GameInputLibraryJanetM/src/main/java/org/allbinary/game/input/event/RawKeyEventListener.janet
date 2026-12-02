@@ -22,13 +22,13 @@
 (var jm_onEventRaw nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RawKeyEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "RawKeyEventListener" :jname "org.allbinary.game.input.event.RawKeyEventListener"} jproto))
     this))
 
     
 (set jm_onEventRaw (fn jm_onEventRaw [this _keyCode _deviceId _repeated]
     (error (JR/newException "AbstractMethodError" "onEventRaw"))))
 
-(set jproto @{:jm_onEventRaw jm_onEventRaw})
+(set jproto @{:java-type "RawKeyEventListener" :java-interfaces [] :jm_onEventRaw jm_onEventRaw :jm_onEventRaw_3 jm_onEventRaw})
 
 

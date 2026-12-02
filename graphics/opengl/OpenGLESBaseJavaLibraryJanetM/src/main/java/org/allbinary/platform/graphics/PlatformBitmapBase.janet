@@ -34,24 +34,21 @@
 (set jsetstatic_NULL_PLATFORM_BITMAP_BASE (fn jsetstatic_NULL_PLATFORM_BITMAP_BASE [value] (set jcell_NULL_PLATFORM_BITMAP_BASE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlatformBitmapBase" :f_alpha 0 :f_basicColor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlatformBitmapBase" :jname "org.allbinary.platform.graphics.PlatformBitmapBase" :f_alpha 0 :f_basicColor nil} jproto))
     (put this :f_alpha 255)
     (put this :f_basicColor ((BasicColorFactory/jm_getInstance) :f_NULL_COLOR))
     this))
 
     
 (set jm_getWidth (fn jm_getWidth [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getHeight (fn jm_getHeight [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getImage (fn jm_getImage [this]
-    (label jreturn
-        (return jreturn (NullImage/jstatic_NULL_IMAGE)))))
+        (NullImage/jstatic_NULL_IMAGE)))
 
-(set jproto @{:jm_getWidth jm_getWidth :jm_getHeight jm_getHeight :jm_getImage jm_getImage})
+(set jproto @{:java-type "PlatformBitmapBase" :java-interfaces [] :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth :jm_getHeight jm_getHeight :jm_getHeight_0 jm_getHeight :jm_getImage jm_getImage :jm_getImage_0 jm_getImage})
 
 

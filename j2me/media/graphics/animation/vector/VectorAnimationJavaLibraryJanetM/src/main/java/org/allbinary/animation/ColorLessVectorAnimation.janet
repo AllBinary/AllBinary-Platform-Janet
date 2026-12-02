@@ -25,13 +25,13 @@
 
     
 (set jnew_2 (fn jnew_2 [_currentPoints _animationBehavior]
-    (var this (table/setproto @{:jclass "ColorLessVectorAnimation"} jproto))
-        (JR/superInit this (VectorAnimation/jnew_3 _currentPoints ((BasicColorFactory/jm_getInstance) :f_WHITE) _animationBehavior))
+    (var this (JR/constructorTable @{:jclass "ColorLessVectorAnimation" :jname "org.allbinary.animation.ColorLessVectorAnimation"} jproto))
+        (JR/initReceiver this VectorAnimation/jproto VectorAnimation/jnew_3 _currentPoints ((BasicColorFactory/jm_getInstance) :f_WHITE) _animationBehavior)
     this))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_paintVectors this _graphics _x _y)))
+        (JR/invoke this :jm_paintVectors _graphics _x _y)))
 
-(set jproto (table/setproto @{:jm_paintXY jm_paintXY} VectorAnimation/jproto))
+(set jproto (table/setproto @{:java-type "ColorLessVectorAnimation" :java-interfaces [] :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} VectorAnimation/jproto))
 
 

@@ -38,7 +38,8 @@
 
     
 (set jnew_2 (fn jnew_2 [_text _animationBehavior]
-    (var this (table/setproto @{:jclass "TextAnimation" :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_textArrayP nil :f_anchor 0 :f_fontHeight 0 :f_offsetY 0 :f_textChangeListener nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TextAnimation" :jname "org.allbinary.animation.text.TextAnimation" :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_textArrayP nil :f_anchor 0 :f_fontHeight 0 :f_offsetY 0 :f_textChangeListener nil} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     (put this :f_updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (put this :f_myFontProcessor (this :f_updateMyFontProcessor))
     (put this :f_textArrayP ((StringUtil/jm_getInstance) :f_ONE_EMPTY_STRING_ARRAY))
@@ -46,16 +47,15 @@
     (put this :f_fontHeight 0)
     (put this :f_offsetY 0)
     (put this :f_textChangeListener (TextChangeListener/jm_getInstance))
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
-        (:jm_setText this _text)
+        (JR/invoke this :jm_setText _text)
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
-        (set (this :f_fontHeight) (:jm_getHeight _font))
+        (var _font (JR/invoke _graphics :jm_getFont))
+        (set (this :f_fontHeight) (JR/invoke _font :jm_getHeight))
         (var _adjustedFontHeight (JR/d2i (- (* (this :f_fontHeight) 2.00))))
-        (set (this :f_offsetY) (if (:jm_isJOGL (SWTJOGLProcessor/jm_getInstance)) _adjustedFontHeight 0))
-        (:jm_onMeasure (this :f_textChangeListener))
+        (set (this :f_offsetY) (if (JR/invoke (SWTJOGLProcessor/jm_getInstance) :jm_isJOGL) _adjustedFontHeight 0))
+        (JR/invoke (this :f_textChangeListener) :jm_onMeasure)
         (set (this :f_textChangeListener) (TextChangeListener/jm_getInstance))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
@@ -63,21 +63,21 @@
     nil))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_process (this :f_myFontProcessor) _graphics)
-        (:jm_paintXYNoUpdate this _graphics _x _y)))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (JR/invoke this :jm_paintXYNoUpdate _graphics _x _y)))
     
 (set jm_paintXYNoUpdate (fn jm_paintXYNoUpdate [this _graphics _x _y]
-        (JR/className (this :f_basicSetColorUtil))
+        (JR/invoke (this :f_basicSetColorUtil) :jm_setBasicColorP3 _graphics (JR/invoke this :jm_getBasicColorP) (JR/invoke this :jm_getColor))
         (var _size (length (this :f_textArrayP)))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (:jm_drawString _graphics ((this :f_textArrayP) _index) _x (JR/i32 (+ (JR/i32 (+ _y (this :f_offsetY))) (JR/i32 (* _index (this :f_fontHeight))))) (this :f_anchor)))
+            (JR/invoke _graphics :jm_drawString ((this :f_textArrayP) _index) _x (JR/i32 (+ (JR/i32 (+ _y (this :f_offsetY))) (JR/i32 (* _index (this :f_fontHeight))))) (this :f_anchor)))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_setTextWithOnMeasure (fn jm_setTextWithOnMeasure [this _text _textChangeListener]
-        (:jm_setText this _text)
+        (JR/invoke this :jm_setText _text)
         (set (this :f_textChangeListener) _textChangeListener)))
     
 (set jm_setText (fn jm_setText [this _text]
@@ -97,20 +97,20 @@
                 (if (< _index 0)
                     (do
                     (set _endIndex (length _text))))
-                (:jm_add _list (JR/substring _text _startIndex _endIndex))
+                (JR/invoke _list :jm_add (JR/substring _text _startIndex _endIndex))
                 (if (< _index 0)
                     (do
                     (do (set jbreak true) (return jcontinue))))
                 (set _index (JR/i32 (+ _index 1))))))))
-        (if (> (:jm_size _list) 0)
+        (if (> (JR/invoke _list :jm_size) 0)
             (do
-            (var _textArray (array/new-filled (:jm_size _list) nil))
-            (var _size (:jm_size _list))
+            (var _textArray (array/new-filled (JR/invoke _list :jm_size) nil))
+            (var _size (JR/invoke _list :jm_size))
             (do
                 (var _index 0)
                 (while (< _index _size)
                     (do
-                (set (_textArray _index) (:jm_get _list _index)))
+                (set (_textArray _index) (JR/invoke _list :jm_get _index)))
                     (do (set _index (JR/i32 (+ _index 1))))))
             (set (this :f_textArrayP) _textArray))
             (do
@@ -118,13 +118,11 @@
         (set (this :f_myFontProcessor) (this :f_updateMyFontProcessor))))
     
 (set jm_getTextArray (fn jm_getTextArray [this]
-    (label jreturn
-        (return jreturn (this :f_textArrayP)))))
+        (this :f_textArrayP)))
     
 (set jm_getFontHeight (fn jm_getFontHeight [this]
-    (label jreturn
-        (return jreturn (this :f_fontHeight)))))
+        (this :f_fontHeight)))
 
-(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_nextFrame jm_nextFrame :jm_paintXY jm_paintXY :jm_paintXYNoUpdate jm_paintXYNoUpdate :jm_setTextWithOnMeasure jm_setTextWithOnMeasure :jm_setText jm_setText :jm_getTextArray jm_getTextArray :jm_getFontHeight jm_getFontHeight} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "TextAnimation" :java-interfaces ["UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_paintXYNoUpdate jm_paintXYNoUpdate :types_jm_paintXYNoUpdate_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXYNoUpdate_3 jm_paintXYNoUpdate :jm_setTextWithOnMeasure jm_setTextWithOnMeasure :types_jm_setTextWithOnMeasure_2 ["Any" "String" "TextChangeListener" ]  :jm_setTextWithOnMeasure_2 jm_setTextWithOnMeasure :jm_setText jm_setText :types_jm_setText_1 ["Any" "String" ]  :jm_setText_1 jm_setText :jm_getTextArray jm_getTextArray :jm_getTextArray_0 jm_getTextArray :jm_getFontHeight jm_getFontHeight :jm_getFontHeight_0 jm_getFontHeight} IndexedAnimation/jproto))
 
 

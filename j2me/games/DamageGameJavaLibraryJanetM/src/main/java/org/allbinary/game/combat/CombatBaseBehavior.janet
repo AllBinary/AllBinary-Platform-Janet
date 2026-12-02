@@ -36,7 +36,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_damageableBaseBehavior _destroyableBaseBehavior]
-    (var this (table/setproto @{:jclass "CombatBaseBehavior" :f_damageableBaseBehavior nil :f_destroyableBaseBehavior nil :f_readyForExplosion false} jproto))
+    (var this (JR/constructorTable @{:jclass "CombatBaseBehavior" :jname "org.allbinary.game.combat.CombatBaseBehavior" :f_damageableBaseBehavior nil :f_destroyableBaseBehavior nil :f_readyForExplosion false} jproto))
     
     
     
@@ -45,20 +45,17 @@
     this))
     
 (set jm_getDamageableBaseBehavior (fn jm_getDamageableBaseBehavior [this]
-    (label jreturn
-        (return jreturn (this :f_damageableBaseBehavior)))))
+        (this :f_damageableBaseBehavior)))
     
 (set jm_getDestroyableBaseBehavior (fn jm_getDestroyableBaseBehavior [this]
-    (label jreturn
-        (return jreturn (this :f_destroyableBaseBehavior)))))
+        (this :f_destroyableBaseBehavior)))
     
 (set jm_isReadyForExplosion (fn jm_isReadyForExplosion [this]
-    (label jreturn
-        (return jreturn (this :f_readyForExplosion)))))
+        (this :f_readyForExplosion)))
     
 (set jm_setReadyForExplosion (fn jm_setReadyForExplosion [this _readyForExplosion]
         (set (this :f_readyForExplosion) _readyForExplosion)))
 
-(set jproto @{:jm_getDamageableBaseBehavior jm_getDamageableBaseBehavior :jm_getDestroyableBaseBehavior jm_getDestroyableBaseBehavior :jm_isReadyForExplosion jm_isReadyForExplosion :jm_setReadyForExplosion jm_setReadyForExplosion})
+(set jproto @{:java-type "CombatBaseBehavior" :java-interfaces [] :jm_getDamageableBaseBehavior jm_getDamageableBaseBehavior :jm_getDamageableBaseBehavior_0 jm_getDamageableBaseBehavior :jm_getDestroyableBaseBehavior jm_getDestroyableBaseBehavior :jm_getDestroyableBaseBehavior_0 jm_getDestroyableBaseBehavior :jm_isReadyForExplosion jm_isReadyForExplosion :jm_isReadyForExplosion_0 jm_isReadyForExplosion :jm_setReadyForExplosion jm_setReadyForExplosion :jm_setReadyForExplosion_1 jm_setReadyForExplosion})
 
 

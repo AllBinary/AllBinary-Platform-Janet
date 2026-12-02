@@ -42,11 +42,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "J2MEKeyFactory" :f_gameKeyFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "J2MEKeyFactory" :jname "org.allbinary.game.input.J2MEKeyFactory" :f_gameKeyFactory nil} jproto))
     (put this :f_gameKeyFactory (GameKeyFactory/jm_getInstance))
     this))
     
@@ -57,61 +56,53 @@
             (var _index (length _gameKeyArray))
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
-            (:jm_add _inputFactory (JR/className (_gameKeyArray _index)) (_gameKeyArray _index)))))))
+            (JR/invoke _inputFactory :jm_add (JR/invoke (_gameKeyArray _index) :jm_getId) (_gameKeyArray _index)))))))
     
 (set jm_isSubmission (fn jm_isSubmission [this _input]
-    (label jreturn
         (if (= _input ((this :f_gameKeyFactory) :f_FIRE))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isDelete (fn jm_isDelete [this _input]
-    (label jreturn
         (if (= _input ((this :f_gameKeyFactory) :f_GAME_D))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isBackSpace (fn jm_isBackSpace [this _input]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_isUp (fn jm_isUp [this _input]
-    (label jreturn
         (if (= _input ((this :f_gameKeyFactory) :f_UP))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isDown (fn jm_isDown [this _input]
-    (label jreturn
         (if (= _input ((this :f_gameKeyFactory) :f_DOWN))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isLeft (fn jm_isLeft [this _input]
-    (label jreturn
         (if (= _input ((this :f_gameKeyFactory) :f_LEFT))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isRight (fn jm_isRight [this _input]
-    (label jreturn
         (if (= _input ((this :f_gameKeyFactory) :f_RIGHT))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isEnter (fn jm_isEnter [this _input]
-    (label jreturn
         (if (= _input ((this :f_gameKeyFactory) :f_FIRE))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
 
-(set jproto @{:jm_init jm_init :jm_isSubmission jm_isSubmission :jm_isDelete jm_isDelete :jm_isBackSpace jm_isBackSpace :jm_isUp jm_isUp :jm_isDown jm_isDown :jm_isLeft jm_isLeft :jm_isRight jm_isRight :jm_isEnter jm_isEnter})
+(set jproto @{:java-type "J2MEKeyFactory" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_isSubmission jm_isSubmission :types_jm_isSubmission_1 ["Any" "Input" ]  :jm_isSubmission_1 jm_isSubmission :jm_isDelete jm_isDelete :types_jm_isDelete_1 ["Any" "Input" ]  :jm_isDelete_1 jm_isDelete :jm_isBackSpace jm_isBackSpace :types_jm_isBackSpace_1 ["Any" "Input" ]  :jm_isBackSpace_1 jm_isBackSpace :jm_isUp jm_isUp :types_jm_isUp_1 ["Any" "Input" ]  :jm_isUp_1 jm_isUp :jm_isDown jm_isDown :types_jm_isDown_1 ["Any" "Input" ]  :jm_isDown_1 jm_isDown :jm_isLeft jm_isLeft :types_jm_isLeft_1 ["Any" "Input" ]  :jm_isLeft_1 jm_isLeft :jm_isRight jm_isRight :types_jm_isRight_1 ["Any" "Input" ]  :jm_isRight_1 jm_isRight :jm_isEnter jm_isEnter :types_jm_isEnter_1 ["Any" "Input" ]  :jm_isEnter_1 jm_isEnter})
 
 

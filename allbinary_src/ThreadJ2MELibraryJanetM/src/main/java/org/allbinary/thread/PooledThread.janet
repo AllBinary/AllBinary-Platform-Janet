@@ -30,19 +30,19 @@
 
     
 (set jnew_1 (fn jnew_1 [_threadPool]
-    (var this (table/setproto @{:jclass "PooledThread" :f_logUtil nil :f_commonStrings nil :f_threadObjectUtil nil :f_threadPool nil :f_INTERRUPT_EXCEPTION nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PooledThread" :jname "org.allbinary.thread.PooledThread" :f_logUtil nil :f_commonStrings nil :f_threadObjectUtil nil :f_threadPool nil :f_INTERRUPT_EXCEPTION nil} jproto))
+        nil
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_threadObjectUtil (ThreadObjectUtil/jm_getInstance))
     
     (put this :f_INTERRUPT_EXCEPTION "Exit InterruptedException")
-        nil
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_CONSTRUCTOR) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_CONSTRUCTOR) this ((this :f_commonStrings) :f_CONSTRUCTOR))
         (set (this :f_threadPool) _threadPool)
     this))
     
 (set jm_run (fn jm_run [this]
-        (:jm_threadStarted (this :f_threadPool))
+        (JR/invoke (this :f_threadPool) :jm_threadStarted)
         (do
             (var jbreak false)
             (while (and (not jbreak) true)
@@ -50,26 +50,26 @@
             (var _task2 ((this :f_threadObjectUtil) :f_NULL_PRIORITY_RUNNABLE))
             (try
                 (do
-                (set _task2 (:jm_getTask (this :f_threadPool)))
+                (set _task2 (JR/invoke (this :f_threadPool) :jm_getTask))
                 (set ((this :f_threadPool) :f_runningTask) true)
-                (:jm_startTask (this :f_threadPool) _task2))
-                ([_ex] (do
+                (JR/invoke (this :f_threadPool) :jm_startTask _task2))
+                ([_ex jfiber] (do (unless (and (table? _ex) (get _ex :jclass)) (propagate _ex jfiber))
                 (var _logUtil (LogUtil/jm_getInstance))
-                (:jm_putF _logUtil (this :f_INTERRUPT_EXCEPTION) this ((this :f_commonStrings) :f_RUN))
+                (JR/invoke _logUtil :jm_putF (this :f_INTERRUPT_EXCEPTION) this ((this :f_commonStrings) :f_RUN))
                 (do (set jbreak true) (return jcontinue)))))
             (if (= _task2 ((this :f_threadObjectUtil) :f_NULL_PRIORITY_RUNNABLE))
                 (do
                 (do (set jbreak true) (return jcontinue))))
             (try
                 (do
-                (:jm_run _task2)
-                (:jm_completedTask (this :f_threadPool) _task2)
+                (JR/invoke _task2 :jm_run)
+                (JR/invoke (this :f_threadPool) :jm_completedTask _task2)
                 (set ((this :f_threadPool) :f_runningTask) false))
-                ([_e] (do
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
                 (var _logUtil (LogUtil/jm_getInstance))
-                (:jm_put _logUtil (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((this :f_commonStrings) :f_EXCEPTION_LABEL)) (:jm_toString_1 (StringUtil/jm_getInstance) _task2))) this ((this :f_commonStrings) :f_RUN) _e)))))))
-        (:jm_threadStopped (this :f_threadPool))))
+                (JR/invoke _logUtil :jm_put (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_commonStrings) :f_EXCEPTION_LABEL)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _task2)) :jm_toString) this ((this :f_commonStrings) :f_RUN) _e)))))))
+        (JR/invoke (this :f_threadPool) :jm_threadStopped)))
 
-(set jproto (table/setproto @{:jm_run jm_run} Thread/jproto))
+(set jproto (table/setproto @{:java-type "PooledThread" :java-interfaces [] :jm_run jm_run :jm_run_0 jm_run} Thread/jproto))
 
 

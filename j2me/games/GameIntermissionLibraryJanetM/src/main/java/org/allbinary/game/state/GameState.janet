@@ -23,15 +23,14 @@
 
     
 (set jnew_2 (fn jnew_2 [_name _state]
-    (var this (table/setproto @{:jclass "GameState" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameState" :jname "org.allbinary.game.state.GameState" :f_name nil} jproto))
     
         (set (this :f_name) _name)
     this))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
 
-(set jproto @{:jm_toString jm_toString})
+(set jproto @{:java-type "GameState" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

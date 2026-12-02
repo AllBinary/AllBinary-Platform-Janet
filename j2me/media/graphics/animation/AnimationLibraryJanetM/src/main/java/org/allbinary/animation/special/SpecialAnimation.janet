@@ -39,12 +39,11 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_NULL_SPECIAL_ANIMATION)))))
+        (jstatic_NULL_SPECIAL_ANIMATION)))
     
 (set jnew_1 (fn jnew_1 [_animationBehavior]
-    (var this (table/setproto @{:jclass "SpecialAnimation"} jproto))
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
+    (var this (JR/constructorTable @{:jclass "SpecialAnimation" :jname "org.allbinary.animation.special.SpecialAnimation"} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     this))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
@@ -55,8 +54,7 @@
     nil))
     
 (set jm_isComplete (fn jm_isComplete [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_open (fn jm_open [this]
     nil))
@@ -67,6 +65,6 @@
 (set jm_process (fn jm_process [this]
     nil))
 
-(set jproto (table/setproto @{:jm_nextFrame jm_nextFrame :jm_setLastFrame jm_setLastFrame :jm_isComplete jm_isComplete :jm_open jm_open :jm_close jm_close :jm_process jm_process} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "SpecialAnimation" :java-interfaces ["SpecialAnimationInterface" ] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_setLastFrame jm_setLastFrame :jm_setLastFrame_0 jm_setLastFrame :jm_isComplete jm_isComplete :jm_isComplete_0 jm_isComplete :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close :jm_process jm_process :jm_process_0 jm_process} IndexedAnimation/jproto))
 
 

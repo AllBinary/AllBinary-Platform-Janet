@@ -31,19 +31,18 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GravityUtil" :f_GAME_GRAVITY_VELOCITY 0 :f_MAX_GAME_VELOCITY 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GravityUtil" :jname "org.allbinary.game.physics.acceleration.GravityUtil" :f_GAME_GRAVITY_VELOCITY 0 :f_MAX_GAME_VELOCITY 0} jproto))
     (put this :f_GAME_GRAVITY_VELOCITY 1800)
     (put this :f_MAX_GAME_VELOCITY 18000)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_process (fn jm_process [this _velocityProperties _customGravity]
-        (JR/className (:jm_getVelocityYBasicDecimalP _velocityProperties))))
+        (JR/invoke (JR/invoke _velocityProperties :jm_getVelocityYBasicDecimalP) :jm_addint _customGravity)))
 
-(set jproto @{:jm_process jm_process})
+(set jproto @{:java-type "GravityUtil" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "BasicVelocityProperties" "INT" ]  :jm_process_2 jm_process})
 
 

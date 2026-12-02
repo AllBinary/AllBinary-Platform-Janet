@@ -32,17 +32,16 @@
 
     
 (set jm_createPowerOfTen (fn jm_createPowerOfTen [_powerOfTen]
-    (label jreturn
         (var _primitiveLongUtil (jnew_2 _powerOfTen ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))
         (if (not= (% _powerOfTen 10) 0)
             (do
             (var _logUtil (LogUtil/jm_getInstance))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put _logUtil (_commonStrings :f_EXCEPTION) _primitiveLongUtil (_commonStrings :f_CONSTRUCTOR) (JR/newException "Exception" "Max must be power of 10"))))
-        (return jreturn _primitiveLongUtil))))
+            (JR/invoke _logUtil :jm_put (_commonStrings :f_EXCEPTION) _primitiveLongUtil (_commonStrings :f_CONSTRUCTOR) (JR/newException "Exception" "Max must be power of 10"))))
+        _primitiveLongUtil))
     
 (set jnew_2 (fn jnew_2 [_powerOfTen _unused]
-    (var this (table/setproto @{:jclass "PrimitiveLongUtil" :f_logUtil nil :f_powerOfTen 0 :f_maxValue 0 :f_maxDigits 0 :f_charArray nil :f_currentTotalDigits 0 :f_primitiveLongSingleton nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PrimitiveLongUtil" :jname "org.allbinary.logic.math.PrimitiveLongUtil" :f_logUtil nil :f_powerOfTen 0 :f_maxValue 0 :f_maxDigits 0 :f_charArray nil :f_currentTotalDigits 0 :f_primitiveLongSingleton nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     
@@ -50,21 +49,21 @@
     
     
     (put this :f_primitiveLongSingleton (PrimitiveLongSingleton/jm_getInstance))
-        (set (this :f_maxDigits) (:jm_getTotalDigits (MathUtil/jm_getInstance) _powerOfTen))
+        (set (this :f_maxDigits) (JR/invoke (MathUtil/jm_getInstance) :jm_getTotalDigits _powerOfTen))
         (set (this :f_powerOfTen) _powerOfTen)
         (set (this :f_maxValue) (JR/i32 (- (JR/i32 (* _powerOfTen 10)) 1)))
-        (set (this :f_charArray) (array/new-filled (this :f_maxDigits) 0))
+        (set (this :f_charArray) (JR/tagArray "C" (array/new-filled (this :f_maxDigits) 0)))
     this))
     
 (set jm_getCharArray (fn jm_getCharArray [this _value]
     (label jreturn
         (if (< _value 10)
             (do
-            (:jm_setCurrentTotalDigits this 1)
+            (JR/invoke this :jm_setCurrentTotalDigits 1)
             (return jreturn (((this :f_primitiveLongSingleton) :f_NUMBER_CHAR_ARRAYS) _value))))
         (if (> _value (this :f_maxValue))
             (do
-            (:jm_setCurrentTotalDigits this 3)
+            (JR/invoke this :jm_setCurrentTotalDigits 3)
             (return jreturn ((this :f_primitiveLongSingleton) :f_UNK))))
         (var _index 0)
         (var _div (this :f_powerOfTen))
@@ -82,20 +81,18 @@
                     (set ((this :f_charArray) (do (def jold _index) (set _index (JR/i32 (+ _index 1))) jold)) (((this :f_primitiveLongSingleton) :f_NUMBER_CHAR_ARRAY) _digit))))
                 (set _lastValue (JR/i32 (+ _lastValue (JR/i32 (* _digit _div)))))))
             (set _div (JR/idiv _div 10)))))
-        (:jm_setCurrentTotalDigits this _index)
+        (JR/invoke this :jm_setCurrentTotalDigits _index)
         (return jreturn (this :f_charArray)))))
     
 (set jm_setCurrentTotalDigits (fn jm_setCurrentTotalDigits [this _currentTotalDigits]
         (set (this :f_currentTotalDigits) _currentTotalDigits)))
     
 (set jm_getCurrentTotalDigits (fn jm_getCurrentTotalDigits [this]
-    (label jreturn
-        (return jreturn (this :f_currentTotalDigits)))))
+        (this :f_currentTotalDigits)))
     
 (set jm_getMaxDigits (fn jm_getMaxDigits [this]
-    (label jreturn
-        (return jreturn (this :f_maxDigits)))))
+        (this :f_maxDigits)))
 
-(set jproto @{:jm_getCharArray jm_getCharArray :jm_setCurrentTotalDigits jm_setCurrentTotalDigits :jm_getCurrentTotalDigits jm_getCurrentTotalDigits :jm_getMaxDigits jm_getMaxDigits})
+(set jproto @{:java-type "PrimitiveLongUtil" :java-interfaces [] :jm_getCharArray jm_getCharArray :jm_getCharArray_1 jm_getCharArray :jm_setCurrentTotalDigits jm_setCurrentTotalDigits :jm_setCurrentTotalDigits_1 jm_setCurrentTotalDigits :jm_getCurrentTotalDigits jm_getCurrentTotalDigits :jm_getCurrentTotalDigits_0 jm_getCurrentTotalDigits :jm_getMaxDigits jm_getMaxDigits :jm_getMaxDigits_0 jm_getMaxDigits})
 
 

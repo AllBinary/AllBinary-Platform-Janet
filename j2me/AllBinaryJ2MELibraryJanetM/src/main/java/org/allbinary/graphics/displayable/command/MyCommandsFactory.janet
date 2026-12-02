@@ -35,11 +35,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MyCommandsFactory" :f_NO_COMMAND nil :f_GAUGE_CHANGE nil :f_SET_DISPLAYABLE nil :f_PAUSE_COMMAND nil :f_RESUME_COMMAND nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MyCommandsFactory" :jname "org.allbinary.graphics.displayable.command.MyCommandsFactory" :f_NO_COMMAND nil :f_GAUGE_CHANGE nil :f_SET_DISPLAYABLE nil :f_PAUSE_COMMAND nil :f_RESUME_COMMAND nil} jproto))
     (put this :f_NO_COMMAND (Command/jnew_4 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (JR/i32 (- 1)) (JR/i32 (- 1))))
     (put this :f_GAUGE_CHANGE (Command/jnew_4 "GAUGE_CHANGE" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_ITEM) 1))
     (put this :f_SET_DISPLAYABLE (Command/jnew_4 "Display" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 2))
@@ -47,6 +46,6 @@
     (put this :f_RESUME_COMMAND (Command/jnew_4 "Resume" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 0))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "MyCommandsFactory" :java-interfaces [] })
 
 

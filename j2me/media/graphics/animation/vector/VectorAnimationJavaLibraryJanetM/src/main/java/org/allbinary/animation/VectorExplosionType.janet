@@ -21,10 +21,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VectorExplosionType"} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorExplosionType" :jname "org.allbinary.animation.VectorExplosionType"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "VectorExplosionType" :java-interfaces [] })
 
 

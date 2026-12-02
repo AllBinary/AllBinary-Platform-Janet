@@ -25,7 +25,7 @@
 (var jm_isInitialized nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BaseSoundsFactory" :f_initialized false} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseSoundsFactory" :jname "org.allbinary.media.audio.BaseSoundsFactory" :f_initialized false} jproto))
     
     this))
 
@@ -34,16 +34,14 @@
     nil))
     
 (set jm_getSoundInterfaceArray (fn jm_getSoundInterfaceArray [this]
-    (label jreturn
-        (return jreturn (array/new-filled 0 nil)))))
+        (array/new-filled 0 nil)))
     
 (set jm_setInitialized (fn jm_setInitialized [this _initialized]
         (set (this :f_initialized) _initialized)))
     
 (set jm_isInitialized (fn jm_isInitialized [this]
-    (label jreturn
-        (return jreturn (this :f_initialized)))))
+        (this :f_initialized)))
 
-(set jproto @{:jm_init jm_init :jm_getSoundInterfaceArray jm_getSoundInterfaceArray :jm_setInitialized jm_setInitialized :jm_isInitialized jm_isInitialized})
+(set jproto @{:java-type "BaseSoundsFactory" :java-interfaces ["SoundsFactoryInterface" ] :jm_init jm_init :jm_init_0 jm_init :jm_getSoundInterfaceArray jm_getSoundInterfaceArray :jm_getSoundInterfaceArray_0 jm_getSoundInterfaceArray :jm_setInitialized jm_setInitialized :jm_setInitialized_1 jm_setInitialized :jm_isInitialized jm_isInitialized :jm_isInitialized_0 jm_isInitialized})
 
 

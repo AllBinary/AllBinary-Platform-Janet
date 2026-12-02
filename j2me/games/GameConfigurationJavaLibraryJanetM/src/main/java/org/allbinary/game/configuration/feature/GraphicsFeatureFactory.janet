@@ -33,11 +33,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GraphicsFeatureFactory" :f_NONE nil :f_TRANSPARENT_IMAGE_CREATION nil :f_IMAGE_GRAPHICS nil :f_IMAGE_ROTATION_ON_THE_FLY nil :f_IMAGE_TO_ARRAY_GRAPHICS nil :f_SPRITE_QUARTER_ROTATION_GRAPHICS nil :f_SPRITE_FULL_GRAPHICS nil :f_VECTOR_GRAPHICS nil :f_VECTOR_TO_IMAGE_GRAPHICS nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GraphicsFeatureFactory" :jname "org.allbinary.game.configuration.feature.GraphicsFeatureFactory" :f_NONE nil :f_TRANSPARENT_IMAGE_CREATION nil :f_IMAGE_GRAPHICS nil :f_IMAGE_ROTATION_ON_THE_FLY nil :f_IMAGE_TO_ARRAY_GRAPHICS nil :f_SPRITE_QUARTER_ROTATION_GRAPHICS nil :f_SPRITE_FULL_GRAPHICS nil :f_VECTOR_GRAPHICS nil :f_VECTOR_TO_IMAGE_GRAPHICS nil} jproto))
     (put this :f_NONE (GraphicsFeature/jnew_1 ((StringUtil/jm_getInstance) :f_NULL_STRING)))
     (put this :f_TRANSPARENT_IMAGE_CREATION (GraphicsFeature/jnew_1 "Transparent Image Creation"))
     (put this :f_IMAGE_GRAPHICS (GraphicsFeature/jnew_1 "Image Graphics"))
@@ -49,6 +48,6 @@
     (put this :f_VECTOR_TO_IMAGE_GRAPHICS (GraphicsFeature/jnew_1 "BasicArrayList To Image Graphics"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "GraphicsFeatureFactory" :java-interfaces [] })
 
 

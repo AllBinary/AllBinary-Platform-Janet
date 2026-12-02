@@ -22,11 +22,11 @@
 
     
 (set jnew_1 (fn jnew_1 [_bitmapConfig]
-    (var this (table/setproto @{:jclass "OpenGLBitmapConfig" :f_bitmapConfig nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLBitmapConfig" :jname "org.allbinary.graphics.OpenGLBitmapConfig" :f_bitmapConfig nil} jproto))
     
         (set (this :f_bitmapConfig) _bitmapConfig)
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "OpenGLBitmapConfig" :java-interfaces [] })
 
 

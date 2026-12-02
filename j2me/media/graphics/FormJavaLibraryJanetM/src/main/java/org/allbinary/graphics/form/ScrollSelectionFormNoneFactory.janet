@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScrollSelectionFormNoneFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScrollSelectionFormNoneFactory" :jname "org.allbinary.graphics.form.ScrollSelectionFormNoneFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (ScrollSelectionForm/jm_getNullScrollSelectionFormHorizontal)))))
+        (ScrollSelectionForm/jm_getNullScrollSelectionFormHorizontal)))
 
-(set jproto @{})
+(set jproto @{:java-type "ScrollSelectionFormNoneFactory" :java-interfaces [] })
 
 

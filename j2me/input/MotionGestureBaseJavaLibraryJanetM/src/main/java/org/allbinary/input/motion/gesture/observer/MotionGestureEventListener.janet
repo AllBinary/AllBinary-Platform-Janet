@@ -32,7 +32,7 @@
 (var jm_released nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MotionGestureEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "MotionGestureEventListener" :jname "org.allbinary.input.motion.gesture.observer.MotionGestureEventListener"} jproto))
     this))
 
     
@@ -66,6 +66,6 @@
 (set jm_released (fn jm_released [this _ev]
     (error (JR/newException "AbstractMethodError" "released"))))
 
-(set jproto @{:jm_onPressedMotionGestureEvent jm_onPressedMotionGestureEvent :jm_onUpMotionGestureEvent jm_onUpMotionGestureEvent :jm_onDownMotionGestureEvent jm_onDownMotionGestureEvent :jm_onLeftMotionGestureEvent jm_onLeftMotionGestureEvent :jm_onRightMotionGestureEvent jm_onRightMotionGestureEvent :jm_onDiagonalDownRightMotionGestureEvent jm_onDiagonalDownRightMotionGestureEvent :jm_onDiagonalDownLeftMotionGestureEvent jm_onDiagonalDownLeftMotionGestureEvent :jm_onDiagonalUpRightMotionGestureEvent jm_onDiagonalUpRightMotionGestureEvent :jm_onDiagonalUpLeftMotionGestureEvent jm_onDiagonalUpLeftMotionGestureEvent :jm_released jm_released})
+(set jproto @{:java-type "MotionGestureEventListener" :java-interfaces ["BaseMotionGestureEventListener" ] :jm_onPressedMotionGestureEvent jm_onPressedMotionGestureEvent :types_jm_onPressedMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onPressedMotionGestureEvent_1 jm_onPressedMotionGestureEvent :jm_onUpMotionGestureEvent jm_onUpMotionGestureEvent :types_jm_onUpMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onUpMotionGestureEvent_1 jm_onUpMotionGestureEvent :jm_onDownMotionGestureEvent jm_onDownMotionGestureEvent :types_jm_onDownMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDownMotionGestureEvent_1 jm_onDownMotionGestureEvent :jm_onLeftMotionGestureEvent jm_onLeftMotionGestureEvent :types_jm_onLeftMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onLeftMotionGestureEvent_1 jm_onLeftMotionGestureEvent :jm_onRightMotionGestureEvent jm_onRightMotionGestureEvent :types_jm_onRightMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onRightMotionGestureEvent_1 jm_onRightMotionGestureEvent :jm_onDiagonalDownRightMotionGestureEvent jm_onDiagonalDownRightMotionGestureEvent :types_jm_onDiagonalDownRightMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDiagonalDownRightMotionGestureEvent_1 jm_onDiagonalDownRightMotionGestureEvent :jm_onDiagonalDownLeftMotionGestureEvent jm_onDiagonalDownLeftMotionGestureEvent :types_jm_onDiagonalDownLeftMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDiagonalDownLeftMotionGestureEvent_1 jm_onDiagonalDownLeftMotionGestureEvent :jm_onDiagonalUpRightMotionGestureEvent jm_onDiagonalUpRightMotionGestureEvent :types_jm_onDiagonalUpRightMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDiagonalUpRightMotionGestureEvent_1 jm_onDiagonalUpRightMotionGestureEvent :jm_onDiagonalUpLeftMotionGestureEvent jm_onDiagonalUpLeftMotionGestureEvent :types_jm_onDiagonalUpLeftMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDiagonalUpLeftMotionGestureEvent_1 jm_onDiagonalUpLeftMotionGestureEvent :jm_released jm_released :types_jm_released_1 ["Any" "MotionGestureEvent" ]  :jm_released_1 jm_released})
 
 

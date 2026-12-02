@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PaintableFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "PaintableFactory" :jname "org.allbinary.graphics.paint.PaintableFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (NullPaintable/jm_getInstance)))))
+        (NullPaintable/jm_getInstance)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "PaintableFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

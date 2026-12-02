@@ -32,7 +32,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PrimitiveLongSingleton" :f_UNK nil :f_NUMBER_ARRAY nil :f_NUMBER_CHAR_ARRAY nil :f_NUMBER_CHAR_ARRAYS nil :f_ZERO nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PrimitiveLongSingleton" :jname "org.allbinary.logic.math.PrimitiveLongSingleton" :f_UNK nil :f_NUMBER_ARRAY nil :f_NUMBER_CHAR_ARRAY nil :f_NUMBER_CHAR_ARRAYS nil :f_ZERO nil} jproto))
     (put this :f_UNK @[(get "U" 0) (get "n" 0) (get "k" 0)])
     (put this :f_NUMBER_ARRAY @[0 1 2 3 4 5 6 7 8 9])
     (put this :f_NUMBER_CHAR_ARRAY @[(get "0" 0) (get "1" 0) (get "2" 0) (get "3" 0) (get "4" 0) (get "5" 0) (get "6" 0) (get "7" 0) (get "8" 0) (get "9" 0)])
@@ -42,8 +42,7 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getNumberFromChar (fn jm_getNumberFromChar [this _numberAsChar]
     (label jreturn
@@ -56,8 +55,8 @@
                 (do
                 (return jreturn ((this :f_NUMBER_ARRAY) _index)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (error (JR/newException "Exception" (:jm_toString (:jm_appendchar (:jm_append (StringMaker/jnew_0) "numberAsChar was not in array: ") _numberAsChar)))))))
+        (error (JR/newException "Exception" (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "numberAsChar was not in array: ") :jm_appendchar _numberAsChar) :jm_toString))))))
 
-(set jproto @{:jm_getNumberFromChar jm_getNumberFromChar})
+(set jproto @{:java-type "PrimitiveLongSingleton" :java-interfaces [] :jm_getNumberFromChar jm_getNumberFromChar :jm_getNumberFromChar_1 jm_getNumberFromChar})
 
 

@@ -15,6 +15,7 @@
 
 (import ../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../org/allbinary/graphics/color/ColorCompositeInterface :as ColorCompositeInterface)
 (import ./IndexedAnimationInterface :as IndexedAnimationInterface)
 
 # Java class VectorAnimationInterface
@@ -23,13 +24,13 @@
 (var jm_getPoints nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VectorAnimationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorAnimationInterface" :jname "org.allbinary.animation.VectorAnimationInterface"} jproto))
     this))
 
     
 (set jm_getPoints (fn jm_getPoints [this _frame]
     (error (JR/newException "AbstractMethodError" "getPoints"))))
 
-(set jproto @{:jm_getPoints jm_getPoints})
+(set jproto @{:java-type "VectorAnimationInterface" :java-interfaces ["IndexedAnimationInterface" "ColorCompositeInterface" ] :jm_getPoints jm_getPoints :jm_getPoints_1 jm_getPoints})
 
 

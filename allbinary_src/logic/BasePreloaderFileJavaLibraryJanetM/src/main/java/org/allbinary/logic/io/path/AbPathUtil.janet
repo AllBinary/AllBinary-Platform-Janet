@@ -31,15 +31,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AbPathUtil" :f_NO_ABPATH nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AbPathUtil" :jname "org.allbinary.logic.io.path.AbPathUtil" :f_NO_ABPATH nil} jproto))
     (put this :f_NO_ABPATH (AbPath/jm_createAbPath))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "AbPathUtil" :java-interfaces [] })
 
 

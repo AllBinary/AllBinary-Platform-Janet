@@ -33,18 +33,17 @@
 
     
 (set jnew_1 (fn jnew_1 [_anyType]
-    (var this (table/setproto @{:jclass "AllBinaryEventObject" :f_source nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryEventObject" :jname "org.allbinary.logic.util.event.AllBinaryEventObject" :f_source nil} jproto))
     
         (set (this :f_source) _anyType)
     this))
     
 (set jm_getSource (fn jm_getSource [this]
-    (label jreturn
-        (return jreturn (this :f_source)))))
+        (this :f_source)))
     
 (set jm_setSource (fn jm_setSource [this _source]
         (set (this :f_source) _source)))
 
-(set jproto @{:jm_getSource jm_getSource :jm_setSource jm_setSource})
+(set jproto @{:java-type "AllBinaryEventObject" :java-interfaces [] :jm_getSource jm_getSource :jm_getSource_0 jm_getSource :jm_setSource jm_setSource :types_jm_setSource_1 ["Any" "Any" ]  :jm_setSource_1 jm_setSource})
 
 

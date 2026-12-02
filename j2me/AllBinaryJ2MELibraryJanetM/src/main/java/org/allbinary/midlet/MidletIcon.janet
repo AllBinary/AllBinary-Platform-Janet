@@ -29,10 +29,10 @@
 (set jsetstatic_RESOURCE (fn jsetstatic_RESOURCE [value] (set jcell_RESOURCE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MidletIcon"} jproto))
+    (var this (JR/constructorTable @{:jclass "MidletIcon" :jname "org.allbinary.midlet.MidletIcon"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "MidletIcon" :java-interfaces [] })
 
 

@@ -36,24 +36,22 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLImageSpecificFactory" :f_imageFactory nil :f_updating false} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLImageSpecificFactory" :jname "org.allbinary.image.opengles.OpenGLImageSpecificFactory" :f_imageFactory nil :f_updating false} jproto))
     (put this :f_imageFactory (OpenGLImageFactory/jstatic_NULL_OPENGL_IMAGE_FACTORY))
     (put this :f_updating false)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setImageFactory (fn jm_setImageFactory [this _imageFactory]
         (set (this :f_imageFactory) _imageFactory)
-        (PreLogUtil/jm_put (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Selected Image Factory: ") (:jm_toString_1 (StringUtil/jm_getInstance) (this :f_imageFactory)))) this "setImageFactory")))
+        (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Selected Image Factory: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (this :f_imageFactory))) :jm_toString) this "setImageFactory")))
     
 (set jm_getImageFactory (fn jm_getImageFactory [this]
-    (label jreturn
-        (return jreturn (this :f_imageFactory)))))
+        (this :f_imageFactory)))
 
-(set jproto @{:jm_setImageFactory jm_setImageFactory :jm_getImageFactory jm_getImageFactory})
+(set jproto @{:java-type "OpenGLImageSpecificFactory" :java-interfaces [] :jm_setImageFactory jm_setImageFactory :types_jm_setImageFactory_1 ["Any" "OpenGLImageFactory" ]  :jm_setImageFactory_1 jm_setImageFactory :jm_getImageFactory jm_getImageFactory :jm_getImageFactory_0 jm_getImageFactory})
 
 

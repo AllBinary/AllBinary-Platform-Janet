@@ -23,12 +23,12 @@
 
     
 (set jnew_1 (fn jnew_1 [_collidableDestroyableDamageableLayer]
-    (var this (table/setproto @{:jclass "SpecialGameInputProcessor" :f_collidableDestroyableDamageableLayer nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SpecialGameInputProcessor" :jname "org.allbinary.game.layer.special.SpecialGameInputProcessor" :f_collidableDestroyableDamageableLayer nil} jproto))
+    (JR/initReceiver this GameInputProcessor/jproto GameInputProcessor/jnew_0)
     
-    (JR/superInit this (GameInputProcessor/jnew_0))
         (set (this :f_collidableDestroyableDamageableLayer) _collidableDestroyableDamageableLayer)
     this))
 
-(set jproto (table/setproto @{} GameInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "SpecialGameInputProcessor" :java-interfaces [] } GameInputProcessor/jproto))
 
 

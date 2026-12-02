@@ -35,26 +35,23 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullRotationAnimationFactory" :f_NULL_ROTATION_ANIMATION_ARRAY nil :f_NULL_ANIMATION nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NullRotationAnimationFactory" :jname "org.allbinary.animation.NullRotationAnimationFactory" :f_NULL_ROTATION_ANIMATION_ARRAY nil :f_NULL_ANIMATION nil} jproto))
     (put this :f_NULL_ROTATION_ANIMATION_ARRAY (array/new-filled 0 nil))
     (put this :f_NULL_ANIMATION (NullRotationAnimation2/jnew_0))
     this))
     
 (set jm_getFactoryInstance (fn jm_getFactoryInstance []
-    (label jreturn
-        (return jreturn (jstatic_NULL_ROTATION_ANIMATION_FACTORY)))))
+        (jstatic_NULL_ROTATION_ANIMATION_FACTORY)))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (return jreturn (this :f_NULL_ANIMATION)))))
+        (this :f_NULL_ANIMATION)))
     
 (set jm_getInstanceAnimation (fn jm_getInstanceAnimation [this _animationInterface]
-    (label jreturn
-        (return jreturn (this :f_NULL_ANIMATION)))))
+        (this :f_NULL_ANIMATION)))
     
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
     nil))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_getInstanceAnimation jm_getInstanceAnimation :jm_setInitialScale jm_setInitialScale})
+(set jproto @{:java-type "NullRotationAnimationFactory" :java-interfaces ["AnimationInterfaceFactoryInterface" "ProceduralAnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_getInstanceAnimation jm_getInstanceAnimation :types_jm_getInstanceAnimation_1 ["Any" "Animation" ]  :jm_getInstanceAnimation_1 jm_getInstanceAnimation :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale})
 
 

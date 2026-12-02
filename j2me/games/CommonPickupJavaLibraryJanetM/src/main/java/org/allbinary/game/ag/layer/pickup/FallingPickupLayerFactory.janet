@@ -24,14 +24,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FallingPickupLayerFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "FallingPickupLayerFactory" :jname "org.allbinary.game.ag.layer.pickup.FallingPickupLayerFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (FallingPickupLayer/jnew_1 (RemoteInfo/jstatic_REMOTE_INFO))))))
+        (FallingPickupLayer/jnew_1 (RemoteInfo/jstatic_REMOTE_INFO))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "FallingPickupLayerFactory" :java-interfaces ["AllBinaryLayerFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

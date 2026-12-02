@@ -23,7 +23,7 @@
 (var jm_decrypt nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CryptInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CryptInterface" :jname "org.allbinary.init.crypt.jcehelper.CryptInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_decrypt (fn jm_decrypt [this _array]
     (error (JR/newException "AbstractMethodError" "decrypt"))))
 
-(set jproto @{:jm_encrypt jm_encrypt :jm_decrypt jm_decrypt})
+(set jproto @{:java-type "CryptInterface" :java-interfaces [] :jm_encrypt jm_encrypt :jm_encrypt_1 jm_encrypt :jm_decrypt jm_decrypt :jm_decrypt_1 jm_decrypt})
 
 

@@ -23,10 +23,10 @@
 
     
 (set jnew_4 (fn jnew_4 [_uniformBlockArray _uniformArray _attributeArray _attributeHandleArray]
-    (var this (table/setproto @{:jclass "SimpleCompositeShaderUpdater"} jproto))
-        (JR/superInit this (CompositeShaderUpdater/jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray))
+    (var this (JR/constructorTable @{:jclass "SimpleCompositeShaderUpdater" :jname "org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater"} jproto))
+        (JR/initReceiver this CompositeShaderUpdater/jproto CompositeShaderUpdater/jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
     this))
 
-(set jproto (table/setproto @{} CompositeShaderUpdater/jproto))
+(set jproto (table/setproto @{:java-type "SimpleCompositeShaderUpdater" :java-interfaces [] } CompositeShaderUpdater/jproto))
 
 

@@ -26,7 +26,7 @@
 (var jm_setCommandListener nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DisplayableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DisplayableInterface" :jname "org.allbinary.graphics.displayable.DisplayableInterface"} jproto))
     this))
 
     
@@ -45,6 +45,6 @@
 (set jm_setCommandListener (fn jm_setCommandListener [this _l]
     (error (JR/newException "AbstractMethodError" "setCommandListener"))))
 
-(set jproto @{:jm_addCommand jm_addCommand :jm_getHeight jm_getHeight :jm_getWidth jm_getWidth :jm_removeCommand jm_removeCommand :jm_setCommandListener jm_setCommandListener})
+(set jproto @{:java-type "DisplayableInterface" :java-interfaces [] :jm_addCommand jm_addCommand :types_jm_addCommand_1 ["Any" "Command" ]  :jm_addCommand_1 jm_addCommand :jm_getHeight jm_getHeight :jm_getHeight_0 jm_getHeight :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth :jm_removeCommand jm_removeCommand :types_jm_removeCommand_1 ["Any" "Command" ]  :jm_removeCommand_1 jm_removeCommand :jm_setCommandListener jm_setCommandListener :types_jm_setCommandListener_1 ["Any" "CommandListener" ]  :jm_setCommandListener_1 jm_setCommandListener})
 
 

@@ -15,6 +15,7 @@
 
 (import ../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../java/lang/Class :as Class)
 
 #ActualPlatform
 # Java class NullUtil
@@ -31,24 +32,23 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullUtil" :f_NULL_OBJECT nil :f_NULL_CLASS nil :f_NULL_OBJECT_ARRAY nil :f_NULL_CHAR_ARRAY nil :f_NULL_BYTE_ARRAY nil :f_NULL_SHORT_ARRAY_ARRAY nil :f_NULL_INT_ARRAY nil :f_NULL_INT_ARRAY_ARRAY nil :f_NULL_INT_ARRAY_ARRAY_ARRAY nil :f_NULL_FLOAT_ARRAY nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NullUtil" :jname "org.allbinary.logic.NullUtil" :f_NULL_OBJECT nil :f_NULL_CLASS nil :f_NULL_OBJECT_ARRAY nil :f_NULL_CHAR_ARRAY nil :f_NULL_BYTE_ARRAY nil :f_NULL_SHORT_ARRAY_ARRAY nil :f_NULL_INT_ARRAY nil :f_NULL_INT_ARRAY_ARRAY nil :f_NULL_INT_ARRAY_ARRAY_ARRAY nil :f_NULL_FLOAT_ARRAY nil} jproto))
     (put this :f_NULL_OBJECT (JR/newJObject "Object"))
-    (put this :f_NULL_CLASS (JR/className (this :f_NULL_OBJECT)))
+    (put this :f_NULL_CLASS (JR/classOf (this :f_NULL_OBJECT)))
     (put this :f_NULL_OBJECT_ARRAY (array/new-filled 0 nil))
-    (put this :f_NULL_CHAR_ARRAY (array/new-filled 0 0))
-    (put this :f_NULL_BYTE_ARRAY (array/new-filled 0 0))
+    (put this :f_NULL_CHAR_ARRAY (JR/tagArray "C" (array/new-filled 0 0)))
+    (put this :f_NULL_BYTE_ARRAY (JR/tagArray "B" (array/new-filled 0 0)))
     (put this :f_NULL_SHORT_ARRAY_ARRAY (seq [jindex1 :range [0 0]] (array/new-filled 0 0)))
-    (put this :f_NULL_INT_ARRAY (array/new-filled 0 0))
+    (put this :f_NULL_INT_ARRAY (JR/tagArray "I" (array/new-filled 0 0)))
     (put this :f_NULL_INT_ARRAY_ARRAY (seq [jindex1 :range [0 0]] (array/new-filled 0 0)))
     (put this :f_NULL_INT_ARRAY_ARRAY_ARRAY (seq [jindex1 :range [0 0]] (seq [jindex2 :range [0 0]] (array/new-filled 0 0))))
-    (put this :f_NULL_FLOAT_ARRAY (array/new-filled 0 0.0))
+    (put this :f_NULL_FLOAT_ARRAY (JR/tagArray "F" (array/new-filled 0 0.0)))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "NullUtil" :java-interfaces [] })
 
 

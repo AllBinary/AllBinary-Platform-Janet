@@ -22,13 +22,13 @@
 (var jm_paintXY nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LocationPaintableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LocationPaintableInterface" :jname "org.allbinary.graphics.paint.LocationPaintableInterface"} jproto))
     this))
 
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
     (error (JR/newException "AbstractMethodError" "paintXY"))))
 
-(set jproto @{:jm_paintXY jm_paintXY})
+(set jproto @{:java-type "LocationPaintableInterface" :java-interfaces [] :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY})
 
 

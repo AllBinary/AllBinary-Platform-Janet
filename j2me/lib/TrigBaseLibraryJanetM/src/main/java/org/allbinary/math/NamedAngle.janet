@@ -23,12 +23,12 @@
 
     
 (set jnew_2 (fn jnew_2 [_angle _name]
-    (var this (table/setproto @{:jclass "NamedAngle" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NamedAngle" :jname "org.allbinary.math.NamedAngle" :f_name nil} jproto))
+        (JR/initReceiver this Angle/jproto Angle/jnew_1 _angle)
     
-        (JR/superInit this (Angle/jnew_1 _angle))
         (set (this :f_name) _name)
     this))
 
-(set jproto (table/setproto @{} Angle/jproto))
+(set jproto (table/setproto @{:java-type "NamedAngle" :java-interfaces [] } Angle/jproto))
 
 

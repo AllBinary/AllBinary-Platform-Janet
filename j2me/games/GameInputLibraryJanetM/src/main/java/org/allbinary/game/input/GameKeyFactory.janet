@@ -55,7 +55,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameKeyFactory" :f_NONE nil :f_UP nil :f_DOWN nil :f_LEFT nil :f_RIGHT nil :f_KEY_POUND nil :f_KEY_STAR nil :f_KEY_NUM0 nil :f_KEY_NUM1 nil :f_KEY_NUM2 nil :f_KEY_NUM3 nil :f_KEY_NUM4 nil :f_KEY_NUM5 nil :f_KEY_NUM6 nil :f_KEY_NUM7 nil :f_KEY_NUM8 nil :f_KEY_NUM9 nil :f_GAME_A nil :f_GAME_B nil :f_GAME_C nil :f_GAME_D nil :f_FIRE nil :f_LEVEL_DOWN nil :f_LEVEL_UP nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyFactory" :jname "org.allbinary.game.input.GameKeyFactory" :f_NONE nil :f_UP nil :f_DOWN nil :f_LEFT nil :f_RIGHT nil :f_KEY_POUND nil :f_KEY_STAR nil :f_KEY_NUM0 nil :f_KEY_NUM1 nil :f_KEY_NUM2 nil :f_KEY_NUM3 nil :f_KEY_NUM4 nil :f_KEY_NUM5 nil :f_KEY_NUM6 nil :f_KEY_NUM7 nil :f_KEY_NUM8 nil :f_KEY_NUM9 nil :f_GAME_A nil :f_GAME_B nil :f_GAME_C nil :f_GAME_D nil :f_FIRE nil :f_LEVEL_DOWN nil :f_LEVEL_UP nil} jproto))
     (put this :f_NONE (GameKey/jnew_2 (JR/i32 (- ((InputFactory/jm_getInstance) :f_MAX) 1)) "None"))
     (put this :f_UP (GameKey/jnew_2 (Canvas/jstatic_UP) ((CommonPhoneStrings/jm_getInstance) :f_UP)))
     (put this :f_DOWN (GameKey/jnew_2 (Canvas/jstatic_DOWN) ((CommonPhoneStrings/jm_getInstance) :f_DOWN)))
@@ -78,18 +78,17 @@
     (put this :f_GAME_C (GameKey/jnew_2 (Canvas/jstatic_GAME_C) "Game C"))
     (put this :f_GAME_D (GameKey/jnew_2 (Canvas/jstatic_GAME_D) "Game D"))
     (put this :f_FIRE (GameKey/jnew_2 (Canvas/jstatic_FIRE) ((CommonPhoneStrings/jm_getInstance) :f_FIRE)))
-    (put this :f_LEVEL_DOWN (GameKey/jnew_2 (JR/i32 (+ (Canvas/jstatic_KEY_NUM9) 1)) "Cheat Level Up"))
-    (put this :f_LEVEL_UP (GameKey/jnew_2 (JR/i32 (+ (Canvas/jstatic_KEY_NUM9) 2)) "Cheat Level Down"))
+    (put this :f_LEVEL_DOWN (GameKey/jnew_2 (JR/add (Canvas/jstatic_KEY_NUM9) 1 true) "Cheat Level Up"))
+    (put this :f_LEVEL_UP (GameKey/jnew_2 (JR/add (Canvas/jstatic_KEY_NUM9) 2 true) "Cheat Level Down"))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GameKeyFactory" :java-interfaces [] })
 
 

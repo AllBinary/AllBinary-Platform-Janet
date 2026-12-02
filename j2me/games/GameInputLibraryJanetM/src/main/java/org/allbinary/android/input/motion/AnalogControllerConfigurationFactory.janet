@@ -36,11 +36,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnalogControllerConfigurationFactory" :f_SCALE_FACTOR 0 :f_SCALE_VALUE 0 :f_available false :f_analogControllerConfigurationEvent nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AnalogControllerConfigurationFactory" :jname "org.allbinary.android.input.motion.AnalogControllerConfigurationFactory" :f_SCALE_FACTOR 0 :f_SCALE_VALUE 0 :f_available false :f_analogControllerConfigurationEvent nil} jproto))
     (put this :f_SCALE_FACTOR ((ScaleFactorFactory/jm_getInstance) :f_DEFAULT_SCALE_FACTOR))
     (put this :f_SCALE_VALUE ((ScaleFactorFactory/jm_getInstance) :f_DEFAULT_SCALE_VALUE))
     
@@ -48,13 +47,12 @@
     this))
     
 (set jm_isAvailable (fn jm_isAvailable [this]
-    (label jreturn
-        (return jreturn (this :f_available)))))
+        (this :f_available)))
     
 (set jm_setAvailable (fn jm_setAvailable [this _available]
         (set (this :f_available) _available)
-        (:jm_fireEvent (AnalogControllerConfigurationEventHandler/jm_getInstance) (this :f_analogControllerConfigurationEvent))))
+        (JR/invoke (AnalogControllerConfigurationEventHandler/jm_getInstance) :jm_fireEvent (this :f_analogControllerConfigurationEvent))))
 
-(set jproto @{:jm_isAvailable jm_isAvailable :jm_setAvailable jm_setAvailable})
+(set jproto @{:java-type "AnalogControllerConfigurationFactory" :java-interfaces [] :jm_isAvailable jm_isAvailable :jm_isAvailable_0 jm_isAvailable :jm_setAvailable jm_setAvailable :jm_setAvailable_1 jm_setAvailable})
 
 

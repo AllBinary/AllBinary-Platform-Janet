@@ -35,22 +35,21 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FeatureResourceInitializationUtil" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "FeatureResourceInitializationUtil" :jname "org.allbinary.game.resource.FeatureResourceInitializationUtil" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this _level]
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF (this :f_logUtil) (_commonStrings :f_START) this (_commonStrings :f_INIT))
+        (JR/invoke (this :f_logUtil) :jm_putF (_commonStrings :f_START) this (_commonStrings :f_INIT))
         (var _featuredResourceFactory (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance))
-        (:jm_init _featuredResourceFactory _level)
-        (:jm_init (FeaturedResourceRelativeRelationshipFactory/jm_getInstance) _level)))
+        (JR/invoke _featuredResourceFactory :jm_init _level)
+        (JR/invoke (FeaturedResourceRelativeRelationshipFactory/jm_getInstance) :jm_init _level)))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "FeatureResourceInitializationUtil" :java-interfaces [] :jm_init jm_init :jm_init_1 jm_init})
 
 

@@ -34,8 +34,8 @@
 (set jsetstatic_NULL_OUTPUT_STREAM (fn jsetstatic_NULL_OUTPUT_STREAM [value] (set jcell_NULL_OUTPUT_STREAM value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullOutputStream"} jproto))
-    (JR/superInit this (OutputStream/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NullOutputStream" :jname "org.allbinary.logic.io.NullOutputStream"} jproto))
+    (JR/initReceiver this OutputStream/jproto OutputStream/jnew_0)
     this))
 
     
@@ -48,6 +48,6 @@
 (set jm_close (fn jm_close [this]
     nil))
 
-(set jproto (table/setproto @{:jm_write_1 jm_write_1 :jm_write_3 jm_write_3 :jm_close jm_close} OutputStream/jproto))
+(set jproto (table/setproto @{:java-type "NullOutputStream" :java-interfaces [] :jm_write_1 jm_write_1 :jm_write_3 jm_write_3 :jm_close jm_close :jm_close_0 jm_close} OutputStream/jproto))
 
 

@@ -35,25 +35,21 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FrameUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "FrameUtil" :jname "org.allbinary.math.FrameUtil"} jproto))
     this))
     
 (set jm_getFrameForAngle (fn jm_getFrameForAngle [this _angle _angleIncrement]
-    (label jreturn
-        (return jreturn (JR/idiv (:jm_adjustAngleToFrameAngle this _angle) _angleIncrement)))))
+        (JR/idiv (JR/invoke this :jm_adjustAngleToFrameAngle _angle) _angleIncrement)))
     
 (set jm_getFrameAngle (fn jm_getFrameAngle [this _frame _angleIncrement]
-    (label jreturn
         (var _frameAngle (JR/i32 (- (JR/i32 (* _angleIncrement _frame)) 90)))
-        (return jreturn (:jm_adjustAngleToFrameAngle this _frameAngle)))))
+        (JR/invoke this :jm_adjustAngleToFrameAngle _frameAngle)))
     
 (set jm_adjustAngleToFrameAngle (fn jm_adjustAngleToFrameAngle [this _currentAngle]
     (var _currentAngle _currentAngle)
-    (label jreturn
         (var _angleFactory (AngleFactory/jm_getInstance))
         (if (> _currentAngle 359)
             (do
@@ -69,8 +65,8 @@
                 (while (< _currentAngle 0)
                     (do
                 (set _currentAngle (JR/i32 (+ _currentAngle (_angleFactory :f_TOTAL_ANGLE)))))))))
-        (return jreturn _currentAngle))))
+        _currentAngle))
 
-(set jproto @{:jm_getFrameForAngle jm_getFrameForAngle :jm_getFrameAngle jm_getFrameAngle :jm_adjustAngleToFrameAngle jm_adjustAngleToFrameAngle})
+(set jproto @{:java-type "FrameUtil" :java-interfaces [] :jm_getFrameForAngle jm_getFrameForAngle :jm_getFrameForAngle_2 jm_getFrameForAngle :jm_getFrameAngle jm_getFrameAngle :jm_getFrameAngle_2 jm_getFrameAngle :jm_adjustAngleToFrameAngle jm_adjustAngleToFrameAngle :jm_adjustAngleToFrameAngle_1 jm_adjustAngleToFrameAngle})
 
 

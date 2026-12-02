@@ -24,7 +24,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "StringValidationJSEUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "StringValidationJSEUtil" :jname "org.allbinary.logic.string.StringValidationJSEUtil"} jproto))
     this))
     
 (set jm_isBlank (fn jm_isBlank [_string]
@@ -41,6 +41,6 @@
                 (do (set _i (JR/i32 (+ _i 1))))))
         (return jreturn true))))
 
-(set jproto @{})
+(set jproto @{:java-type "StringValidationJSEUtil" :java-interfaces [] })
 
 

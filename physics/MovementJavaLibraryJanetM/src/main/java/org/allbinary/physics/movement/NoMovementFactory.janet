@@ -32,19 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoMovementFactory" :f_movement nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NoMovementFactory" :jname "org.allbinary.physics.movement.NoMovementFactory" :f_movement nil} jproto))
     (put this :f_movement (Movement/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getMovmentInstance (fn jm_getMovmentInstance [this]
-    (label jreturn
-        (return jreturn (this :f_movement)))))
+        (this :f_movement)))
 
-(set jproto @{:jm_getMovmentInstance jm_getMovmentInstance})
+(set jproto @{:java-type "NoMovementFactory" :java-interfaces [] :jm_getMovmentInstance jm_getMovmentInstance :jm_getMovmentInstance_0 jm_getMovmentInstance})
 
 

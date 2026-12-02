@@ -22,13 +22,13 @@
 (var jm_update nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "UpdateInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "UpdateInterface" :jname "org.allbinary.init.UpdateInterface"} jproto))
     this))
 
     
 (set jm_update (fn jm_update [this]
     (error (JR/newException "AbstractMethodError" "update"))))
 
-(set jproto @{:jm_update jm_update})
+(set jproto @{:java-type "UpdateInterface" :java-interfaces [] :jm_update jm_update :jm_update_0 jm_update})
 
 

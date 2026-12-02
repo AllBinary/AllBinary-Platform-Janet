@@ -46,14 +46,13 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CompleteMotionGestureInputToGameMotionGestureInput" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CompleteMotionGestureInputToGameMotionGestureInput" :jname "org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this]
         (var _commonStrings (CommonStrings/jm_getInstance))
@@ -63,35 +62,35 @@
             (var _motionGestureConfiguration (MotionGestureConfigurationFactory/jm_getInstance))
             (var _touchMotionGestureFactory (TouchMotionGestureFactory/jm_getInstance))
             (var _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_DIAGONAL_DOWN_LEFT))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (DiagonalDownLeftTouchInputToGameKeyEventAction/jm_getInstance))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_DIAGONAL_DOWN_LEFT))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (DiagonalDownLeftTouchInputToGameKeyEventAction/jm_getInstance))
             (set _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_DIAGONAL_DOWN_RIGHT))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (DiagonalDownRightTouchInputToGameKeyEventAction/jm_getInstance))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_DIAGONAL_DOWN_RIGHT))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (DiagonalDownRightTouchInputToGameKeyEventAction/jm_getInstance))
             (set _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_DIAGONAL_UP_LEFT))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (DiagonalUpLeftTouchInputToGameKeyEventAction/jm_getInstance))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_DIAGONAL_UP_LEFT))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (DiagonalUpLeftTouchInputToGameKeyEventAction/jm_getInstance))
             (set _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_DIAGONAL_UP_RIGHT))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (DiagonalUpRightTouchInputToGameKeyEventAction/jm_getInstance))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_DIAGONAL_UP_RIGHT))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (DiagonalUpRightTouchInputToGameKeyEventAction/jm_getInstance))
             (set _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_LEFT))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (LeftTouchInputToGameKeyEventAction/jm_getInstance))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_LEFT))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (LeftTouchInputToGameKeyEventAction/jm_getInstance))
             (set _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_RIGHT))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (RightTouchInputToGameKeyEventAction/jm_getInstance))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_RIGHT))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (RightTouchInputToGameKeyEventAction/jm_getInstance))
             (set _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_DOWN))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (DownTouchInputToGameKeyEventAction/jm_getInstance))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_DOWN))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (DownTouchInputToGameKeyEventAction/jm_getInstance))
             (set _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_UP))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (UpTouchInputToGameKeyEventAction/jm_getInstance))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_UP))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (UpTouchInputToGameKeyEventAction/jm_getInstance))
             (set _list (BasicArrayListD/jnew_0))
-            (:jm_add _list (_touchMotionGestureFactory :f_RELEASED))
-            (:jm_addMotionGestureAction _motionGestureConfiguration _list (ReleaseTouchInputToGameKeyEventAction/jm_getInstance)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_INIT) _e))))))
+            (JR/invoke _list :jm_add (_touchMotionGestureFactory :f_RELEASED))
+            (JR/invoke _motionGestureConfiguration :jm_addMotionGestureAction _list (ReleaseTouchInputToGameKeyEventAction/jm_getInstance)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_INIT) _e))))))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "CompleteMotionGestureInputToGameMotionGestureInput" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init})
 
 

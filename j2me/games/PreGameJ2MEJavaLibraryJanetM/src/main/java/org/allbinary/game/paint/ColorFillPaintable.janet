@@ -25,15 +25,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_basicColor]
-    (var this (table/setproto @{:jclass "ColorFillPaintable" :f_displayInfoSingleton nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ColorFillPaintable" :jname "org.allbinary.game.paint.ColorFillPaintable" :f_displayInfoSingleton nil} jproto))
+        (JR/initReceiver this ColorFillBasePaintable/jproto ColorFillBasePaintable/jnew_1 _basicColor)
     (put this :f_displayInfoSingleton (DisplayInfoSingleton/jm_getInstance))
-        (JR/superInit this (ColorFillBasePaintable/jnew_1 _basicColor))
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_setColor _graphics (this :f_colorP))
-        (:jm_fillRect _graphics 0 0 (:jm_getLastWidth (this :f_displayInfoSingleton)) (:jm_getLastHeight (this :f_displayInfoSingleton)))))
+        (JR/invoke _graphics :jm_setColor (this :f_colorP))
+        (JR/invoke _graphics :jm_fillRect 0 0 (JR/invoke (this :f_displayInfoSingleton) :jm_getLastWidth) (JR/invoke (this :f_displayInfoSingleton) :jm_getLastHeight))))
 
-(set jproto (table/setproto @{:jm_paint jm_paint} ColorFillBasePaintable/jproto))
+(set jproto (table/setproto @{:java-type "ColorFillPaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} ColorFillBasePaintable/jproto))
 
 

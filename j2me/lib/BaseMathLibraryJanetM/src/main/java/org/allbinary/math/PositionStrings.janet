@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PositionStrings" :f_X nil :f_Y nil :f_X_LABEL nil :f_Y_LABEL nil :f_Z_LABEL nil :f_DX_LABEL nil :f_DY_LABEL nil :f_DZ_LABEL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PositionStrings" :jname "org.allbinary.math.PositionStrings" :f_X nil :f_Y nil :f_X_LABEL nil :f_Y_LABEL nil :f_Z_LABEL nil :f_DX_LABEL nil :f_DY_LABEL nil :f_DZ_LABEL nil} jproto))
     (put this :f_X "x")
     (put this :f_Y "y")
     (put this :f_X_LABEL "x: ")
@@ -43,9 +43,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "PositionStrings" :java-interfaces [] })
 
 

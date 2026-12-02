@@ -45,14 +45,13 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoGameBehavior" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoGameBehavior" :jname "org.allbinary.game.displayable.canvas.DemoGameBehavior" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this]
     nil))
@@ -67,7 +66,7 @@
     nil))
     
 (set jm_updateScreenButtonPaintable (fn jm_updateScreenButtonPaintable [this _allBinaryGameCanvas]
-        (:jm_setTouchPaintableP _allBinaryGameCanvas (NullPaintable/jm_getInstance))))
+        (JR/invoke _allBinaryGameCanvas :jm_setTouchPaintableP (NullPaintable/jm_getInstance))))
     
 (set jm_setGameState (fn jm_setGameState [this _allBinaryGameCanvas]
     nil))
@@ -83,11 +82,11 @@
     
 (set jm_run (fn jm_run [this _allBinaryGameCanvas]
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF (this :f_logUtil) (JR/toString ((GameTypeFactory/jm_getInstance) :f_BOT)) this (_commonStrings :f_RUN))))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/toString ((GameTypeFactory/jm_getInstance) :f_BOT)) this (_commonStrings :f_RUN))))
     
 (set jm_setHighScore (fn jm_setHighScore [this _abeClientInformation _allBinaryGameCanvas _name _score _autoSubmit _isLast]
     nil))
 
-(set jproto @{:jm_init jm_init :jm_pause jm_pause :jm_unPause jm_unPause :jm_updateTouch jm_updateTouch :jm_updateScreenButtonPaintable jm_updateScreenButtonPaintable :jm_setGameState jm_setGameState :jm_removeAllGameKeyInputListeners jm_removeAllGameKeyInputListeners :jm_updateEndGameProcessor jm_updateEndGameProcessor :jm_buildGame jm_buildGame :jm_run jm_run :jm_setHighScore jm_setHighScore})
+(set jproto @{:java-type "DemoGameBehavior" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_pause jm_pause :types_jm_pause_1 ["Any" "AllBinaryGameCanvas" ]  :jm_pause_1 jm_pause :jm_unPause jm_unPause :types_jm_unPause_1 ["Any" "AllBinaryGameCanvas" ]  :jm_unPause_1 jm_unPause :jm_updateTouch jm_updateTouch :types_jm_updateTouch_1 ["Any" "AllBinaryGameCanvas" ]  :jm_updateTouch_1 jm_updateTouch :jm_updateScreenButtonPaintable jm_updateScreenButtonPaintable :types_jm_updateScreenButtonPaintable_1 ["Any" "AllBinaryGameCanvas" ]  :jm_updateScreenButtonPaintable_1 jm_updateScreenButtonPaintable :jm_setGameState jm_setGameState :types_jm_setGameState_1 ["Any" "AllBinaryGameCanvas" ]  :jm_setGameState_1 jm_setGameState :jm_removeAllGameKeyInputListeners jm_removeAllGameKeyInputListeners :types_jm_removeAllGameKeyInputListeners_1 ["Any" "AllBinaryGameCanvas" ]  :jm_removeAllGameKeyInputListeners_1 jm_removeAllGameKeyInputListeners :jm_updateEndGameProcessor jm_updateEndGameProcessor :types_jm_updateEndGameProcessor_1 ["Any" "AllBinaryGameCanvas" ]  :jm_updateEndGameProcessor_1 jm_updateEndGameProcessor :jm_buildGame jm_buildGame :types_jm_buildGame_1 ["Any" "AllBinaryGameCanvas" ]  :jm_buildGame_1 jm_buildGame :jm_run jm_run :types_jm_run_1 ["Any" "AllBinaryGameCanvas" ]  :jm_run_1 jm_run :jm_setHighScore jm_setHighScore :types_jm_setHighScore_6 ["Any" "AbeClientInformationInterface" "AllBinaryGameCanvas" "String" "LONG" "BOOLEAN" "BOOLEAN" ]  :jm_setHighScore_6 jm_setHighScore})
 
 

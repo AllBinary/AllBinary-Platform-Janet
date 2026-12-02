@@ -31,15 +31,14 @@
 (set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SimpleShaderInitializer"} jproto))
-    (JR/superInit this (ShaderInitializer/jnew_0))
+    (var this (JR/constructorTable @{:jclass "SimpleShaderInitializer" :jname "org.allbinary.graphics.opengles.shader.SimpleShaderInitializer"} jproto))
+    (JR/initReceiver this ShaderInitializer/jproto ShaderInitializer/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instanceC)))))
+        (jstatic_instanceC)))
 
-(set jproto (table/setproto @{} ShaderInitializer/jproto))
+(set jproto (table/setproto @{:java-type "SimpleShaderInitializer" :java-interfaces [] } ShaderInitializer/jproto))
 
 

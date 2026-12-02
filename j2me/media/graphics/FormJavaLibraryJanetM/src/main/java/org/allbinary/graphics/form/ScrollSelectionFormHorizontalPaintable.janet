@@ -24,16 +24,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_scrollSelectionForm]
-    (var this (table/setproto @{:jclass "ScrollSelectionFormHorizontalPaintable" :f_scrollSelectionForm nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ScrollSelectionFormHorizontalPaintable" :jname "org.allbinary.graphics.form.ScrollSelectionFormHorizontalPaintable" :f_scrollSelectionForm nil} jproto))
+    (JR/initReceiver this ItemIndexPaintable/jproto ItemIndexPaintable/jnew_0)
     
-    (JR/superInit this (ItemIndexPaintable/jnew_0))
         (set (this :f_scrollSelectionForm) _scrollSelectionForm)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics _index _item _dx _dy]
-    (label jreturn
-        (return jreturn (:jm_paintItemHorizontal (this :f_scrollSelectionForm) _graphics _index _item _dx _dy)))))
+        (JR/invoke (this :f_scrollSelectionForm) :jm_paintItemHorizontal _graphics _index _item _dx _dy)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint} ItemIndexPaintable/jproto))
+(set jproto (table/setproto @{:java-type "ScrollSelectionFormHorizontalPaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_5 ["Any" "Graphics" "INT" "ABCustomItem" "INT" "INT" ]  :jm_paint_5 jm_paint} ItemIndexPaintable/jproto))
 
 

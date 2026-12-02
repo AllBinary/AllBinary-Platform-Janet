@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LicenseCheckRunnableFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "LicenseCheckRunnableFactory" :jname "org.allbinary.game.midlet.LicenseCheckRunnableFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _specialDemoGameMidlet]
-    (label jreturn
-        (return jreturn (NullABRunnable/jm_getInstance)))))
+        (NullABRunnable/jm_getInstance)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "LicenseCheckRunnableFactory" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_1 ["Any" "SpecialDemoGameMidlet" ]  :jm_getInstance_1 jm_getInstance})
 
 

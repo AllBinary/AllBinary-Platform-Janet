@@ -24,7 +24,7 @@
 (var jm_paintThreed nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Paintable"} jproto))
+    (var this (JR/constructorTable @{:jclass "Paintable" :jname "org.allbinary.graphics.paint.Paintable"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
     nil))
 
-(set jproto @{:jm_setBasicColorP jm_setBasicColorP :jm_paint jm_paint :jm_paintThreed jm_paintThreed})
+(set jproto @{:java-type "Paintable" :java-interfaces ["PaintableInterface" ] :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed})
 
 

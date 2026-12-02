@@ -46,7 +46,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_adConfiguration]
-    (var this (table/setproto @{:jclass "GameAdStateBase" :f_adConfigurationP nil :f_advertisementsP nil :f_okayToShowAdsP false} jproto))
+    (var this (JR/constructorTable @{:jclass "GameAdStateBase" :jname "org.allbinary.business.advertisement.GameAdStateBase" :f_adConfigurationP nil :f_advertisementsP nil :f_okayToShowAdsP false} jproto))
     
     (put this :f_advertisementsP (Advertisements/jnew_0))
     
@@ -57,18 +57,16 @@
     nil))
     
 (set jm_onStart (fn jm_onStart [this _anyType]
-        (:jm_init this)))
+        (JR/invoke this :jm_init)))
     
 (set jm_init (fn jm_init [this]
     nil))
     
 (set jm_isShowingAtLocation (fn jm_isShowingAtLocation [this _location]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_isShowingAt (fn jm_isShowingAt [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_show (fn jm_show [this]
     nil))
@@ -98,32 +96,26 @@
     nil))
     
 (set jm_isGameIsReady (fn jm_isGameIsReady [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getAdvertisements (fn jm_getAdvertisements [this]
-    (label jreturn
-        (return jreturn (this :f_advertisementsP)))))
+        (this :f_advertisementsP)))
     
 (set jm_getAdConfiguration (fn jm_getAdConfiguration [this]
-    (label jreturn
-        (return jreturn (this :f_adConfigurationP)))))
+        (this :f_adConfigurationP)))
     
 (set jm_isOkayToShowPageAd (fn jm_isOkayToShowPageAd [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_setOkayToShowAds (fn jm_setOkayToShowAds [this _okayToShowAds]
         (set (this :f_okayToShowAdsP) _okayToShowAds)))
     
 (set jm_isOkayToShowAds (fn jm_isOkayToShowAds [this]
-    (label jreturn
-        (return jreturn (this :f_okayToShowAdsP)))))
+        (this :f_okayToShowAdsP)))
     
 (set jm_isEnabled (fn jm_isEnabled [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{:jm_initViewArray jm_initViewArray :jm_onStart jm_onStart :jm_init jm_init :jm_isShowingAtLocation jm_isShowingAtLocation :jm_isShowingAt jm_isShowingAt :jm_show jm_show :jm_hide jm_hide :jm_onEvent jm_onEvent :jm_processAdState jm_processAdState :jm_processPageAdState jm_processPageAdState :jm_playingAdState jm_playingAdState :jm_playingAdStateWH jm_playingAdStateWH :jm_notPlayingAdState jm_notPlayingAdState :jm_setGameIsReady jm_setGameIsReady :jm_isGameIsReady jm_isGameIsReady :jm_getAdvertisements jm_getAdvertisements :jm_getAdConfiguration jm_getAdConfiguration :jm_isOkayToShowPageAd jm_isOkayToShowPageAd :jm_setOkayToShowAds jm_setOkayToShowAds :jm_isOkayToShowAds jm_isOkayToShowAds :jm_isEnabled jm_isEnabled})
+(set jproto @{:java-type "GameAdStateBase" :java-interfaces [] :jm_initViewArray jm_initViewArray :jm_initViewArray_1 jm_initViewArray :jm_onStart jm_onStart :types_jm_onStart_1 ["Any" "Any" ]  :jm_onStart_1 jm_onStart :jm_init jm_init :jm_init_0 jm_init :jm_isShowingAtLocation jm_isShowingAtLocation :jm_isShowingAtLocation_1 jm_isShowingAtLocation :jm_isShowingAt jm_isShowingAt :jm_isShowingAt_0 jm_isShowingAt :jm_show jm_show :jm_show_0 jm_show :jm_hide jm_hide :jm_hide_0 jm_hide :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_processAdState jm_processAdState :types_jm_processAdState_2 ["Any" "GameState" "GameType" ]  :jm_processAdState_2 jm_processAdState :jm_processPageAdState jm_processPageAdState :jm_processPageAdState_0 jm_processPageAdState :jm_playingAdState jm_playingAdState :jm_playingAdState_0 jm_playingAdState :jm_playingAdStateWH jm_playingAdStateWH :jm_playingAdStateWH_2 jm_playingAdStateWH :jm_notPlayingAdState jm_notPlayingAdState :jm_notPlayingAdState_0 jm_notPlayingAdState :jm_setGameIsReady jm_setGameIsReady :jm_setGameIsReady_1 jm_setGameIsReady :jm_isGameIsReady jm_isGameIsReady :jm_isGameIsReady_0 jm_isGameIsReady :jm_getAdvertisements jm_getAdvertisements :jm_getAdvertisements_0 jm_getAdvertisements :jm_getAdConfiguration jm_getAdConfiguration :jm_getAdConfiguration_0 jm_getAdConfiguration :jm_isOkayToShowPageAd jm_isOkayToShowPageAd :jm_isOkayToShowPageAd_0 jm_isOkayToShowPageAd :jm_setOkayToShowAds jm_setOkayToShowAds :jm_setOkayToShowAds_1 jm_setOkayToShowAds :jm_isOkayToShowAds jm_isOkayToShowAds :jm_isOkayToShowAds_0 jm_isOkayToShowAds :jm_isEnabled jm_isEnabled :jm_isEnabled_0 jm_isEnabled})
 
 

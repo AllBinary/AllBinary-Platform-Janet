@@ -38,19 +38,18 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_3 (fn jnew_3 [_poolName _numThreads _priority]
-    (var this (table/setproto @{:jclass "PathFindingThreadPool"} jproto))
-        (JR/superInit this (ThreadPool/jnew_3 _poolName _numThreads (ThreadPool/jstatic_NORMAL_PRIORITY)))
+    (var this (JR/constructorTable @{:jclass "PathFindingThreadPool" :jname "org.allbinary.thread.PathFindingThreadPool"} jproto))
+        (JR/initReceiver this ThreadPool/jproto ThreadPool/jnew_3 _poolName _numThreads (ThreadPool/jstatic_NORMAL_PRIORITY))
     this))
     
 (set jm_runTaskWithPriority (fn jm_runTaskWithPriority [this _task]
-        ((get ThreadPool/jproto :jm_runTaskWithPriority) this _task)))
+        (JR/invokeFrom ThreadPool/jproto this :jm_runTaskWithPriority _task)))
     
 (set jm_runTask (fn jm_runTask [this _task]
-        ((get ThreadPool/jproto :jm_runTask) this _task)))
+        (JR/invokeFrom ThreadPool/jproto this :jm_runTask _task)))
     
 (set jm_startTask (fn jm_startTask [this _task]
     nil))
@@ -58,6 +57,6 @@
 (set jm_completedTask (fn jm_completedTask [this _task]
     nil))
 
-(set jproto (table/setproto @{:jm_runTaskWithPriority jm_runTaskWithPriority :jm_runTask jm_runTask :jm_startTask jm_startTask :jm_completedTask jm_completedTask} ThreadPool/jproto))
+(set jproto (table/setproto @{:java-type "PathFindingThreadPool" :java-interfaces [] :jm_runTaskWithPriority jm_runTaskWithPriority :types_jm_runTaskWithPriority_1 ["Any" "PriorityRunnable" ]  :jm_runTaskWithPriority_1 jm_runTaskWithPriority :jm_runTask jm_runTask :types_jm_runTask_1 ["Any" "Runnable" ]  :jm_runTask_1 jm_runTask :jm_startTask jm_startTask :types_jm_startTask_1 ["Any" "Runnable" ]  :jm_startTask_1 jm_startTask :jm_completedTask jm_completedTask :types_jm_completedTask_1 ["Any" "Runnable" ]  :jm_completedTask_1 jm_completedTask} ThreadPool/jproto))
 
 

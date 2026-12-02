@@ -32,17 +32,16 @@
 (set jsetstatic_IMAGE_CACHE (fn jsetstatic_IMAGE_CACHE [value] (set jcell_IMAGE_CACHE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageCacheFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageCacheFactory" :jname "org.allbinary.image.ImageCacheFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_IMAGE_CACHE)))))
+        (jstatic_IMAGE_CACHE)))
     
 (set jm_init (fn jm_init []
     nil))
 
-(set jproto @{})
+(set jproto @{:java-type "ImageCacheFactory" :java-interfaces [] })
 
 

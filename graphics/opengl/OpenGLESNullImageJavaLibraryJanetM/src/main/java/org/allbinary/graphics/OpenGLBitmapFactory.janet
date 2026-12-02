@@ -27,28 +27,24 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLBitmapFactory" :f_ARGB_8888 nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLBitmapFactory" :jname "org.allbinary.graphics.OpenGLBitmapFactory" :f_ARGB_8888 nil} jproto))
+    (JR/initReceiver this PlatformBitmapBaseFactory/jproto PlatformBitmapBaseFactory/jnew_0)
     (put this :f_ARGB_8888 (OpenGLBitmapConfig/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))
-    (JR/superInit this (PlatformBitmapBaseFactory/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_createBitmap_3 (fn jm_createBitmap_3 [this _width _height _config]
-    (label jreturn
-        (return jreturn (OpenGLBitmap/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT))))))
+        (OpenGLBitmap/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT))))
     
 (set jm_decodeStream (fn jm_decodeStream [this _inputStream]
-    (label jreturn
-        (return jreturn (OpenGLBitmap/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT))))))
+        (OpenGLBitmap/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT))))
     
 (set jm_createBitmap_1 (fn jm_createBitmap_1 [this _image]
-    (label jreturn
-        (return jreturn (OpenGLBitmap/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT))))))
+        (OpenGLBitmap/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT))))
 
-(set jproto (table/setproto @{:jm_createBitmap_3 jm_createBitmap_3 :jm_decodeStream jm_decodeStream :jm_createBitmap_1 jm_createBitmap_1} PlatformBitmapBaseFactory/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLBitmapFactory" :java-interfaces [] :jm_createBitmap_3 jm_createBitmap_3 :types_jm_createBitmap_3 ["Any" "INT" "INT" "OpenGLBitmapConfig" ]  :jm_decodeStream jm_decodeStream :types_jm_decodeStream_1 ["Any" "InputStream" ]  :jm_decodeStream_1 jm_decodeStream :jm_createBitmap_1 jm_createBitmap_1 :types_jm_createBitmap_1 ["Any" "Image" ] } PlatformBitmapBaseFactory/jproto))
 
 

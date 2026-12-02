@@ -26,19 +26,17 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BaseTouchInput" :f_commonStrings nil :f_basicArrayListUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseTouchInput" :jname "org.allbinary.input.motion.button.BaseTouchInput" :f_commonStrings nil :f_basicArrayListUtil nil} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_basicArrayListUtil (BasicArrayListUtil/jm_getInstance))
     this))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (:jm_getImmutableInstance (this :f_basicArrayListUtil))))))
+        (JR/invoke (this :f_basicArrayListUtil) :jm_getImmutableInstance)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (JR/className this)))))
+        (JR/invoke (JR/classOf this) :jm_getName)))
 
-(set jproto @{:jm_getList jm_getList :jm_toString jm_toString})
+(set jproto @{:java-type "BaseTouchInput" :java-interfaces [] :jm_getList jm_getList :jm_getList_0 jm_getList :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

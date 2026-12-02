@@ -22,11 +22,11 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ABHashSet"} jproto))
-    (JR/superInit this (HashSet/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ABHashSet" :jname "org.allbinary.util.ABHashSet"} jproto))
+    (JR/initReceiver this HashSet/jproto HashSet/jnew_0)
     this))
 
 
-(set jproto (table/setproto @{} HashSet/jproto))
+(set jproto (table/setproto @{:java-type "ABHashSet" :java-interfaces [] } HashSet/jproto))
 
 

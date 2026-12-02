@@ -33,19 +33,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlatformRecordIdUtil" :f_PLATFORM_SHORT_NAME nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlatformRecordIdUtil" :jname "org.allbinary.persistance.PlatformRecordIdUtil" :f_PLATFORM_SHORT_NAME nil} jproto))
     (put this :f_PLATFORM_SHORT_NAME "JSE")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getRecordId (fn jm_getRecordId [this _abeClientInformation _baseRecordId]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_append (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) (:jm_toShortString _abeClientInformation)) ((CommonSeps/jm_getInstance) :f_UNDERSCORE)) (this :f_PLATFORM_SHORT_NAME)) _baseRecordId))))))
+        (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/invoke _abeClientInformation :jm_toShortString)) :jm_append ((CommonSeps/jm_getInstance) :f_UNDERSCORE)) :jm_append (this :f_PLATFORM_SHORT_NAME)) :jm_append _baseRecordId) :jm_toString)))
 
-(set jproto @{:jm_getRecordId jm_getRecordId})
+(set jproto @{:java-type "PlatformRecordIdUtil" :java-interfaces [] :jm_getRecordId jm_getRecordId :types_jm_getRecordId_2 ["Any" "AbeClientInformationInterface" "String" ]  :jm_getRecordId_2 jm_getRecordId})
 
 

@@ -32,18 +32,16 @@
 (set jsetstatic_NULL_AI (fn jsetstatic_NULL_AI [value] (set jcell_NULL_AI value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullAIFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullAIFactory" :jname "org.allbinary.game.ag.ai.NullAIFactory"} jproto))
     this))
 
     
 (set jm_getInstance_3 (fn jm_getInstance_3 [this _hashtable _ownerLayerInterface _gameInput]
-    (label jreturn
-        (return jreturn (jstatic_NULL_AI)))))
+        (jstatic_NULL_AI)))
     
 (set jm_getInstance_0 (fn jm_getInstance_0 []
-    (label jreturn
-        (return jreturn (jstatic_NULL_AI)))))
+        (jstatic_NULL_AI)))
 
-(set jproto @{:jm_getInstance_3 jm_getInstance_3})
+(set jproto @{:java-type "NullAIFactory" :java-interfaces ["ArtificialIntelligenceInterfaceFactoryInterface" ] :jm_getInstance_3 jm_getInstance_3 :types_jm_getInstance_3 ["Any" "ABHashtable" "AllBinaryLayer" "GameInput" ] })
 
 

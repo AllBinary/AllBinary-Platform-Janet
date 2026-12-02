@@ -33,18 +33,17 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TrackingEventHandler"} jproto))
-    (JR/superInit this (BasicEventHandler/jnew_0))
+    (var this (JR/constructorTable @{:jclass "TrackingEventHandler" :jname "org.allbinary.game.tracking.TrackingEventHandler"} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     this))
     
 (set jm_process (fn jm_process [this _eventObject _eventListenerInterface]
         (var _trackingEventListenerInterface _eventListenerInterface)
-        (:jm_onMovement _trackingEventListenerInterface _eventObject)))
+        (JR/invoke _trackingEventListenerInterface :jm_onMovement _eventObject)))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "TrackingEventHandler" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryEventObject" "EventListenerInterface" ]  :jm_process_2 jm_process} BasicEventHandler/jproto))
 
 

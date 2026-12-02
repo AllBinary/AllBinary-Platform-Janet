@@ -16,6 +16,15 @@
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
 (import ../../../../java/io/IOException :as IOException)
+(import ../../../../javax/sound/sampled/AudioFormat :as AudioFormat)
+(import ../../../../javax/sound/sampled/AudioInputStream :as AudioInputStream)
+(import ../../../../javax/sound/sampled/BooleanControl :as BooleanControl)
+(import ../../../../javax/sound/sampled/Clip :as Clip)
+(import ../../../../javax/sound/sampled/Control :as Control)
+(import ../../../../javax/sound/sampled/Control/Type :as Type)
+(import ../../../../javax/sound/sampled/DataLine/Info :as Info)
+(import ../../../../javax/sound/sampled/LineListener :as LineListener)
+(import ../../../../javax/sound/sampled/LineUnavailableException :as LineUnavailableException)
 (defn- NullJ2SEControl/jnew_1 [& args] (JR/call jfile "./NullJ2SEControl" "jnew_1" args))
 (defn- NullAudioFormat/jstatic_NULL_AUDIO_FORMAT [& args] (JR/call jfile "./NullAudioFormat" "jstatic_NULL_AUDIO_FORMAT" args))
 
@@ -62,7 +71,7 @@
 (set jsetstatic_NULL_CONTROL (fn jsetstatic_NULL_CONTROL [value] (set jcell_NULL_CONTROL value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullClip"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullClip" :jname "org.allbinary.media.audio.NullClip"} jproto))
     this))
 
     
@@ -73,12 +82,10 @@
     nil))
     
 (set jm_getFrameLength (fn jm_getFrameLength [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getMicrosecondLength (fn jm_getMicrosecondLength [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_setFramePosition (fn jm_setFramePosition [this _frames]
     nil))
@@ -105,44 +112,34 @@
     nil))
     
 (set jm_isRunning (fn jm_isRunning [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_isActive (fn jm_isActive [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getFormat (fn jm_getFormat [this]
-    (label jreturn
-        (return jreturn (NullAudioFormat/jstatic_NULL_AUDIO_FORMAT)))))
+        (NullAudioFormat/jstatic_NULL_AUDIO_FORMAT)))
     
 (set jm_getBufferSize (fn jm_getBufferSize [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_available (fn jm_available [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getFramePosition (fn jm_getFramePosition [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getLongFramePosition (fn jm_getLongFramePosition [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getMicrosecondPosition (fn jm_getMicrosecondPosition [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getLevel (fn jm_getLevel [this]
-    (label jreturn
-        (return jreturn 0.0))))
+        0.0))
     
 (set jm_getLineInfo (fn jm_getLineInfo [this]
-    (label jreturn
-        (return jreturn (Info/jnew_2 (JR/className this) (NullAudioFormat/jstatic_NULL_AUDIO_FORMAT))))))
+        (Info/jnew_2 (JR/classOf this) (NullAudioFormat/jstatic_NULL_AUDIO_FORMAT))))
     
 (set jm_open_0 (fn jm_open_0 [this]
     nil))
@@ -151,20 +148,16 @@
     nil))
     
 (set jm_isOpen (fn jm_isOpen [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getControls (fn jm_getControls [this]
-    (label jreturn
-        (return jreturn (array/new-filled 0 nil)))))
+        (array/new-filled 0 nil)))
     
 (set jm_isControlSupported (fn jm_isControlSupported [this _control]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getControl (fn jm_getControl [this _control]
-    (label jreturn
-        (return jreturn (jstatic_NULL_CONTROL)))))
+        (jstatic_NULL_CONTROL)))
     
 (set jm_addLineListener (fn jm_addLineListener [this _listener]
     nil))
@@ -172,6 +165,6 @@
 (set jm_removeLineListener (fn jm_removeLineListener [this _listener]
     nil))
 
-(set jproto @{:jm_open_4 jm_open_4 :jm_open_1 jm_open_1 :jm_getFrameLength jm_getFrameLength :jm_getMicrosecondLength jm_getMicrosecondLength :jm_setFramePosition jm_setFramePosition :jm_setMicrosecondPosition jm_setMicrosecondPosition :jm_setLoopPoints jm_setLoopPoints :jm_loop jm_loop :jm_drain jm_drain :jm_flush jm_flush :jm_start jm_start :jm_stop jm_stop :jm_isRunning jm_isRunning :jm_isActive jm_isActive :jm_getFormat jm_getFormat :jm_getBufferSize jm_getBufferSize :jm_available jm_available :jm_getFramePosition jm_getFramePosition :jm_getLongFramePosition jm_getLongFramePosition :jm_getMicrosecondPosition jm_getMicrosecondPosition :jm_getLevel jm_getLevel :jm_getLineInfo jm_getLineInfo :jm_open_0 jm_open_0 :jm_close jm_close :jm_isOpen jm_isOpen :jm_getControls jm_getControls :jm_isControlSupported jm_isControlSupported :jm_getControl jm_getControl :jm_addLineListener jm_addLineListener :jm_removeLineListener jm_removeLineListener})
+(set jproto @{:java-type "NullClip" :java-interfaces ["Clip" ] :jm_open_4 jm_open_4 :types_jm_open_4 ["Any" "AudioFormat" "[B" "INT" "INT" ]  :jm_open_1 jm_open_1 :types_jm_open_1 ["Any" "AudioInputStream" ]  :jm_getFrameLength jm_getFrameLength :jm_getFrameLength_0 jm_getFrameLength :jm_getMicrosecondLength jm_getMicrosecondLength :jm_getMicrosecondLength_0 jm_getMicrosecondLength :jm_setFramePosition jm_setFramePosition :jm_setFramePosition_1 jm_setFramePosition :jm_setMicrosecondPosition jm_setMicrosecondPosition :jm_setMicrosecondPosition_1 jm_setMicrosecondPosition :jm_setLoopPoints jm_setLoopPoints :jm_setLoopPoints_2 jm_setLoopPoints :jm_loop jm_loop :jm_loop_1 jm_loop :jm_drain jm_drain :jm_drain_0 jm_drain :jm_flush jm_flush :jm_flush_0 jm_flush :jm_start jm_start :jm_start_0 jm_start :jm_stop jm_stop :jm_stop_0 jm_stop :jm_isRunning jm_isRunning :jm_isRunning_0 jm_isRunning :jm_isActive jm_isActive :jm_isActive_0 jm_isActive :jm_getFormat jm_getFormat :jm_getFormat_0 jm_getFormat :jm_getBufferSize jm_getBufferSize :jm_getBufferSize_0 jm_getBufferSize :jm_available jm_available :jm_available_0 jm_available :jm_getFramePosition jm_getFramePosition :jm_getFramePosition_0 jm_getFramePosition :jm_getLongFramePosition jm_getLongFramePosition :jm_getLongFramePosition_0 jm_getLongFramePosition :jm_getMicrosecondPosition jm_getMicrosecondPosition :jm_getMicrosecondPosition_0 jm_getMicrosecondPosition :jm_getLevel jm_getLevel :jm_getLevel_0 jm_getLevel :jm_getLineInfo jm_getLineInfo :jm_getLineInfo_0 jm_getLineInfo :jm_open_0 jm_open_0 :jm_close jm_close :jm_close_0 jm_close :jm_isOpen jm_isOpen :jm_isOpen_0 jm_isOpen :jm_getControls jm_getControls :jm_getControls_0 jm_getControls :jm_isControlSupported jm_isControlSupported :types_jm_isControlSupported_1 ["Any" "Type" ]  :jm_isControlSupported_1 jm_isControlSupported :jm_getControl jm_getControl :types_jm_getControl_1 ["Any" "Type" ]  :jm_getControl_1 jm_getControl :jm_addLineListener jm_addLineListener :types_jm_addLineListener_1 ["Any" "LineListener" ]  :jm_addLineListener_1 jm_addLineListener :jm_removeLineListener jm_removeLineListener :types_jm_removeLineListener_1 ["Any" "LineListener" ]  :jm_removeLineListener_1 jm_removeLineListener})
 
 

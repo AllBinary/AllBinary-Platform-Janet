@@ -24,15 +24,14 @@
 (var jm_getDefault nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DesktopGameInputMapping"} jproto))
-    (JR/superInit this (PCGameInputMapping/jnew_0))
+    (var this (JR/constructorTable @{:jclass "DesktopGameInputMapping" :jname "org.allbinary.game.input.DesktopGameInputMapping"} jproto))
+    (JR/initReceiver this PCGameInputMapping/jproto PCGameInputMapping/jnew_0)
     this))
 
     
 (set jm_getDefault (fn jm_getDefault [this]
-    (label jreturn
-        (return jreturn (:jm_getInputMapping (DesktopDefaultGameInputMapping/jnew_0))))))
+        (JR/invoke (DesktopDefaultGameInputMapping/jnew_0) :jm_getInputMapping)))
 
-(set jproto (table/setproto @{:jm_getDefault jm_getDefault} PCGameInputMapping/jproto))
+(set jproto (table/setproto @{:java-type "DesktopGameInputMapping" :java-interfaces [] :jm_getDefault jm_getDefault :jm_getDefault_0 jm_getDefault} PCGameInputMapping/jproto))
 
 

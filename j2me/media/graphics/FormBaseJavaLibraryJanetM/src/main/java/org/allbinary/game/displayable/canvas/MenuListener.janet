@@ -24,7 +24,7 @@
 (var jm_close nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MenuListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "MenuListener" :jname "org.allbinary.game.displayable.canvas.MenuListener"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_close (fn jm_close [this]
     (error (JR/newException "AbstractMethodError" "close"))))
 
-(set jproto @{:jm_open jm_open :jm_close jm_close})
+(set jproto @{:java-type "MenuListener" :java-interfaces ["GameKeyEventSourceInterface" ] :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close})
 
 

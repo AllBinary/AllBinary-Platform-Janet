@@ -30,13 +30,13 @@
 (set jsetstatic_NULL_HEALTH_LISTENER (fn jsetstatic_NULL_HEALTH_LISTENER [value] (set jcell_NULL_HEALTH_LISTENER value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullHealthListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullHealthListener" :jname "org.allbinary.game.health.NullHealthListener"} jproto))
     this))
 
     
 (set jm_onHealthChange (fn jm_onHealthChange [this]
     nil))
 
-(set jproto @{:jm_onHealthChange jm_onHealthChange})
+(set jproto @{:java-type "NullHealthListener" :java-interfaces ["HealthListenerInterface" ] :jm_onHealthChange jm_onHealthChange :jm_onHealthChange_0 jm_onHealthChange})
 
 

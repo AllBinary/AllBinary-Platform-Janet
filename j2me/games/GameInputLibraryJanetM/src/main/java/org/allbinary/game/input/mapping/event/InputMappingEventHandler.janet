@@ -33,18 +33,17 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InputMappingEventHandler"} jproto))
-    (JR/superInit this (BasicEventHandler/jnew_0))
+    (var this (JR/constructorTable @{:jclass "InputMappingEventHandler" :jname "org.allbinary.game.input.mapping.event.InputMappingEventHandler"} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_gameKeyEventHandler)))))
+        (jstatic_gameKeyEventHandler)))
     
 (set jm_process (fn jm_process [this _eventObject _eventListenerInterface]
         (var _inputMappingEventListenerInterface _eventListenerInterface)
-        (:jm_onInputMappingEvent _inputMappingEventListenerInterface _eventObject)))
+        (JR/invoke _inputMappingEventListenerInterface :jm_onInputMappingEvent _eventObject)))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "InputMappingEventHandler" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryEventObject" "EventListenerInterface" ]  :jm_process_2 jm_process} BasicEventHandler/jproto))
 
 

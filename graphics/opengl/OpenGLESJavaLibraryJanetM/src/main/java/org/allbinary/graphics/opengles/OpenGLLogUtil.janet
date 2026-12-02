@@ -9,8 +9,6 @@
 (defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
 (defn- ForcedLogUtil/jm_log [& args] (JR/call jfile "../../../../org/allbinary/logic/communication/log/ForcedLogUtil" "jm_log" args))
 (defn- PreLogUtil/jm_put [& args] (JR/call jfile "../../../../org/allbinary/logic/communication/log/PreLogUtil" "jm_put" args))
-(defn- GL10/jstatic_GL_NO_ERROR [& args] (JR/call jfile "./GL10" "jstatic_GL_NO_ERROR" args))
-(defn- GL10/jstatic_GL_MAX_TEXTURE_SIZE [& args] (JR/call jfile "./GL10" "jstatic_GL_MAX_TEXTURE_SIZE" args))
 
 # Java class OpenGLLogUtil
 (var jproto nil)
@@ -28,7 +26,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLLogUtil" :f_MAX_TEXTURE nil :f_LOG_ERROR nil :f_IMAGE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLLogUtil" :jname "org.allbinary.graphics.opengles.OpenGLLogUtil" :f_MAX_TEXTURE nil :f_LOG_ERROR nil :f_IMAGE nil} jproto))
     (put this :f_MAX_TEXTURE " Max Texture Size: ")
     (put this :f_LOG_ERROR "logError")
     (put this :f_IMAGE " Image: ")
@@ -36,45 +34,44 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_logError_1 (fn jm_logError_1 [this _gl]
-        (var _error (:jm_glGetError _gl))
+        (var _error (JR/invoke _gl :jm_glGetError))
         (if (not= _error (GL10/jstatic_GL_NO_ERROR))
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer ((OpenGLStrings/jm_getInstance) :f_GL_ERROR_LABEL))
-            (:jm_appendint _stringBuffer _error)
+            (JR/invoke _stringBuffer :jm_append ((OpenGLStrings/jm_getInstance) :f_GL_ERROR_LABEL))
+            (JR/invoke _stringBuffer :jm_appendint _error)
             (if (= _error 1281)
                 (do
-                (:jm_append _stringBuffer (this :f_MAX_TEXTURE))
-                (var _maxTextureSize (array/new-filled 1 0))
-                (:jm_glGetIntegerv _gl (GL10/jstatic_GL_MAX_TEXTURE_SIZE) _maxTextureSize 0)
-                (:jm_appendint _stringBuffer (_maxTextureSize 0))))
+                (JR/invoke _stringBuffer :jm_append (this :f_MAX_TEXTURE))
+                (var _maxTextureSize (JR/tagArray "I" (array/new-filled 1 0)))
+                (JR/invoke _gl :jm_glGetIntegerv (GL10/jstatic_GL_MAX_TEXTURE_SIZE) _maxTextureSize 0)
+                (JR/invoke _stringBuffer :jm_appendint (_maxTextureSize 0))))
             (if (= _error 1280)
                 (do
-                (PreLogUtil/jm_put (:jm_toString _stringBuffer) this ((OpenGLStrings/jm_getInstance) :f_SET)))
+                (PreLogUtil/jm_put (JR/invoke _stringBuffer :jm_toString) this ((OpenGLStrings/jm_getInstance) :f_SET)))
                 (do
-                (ForcedLogUtil/jm_log (:jm_toString _stringBuffer) this)))))))
+                (ForcedLogUtil/jm_log (JR/invoke _stringBuffer :jm_toString) this)))))))
     
 (set jm_logError_2 (fn jm_logError_2 [this _gl _image]
-        (var _error (:jm_glGetError _gl))
+        (var _error (JR/invoke _gl :jm_glGetError))
         (if (not= _error (GL10/jstatic_GL_NO_ERROR))
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer ((OpenGLStrings/jm_getInstance) :f_GL_ERROR_LABEL))
-            (:jm_appendint _stringBuffer _error)
+            (JR/invoke _stringBuffer :jm_append ((OpenGLStrings/jm_getInstance) :f_GL_ERROR_LABEL))
+            (JR/invoke _stringBuffer :jm_appendint _error)
             (if (= _error 1281)
                 (do
-                (:jm_append _stringBuffer (this :f_MAX_TEXTURE))
-                (var _maxTextureSize (array/new-filled 1 0))
-                (:jm_glGetIntegerv _gl (GL10/jstatic_GL_MAX_TEXTURE_SIZE) _maxTextureSize 0)
-                (:jm_appendint _stringBuffer (_maxTextureSize 0))))
-            (:jm_append _stringBuffer (this :f_IMAGE))
-            (:jm_append _stringBuffer (:jm_toString _image))
-            (PreLogUtil/jm_put (:jm_toString _stringBuffer) this (this :f_LOG_ERROR))))))
+                (JR/invoke _stringBuffer :jm_append (this :f_MAX_TEXTURE))
+                (var _maxTextureSize (JR/tagArray "I" (array/new-filled 1 0)))
+                (JR/invoke _gl :jm_glGetIntegerv (GL10/jstatic_GL_MAX_TEXTURE_SIZE) _maxTextureSize 0)
+                (JR/invoke _stringBuffer :jm_appendint (_maxTextureSize 0))))
+            (JR/invoke _stringBuffer :jm_append (this :f_IMAGE))
+            (JR/invoke _stringBuffer :jm_append (JR/invoke _image :jm_toString))
+            (PreLogUtil/jm_put (JR/invoke _stringBuffer :jm_toString) this (this :f_LOG_ERROR))))))
 
-(set jproto @{:jm_logError_1 jm_logError_1 :jm_logError_2 jm_logError_2})
+(set jproto @{:java-type "OpenGLLogUtil" :java-interfaces [] :jm_logError_1 jm_logError_1 :types_jm_logError_1 ["Any" "GL10" ]  :jm_logError_2 jm_logError_2 :types_jm_logError_2 ["Any" "GL10" "Image" ] })
 
 

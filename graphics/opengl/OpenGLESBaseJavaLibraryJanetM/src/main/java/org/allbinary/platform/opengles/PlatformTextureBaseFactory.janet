@@ -31,7 +31,7 @@
 (set jsetstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY (fn jsetstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY [value] (set jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlatformTextureBaseFactory" :f_commonStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlatformTextureBaseFactory" :jname "org.allbinary.platform.opengles.PlatformTextureBaseFactory" :f_commonStrings nil} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     this))
 
@@ -39,6 +39,6 @@
 (set jm_load (fn jm_load [this _gl _target _level _image _border _flip]
     nil))
 
-(set jproto @{:jm_load jm_load})
+(set jproto @{:java-type "PlatformTextureBaseFactory" :java-interfaces [] :jm_load jm_load :types_jm_load_6 ["Any" "GL10" "INT" "INT" "Image" "INT" "BOOLEAN" ]  :jm_load_6 jm_load})
 
 

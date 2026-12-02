@@ -37,29 +37,27 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SpecialMessageUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "SpecialMessageUtil" :jname "org.allbinary.canvas.SpecialMessageUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_get (fn jm_get [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer (Memory/jm_getInfo))
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer (:jm_toString (GameStatisticsFactory/jm_getInstance)))
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer " Option: ")
-        (if (:jm_isDefault (Features/jm_getInstance) ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL_AUTO_SELECT))
+        (JR/invoke _stringBuffer :jm_append (Memory/jm_getInfo))
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (GameStatisticsFactory/jm_getInstance) :jm_toString))
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append " Option: ")
+        (if (JR/invoke (Features/jm_getInstance) :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL_AUTO_SELECT))
             (do
-            (:jm_append _stringBuffer (JR/className ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL_AUTO_SELECT))))
+            (JR/invoke _stringBuffer :jm_append (JR/invoke ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL_AUTO_SELECT) :jm_getName)))
             (do
-            (:jm_append _stringBuffer (JR/className ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL_MINIMUM)))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+            (JR/invoke _stringBuffer :jm_append (JR/invoke ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL_MINIMUM) :jm_getName))))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_get jm_get})
+(set jproto @{:java-type "SpecialMessageUtil" :java-interfaces [] :jm_get jm_get :jm_get_0 jm_get})
 
 

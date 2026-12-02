@@ -22,11 +22,11 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ABStack"} jproto))
-    (JR/superInit this (Stack/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ABStack" :jname "org.allbinary.util.ABStack"} jproto))
+    (JR/initReceiver this Stack/jproto Stack/jnew_0)
     this))
 
 
-(set jproto (table/setproto @{} Stack/jproto))
+(set jproto (table/setproto @{:java-type "ABStack" :java-interfaces [] } Stack/jproto))
 
 

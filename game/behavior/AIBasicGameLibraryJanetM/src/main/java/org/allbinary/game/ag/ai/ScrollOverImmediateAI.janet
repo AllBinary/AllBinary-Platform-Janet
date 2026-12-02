@@ -25,32 +25,32 @@
 
     
 (set jnew_2 (fn jnew_2 [_ownerLayerInterface _gameInput]
-    (var this (table/setproto @{:jclass "ScrollOverImmediateAI"} jproto))
-        (JR/superInit this (BasicAI/jnew_2 _ownerLayerInterface _gameInput))
+    (var this (JR/constructorTable @{:jclass "ScrollOverImmediateAI" :jname "org.allbinary.game.ag.ai.ScrollOverImmediateAI"} jproto))
+        (JR/initReceiver this BasicAI/jproto BasicAI/jnew_2 _ownerLayerInterface _gameInput)
     this))
     
 (set jm_processAI (fn jm_processAI [this _allBinaryLayerManager]
-        (var _ownerLayerInterface (:jm_getOwnerLayerInterface this))
-        (var _x (:jm_getXP _ownerLayerInterface))
-        (var _y (:jm_getYP _ownerLayerInterface))
-        (var _x2 (:jm_getX2 _ownerLayerInterface))
-        (var _y2 (:jm_getY2 _ownerLayerInterface))
-        (var _width (:jm_getWidth _ownerLayerInterface))
-        (var _height (:jm_getHeight _ownerLayerInterface))
+        (var _ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (var _x (JR/invoke _ownerLayerInterface :jm_getXP))
+        (var _y (JR/invoke _ownerLayerInterface :jm_getYP))
+        (var _x2 (JR/invoke _ownerLayerInterface :jm_getX2))
+        (var _y2 (JR/invoke _ownerLayerInterface :jm_getY2))
+        (var _width (JR/invoke _ownerLayerInterface :jm_getWidth))
+        (var _height (JR/invoke _ownerLayerInterface :jm_getHeight))
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
-        (if (> _x2 (:jm_getLastWidth _displayInfo))
+        (if (> _x2 (JR/invoke _displayInfo :jm_getLastWidth))
             (do
-            (:jm_setPosition _ownerLayerInterface 0 _y (:jm_getZP _ownerLayerInterface))))
-        (if (> _y2 (:jm_getLastHeight _displayInfo))
+            (JR/invoke _ownerLayerInterface :jm_setPosition 0 _y (JR/invoke _ownerLayerInterface :jm_getZP))))
+        (if (> _y2 (JR/invoke _displayInfo :jm_getLastHeight))
             (do
-            (:jm_setPosition _ownerLayerInterface _x 0 (:jm_getZP _ownerLayerInterface))))
+            (JR/invoke _ownerLayerInterface :jm_setPosition _x 0 (JR/invoke _ownerLayerInterface :jm_getZP))))
         (if (< _x 0)
             (do
-            (:jm_setPosition _ownerLayerInterface (JR/i32 (- (:jm_getLastWidth _displayInfo) _width)) _y (:jm_getZP _ownerLayerInterface))))
+            (JR/invoke _ownerLayerInterface :jm_setPosition (JR/i32 (- (JR/invoke _displayInfo :jm_getLastWidth) _width)) _y (JR/invoke _ownerLayerInterface :jm_getZP))))
         (if (< _y 0)
             (do
-            (:jm_setPosition _ownerLayerInterface _x (JR/i32 (- (:jm_getLastHeight _displayInfo) _height)) (:jm_getZP _ownerLayerInterface))))))
+            (JR/invoke _ownerLayerInterface :jm_setPosition _x (JR/i32 (- (JR/invoke _displayInfo :jm_getLastHeight) _height)) (JR/invoke _ownerLayerInterface :jm_getZP))))))
 
-(set jproto (table/setproto @{:jm_processAI jm_processAI} BasicAI/jproto))
+(set jproto (table/setproto @{:java-type "ScrollOverImmediateAI" :java-interfaces [] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI} BasicAI/jproto))
 
 

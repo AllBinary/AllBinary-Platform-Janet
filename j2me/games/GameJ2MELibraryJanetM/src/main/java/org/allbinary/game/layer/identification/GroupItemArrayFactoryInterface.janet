@@ -22,13 +22,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GroupItemArrayFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GroupItemArrayFactoryInterface" :jname "org.allbinary.game.layer.identification.GroupItemArrayFactoryInterface"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _groupInterface]
     (error (JR/newException "AbstractMethodError" "getInstance"))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "GroupItemArrayFactoryInterface" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_1 ["Any" "Group" ]  :jm_getInstance_1 jm_getInstance})
 
 

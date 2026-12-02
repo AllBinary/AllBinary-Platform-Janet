@@ -24,7 +24,7 @@
 (var jm_onScrolledMotionGestureEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BaseMotionGestureEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseMotionGestureEventListener" :jname "org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_onScrolledMotionGestureEvent (fn jm_onScrolledMotionGestureEvent [this _motionGestureEvent]
     (error (JR/newException "AbstractMethodError" "onScrolledMotionGestureEvent"))))
 
-(set jproto @{:jm_onMotionGestureEvent jm_onMotionGestureEvent :jm_onScrolledMotionGestureEvent jm_onScrolledMotionGestureEvent})
+(set jproto @{:java-type "BaseMotionGestureEventListener" :java-interfaces ["EventListenerInterface" ] :jm_onMotionGestureEvent jm_onMotionGestureEvent :types_jm_onMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onMotionGestureEvent_1 jm_onMotionGestureEvent :jm_onScrolledMotionGestureEvent jm_onScrolledMotionGestureEvent :types_jm_onScrolledMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onScrolledMotionGestureEvent_1 jm_onScrolledMotionGestureEvent})
 
 

@@ -26,18 +26,16 @@
 
     
 (set jnew_2 (fn jnew_2 [_basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "AutoCompoundRotationAnimationInterfaceFactory"} jproto))
-        (JR/superInit this (CompoundAnimationInterfaceFactory/jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory))
+    (var this (JR/constructorTable @{:jclass "AutoCompoundRotationAnimationInterfaceFactory" :jname "org.allbinary.animation.compound.AutoCompoundRotationAnimationInterfaceFactory"} jproto))
+        (JR/initReceiver this CompoundAnimationInterfaceFactory/jproto CompoundAnimationInterfaceFactory/jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     this))
     
 (set jm_createArray (fn jm_createArray [this _size]
-    (label jreturn
-        (return jreturn (array/new-filled _size nil)))))
+        (array/new-filled _size nil)))
     
 (set jm_createAnimation (fn jm_createAnimation [this _animationInterfaceArray]
-    (label jreturn
-        (return jreturn (AutoCompoundRotationAnimation/jnew_2 _animationInterfaceArray (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))
+        (AutoCompoundRotationAnimation/jnew_2 _animationInterfaceArray (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
 
-(set jproto (table/setproto @{:jm_createArray jm_createArray :jm_createAnimation jm_createAnimation} CompoundAnimationInterfaceFactory/jproto))
+(set jproto (table/setproto @{:java-type "AutoCompoundRotationAnimationInterfaceFactory" :java-interfaces [] :jm_createArray jm_createArray :jm_createArray_1 jm_createArray :jm_createAnimation jm_createAnimation :jm_createAnimation_1 jm_createAnimation} CompoundAnimationInterfaceFactory/jproto))
 
 

@@ -11,19 +11,18 @@
 (var jm_isCollision nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollisionThreedProcessor"} jproto))
-    (JR/superInit this (CollisionProcessor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "CollisionThreedProcessor" :jname "org.allbinary.game.collision.CollisionThreedProcessor"} jproto))
+    (JR/initReceiver this CollisionProcessor/jproto CollisionProcessor/jnew_0)
     this))
 
     
 (set jm_isCollision (fn jm_isCollision [this _myLayer _myLayer2]
-    (label jreturn
-        (if (or (or (or (or (or (>= (:jm_getXP _myLayer2) (:jm_getX2 _myLayer)) (>= (:jm_getYP _myLayer2) (:jm_getY2 _myLayer))) (<= (:jm_getX2 _myLayer2) (:jm_getXP _myLayer))) (<= (:jm_getY2 _myLayer2) (:jm_getYP _myLayer))) (< (:jm_getZP _myLayer2) (:jm_getZ2 _myLayer))) (> (:jm_getZ2 _myLayer2) (:jm_getZP _myLayer)))
+        (if (or (or (or (or (or (>= (JR/invoke _myLayer2 :jm_getXP) (JR/invoke _myLayer :jm_getX2)) (>= (JR/invoke _myLayer2 :jm_getYP) (JR/invoke _myLayer :jm_getY2))) (<= (JR/invoke _myLayer2 :jm_getX2) (JR/invoke _myLayer :jm_getXP))) (<= (JR/invoke _myLayer2 :jm_getY2) (JR/invoke _myLayer :jm_getYP))) (< (JR/invoke _myLayer2 :jm_getZP) (JR/invoke _myLayer :jm_getZ2))) (> (JR/invoke _myLayer2 :jm_getZ2) (JR/invoke _myLayer :jm_getZP)))
             (do
-            (return jreturn false))
+            (break false))
             (do
-            (return jreturn true))))))
+            (break true)))))
 
-(set jproto (table/setproto @{:jm_isCollision jm_isCollision} CollisionProcessor/jproto))
+(set jproto (table/setproto @{:java-type "CollisionThreedProcessor" :java-interfaces [] :jm_isCollision jm_isCollision :types_jm_isCollision_2 ["Any" "AllBinaryLayer" "AllBinaryLayer" ]  :jm_isCollision_2 jm_isCollision} CollisionProcessor/jproto))
 
 

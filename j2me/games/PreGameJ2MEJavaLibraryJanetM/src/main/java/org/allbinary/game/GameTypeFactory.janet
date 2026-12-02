@@ -32,7 +32,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameTypeFactory" :f_NULL_GAME_TYPE_ARRAY nil :f_NONE nil :f_SINGLE_PLAYER nil :f_MULTI_PLAYER nil :f_BOT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameTypeFactory" :jname "org.allbinary.game.GameTypeFactory" :f_NULL_GAME_TYPE_ARRAY nil :f_NONE nil :f_SINGLE_PLAYER nil :f_MULTI_PLAYER nil :f_BOT nil} jproto))
     (put this :f_NULL_GAME_TYPE_ARRAY (array/new-filled 0 nil))
     (put this :f_NONE (GameType/jnew_1 ((StringUtil/jm_getInstance) :f_NULL_STRING)))
     (put this :f_SINGLE_PLAYER (GameType/jnew_1 "Single Player"))
@@ -42,9 +42,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GameTypeFactory" :java-interfaces [] })
 
 

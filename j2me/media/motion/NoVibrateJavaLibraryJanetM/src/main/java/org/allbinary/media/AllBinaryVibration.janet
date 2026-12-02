@@ -36,16 +36,15 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryVibration"} jproto))
-    (JR/superInit this (AllBinaryVibrationME/jnew_0))
+    (var this (JR/constructorTable @{:jclass "AllBinaryVibration" :jname "org.allbinary.media.AllBinaryVibration"} jproto))
+    (JR/initReceiver this AllBinaryVibrationME/jproto AllBinaryVibrationME/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_VIBRATION)))))
+        (jstatic_VIBRATION)))
     
 (set jm_init (fn jm_init []
-        (if (= (JR/className (JR/className ((GameConfigurationCentral/jm_getInstance) :f_VIBRATION))) 0)
+        (if (= (JR/invoke (JR/invoke ((GameConfigurationCentral/jm_getInstance) :f_VIBRATION) :jm_getValue) :jm_intValue) 0)
             (do
             (set jcell_VIBRATION (AllBinaryNoVibration/jstatic_NO_VIBRATION)))
             (do
@@ -54,6 +53,6 @@
 (set jm_vibrate (fn jm_vibrate [this _duration _type _volume]
     nil))
 
-(set jproto (table/setproto @{:jm_vibrate jm_vibrate} AllBinaryVibrationME/jproto))
+(set jproto (table/setproto @{:java-type "AllBinaryVibration" :java-interfaces [] :jm_vibrate jm_vibrate :jm_vibrate_3 jm_vibrate} AllBinaryVibrationME/jproto))
 
 

@@ -34,14 +34,13 @@
 (set jsetstatic_INSTANCE (fn jsetstatic_INSTANCE [value] (set jcell_INSTANCE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CaptionAnimationHelperBase"} jproto))
-    (JR/superInit this (Animation/jnew_0))
+    (var this (JR/constructorTable @{:jclass "CaptionAnimationHelperBase" :jname "org.allbinary.animation.caption.CaptionAnimationHelperBase"} jproto))
+    (JR/initReceiver this Animation/jproto Animation/jnew_0)
     this))
 
     
 (set jm_isShowing (fn jm_isShowing [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_tick (fn jm_tick [this]
     nil))
@@ -52,6 +51,6 @@
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
     nil))
 
-(set jproto (table/setproto @{:jm_isShowing jm_isShowing :jm_tick jm_tick :jm_update jm_update :jm_paintXY jm_paintXY} Animation/jproto))
+(set jproto (table/setproto @{:java-type "CaptionAnimationHelperBase" :java-interfaces [] :jm_isShowing jm_isShowing :jm_isShowing_0 jm_isShowing :jm_tick jm_tick :jm_tick_0 jm_tick :jm_update jm_update :types_jm_update_2 ["Any" "String" "BasicColor" ]  :jm_update_2 jm_update :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} Animation/jproto))
 
 

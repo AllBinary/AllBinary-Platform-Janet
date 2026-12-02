@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LicensedDemoSetupFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "LicensedDemoSetupFactory" :jname "org.allbinary.game.midlet.LicensedDemoSetupFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (DemoSetup/jnew_0)))))
+        (DemoSetup/jnew_0)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "LicensedDemoSetupFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

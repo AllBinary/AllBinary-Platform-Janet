@@ -31,42 +31,38 @@
 (var jm_setTypesAllowedList nil)
 
 (set jstatic_NULL_RELATIVE_RELATIONSHIP (fn jstatic_NULL_RELATIVE_RELATIONSHIP []
-  (when (= jcell_NULL_RELATIVE_RELATIONSHIP :jnone) (set jcell_NULL_RELATIVE_RELATIONSHIP (jnew_2 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))))
+  (when (= jcell_NULL_RELATIVE_RELATIONSHIP :jnone) (set jcell_NULL_RELATIVE_RELATIONSHIP (jnew_2 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))))
   jcell_NULL_RELATIVE_RELATIONSHIP))
 (set jsetstatic_NULL_RELATIVE_RELATIONSHIP (fn jsetstatic_NULL_RELATIVE_RELATIONSHIP [value] (set jcell_NULL_RELATIVE_RELATIONSHIP value)))
 
     
 (set jnew_2 (fn jnew_2 [_point _typesAllowedList]
-    (var this (table/setproto @{:jclass "RelativeRelationship" :f_typesAllowedList nil :f_x 0 :f_y 0 :f_z 0} jproto))
+    (var this (JR/constructorTable @{:jclass "RelativeRelationship" :jname "org.allbinary.graphics.RelativeRelationship" :f_typesAllowedList nil :f_x 0 :f_y 0 :f_z 0} jproto))
     
     
     
     
-        (set (this :f_x) (:jm_getX _point))
-        (set (this :f_y) (:jm_getY _point))
-        (set (this :f_z) (:jm_getZ _point))
+        (set (this :f_x) (JR/invoke _point :jm_getX))
+        (set (this :f_y) (JR/invoke _point :jm_getY))
+        (set (this :f_z) (JR/invoke _point :jm_getZ))
         (set (this :f_typesAllowedList) _typesAllowedList)
     this))
     
 (set jm_getX (fn jm_getX [this]
-    (label jreturn
-        (return jreturn (this :f_x)))))
+        (this :f_x)))
     
 (set jm_getY (fn jm_getY [this]
-    (label jreturn
-        (return jreturn (this :f_y)))))
+        (this :f_y)))
     
 (set jm_getZ (fn jm_getZ [this]
-    (label jreturn
-        (return jreturn (this :f_z)))))
+        (this :f_z)))
     
 (set jm_getTypesAllowedList (fn jm_getTypesAllowedList [this]
-    (label jreturn
-        (return jreturn (this :f_typesAllowedList)))))
+        (this :f_typesAllowedList)))
     
 (set jm_setTypesAllowedList (fn jm_setTypesAllowedList [this _typesAllowedList]
         (set (this :f_typesAllowedList) _typesAllowedList)))
 
-(set jproto @{:jm_getX jm_getX :jm_getY jm_getY :jm_getZ jm_getZ :jm_getTypesAllowedList jm_getTypesAllowedList :jm_setTypesAllowedList jm_setTypesAllowedList})
+(set jproto @{:java-type "RelativeRelationship" :java-interfaces [] :jm_getX jm_getX :jm_getX_0 jm_getX :jm_getY jm_getY :jm_getY_0 jm_getY :jm_getZ jm_getZ :jm_getZ_0 jm_getZ :jm_getTypesAllowedList jm_getTypesAllowedList :jm_getTypesAllowedList_0 jm_getTypesAllowedList :jm_setTypesAllowedList jm_setTypesAllowedList :types_jm_setTypesAllowedList_1 ["Any" "BasicArrayList" ]  :jm_setTypesAllowedList_1 jm_setTypesAllowedList})
 
 

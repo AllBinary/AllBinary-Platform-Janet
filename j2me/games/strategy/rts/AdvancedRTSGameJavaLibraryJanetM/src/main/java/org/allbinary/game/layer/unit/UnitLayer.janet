@@ -85,6 +85,7 @@
 (defn- BasicArrayListD/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/util/BasicArrayListD" "jnew_0" args))
 (defn- BasicArrayListS/jnew_1 [& args] (JR/call jfile "../../../../../org/allbinary/util/BasicArrayListS" "jnew_1" args))
 (import ../../../../../java/lang/Integer :as Integer)
+(import ../../../../../java/lang/Math :as Math)
 (defn- CollidableUnitBehavior/jnew_1 [& args] (JR/call jfile "./CollidableUnitBehavior" "jnew_1" args))
 (defn- UnitWaypointBehavior2/jnew_2 [& args] (JR/call jfile "./UnitWaypointBehavior2" "jnew_2" args))
 

@@ -22,13 +22,13 @@
 (var jm_createBehavior nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollidableBaseBehaviorFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableBaseBehaviorFactoryInterface" :jname "org.allbinary.game.collision.CollidableBaseBehaviorFactoryInterface"} jproto))
     this))
 
     
 (set jm_createBehavior (fn jm_createBehavior [this]
     (error (JR/newException "AbstractMethodError" "createBehavior"))))
 
-(set jproto @{:jm_createBehavior jm_createBehavior})
+(set jproto @{:java-type "CollidableBaseBehaviorFactoryInterface" :java-interfaces [] :jm_createBehavior jm_createBehavior :jm_createBehavior_0 jm_createBehavior})
 
 

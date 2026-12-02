@@ -27,24 +27,22 @@
 
     
 (set jnew_2 (fn jnew_2 [_name _size]
-    (var this (table/setproto @{:jclass "ImmutableBasicArrayList" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ImmutableBasicArrayList" :jname "org.allbinary.util.ImmutableBasicArrayList" :f_name nil} jproto))
+        (JR/initReceiver this BasicArrayListS/jproto BasicArrayListS/jnew_1 _size)
     
-        (JR/superInit this (BasicArrayListS/jnew_1 _size))
         (set (this :f_name) _name)
     this))
     
 (set jm_add (fn jm_add [this _e]
-    (label jreturn
         (ForcedLogUtil/jm_log (this :f_name) this)
-        (return jreturn true))))
+        true))
     
 (set jm_addAt (fn jm_addAt [this _index _element]
         (ForcedLogUtil/jm_log (this :f_name) this)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
 
-(set jproto (table/setproto @{:jm_add jm_add :jm_addAt jm_addAt :jm_toString jm_toString} BasicArrayListS/jproto))
+(set jproto (table/setproto @{:java-type "ImmutableBasicArrayList" :java-interfaces [] :jm_add jm_add :types_jm_add_1 ["Any" "Any" ]  :jm_add_1 jm_add :jm_addAt jm_addAt :types_jm_addAt_2 ["Any" "INT" "Any" ]  :jm_addAt_2 jm_addAt :jm_toString jm_toString :jm_toString_0 jm_toString} BasicArrayListS/jproto))
 
 

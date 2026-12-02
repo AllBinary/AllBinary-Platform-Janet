@@ -22,13 +22,13 @@
 (var jm_getSourceId nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameKeyEventSourceInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyEventSourceInterface" :jname "org.allbinary.game.input.GameKeyEventSourceInterface"} jproto))
     this))
 
     
 (set jm_getSourceId (fn jm_getSourceId [this]
     (error (JR/newException "AbstractMethodError" "getSourceId"))))
 
-(set jproto @{:jm_getSourceId jm_getSourceId})
+(set jproto @{:java-type "GameKeyEventSourceInterface" :java-interfaces [] :jm_getSourceId jm_getSourceId :jm_getSourceId_0 jm_getSourceId})
 
 

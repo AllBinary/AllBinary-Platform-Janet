@@ -22,13 +22,13 @@
 (var jm_createSprite nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SpriteFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "SpriteFactoryInterface" :jname "org.allbinary.game.layer.SpriteFactoryInterface"} jproto))
     this))
 
     
 (set jm_createSprite (fn jm_createSprite [this _image _frameWidth _frameHeight]
     (error (JR/newException "AbstractMethodError" "createSprite"))))
 
-(set jproto @{:jm_createSprite jm_createSprite})
+(set jproto @{:java-type "SpriteFactoryInterface" :java-interfaces [] :jm_createSprite jm_createSprite :types_jm_createSprite_3 ["Any" "Image" "INT" "INT" ]  :jm_createSprite_3 jm_createSprite})
 
 

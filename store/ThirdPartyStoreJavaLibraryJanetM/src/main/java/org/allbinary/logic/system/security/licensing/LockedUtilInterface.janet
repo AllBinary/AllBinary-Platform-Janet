@@ -23,7 +23,7 @@
 (var jm_isLockedFeature nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LockedUtilInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LockedUtilInterface" :jname "org.allbinary.logic.system.security.licensing.LockedUtilInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_isLockedFeature (fn jm_isLockedFeature [this _lockableFeatrue]
     (error (JR/newException "AbstractMethodError" "isLockedFeature"))))
 
-(set jproto @{:jm_isLocked jm_isLocked :jm_isLockedFeature jm_isLockedFeature})
+(set jproto @{:java-type "LockedUtilInterface" :java-interfaces [] :jm_isLocked jm_isLocked :jm_isLocked_0 jm_isLocked :jm_isLockedFeature jm_isLockedFeature :types_jm_isLockedFeature_1 ["Any" "LockableFeature" ]  :jm_isLockedFeature_1 jm_isLockedFeature})
 
 

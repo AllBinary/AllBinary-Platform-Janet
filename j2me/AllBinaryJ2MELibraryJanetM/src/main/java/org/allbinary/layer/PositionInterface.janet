@@ -22,13 +22,13 @@
 (var jm_setPosition nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PositionInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PositionInterface" :jname "org.allbinary.layer.PositionInterface"} jproto))
     this))
 
     
 (set jm_setPosition (fn jm_setPosition [this _x _y _z]
     (error (JR/newException "AbstractMethodError" "setPosition"))))
 
-(set jproto @{:jm_setPosition jm_setPosition})
+(set jproto @{:java-type "PositionInterface" :java-interfaces [] :jm_setPosition jm_setPosition :jm_setPosition_3 jm_setPosition})
 
 

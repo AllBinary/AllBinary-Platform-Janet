@@ -31,10 +31,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoOperatingSystem"} jproto))
-    (JR/superInit this (GenericOperatingSystem/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NoOperatingSystem" :jname "org.allbinary.logic.system.os.NoOperatingSystem"} jproto))
+    (JR/initReceiver this GenericOperatingSystem/jproto GenericOperatingSystem/jnew_0)
     this))
 
-(set jproto (table/setproto @{} GenericOperatingSystem/jproto))
+(set jproto (table/setproto @{:java-type "NoOperatingSystem" :java-interfaces [] } GenericOperatingSystem/jproto))
 
 

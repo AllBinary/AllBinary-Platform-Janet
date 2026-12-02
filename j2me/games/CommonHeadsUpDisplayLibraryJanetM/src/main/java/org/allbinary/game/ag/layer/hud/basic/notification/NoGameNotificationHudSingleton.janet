@@ -37,26 +37,24 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoGameNotificationHudSingleton" :f_logUtil nil :f_gameNotificationHud nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NoGameNotificationHudSingleton" :jname "org.allbinary.game.ag.layer.hud.basic.notification.NoGameNotificationHudSingleton" :f_logUtil nil :f_gameNotificationHud nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_gameNotificationHud (GameNotificationHud/jstatic_NULL_GAME_NOTIFICATION))
         (try
             (do
             (var _basicHudFactory (BasicHudFactory/jm_getInstance))
             (set (this :f_gameNotificationHud) (NoGameGameNotificationHud/jnew_0)))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CONSTRUCTOR) _e))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CONSTRUCTOR) _e))))
     this))
     
 (set jm_getGameNotificationHud (fn jm_getGameNotificationHud [this]
-    (label jreturn
-        (return jreturn (this :f_gameNotificationHud)))))
+        (this :f_gameNotificationHud)))
 
-(set jproto @{:jm_getGameNotificationHud jm_getGameNotificationHud})
+(set jproto @{:java-type "NoGameNotificationHudSingleton" :java-interfaces [] :jm_getGameNotificationHud jm_getGameNotificationHud :jm_getGameNotificationHud_0 jm_getGameNotificationHud})
 
 

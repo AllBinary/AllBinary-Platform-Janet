@@ -33,11 +33,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameFeatureFactory" :f_SOUND nil :f_MUSIC nil :f_SCREEN_SHAKE nil :f_POST_IMAGE_LOADING_MODIFICATION nil :f_HEALTH_BARS nil :f_DAMAGE_FLOATERS nil :f_GAME_INPUT_LAYER_PROCESSOR nil :f_ARTIFICIAL_INTELLEGENCE_PROCESSOR nil :f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR nil :f_TICKABLE_LAYER_PROCESSOR nil :f_CHEATING nil :f_DROPPED_ITEMS nil :f_DROPPED_ITEMS_FROM_DEATH nil :f_TEST_DESTROYED_LAYER_PROCESSOR nil :f_COLLISIONS_WITH_SOURCE nil :f_COLLISIONS_FORCED_TWO_DIMENSIONAL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFeatureFactory" :jname "org.allbinary.game.configuration.feature.GameFeatureFactory" :f_SOUND nil :f_MUSIC nil :f_SCREEN_SHAKE nil :f_POST_IMAGE_LOADING_MODIFICATION nil :f_HEALTH_BARS nil :f_DAMAGE_FLOATERS nil :f_GAME_INPUT_LAYER_PROCESSOR nil :f_ARTIFICIAL_INTELLEGENCE_PROCESSOR nil :f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR nil :f_TICKABLE_LAYER_PROCESSOR nil :f_CHEATING nil :f_DROPPED_ITEMS nil :f_DROPPED_ITEMS_FROM_DEATH nil :f_TEST_DESTROYED_LAYER_PROCESSOR nil :f_COLLISIONS_WITH_SOURCE nil :f_COLLISIONS_FORCED_TWO_DIMENSIONAL nil} jproto))
     (put this :f_SOUND (GameFeature/jnew_1 "Sound"))
     (put this :f_MUSIC (GameFeature/jnew_1 "Music"))
     (put this :f_SCREEN_SHAKE (Feature/jnew_1 "Screen Shake"))
@@ -56,6 +55,6 @@
     (put this :f_COLLISIONS_FORCED_TWO_DIMENSIONAL (GameFeature/jnew_1 "Collisions Forced Two Dimensional"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "GameFeatureFactory" :java-interfaces [] })
 
 

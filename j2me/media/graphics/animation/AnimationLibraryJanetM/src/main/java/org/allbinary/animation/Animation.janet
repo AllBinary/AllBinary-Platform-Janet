@@ -43,7 +43,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Animation" :f_basicSetColorUtil nil :f_basicColor nil :f_colorP 0 :f_changeBasicColorP nil :f_changeColorP 0 :f_alphaP 0} jproto))
+    (var this (JR/constructorTable @{:jclass "Animation" :jname "org.allbinary.animation.Animation" :f_basicSetColorUtil nil :f_basicColor nil :f_colorP 0 :f_changeBasicColorP nil :f_changeColorP 0 :f_alphaP 0} jproto))
     (put this :f_basicSetColorUtil (BasicColorSetUtil/jm_getInstance))
     (put this :f_basicColor ((BasicColorFactory/jm_getInstance) :f_WHITE))
     
@@ -59,41 +59,36 @@
     nil))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_setBasicColorP3 (this :f_basicSetColorUtil) _graphics (:jm_getBasicColorP this) (:jm_getColor this))))
+        (JR/invoke (this :f_basicSetColorUtil) :jm_setBasicColorP3 _graphics (JR/invoke this :jm_getBasicColorP) (JR/invoke this :jm_getColor))))
     
 (set jm_paintThreedXYZ (fn jm_paintThreedXYZ [this _graphics _x _y _z]
     nil))
     
 (set jm_isThreed (fn jm_isThreed [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getBasicColorP (fn jm_getBasicColorP [this]
-    (label jreturn
-        (return jreturn (this :f_basicColor)))))
+        (this :f_basicColor)))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
         (set (this :f_basicColor) _basicColor)
-        (set (this :f_colorP) (:jm_intValue (this :f_basicColor)))))
+        (set (this :f_colorP) (JR/invoke (this :f_basicColor) :jm_intValue))))
     
 (set jm_setBackgroundBasicColorP (fn jm_setBackgroundBasicColorP [this _basicColor]
     nil))
     
 (set jm_getChangeBasicColor (fn jm_getChangeBasicColor [this]
-    (label jreturn
-        (return jreturn (this :f_changeBasicColorP)))))
+        (this :f_changeBasicColorP)))
     
 (set jm_changeBasicColor (fn jm_changeBasicColor [this _basicColor]
         (set (this :f_changeBasicColorP) _basicColor)
-        (set (this :f_changeColorP) (:jm_intValue (this :f_changeBasicColorP)))))
+        (set (this :f_changeColorP) (JR/invoke (this :f_changeBasicColorP) :jm_intValue))))
     
 (set jm_getChangeColor (fn jm_getChangeColor [this]
-    (label jreturn
-        (return jreturn (this :f_changeColorP)))))
+        (this :f_changeColorP)))
     
 (set jm_getColor (fn jm_getColor [this]
-    (label jreturn
-        (return jreturn (this :f_colorP)))))
+        (this :f_colorP)))
     
 (set jm_setScale (fn jm_setScale [this _scaleX _scaleY]
     nil))
@@ -108,16 +103,14 @@
     nil))
     
 (set jm_getDx (fn jm_getDx [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_setDy (fn jm_setDy [this _dy]
     nil))
     
 (set jm_getDy (fn jm_getDy [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_setAlpha jm_setAlpha :jm_nextFrame jm_nextFrame :jm_paintXY jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ :jm_isThreed jm_isThreed :jm_getBasicColorP jm_getBasicColorP :jm_setBasicColorP jm_setBasicColorP :jm_setBackgroundBasicColorP jm_setBackgroundBasicColorP :jm_getChangeBasicColor jm_getChangeBasicColor :jm_changeBasicColor jm_changeBasicColor :jm_getChangeColor jm_getChangeColor :jm_getColor jm_getColor :jm_setScale jm_setScale :jm_setMaxScale jm_setMaxScale :jm_set jm_set :jm_setDx jm_setDx :jm_getDx jm_getDx :jm_setDy jm_setDy :jm_getDy jm_getDy})
+(set jproto @{:java-type "Animation" :java-interfaces ["AnimationInterface" "OpenGLSurfaceChangedInterface" ] :jm_setAlpha jm_setAlpha :jm_setAlpha_1 jm_setAlpha :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ :types_jm_paintThreedXYZ_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paintThreedXYZ_4 jm_paintThreedXYZ :jm_isThreed jm_isThreed :jm_isThreed_0 jm_isThreed :jm_getBasicColorP jm_getBasicColorP :jm_getBasicColorP_0 jm_getBasicColorP :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_setBackgroundBasicColorP jm_setBackgroundBasicColorP :types_jm_setBackgroundBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBackgroundBasicColorP_1 jm_setBackgroundBasicColorP :jm_getChangeBasicColor jm_getChangeBasicColor :jm_getChangeBasicColor_0 jm_getChangeBasicColor :jm_changeBasicColor jm_changeBasicColor :types_jm_changeBasicColor_1 ["Any" "BasicColor" ]  :jm_changeBasicColor_1 jm_changeBasicColor :jm_getChangeColor jm_getChangeColor :jm_getChangeColor_0 jm_getChangeColor :jm_getColor jm_getColor :jm_getColor_0 jm_getColor :jm_setScale jm_setScale :jm_setScale_2 jm_setScale :jm_setMaxScale jm_setMaxScale :jm_setMaxScale_2 jm_setMaxScale :jm_set jm_set :types_jm_set_1 ["Any" "GL" ]  :jm_set_1 jm_set :jm_setDx jm_setDx :jm_setDx_1 jm_setDx :jm_getDx jm_getDx :jm_getDx_0 jm_getDx :jm_setDy jm_setDy :jm_setDy_1 jm_setDy :jm_getDy jm_getDy :jm_getDy_0 jm_getDy})
 
 

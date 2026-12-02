@@ -25,14 +25,14 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SingleLayerLayerProcessor"} jproto))
-        (JR/superInit this (LayerProcessor/jnew_1 (SingleLayerLayerManager/jnew_0)))
+    (var this (JR/constructorTable @{:jclass "SingleLayerLayerProcessor" :jname "org.allbinary.layer.SingleLayerLayerProcessor"} jproto))
+        (JR/initReceiver this LayerProcessor/jproto LayerProcessor/jnew_1 (SingleLayerLayerManager/jnew_0))
     this))
     
 (set jm_process (fn jm_process [this _allBinaryLayerManager]
-        (var _layerManager (:jm_getLayerManager this))
-        (:jm_processAt this _allBinaryLayerManager (:jm_getLayerAt _layerManager 0) 0)))
+        (var _layerManager (JR/invoke this :jm_getLayerManager))
+        (JR/invoke this :jm_processAt _allBinaryLayerManager (JR/invoke _layerManager :jm_getLayerAt 0) 0)))
 
-(set jproto (table/setproto @{:jm_process jm_process} LayerProcessor/jproto))
+(set jproto (table/setproto @{:java-type "SingleLayerLayerProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryLayerManager" ]  :jm_process_1 jm_process} LayerProcessor/jproto))
 
 

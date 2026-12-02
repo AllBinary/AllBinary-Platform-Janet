@@ -26,15 +26,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_aPath]
-    (var this (table/setproto @{:jclass "AbFilePath"} jproto))
-        (JR/superInit this (AbPath/jnew_2 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
+    (var this (JR/constructorTable @{:jclass "AbFilePath" :jname "org.allbinary.logic.io.path.AbFilePath"} jproto))
+        (JR/initReceiver this AbPath/jproto AbPath/jnew_2 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
         (var _pathData (AbPathData/jm_getInstance))
         (var _abPathUtil (PathUtil/jm_getInstance))
-        (set (this :f_schema) (:jm_getSchema this _aPath))
-        (:jm_setName this (:jm_getNameFromPath _pathData _aPath))
-        (:jm_setPath this (:jm_adjust _abPathUtil (:jm_getPathFromPath this (JR/toString (:jm_removeNameFromPath _abPathUtil _aPath)))))
+        (set (this :f_schema) (JR/invoke this :jm_getSchema _aPath))
+        (JR/invoke this :jm_setName (JR/invoke _pathData :jm_getNameFromPath _aPath))
+        (JR/invoke this :jm_setPath (JR/invoke _abPathUtil :jm_adjust (JR/invoke this :jm_getPathFromPath (JR/toString (JR/invoke _abPathUtil :jm_removeNameFromPath _aPath)))))
     this))
 
-(set jproto (table/setproto @{} AbPath/jproto))
+(set jproto (table/setproto @{:java-type "AbFilePath" :java-interfaces [] } AbPath/jproto))
 
 

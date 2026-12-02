@@ -22,13 +22,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryObjectFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryObjectFactoryInterface" :jname "org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
     (error (JR/newException "AbstractMethodError" "getInstance"))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "AllBinaryObjectFactoryInterface" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

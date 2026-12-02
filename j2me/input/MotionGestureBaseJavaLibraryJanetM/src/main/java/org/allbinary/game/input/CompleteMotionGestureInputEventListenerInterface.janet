@@ -23,13 +23,13 @@
 (var jm_onCompleteMotionGestureInputEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CompleteMotionGestureInputEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CompleteMotionGestureInputEventListenerInterface" :jname "org.allbinary.game.input.CompleteMotionGestureInputEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onCompleteMotionGestureInputEvent (fn jm_onCompleteMotionGestureInputEvent [this _completeMotionGestureInputEvent]
     (error (JR/newException "AbstractMethodError" "onCompleteMotionGestureInputEvent"))))
 
-(set jproto @{:jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent})
+(set jproto @{:java-type "CompleteMotionGestureInputEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent :types_jm_onCompleteMotionGestureInputEvent_1 ["Any" "CompleteMotionGestureInputEvent" ]  :jm_onCompleteMotionGestureInputEvent_1 jm_onCompleteMotionGestureInputEvent})
 
 

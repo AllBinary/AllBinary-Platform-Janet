@@ -37,25 +37,22 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoPlayer"} jproto))
-    (JR/superInit this (BasicPlayer/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NoPlayer" :jname "org.allbinary.media.audio.NoPlayer"} jproto))
+    (JR/initReceiver this BasicPlayer/jproto BasicPlayer/jnew_0)
     this))
     
 (set jm_close (fn jm_close [this]
     nil))
     
 (set jm_getContentType (fn jm_getContentType [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_NULL_STRING)))))
+        ((StringUtil/jm_getInstance) :f_NULL_STRING)))
     
 (set jm_getControl (fn jm_getControl [this _controlType]
-    (label jreturn
-        (return jreturn (NullControl/jnew_0)))))
+        (NullControl/jnew_0)))
     
 (set jm_getControls (fn jm_getControls [this]
-    (label jreturn
-        (return jreturn (array/new-filled 0 nil)))))
+        (array/new-filled 0 nil)))
 
-(set jproto (table/setproto @{:jm_close jm_close :jm_getContentType jm_getContentType :jm_getControl jm_getControl :jm_getControls jm_getControls} BasicPlayer/jproto))
+(set jproto (table/setproto @{:java-type "NoPlayer" :java-interfaces [] :jm_close jm_close :jm_close_0 jm_close :jm_getContentType jm_getContentType :jm_getContentType_0 jm_getContentType :jm_getControl jm_getControl :types_jm_getControl_1 ["Any" "String" ]  :jm_getControl_1 jm_getControl :jm_getControls jm_getControls :jm_getControls_0 jm_getControls} BasicPlayer/jproto))
 
 

@@ -31,17 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AboutCommandProcessor"} jproto))
+    (var this (JR/constructorTable @{:jclass "AboutCommandProcessor" :jname "org.allbinary.graphics.displayable.screen.AboutCommandProcessor"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_process (fn jm_process [this _midletCommandListener _command _canvas]
-        (:jm_commandAction _midletCommandListener _command _canvas)))
+        (JR/invoke _midletCommandListener :jm_commandAction _command _canvas)))
 
-(set jproto @{:jm_process jm_process})
+(set jproto @{:java-type "AboutCommandProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_3 ["Any" "CommandListener" "Command" "Canvas" ]  :jm_process_3 jm_process})
 
 

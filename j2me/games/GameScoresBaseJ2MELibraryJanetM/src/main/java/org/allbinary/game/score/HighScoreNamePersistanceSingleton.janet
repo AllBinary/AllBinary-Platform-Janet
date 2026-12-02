@@ -56,7 +56,7 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoreNamePersistanceSingleton" :f_logUtil nil :f_tsUtil nil :f_commonStrings nil :f_platformRecordIdUtil nil :f_RECORD_ID nil :f_name nil :f_nameBasicArrayList nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoreNamePersistanceSingleton" :jname "org.allbinary.game.score.HighScoreNamePersistanceSingleton" :f_logUtil nil :f_tsUtil nil :f_commonStrings nil :f_platformRecordIdUtil nil :f_RECORD_ID nil :f_name nil :f_nameBasicArrayList nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_tsUtil (TsUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
@@ -68,26 +68,24 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_clear (fn jm_clear [this]
         (set (this :f_name) ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))
     
 (set jm_deleteAll (fn jm_deleteAll [this _abeClientInformation _gameInfo]
-        (var _size (:jm_size (this :f_nameBasicArrayList)))
+        (var _size (JR/invoke (this :f_nameBasicArrayList) :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (var _integer (((this :f_nameBasicArrayList) :f_objectArray) _index))
-            (:jm_delete this _abeClientInformation _gameInfo (:jm_intValue _integer)))
+            (JR/invoke this :jm_delete _abeClientInformation _gameInfo (JR/invoke _integer :jm_intValue)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_clear this)))
+        (JR/invoke this :jm_clear)))
     
 (set jm_getRecordId (fn jm_getRecordId [this _abeClientInformation]
-    (label jreturn
-        (return jreturn (:jm_getRecordId (this :f_platformRecordIdUtil) _abeClientInformation (this :f_RECORD_ID))))))
+        (JR/invoke (this :f_platformRecordIdUtil) :jm_getRecordId _abeClientInformation (this :f_RECORD_ID))))
     
 (set jm_delete (fn jm_delete [this _abeClientInformation _gameInfo _deleteId]
         (var _recordStore (NullRecordStore/jstatic_NULL_RECORD_STORE))
@@ -95,21 +93,19 @@
             (if (not (nil? _recordStore))
                 (do
                 (PreLogUtil/jm_put "Closing RecordStore" this ((this :f_commonStrings) :f_delete))
-                (:jm_closeRecordStore _recordStore))))
+                (JR/invoke _recordStore :jm_closeRecordStore))))
             (try
             (do
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "Deleting: ") _deleteId)) this ((this :f_commonStrings) :f_delete))
-            (set _recordStore (RecordStore/jm_openRecordStore (:jm_getRecordId this _abeClientInformation) true))
-            (:jm_deleteRecord _recordStore _deleteId))
-            ([_e] (do
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Deleting: ") :jm_appendint _deleteId) :jm_toString) this ((this :f_commonStrings) :f_delete))
+            (set _recordStore (RecordStore/jm_openRecordStore (JR/invoke this :jm_getRecordId _abeClientInformation) true))
+            (JR/invoke _recordStore :jm_deleteRecord _deleteId))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error _e)))))))
     
 (set jm_getIds (fn jm_getIds [this]
-    (label jreturn
-        (return jreturn (this :f_nameBasicArrayList)))))
+        (this :f_nameBasicArrayList)))
     
 (set jm_load (fn jm_load [this _abeClientInformation _gameInfo]
-    (label jreturn
         (var _recordStore (NullRecordStore/jstatic_NULL_RECORD_STORE))
         (defer (do
             (try
@@ -117,37 +113,37 @@
                 (if (not (nil? _recordStore))
                     (do
                     (PreLogUtil/jm_put "Closing RecordStore" this ((this :f_commonStrings) :f_LOAD))
-                    (:jm_closeRecordStore _recordStore))))
-                ([_e] (do
-                (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_LOAD) _e)))))
+                    (JR/invoke _recordStore :jm_closeRecordStore))))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_LOAD) _e)))))
             (try
             (do
             (if (= (this :f_name) ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
                 (do
                 (var _LOADING_ID "Loading id: ")
-                (set _recordStore (RecordStore/jm_openRecordStore (:jm_getRecordId this _abeClientInformation) true))
-                (var _recordEnum (:jm_enumerateRecords _recordStore (NullRecordFilter/jstatic_NULL_RECORD_FILTER) (NullRecordComparator/jstatic_NULL_RECORD_COMPARATOR) true))
+                (set _recordStore (RecordStore/jm_openRecordStore (JR/invoke this :jm_getRecordId _abeClientInformation) true))
+                (var _recordEnum (JR/invoke _recordStore :jm_enumerateRecords (NullRecordFilter/jstatic_NULL_RECORD_FILTER) (NullRecordComparator/jstatic_NULL_RECORD_COMPARATOR) true))
                 (var _smallIntegerSingletonFactory (SmallIntegerSingletonFactory/jm_getInstance))
                 (var _recordAsBytes nil)
                 (var _byteArrayInputStream nil)
                 (var _inputStream nil)
                 (do
-                    (while (:jm_hasNextElement _recordEnum)
+                    (while (JR/invoke _recordEnum :jm_hasNextElement)
                         (do
-                    (var _id (:jm_nextRecordId _recordEnum))
-                    (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) _LOADING_ID) _id)) this ((this :f_commonStrings) :f_LOAD))
-                    (set _recordAsBytes (:jm_getRecord (this :f_tsUtil) _recordStore _id))
+                    (var _id (JR/invoke _recordEnum :jm_nextRecordId))
+                    (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append _LOADING_ID) :jm_appendint _id) :jm_toString) this ((this :f_commonStrings) :f_LOAD))
+                    (set _recordAsBytes (JR/invoke (this :f_tsUtil) :jm_getRecord _recordStore _id))
                     (set _byteArrayInputStream (ByteArrayInputStream/jnew_1 _recordAsBytes))
                     (set _inputStream (DataInputStream/jnew_1 _byteArrayInputStream))
                     (do
-                        (while (> (:jm_available _inputStream) 0)
+                        (while (> (JR/invoke _inputStream :jm_available) 0)
                             (do
-                        (set (this :f_name) (:jm_readUTF _inputStream)))))
-                    (:jm_add (this :f_nameBasicArrayList) (:jm_getAt _smallIntegerSingletonFactory _id))))))))
-            ([_e] (do
-            (:jm_save this _abeClientInformation _gameInfo (this :f_name))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((this :f_commonStrings) :f_EXCEPTION_LABEL)) (:jm_getStackTrace (ExceptionUtil/jm_getInstance) _e))) this ((this :f_commonStrings) :f_LOAD))))))
-        (return jreturn (this :f_name)))))
+                        (set (this :f_name) (JR/invoke _inputStream :jm_readUTF)))))
+                    (JR/invoke (this :f_nameBasicArrayList) :jm_add (JR/invoke _smallIntegerSingletonFactory :jm_getAt _id))))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke this :jm_save _abeClientInformation _gameInfo (this :f_name))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_commonStrings) :f_EXCEPTION_LABEL)) :jm_append (JR/invoke (ExceptionUtil/jm_getInstance) :jm_getStackTrace _e)) :jm_toString) this ((this :f_commonStrings) :f_LOAD))))))
+        (this :f_name)))
     
 (set jm_save (fn jm_save [this _abeClientInformation _gameInfo _name]
         (var _recordStore (NullRecordStore/jstatic_NULL_RECORD_STORE))
@@ -157,22 +153,22 @@
                 (if (not (nil? _recordStore))
                     (do
                     (PreLogUtil/jm_put "Closing RecordStore" this ((this :f_commonStrings) :f_SAVE))
-                    (:jm_closeRecordStore _recordStore))))
-                ([_e] (do
-                (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_SAVE) _e)))))
+                    (JR/invoke _recordStore :jm_closeRecordStore))))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_SAVE) _e)))))
             (try
             (do
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Saving: ") _name)) this ((this :f_commonStrings) :f_SAVE))
-            (set _recordStore (RecordStore/jm_openRecordStore (:jm_getRecordId this _abeClientInformation) true))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Saving: ") :jm_append _name) :jm_toString) this ((this :f_commonStrings) :f_SAVE))
+            (set _recordStore (RecordStore/jm_openRecordStore (JR/invoke this :jm_getRecordId _abeClientInformation) true))
             (var _byteArrayOutputStream (ByteArrayOutputStream/jnew_0))
             (var _outputStream (DataOutputStream/jnew_1 _byteArrayOutputStream))
-            (:jm_writeUTF _outputStream _name)
-            (var _savedGameBytes (:jm_toByteArray _byteArrayOutputStream))
-            (:jm_addRecord _recordStore _savedGameBytes 0 (length _savedGameBytes))
+            (JR/invoke _outputStream :jm_writeUTF _name)
+            (var _savedGameBytes (JR/invoke _byteArrayOutputStream :jm_toByteArray))
+            (JR/invoke _recordStore :jm_addRecord _savedGameBytes 0 (length _savedGameBytes))
             (set (this :f_name) _name))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_SAVE) _e)))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_SAVE) _e)))))))
 
-(set jproto @{:jm_clear jm_clear :jm_deleteAll jm_deleteAll :jm_getRecordId jm_getRecordId :jm_delete jm_delete :jm_getIds jm_getIds :jm_load jm_load :jm_save jm_save})
+(set jproto @{:java-type "HighScoreNamePersistanceSingleton" :java-interfaces [] :jm_clear jm_clear :jm_clear_0 jm_clear :jm_deleteAll jm_deleteAll :types_jm_deleteAll_2 ["Any" "AbeClientInformationInterface" "GameInfo" ]  :jm_deleteAll_2 jm_deleteAll :jm_getRecordId jm_getRecordId :types_jm_getRecordId_1 ["Any" "AbeClientInformationInterface" ]  :jm_getRecordId_1 jm_getRecordId :jm_delete jm_delete :types_jm_delete_3 ["Any" "AbeClientInformationInterface" "GameInfo" "INT" ]  :jm_delete_3 jm_delete :jm_getIds jm_getIds :jm_getIds_0 jm_getIds :jm_load jm_load :types_jm_load_2 ["Any" "AbeClientInformationInterface" "GameInfo" ]  :jm_load_2 jm_load :jm_save jm_save :types_jm_save_3 ["Any" "AbeClientInformationInterface" "GameInfo" "String" ]  :jm_save_3 jm_save})
 
 

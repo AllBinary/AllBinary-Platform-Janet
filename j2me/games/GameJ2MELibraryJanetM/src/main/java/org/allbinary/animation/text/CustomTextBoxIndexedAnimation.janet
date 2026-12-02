@@ -37,28 +37,28 @@
 
     
 (set jnew_1 (fn jnew_1 [_customTextBox]
-    (var this (table/setproto @{:jclass "CustomTextBoxIndexedAnimation" :f_customTextBox nil :f_lastText nil :f_hasChanged false :f_textChangeListener nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CustomTextBoxIndexedAnimation" :jname "org.allbinary.animation.text.CustomTextBoxIndexedAnimation" :f_customTextBox nil :f_lastText nil :f_hasChanged false :f_textChangeListener nil} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 (AnimationBehavior/jm_getInstance))
     
     (put this :f_lastText ((StringUtil/jm_getInstance) :f_INIT_STRING))
     (put this :f_hasChanged true)
     (put this :f_textChangeListener (TextChangeListener/jm_getInstance))
-        (JR/superInit this (IndexedAnimation/jnew_1 (AnimationBehavior/jm_getInstance)))
         (set (this :f_customTextBox) _customTextBox)
     this))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
-        (JR/className (:jm_getTextFieldItem (this :f_customTextBox)))))
+        (JR/invoke (JR/invoke (this :f_customTextBox) :jm_getTextFieldItem) :jm_setForegroundBasicColorP _basicColor)))
     
 (set jm_setBackgroundBasicColorP (fn jm_setBackgroundBasicColorP [this _basicColor]
-        (JR/className (:jm_getTextFieldItem (this :f_customTextBox)))))
+        (JR/invoke (JR/invoke (this :f_customTextBox) :jm_getTextFieldItem) :jm_setBackgroundBasicColorP _basicColor)))
     
 (set jm_setTextWithOnMeasure (fn jm_setTextWithOnMeasure [this _text _textChangeListener]
-        (:jm_setText this _text)
+        (JR/invoke this :jm_setText _text)
         (set (this :f_textChangeListener) _textChangeListener)))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
-        (:jm_onMeasure (this :f_textChangeListener))
+        (var _font (JR/invoke _graphics :jm_getFont))
+        (JR/invoke (this :f_textChangeListener) :jm_onMeasure)
         (set (this :f_textChangeListener) (TextChangeListener/jm_getInstance))))
     
 (set jm_setText (fn jm_setText [this _text]
@@ -66,29 +66,26 @@
             (do
             (set (this :f_hasChanged) true)
             (set (this :f_lastText) _text)
-            (JR/className (:jm_getTextFieldItem (this :f_customTextBox)))))))
+            (JR/invoke (JR/invoke (this :f_customTextBox) :jm_getTextFieldItem) :jm_setString _text)))))
     
 (set jm_getText (fn jm_getText [this]
-    (label jreturn
-        (return jreturn (JR/className (:jm_getTextFieldItem (this :f_customTextBox)))))))
+        (JR/invoke (JR/invoke (this :f_customTextBox) :jm_getTextFieldItem) :jm_getString)))
     
 (set jm_onEventRaw (fn jm_onEventRaw [this _keyCode _deviceId _repeated]
-        (:jm_onEventRaw (this :f_customTextBox) _keyCode _deviceId _repeated)))
+        (JR/invoke (this :f_customTextBox) :jm_onEventRaw _keyCode _deviceId _repeated)))
     
 (set jm_getFontHeight (fn jm_getFontHeight [this]
-    (label jreturn
-        (return jreturn (JR/className (:jm_getTextFieldItem (this :f_customTextBox)))))))
+        (JR/invoke (JR/invoke (this :f_customTextBox) :jm_getTextFieldItem) :jm_getFontHeight)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_paintXY (this :f_customTextBox) _graphics _x _y)))
+        (JR/invoke (this :f_customTextBox) :jm_paintXY _graphics _x _y)))
     
 (set jm_paintThreedXYZ (fn jm_paintThreedXYZ [this _graphics _x _y _z]
     nil))
     
 (set jm_getWidth (fn jm_getWidth [this]
-    (label jreturn
-        (return jreturn ((get IndexedAnimation/jproto :jm_getWidth) this)))))
+        (JR/invokeFrom IndexedAnimation/jproto this :jm_getWidth)))
 
-(set jproto (table/setproto @{:jm_setBasicColorP jm_setBasicColorP :jm_setBackgroundBasicColorP jm_setBackgroundBasicColorP :jm_setTextWithOnMeasure jm_setTextWithOnMeasure :jm_updateMeasurement jm_updateMeasurement :jm_setText jm_setText :jm_getText jm_getText :jm_onEventRaw jm_onEventRaw :jm_getFontHeight jm_getFontHeight :jm_paintXY jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ :jm_getWidth jm_getWidth} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "CustomTextBoxIndexedAnimation" :java-interfaces ["RawKeyEventListener" "UpdateMyFontInterface" "TextInterface" ] :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_setBackgroundBasicColorP jm_setBackgroundBasicColorP :types_jm_setBackgroundBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBackgroundBasicColorP_1 jm_setBackgroundBasicColorP :jm_setTextWithOnMeasure jm_setTextWithOnMeasure :types_jm_setTextWithOnMeasure_2 ["Any" "String" "TextChangeListener" ]  :jm_setTextWithOnMeasure_2 jm_setTextWithOnMeasure :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_setText jm_setText :types_jm_setText_1 ["Any" "String" ]  :jm_setText_1 jm_setText :jm_getText jm_getText :jm_getText_0 jm_getText :jm_onEventRaw jm_onEventRaw :jm_onEventRaw_3 jm_onEventRaw :jm_getFontHeight jm_getFontHeight :jm_getFontHeight_0 jm_getFontHeight :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ :types_jm_paintThreedXYZ_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paintThreedXYZ_4 jm_paintThreedXYZ :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth} IndexedAnimation/jproto))
 
 

@@ -53,9 +53,9 @@
     (label jreturn
         (if (or (not= ((this :f_animationFactoryInitializationVisitor) :f_dx) 0) (not= ((this :f_animationFactoryInitializationVisitor) :f_dy) 0))
             (do
-            (return jreturn (AdjustedImageArrayRotationAnimation/jnew_6 (this :f_imageArray) (AngleInfo/jm_getInstance (JR/i16 (:jm_getAngleIncrement this))) ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))
+            (return jreturn (AdjustedImageArrayRotationAnimation/jnew_6 (this :f_imageArray) (AngleInfo/jm_getInstance (JR/i16 (:jm_getAngleIncrement this))) ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (JR/className (this :f_animationBehaviorFactory)))))
             (do
-            (return jreturn (AdjustedImageArrayRotationAnimation/jm_createAnimation (this :f_imageArray) (AngleInfo/jm_getInstance (JR/i16 (this :f_angleIncrement))) ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))))
+            (return jreturn (AdjustedImageArrayRotationAnimation/jm_createAnimation (this :f_imageArray) (AngleInfo/jm_getInstance (JR/i16 (this :f_angleIncrement))) ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) (JR/className (this :f_animationBehaviorFactory)))))))))
     
 (set jm_getAngleIncrement (fn jm_getAngleIncrement [this]
     (label jreturn

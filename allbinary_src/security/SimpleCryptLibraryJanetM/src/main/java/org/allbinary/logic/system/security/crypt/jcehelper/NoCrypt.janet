@@ -23,18 +23,16 @@
 (var jm_decrypt nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoCrypt"} jproto))
+    (var this (JR/constructorTable @{:jclass "NoCrypt" :jname "org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt"} jproto))
     this))
 
     
 (set jm_encrypt (fn jm_encrypt [this _array]
-    (label jreturn
-        (return jreturn _array))))
+        _array))
     
 (set jm_decrypt (fn jm_decrypt [this _array]
-    (label jreturn
-        (return jreturn _array))))
+        _array))
 
-(set jproto @{:jm_encrypt jm_encrypt :jm_decrypt jm_decrypt})
+(set jproto @{:java-type "NoCrypt" :java-interfaces ["CryptInterface" ] :jm_encrypt jm_encrypt :jm_encrypt_1 jm_encrypt :jm_decrypt jm_decrypt :jm_decrypt_1 jm_decrypt})
 
 

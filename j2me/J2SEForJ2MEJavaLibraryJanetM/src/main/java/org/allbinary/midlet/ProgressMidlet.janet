@@ -30,31 +30,31 @@
 
     
 (set jnew_1 (fn jnew_1 [_clientInformationFactory]
-    (var this (table/setproto @{:jclass "ProgressMidlet" :f_abeClientInformation nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ProgressMidlet" :jname "org.allbinary.midlet.ProgressMidlet" :f_abeClientInformation nil} jproto))
+    (JR/initReceiver this AllBinaryMidlet/jproto AllBinaryMidlet/jnew_0)
     
-    (JR/superInit this (AllBinaryMidlet/jnew_0))
-        (:jm_preInit this)
-        (set (this :f_abeClientInformation) (:jm_getInstance _clientInformationFactory))
+        (JR/invoke this :jm_preInit)
+        (set (this :f_abeClientInformation) (JR/invoke _clientInformationFactory :jm_getInstance))
     this))
     
 (set jm_preInit (fn jm_preInit [this]
     nil))
     
 (set jm_exitProgress (fn jm_exitProgress [this _isProgress]
-        (var _processor (:jm_getExitInstance (MidletExitProcessorFactory/jm_getInstance) this))
+        (var _processor (JR/invoke (MidletExitProcessorFactory/jm_getInstance) :jm_getExitInstance this))
         (try
             (do
             (var _primaryThreadPool (PrimaryThreadPool/jm_getInstance))
             (var _runnable (ExitRunnable/jnew_3 this _processor _isProgress))
-            (:jm_runTask _primaryThreadPool _runnable))
-            ([_e] (do
-            (JR/className (this :f_logUtil))
+            (JR/invoke _primaryThreadPool :jm_runTask _runnable))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "exit" _e)
             (try
                 (do
-                (:jm_process _processor))
-                ([_e2] (do
-                (JR/className (this :f_logUtil))))))))))
+                (JR/invoke _processor :jm_process))
+                ([_e2 jfiber] (do (unless (and (table? _e2) (get _e2 :jclass)) (propagate _e2 jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "exit" _e)))))))))
 
-(set jproto (table/setproto @{:jm_preInit jm_preInit :jm_exitProgress jm_exitProgress} AllBinaryMidlet/jproto))
+(set jproto (table/setproto @{:java-type "ProgressMidlet" :java-interfaces [] :jm_preInit jm_preInit :jm_preInit_0 jm_preInit :jm_exitProgress jm_exitProgress :jm_exitProgress_1 jm_exitProgress} AllBinaryMidlet/jproto))
 
 

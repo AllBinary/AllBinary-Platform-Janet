@@ -36,30 +36,25 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoHardware"} jproto))
+    (var this (JR/constructorTable @{:jclass "NoHardware" :jname "org.allbinary.logic.system.hardware.NoHardware"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getComponent (fn jm_getComponent [this _index]
-    (label jreturn
-        (return jreturn (NoHardwareComponent/jm_getInstance)))))
+        (NoHardwareComponent/jm_getInstance)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn "No Hardware"))))
+        "No Hardware"))
     
 (set jm_compareTo (fn jm_compareTo [this _hardwareInterface]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_difference (fn jm_difference [this _hardwareInterface]
-    (label jreturn
-        (return jreturn ((StdUtil/jm_getInstance) :f_NULL_TABLE)))))
+        ((StdUtil/jm_getInstance) :f_NULL_TABLE)))
 
-(set jproto @{:jm_getComponent jm_getComponent :jm_toString jm_toString :jm_compareTo jm_compareTo :jm_difference jm_difference})
+(set jproto @{:java-type "NoHardware" :java-interfaces ["HardwareInterface" ] :jm_getComponent jm_getComponent :jm_getComponent_1 jm_getComponent :jm_toString jm_toString :jm_toString_0 jm_toString :jm_compareTo jm_compareTo :types_jm_compareTo_1 ["Any" "HardwareInterface" ]  :jm_compareTo_1 jm_compareTo :jm_difference jm_difference :types_jm_difference_1 ["Any" "HardwareInterface" ]  :jm_difference_1 jm_difference})
 
 

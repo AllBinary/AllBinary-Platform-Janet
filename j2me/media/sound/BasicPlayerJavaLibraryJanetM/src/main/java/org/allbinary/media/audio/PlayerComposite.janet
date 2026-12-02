@@ -45,7 +45,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_player _repeatTime]
-    (var this (table/setproto @{:jclass "PlayerComposite" :f_logUtil nil :f_commonStrings nil :f_player nil :f_timeElapsedHelper nil :f_gameTickTimeDelayHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlayerComposite" :jname "org.allbinary.media.audio.PlayerComposite" :f_logUtil nil :f_commonStrings nil :f_player nil :f_timeElapsedHelper nil :f_gameTickTimeDelayHelper nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -56,90 +56,84 @@
     this))
     
 (set jm_addPlayerListener (fn jm_addPlayerListener [this _playerListener]
-        (:jm_addPlayerListener (this :f_player) _playerListener)))
+        (JR/invoke (this :f_player) :jm_addPlayerListener _playerListener)))
     
 (set jm_removePlayerListener (fn jm_removePlayerListener [this _playerListener]
-        (:jm_removePlayerListener (this :f_player) _playerListener)))
+        (JR/invoke (this :f_player) :jm_removePlayerListener _playerListener)))
     
 (set jm_close (fn jm_close [this]
-        (:jm_close (this :f_player))))
+        (JR/invoke (this :f_player) :jm_close)))
     
 (set jm_deallocate (fn jm_deallocate [this]
-        (:jm_deallocate (this :f_player))))
+        (JR/invoke (this :f_player) :jm_deallocate)))
     
 (set jm_getContentType (fn jm_getContentType [this]
-    (label jreturn
-        (return jreturn (:jm_getContentType (this :f_player))))))
+        (JR/invoke (this :f_player) :jm_getContentType)))
     
 (set jm_getDuration (fn jm_getDuration [this]
-    (label jreturn
-        (return jreturn (:jm_getDuration (this :f_player))))))
+        (JR/invoke (this :f_player) :jm_getDuration)))
     
 (set jm_getMediaTime (fn jm_getMediaTime [this]
-    (label jreturn
-        (return jreturn (:jm_getMediaTime (this :f_player))))))
+        (JR/invoke (this :f_player) :jm_getMediaTime)))
     
 (set jm_prefetch (fn jm_prefetch [this]
         (try
             (do
-            (:jm_prefetch (this :f_player)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this "prefetch" _e))))))
+            (JR/invoke (this :f_player) :jm_prefetch))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "prefetch" _e))))))
     
 (set jm_realize (fn jm_realize [this]
         (try
             (do
-            (:jm_realize (this :f_player)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this "realize" _e))))))
+            (JR/invoke (this :f_player) :jm_realize))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "realize" _e))))))
     
 (set jm_getState (fn jm_getState [this]
-    (label jreturn
-        (return jreturn (:jm_getState (this :f_player))))))
+        (JR/invoke (this :f_player) :jm_getState)))
     
 (set jm_setLoopCount (fn jm_setLoopCount [this _count]
-        (:jm_setLoopCount (this :f_player) _count)))
+        (JR/invoke (this :f_player) :jm_setLoopCount _count)))
     
 (set jm_setMediaTime (fn jm_setMediaTime [this _now]
     (label jreturn
         (try
             (do
-            (return jreturn (:jm_setMediaTime (this :f_player) _now)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this "setMediaTime" _e)
+            (return jreturn (JR/invoke (this :f_player) :jm_setMediaTime _now)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "setMediaTime" _e)
             (return jreturn (JR/i32 (- 1)))))))))
     
 (set jm_start (fn jm_start [this]
         (try
             (do
-            (if (:jm_isTime (this :f_timeElapsedHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime))
+            (if (JR/invoke (this :f_timeElapsedHelper) :jm_isTime ((this :f_gameTickTimeDelayHelper) :f_startTime))
                 (do
-                (:jm_start (this :f_player)))))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_START_METHOD_NAME) _e))))))
+                (JR/invoke (this :f_player) :jm_start))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_START_METHOD_NAME) _e))))))
     
 (set jm_stop (fn jm_stop [this]
         (try
             (do
-            (:jm_stop (this :f_player)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this "stop" _e))))))
+            (JR/invoke (this :f_player) :jm_stop))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "stop" _e))))))
     
 (set jm_getControl (fn jm_getControl [this _controlType]
-    (label jreturn
-        (return jreturn (:jm_getControl (this :f_player) _controlType)))))
+        (JR/invoke (this :f_player) :jm_getControl _controlType)))
     
 (set jm_getControls (fn jm_getControls [this]
         (error (JR/newException "RuntimeException"))))
     
 (set jm_setVolume (fn jm_setVolume [this _leftVolume _rightVolume]
         (var _controllable2 (this :f_player))
-        (:jm_setVolume _controllable2 _leftVolume _rightVolume)))
+        (JR/invoke _controllable2 :jm_setVolume _leftVolume _rightVolume)))
     
 (set jm_getPlayerP (fn jm_getPlayerP [this]
-    (label jreturn
-        (return jreturn (this :f_player)))))
+        (this :f_player)))
 
-(set jproto @{:jm_addPlayerListener jm_addPlayerListener :jm_removePlayerListener jm_removePlayerListener :jm_close jm_close :jm_deallocate jm_deallocate :jm_getContentType jm_getContentType :jm_getDuration jm_getDuration :jm_getMediaTime jm_getMediaTime :jm_prefetch jm_prefetch :jm_realize jm_realize :jm_getState jm_getState :jm_setLoopCount jm_setLoopCount :jm_setMediaTime jm_setMediaTime :jm_start jm_start :jm_stop jm_stop :jm_getControl jm_getControl :jm_getControls jm_getControls :jm_setVolume jm_setVolume :jm_getPlayerP jm_getPlayerP})
+(set jproto @{:java-type "PlayerComposite" :java-interfaces ["Controllable" "Player" ] :jm_addPlayerListener jm_addPlayerListener :types_jm_addPlayerListener_1 ["Any" "PlayerListener" ]  :jm_addPlayerListener_1 jm_addPlayerListener :jm_removePlayerListener jm_removePlayerListener :types_jm_removePlayerListener_1 ["Any" "PlayerListener" ]  :jm_removePlayerListener_1 jm_removePlayerListener :jm_close jm_close :jm_close_0 jm_close :jm_deallocate jm_deallocate :jm_deallocate_0 jm_deallocate :jm_getContentType jm_getContentType :jm_getContentType_0 jm_getContentType :jm_getDuration jm_getDuration :jm_getDuration_0 jm_getDuration :jm_getMediaTime jm_getMediaTime :jm_getMediaTime_0 jm_getMediaTime :jm_prefetch jm_prefetch :jm_prefetch_0 jm_prefetch :jm_realize jm_realize :jm_realize_0 jm_realize :jm_getState jm_getState :jm_getState_0 jm_getState :jm_setLoopCount jm_setLoopCount :jm_setLoopCount_1 jm_setLoopCount :jm_setMediaTime jm_setMediaTime :jm_setMediaTime_1 jm_setMediaTime :jm_start jm_start :jm_start_0 jm_start :jm_stop jm_stop :jm_stop_0 jm_stop :jm_getControl jm_getControl :types_jm_getControl_1 ["Any" "String" ]  :jm_getControl_1 jm_getControl :jm_getControls jm_getControls :jm_getControls_0 jm_getControls :jm_setVolume jm_setVolume :jm_setVolume_2 jm_setVolume :jm_getPlayerP jm_getPlayerP :jm_getPlayerP_0 jm_getPlayerP})
 
 

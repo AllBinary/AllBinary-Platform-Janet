@@ -24,13 +24,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameFeatureCanvas"} jproto))
-    (JR/superInit this (Canvas/jnew_0))
+    (var this (JR/constructorTable @{:jclass "GameFeatureCanvas" :jname "org.allbinary.game.configuration.feature.GameFeatureCanvas"} jproto))
+    (JR/initReceiver this Canvas/jproto Canvas/jnew_0)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
     nil))
 
-(set jproto (table/setproto @{:jm_paint jm_paint} Canvas/jproto))
+(set jproto (table/setproto @{:java-type "GameFeatureCanvas" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} Canvas/jproto))
 
 

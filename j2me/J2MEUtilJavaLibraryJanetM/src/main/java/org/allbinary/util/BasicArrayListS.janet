@@ -25,14 +25,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_size]
-    (var this (table/setproto @{:jclass "BasicArrayListS"} jproto))
-        (JR/superInit this (BasicArrayList/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT_ARRAY)))
+    (var this (JR/constructorTable @{:jclass "BasicArrayListS" :jname "org.allbinary.util.BasicArrayListS"} jproto))
+        (JR/initReceiver this BasicArrayList/jproto BasicArrayList/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_OBJECT_ARRAY))
         (if (< _size 0)
             (do
-            (error (JR/newException "IllegalArgumentException" (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "Init Size Exception: ") _size))))))
+            (error (JR/newException "IllegalArgumentException" (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Init Size Exception: ") :jm_appendint _size) :jm_toString)))))
         (set (this :f_objectArray) (array/new-filled _size nil))
     this))
 
-(set jproto (table/setproto @{} BasicArrayList/jproto))
+(set jproto (table/setproto @{:java-type "BasicArrayListS" :java-interfaces [] } BasicArrayList/jproto))
 
 

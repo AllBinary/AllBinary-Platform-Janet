@@ -32,7 +32,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ComponentFactory" :f_VGA nil :f_IDE nil :f_SCSI nil :f_BRIDGE nil :f_ETHERNET nil :f_USB nil :f_MULTIMEDIA nil :f_PCI nil :f_RAID nil :f_SMBUS nil :f_PIC nil :f_Class nil :f_UNKNOWN nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ComponentFactory" :jname "org.allbinary.logic.system.hardware.components.ComponentFactory" :f_VGA nil :f_IDE nil :f_SCSI nil :f_BRIDGE nil :f_ETHERNET nil :f_USB nil :f_MULTIMEDIA nil :f_PCI nil :f_RAID nil :f_SMBUS nil :f_PIC nil :f_Class nil :f_UNKNOWN nil} jproto))
     (put this :f_VGA (Component/jnew_1 "VGA"))
     (put this :f_IDE (Component/jnew_1 "IDE"))
     (put this :f_SCSI (Component/jnew_1 "SCSI"))
@@ -50,9 +50,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "ComponentFactory" :java-interfaces [] })
 
 

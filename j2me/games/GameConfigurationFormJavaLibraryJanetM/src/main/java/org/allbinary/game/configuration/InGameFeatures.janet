@@ -32,57 +32,56 @@
 (var jm_isAny nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InGameFeatures"} jproto))
-    (JR/superInit this (Init/jnew_0))
+    (var this (JR/constructorTable @{:jclass "InGameFeatures" :jname "org.allbinary.game.configuration.InGameFeatures"} jproto))
+    (JR/initReceiver this Init/jproto Init/jnew_0)
     this))
 
     
 (set jm_init (fn jm_init [this]
         (var _LABEL "Screen Buttons")
         (var _orientationData (OrientationData/jm_getInstance))
-        (var _exclusiveOrientationSensorVector (JR/className (JR/className (GameFeatureChoiceGroups/jm_getExclusiveInstance))))
+        (var _exclusiveOrientationSensorVector (JR/invoke (JR/invoke (GameFeatureChoiceGroups/jm_getExclusiveInstance) :jm_get) :jm_get (_orientationData :f_ORIENTATION_SENSOR_INPUT)))
         (var _inGameFeatureChoiceGroups (InGameFeatureChoiceGroups/jm_getExclusiveInstance))
         (if (not (nil? _exclusiveOrientationSensorVector))
             (do
-            (var _inGameExclusiveOrientationSensorVectorCanBeNull (JR/className (:jm_get _inGameFeatureChoiceGroups)))
+            (var _inGameExclusiveOrientationSensorVectorCanBeNull (JR/invoke (JR/invoke _inGameFeatureChoiceGroups :jm_get) :jm_get (_orientationData :f_ORIENTATION_SENSOR_INPUT)))
             (if (nil? _inGameExclusiveOrientationSensorVectorCanBeNull)
                 (do
-                (:jm_addToInGameMenu this))
+                (JR/invoke this :jm_addToInGameMenu))
                 (do
                 (var _inGameExclusiveOrientationSensorVector _inGameExclusiveOrientationSensorVectorCanBeNull)
-                (if (= (:jm_size _inGameExclusiveOrientationSensorVector) 0)
+                (if (= (JR/invoke _inGameExclusiveOrientationSensorVector :jm_size) 0)
                     (do
-                    (:jm_addToInGameMenu this)))))))
+                    (JR/invoke this :jm_addToInGameMenu)))))))
         (var _features (Features/jm_getInstance))
-        (if (or (or (:jm_isFeature _features ((TouchFeatureFactory/jm_getInstance) :f_SHOW_SCREEN_BUTTONS)) (:jm_isFeature _features ((TouchFeatureFactory/jm_getInstance) :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS))) (:jm_isFeature _features ((TouchFeatureFactory/jm_getInstance) :f_HIDE_SCREEN_BUTTONS)))
+        (if (or (or (JR/invoke _features :jm_isFeature ((TouchFeatureFactory/jm_getInstance) :f_SHOW_SCREEN_BUTTONS)) (JR/invoke _features :jm_isFeature ((TouchFeatureFactory/jm_getInstance) :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS))) (JR/invoke _features :jm_isFeature ((TouchFeatureFactory/jm_getInstance) :f_HIDE_SCREEN_BUTTONS)))
             (do
             (var _exclusiveScreenButtonsVector (BasicArrayListD/jnew_0))
             (var _touchFeatureFactory (TouchFeatureFactory/jm_getInstance))
-            (:jm_add _exclusiveScreenButtonsVector (_touchFeatureFactory :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS))
-            (:jm_add _exclusiveScreenButtonsVector (_touchFeatureFactory :f_SHOW_SCREEN_BUTTONS))
-            (:jm_add _exclusiveScreenButtonsVector (_touchFeatureFactory :f_HIDE_SCREEN_BUTTONS))
-            (:jm_add _inGameFeatureChoiceGroups _LABEL _exclusiveScreenButtonsVector)))))
+            (JR/invoke _exclusiveScreenButtonsVector :jm_add (_touchFeatureFactory :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS))
+            (JR/invoke _exclusiveScreenButtonsVector :jm_add (_touchFeatureFactory :f_SHOW_SCREEN_BUTTONS))
+            (JR/invoke _exclusiveScreenButtonsVector :jm_add (_touchFeatureFactory :f_HIDE_SCREEN_BUTTONS))
+            (JR/invoke _inGameFeatureChoiceGroups :jm_add _LABEL _exclusiveScreenButtonsVector)))))
     
 (set jm_addToInGameMenu (fn jm_addToInGameMenu [this]
         (var _orientationData (OrientationData/jm_getInstance))
         (var _inGameExclusiveOrientationSensorVector (BasicArrayListD/jnew_0))
-        (:jm_add _inGameExclusiveOrientationSensorVector ((SensorFeatureFactory/jm_getInstance) :f_ORIENTATION_SENSORS))
-        (:jm_add _inGameExclusiveOrientationSensorVector ((SensorFeatureFactory/jm_getInstance) :f_NO_ORIENTATION))
-        (JR/className (InGameFeatureChoiceGroups/jm_getExclusiveInstance))))
+        (JR/invoke _inGameExclusiveOrientationSensorVector :jm_add ((SensorFeatureFactory/jm_getInstance) :f_ORIENTATION_SENSORS))
+        (JR/invoke _inGameExclusiveOrientationSensorVector :jm_add ((SensorFeatureFactory/jm_getInstance) :f_NO_ORIENTATION))
+        (JR/invoke (InGameFeatureChoiceGroups/jm_getExclusiveInstance) :jm_add (_orientationData :f_ORIENTATION_SENSOR_INPUT) _inGameExclusiveOrientationSensorVector)))
     
 (set jm_isAny (fn jm_isAny [this]
-    (label jreturn
         (var _features (Features/jm_getInstance))
         (var _touchFeatureFactory (TouchFeatureFactory/jm_getInstance))
-        (if (or (or (:jm_isFeature _features (_touchFeatureFactory :f_SHOW_SCREEN_BUTTONS)) (:jm_isFeature _features (_touchFeatureFactory :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS))) (:jm_isFeature _features (_touchFeatureFactory :f_HIDE_SCREEN_BUTTONS)))
+        (if (or (or (JR/invoke _features :jm_isFeature (_touchFeatureFactory :f_SHOW_SCREEN_BUTTONS)) (JR/invoke _features :jm_isFeature (_touchFeatureFactory :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS))) (JR/invoke _features :jm_isFeature (_touchFeatureFactory :f_HIDE_SCREEN_BUTTONS)))
             (do
-            (return jreturn true)))
-        (var _exclusiveOrientationSensorVector (JR/className (JR/className (GameFeatureChoiceGroups/jm_getExclusiveInstance))))
+            (break true)))
+        (var _exclusiveOrientationSensorVector (JR/invoke (JR/invoke (GameFeatureChoiceGroups/jm_getExclusiveInstance) :jm_get) :jm_get ((OrientationData/jm_getInstance) :f_ORIENTATION_SENSOR_INPUT)))
         (if (not (nil? _exclusiveOrientationSensorVector))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_addToInGameMenu jm_addToInGameMenu :jm_isAny jm_isAny} Init/jproto))
+(set jproto (table/setproto @{:java-type "InGameFeatures" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_addToInGameMenu jm_addToInGameMenu :jm_addToInGameMenu_0 jm_addToInGameMenu :jm_isAny jm_isAny :jm_isAny_0 jm_isAny} Init/jproto))
 
 

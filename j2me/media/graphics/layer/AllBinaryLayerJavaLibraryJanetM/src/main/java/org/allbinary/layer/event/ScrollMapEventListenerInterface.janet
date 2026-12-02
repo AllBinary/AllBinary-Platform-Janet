@@ -23,13 +23,13 @@
 (var jm_onMoveEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScrollMapEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScrollMapEventListenerInterface" :jname "org.allbinary.layer.event.ScrollMapEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onMoveEvent (fn jm_onMoveEvent [this _layerManagerEvent]
     (error (JR/newException "AbstractMethodError" "onMoveEvent"))))
 
-(set jproto @{:jm_onMoveEvent jm_onMoveEvent})
+(set jproto @{:java-type "ScrollMapEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onMoveEvent jm_onMoveEvent :types_jm_onMoveEvent_1 ["Any" "ScrollMapEvent" ]  :jm_onMoveEvent_1 jm_onMoveEvent})
 
 

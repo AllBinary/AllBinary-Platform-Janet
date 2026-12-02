@@ -25,9 +25,9 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameCanvas]
-    (var this (table/setproto @{:jclass "GameCanvasPaintHelper" :f_gameCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameCanvasPaintHelper" :jname "org.allbinary.game.displayable.canvas.GameCanvasPaintHelper" :f_gameCanvas nil} jproto))
+    (JR/initReceiver this ProcessPaintable/jproto ProcessPaintable/jnew_0)
     
-    (JR/superInit this (ProcessPaintable/jnew_0))
         (set (this :f_gameCanvas) _gameCanvas)
     this))
     
@@ -35,8 +35,8 @@
     nil))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_draw (this :f_gameCanvas) _graphics)))
+        (JR/invoke (this :f_gameCanvas) :jm_draw _graphics)))
 
-(set jproto (table/setproto @{:jm_process jm_process :jm_paint jm_paint} ProcessPaintable/jproto))
+(set jproto (table/setproto @{:java-type "GameCanvasPaintHelper" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} ProcessPaintable/jproto))
 
 

@@ -22,23 +22,22 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLGLUUtils"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLGLUUtils" :jname "org.platform.opengl.OpenGLGLUUtils"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_makeByteBuffer (fn jm_makeByteBuffer [this _bmp _flip]
         (error (JR/newException "RuntimeException"))))
     
-(set jm_texImage2D_8 (fn jm_texImage2D_8 [this _gl _glVersion _target _level _generateMipMap _openGLESImage _border _flip]
-        (error (JR/newException "RuntimeException"))))
+(set jm_texImage2D_8 (JR/overload jm_texImage2D_8 ["Any" "GL10" "String" "INT" "INT" "BOOLEAN" "OpenGLESImage" "INT" "BOOLEAN" ] (fn  [this _gl _glVersion _target _level _generateMipMap _openGLESImage _border _flip]
+        (error (JR/newException "RuntimeException")))))
     
-(set jm_texImage2D_8 (fn jm_texImage2D_8 [this _gl _glVersion _target _level _generateMipMap _bitmap _border _flip]
-        (error (JR/newException "RuntimeException"))))
+(set jm_texImage2D_8 (JR/overload jm_texImage2D_8 ["Any" "GL10" "String" "INT" "INT" "BOOLEAN" "OpenGLBitmap" "INT" "BOOLEAN" ] (fn  [this _gl _glVersion _target _level _generateMipMap _bitmap _border _flip]
+        (error (JR/newException "RuntimeException")))))
 
-(set jproto @{:jm_makeByteBuffer jm_makeByteBuffer :jm_texImage2D_8 jm_texImage2D_8 :jm_texImage2D_8 jm_texImage2D_8})
+(set jproto @{:java-type "OpenGLGLUUtils" :java-interfaces [] :jm_makeByteBuffer jm_makeByteBuffer :types_jm_makeByteBuffer_2 ["Any" "OpenGLBitmap" "BOOLEAN" ]  :jm_makeByteBuffer_2 jm_makeByteBuffer :jm_texImage2D_8 jm_texImage2D_8 :jm_texImage2D_8 jm_texImage2D_8})
 
 

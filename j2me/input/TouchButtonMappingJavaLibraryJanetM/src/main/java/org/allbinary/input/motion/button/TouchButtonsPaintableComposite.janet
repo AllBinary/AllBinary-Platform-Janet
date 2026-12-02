@@ -36,7 +36,8 @@
 
     
 (set jnew_2 (fn jnew_2 [_inputMappingInterface _basicColor]
-    (var this (table/setproto @{:jclass "TouchButtonsPaintableComposite" :f_logUtil nil :f_commonStrings nil :f_inputMappingInterface nil :f_touchButtonsPaintable nil :f_timeHelper nil :f_released false :f_METHOD_NAME nil :f_RELEASE nil :f_FAST_REPEAT nil :f_IGNORE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchButtonsPaintableComposite" :jname "org.allbinary.input.motion.button.TouchButtonsPaintableComposite" :f_logUtil nil :f_commonStrings nil :f_inputMappingInterface nil :f_touchButtonsPaintable nil :f_timeHelper nil :f_released false :f_METHOD_NAME nil :f_RELEASE nil :f_FAST_REPEAT nil :f_IGNORE nil} jproto))
+    (JR/initReceiver this ProcessPaintable/jproto ProcessPaintable/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -47,9 +48,8 @@
     (put this :f_RELEASE "Ignoring: MotionGestureInput Release")
     (put this :f_FAST_REPEAT "Ignoring: MotionGestureInput Repeated To Quickly")
     (put this :f_IGNORE "Ignoring: Until Released")
-    (JR/superInit this (ProcessPaintable/jnew_0))
         (set (this :f_inputMappingInterface) _inputMappingInterface)
-        (:jm_addListenerInterface (CompleteMotionGestureInputEventHandler/jm_getInstance) this)
+        (JR/invoke (CompleteMotionGestureInputEventHandler/jm_getInstance) :jm_addListenerInterface this)
         (set (this :f_touchButtonsPaintable) (TouchButtonsMappingPaintable/jnew_1 _basicColor))
     this))
     
@@ -60,33 +60,33 @@
     (label jreturn
         (try
             (do
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this "onCompleteMotionGestureInputEvent")
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this "onCompleteMotionGestureInputEvent")
             (var _touchMotionGestureFactory (TouchMotionGestureFactory/jm_getInstance))
             (var _gameKeyCompleteMotionGestureInputEvent _completeMotionGestureInputEvent)
-            (var _gameKey (:jm_getGameKey _gameKeyCompleteMotionGestureInputEvent))
-            (var _motionGestureInput (:jm_getMotionGestureInput _completeMotionGestureInputEvent))
+            (var _gameKey (JR/invoke _gameKeyCompleteMotionGestureInputEvent :jm_getGameKey))
+            (var _motionGestureInput (JR/invoke _completeMotionGestureInputEvent :jm_getMotionGestureInput))
             (if (= _motionGestureInput (_touchMotionGestureFactory :f_RELEASED))
                 (do
-                (:jm_putF (this :f_logUtil) (this :f_RELEASE) this (this :f_METHOD_NAME))
+                (JR/invoke (this :f_logUtil) :jm_putF (this :f_RELEASE) this (this :f_METHOD_NAME))
                 (set (this :f_released) true)
                 (return jreturn)))
-            (if (and (= _motionGestureInput ((TouchMotionGestureFactory/jm_getInstance) :f_NO_MOTION)) (not (:jm_isTimeTNT (this :f_timeHelper))))
+            (if (and (= _motionGestureInput ((TouchMotionGestureFactory/jm_getInstance) :f_NO_MOTION)) (not (JR/invoke (this :f_timeHelper) :jm_isTimeTNT)))
                 (do
-                (:jm_putF (this :f_logUtil) (this :f_FAST_REPEAT) this (this :f_METHOD_NAME))
+                (JR/invoke (this :f_logUtil) :jm_putF (this :f_FAST_REPEAT) this (this :f_METHOD_NAME))
                 (return jreturn)))
             (if (not (this :f_released))
                 (do
-                (:jm_putF (this :f_logUtil) (this :f_IGNORE) this (this :f_METHOD_NAME))
+                (JR/invoke (this :f_logUtil) :jm_putF (this :f_IGNORE) this (this :f_METHOD_NAME))
                 (return jreturn)))
             (set (this :f_released) false)
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) "GameKey: ") (:jm_toString_1 (StringUtil/jm_getInstance) _gameKey)) " MotionGestureInput: ") (:jm_toString_1 (StringUtil/jm_getInstance) _motionGestureInput))) this (this :f_METHOD_NAME))
-            (:jm_processInputMapping (this :f_inputMappingInterface) _gameKey _motionGestureInput))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this (this :f_METHOD_NAME) _e)))))))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "GameKey: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _gameKey)) :jm_append " MotionGestureInput: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _motionGestureInput)) :jm_toString) this (this :f_METHOD_NAME))
+            (JR/invoke (this :f_inputMappingInterface) :jm_processInputMapping _gameKey _motionGestureInput))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this (this :f_METHOD_NAME) _e)))))))
     
 (set jm_process (fn jm_process [this]
-        (:jm_removeListener (CompleteMotionGestureInputEventHandler/jm_getInstance) this)))
+        (JR/invoke (CompleteMotionGestureInputEventHandler/jm_getInstance) :jm_removeListener this)))
 
-(set jproto (table/setproto @{:jm_onEvent jm_onEvent :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent :jm_process jm_process} ProcessPaintable/jproto))
+(set jproto (table/setproto @{:java-type "TouchButtonsPaintableComposite" :java-interfaces ["CompleteMotionGestureInputEventListenerInterface" ] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent :types_jm_onCompleteMotionGestureInputEvent_1 ["Any" "CompleteMotionGestureInputEvent" ]  :jm_onCompleteMotionGestureInputEvent_1 jm_onCompleteMotionGestureInputEvent :jm_process jm_process :jm_process_0 jm_process} ProcessPaintable/jproto))
 
 

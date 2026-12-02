@@ -31,47 +31,43 @@
 (var jm_isInitialized nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResourceRelativeRelationshipFactory" :f_basicArrayListUtil nil :f_hashtable nil :f_initialized false} jproto))
+    (var this (JR/constructorTable @{:jclass "ResourceRelativeRelationshipFactory" :jname "org.allbinary.game.resource.ResourceRelativeRelationshipFactory" :f_basicArrayListUtil nil :f_hashtable nil :f_initialized false} jproto))
     (put this :f_basicArrayListUtil (BasicArrayListUtil/jm_getInstance))
-    (put this :f_hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
+    (put this :f_hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
     
     this))
 
     
 (set jm_init (fn jm_init [this _level]
-        (:jm_setInitialized this true)))
+        (JR/invoke this :jm_setInitialized true)))
     
 (set jm_getResourceRelativeRelationshipList (fn jm_getResourceRelativeRelationshipList [this _resource]
-    (label jreturn
-        (var _listCanBeNull (:jm_get (this :f_hashtable) _resource))
+        (var _listCanBeNull (JR/invoke (this :f_hashtable) :jm_get _resource))
         (if (nil? _listCanBeNull)
             (do
-            (return jreturn (:jm_getImmutableInstance (this :f_basicArrayListUtil)))))
-        (return jreturn _listCanBeNull))))
+            (break (JR/invoke (this :f_basicArrayListUtil) :jm_getImmutableInstance))))
+        (break _listCanBeNull)))
     
 (set jm_addResourceRelativeRelationship (fn jm_addResourceRelativeRelationship [this _resource _hardPoint]
-        (var _list (:jm_getResourceRelativeRelationshipList this _resource))
-        (if (= _list (:jm_getImmutableInstance (this :f_basicArrayListUtil)))
+        (var _list (JR/invoke this :jm_getResourceRelativeRelationshipList _resource))
+        (if (= _list (JR/invoke (this :f_basicArrayListUtil) :jm_getImmutableInstance))
             (do
             (set _list (BasicArrayListD/jnew_0))))
-        (:jm_add _list _hardPoint)
-        (:jm_put (this :f_hashtable) _resource _list)))
+        (JR/invoke _list :jm_add _hardPoint)
+        (JR/invoke (this :f_hashtable) :jm_put _resource _list)))
     
 (set jm_isLoadingLevel (fn jm_isLoadingLevel [this _level]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_isFeature (fn jm_isFeature [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_setInitialized (fn jm_setInitialized [this _initialized]
         (set (this :f_initialized) _initialized)))
     
 (set jm_isInitialized (fn jm_isInitialized [this]
-    (label jreturn
-        (return jreturn (this :f_initialized)))))
+        (this :f_initialized)))
 
-(set jproto @{:jm_init jm_init :jm_getResourceRelativeRelationshipList jm_getResourceRelativeRelationshipList :jm_addResourceRelativeRelationship jm_addResourceRelativeRelationship :jm_isLoadingLevel jm_isLoadingLevel :jm_isFeature jm_isFeature :jm_setInitialized jm_setInitialized :jm_isInitialized jm_isInitialized})
+(set jproto @{:java-type "ResourceRelativeRelationshipFactory" :java-interfaces ["ResourceRelativeRelationshipFactoryInterface" ] :jm_init jm_init :jm_init_1 jm_init :jm_getResourceRelativeRelationshipList jm_getResourceRelativeRelationshipList :types_jm_getResourceRelativeRelationshipList_1 ["Any" "String" ]  :jm_getResourceRelativeRelationshipList_1 jm_getResourceRelativeRelationshipList :jm_addResourceRelativeRelationship jm_addResourceRelativeRelationship :types_jm_addResourceRelativeRelationship_2 ["Any" "String" "RelativeRelationship" ]  :jm_addResourceRelativeRelationship_2 jm_addResourceRelativeRelationship :jm_isLoadingLevel jm_isLoadingLevel :jm_isLoadingLevel_1 jm_isLoadingLevel :jm_isFeature jm_isFeature :jm_isFeature_0 jm_isFeature :jm_setInitialized jm_setInitialized :jm_setInitialized_1 jm_setInitialized :jm_isInitialized jm_isInitialized :jm_isInitialized_0 jm_isInitialized})
 
 

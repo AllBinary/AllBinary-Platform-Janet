@@ -25,8 +25,8 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryLayerCircularPool"} jproto))
-    (JR/superInit this (BaseCircularPool/jnew_0))
+    (var this (JR/constructorTable @{:jclass "AllBinaryLayerCircularPool" :jname "org.allbinary.layer.AllBinaryLayerCircularPool"} jproto))
+    (JR/initReceiver this BaseCircularPool/jproto BaseCircularPool/jnew_0)
     this))
     
 (set jm_initAllBinaryLayerCircularPool (fn jm_initAllBinaryLayerCircularPool [this _allbinaryLayerFactoryInterface _total]
@@ -36,9 +36,9 @@
             (var _localIndex 0)
             (while (< _localIndex _total)
                 (do
-            (set ((this :f_OBJECT_ARRAY) _localIndex) (:jm_getInstance _allbinaryLayerFactoryInterface)))
+            (set ((this :f_OBJECT_ARRAY) _localIndex) (JR/invoke _allbinaryLayerFactoryInterface :jm_getInstance)))
                 (do (set _localIndex (JR/i32 (+ _localIndex 1))))))))
 
-(set jproto (table/setproto @{:jm_initAllBinaryLayerCircularPool jm_initAllBinaryLayerCircularPool} BaseCircularPool/jproto))
+(set jproto (table/setproto @{:java-type "AllBinaryLayerCircularPool" :java-interfaces [] :jm_initAllBinaryLayerCircularPool jm_initAllBinaryLayerCircularPool :types_jm_initAllBinaryLayerCircularPool_2 ["Any" "AllBinaryLayerFactoryInterface" "INT" ]  :jm_initAllBinaryLayerCircularPool_2 jm_initAllBinaryLayerCircularPool} BaseCircularPool/jproto))
 
 

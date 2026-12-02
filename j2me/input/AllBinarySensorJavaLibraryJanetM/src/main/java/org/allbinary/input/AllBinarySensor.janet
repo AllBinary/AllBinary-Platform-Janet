@@ -48,7 +48,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinarySensor" :f_logUtil nil :f_commonStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinarySensor" :jname "org.allbinary.input.AllBinarySensor" :f_logUtil nil :f_commonStrings nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     this))
@@ -63,19 +63,17 @@
         (set jcell_max _max)))
     
 (set jm_getMax (fn jm_getMax []
-    (label jreturn
-        (return jreturn (jstatic_max)))))
+        (jstatic_max)))
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn (jm_getMax)))))
+        (jm_getMax)))
     
 (set jm_shutdown (fn jm_shutdown [this]
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this "shutdown")))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this "shutdown")))
     
 (set jm_onSensorChange (fn jm_onSensorChange [this]
         (ForcedLogUtil/jm_log ((this :f_commonStrings) :f_NOT_IMPLEMENTED) this)))
 
-(set jproto @{:jm_init jm_init :jm_update jm_update :jm_getId jm_getId :jm_shutdown jm_shutdown :jm_onSensorChange jm_onSensorChange})
+(set jproto @{:java-type "AllBinarySensor" :java-interfaces ["AllBinarySensorListener" ] :jm_init jm_init :jm_init_0 jm_init :jm_update jm_update :jm_update_0 jm_update :jm_getId jm_getId :jm_getId_0 jm_getId :jm_shutdown jm_shutdown :jm_shutdown_0 jm_shutdown :jm_onSensorChange jm_onSensorChange :jm_onSensorChange_0 jm_onSensorChange})
 
 

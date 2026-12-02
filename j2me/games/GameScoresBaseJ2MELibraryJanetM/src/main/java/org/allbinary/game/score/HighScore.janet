@@ -35,7 +35,7 @@
 
     
 (set jnew_4 (fn jnew_4 [_id _name _gameInfo _score]
-    (var this (table/setproto @{:jclass "HighScore" :f_id 0 :f_name nil :f_gameInfo nil :f_score 0 :f_scoreString nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScore" :jname "org.allbinary.game.score.HighScore" :f_id 0 :f_name nil :f_gameInfo nil :f_score 0 :f_scoreString nil} jproto))
     
     
     
@@ -49,41 +49,34 @@
     this))
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn (this :f_id)))))
+        (this :f_id)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_getScore (fn jm_getScore [this]
-    (label jreturn
-        (return jreturn (this :f_score)))))
+        (this :f_score)))
     
 (set jm_getAsBytes (fn jm_getAsBytes [this]
-    (label jreturn
         (var _byteArrayOutputStream (ByteArrayOutputStream/jnew_0))
         (var _outputStream (DataOutputStream/jnew_1 _byteArrayOutputStream))
-        (:jm_writeUTF _outputStream (:jm_getName this))
-        (:jm_writeLong _outputStream (:jm_getScore this))
-        (return jreturn (:jm_toByteArray _byteArrayOutputStream)))))
+        (JR/invoke _outputStream :jm_writeUTF (JR/invoke this :jm_getName))
+        (JR/invoke _outputStream :jm_writeLong (JR/invoke this :jm_getScore))
+        (JR/invoke _byteArrayOutputStream :jm_toByteArray)))
     
 (set jm_getGameInfo (fn jm_getGameInfo [this]
-    (label jreturn
-        (return jreturn (this :f_gameInfo)))))
+        (this :f_gameInfo)))
     
 (set jm_getScoreString (fn jm_getScoreString [this]
-    (label jreturn
-        (return jreturn (this :f_scoreString)))))
+        (this :f_scoreString)))
     
 (set jm_setName (fn jm_setName [this _name]
         (set (this :f_name) _name)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _commonSeps (CommonSeps/jm_getInstance))
-        (return jreturn (:jm_toString (:jm_append (:jm_append (:jm_appendlong (:jm_append (:jm_append (StringMaker/jnew_0) (this :f_name)) (_commonSeps :f_COLON)) (this :f_score)) (_commonSeps :f_FORWARD_SLASH)) (this :f_scoreString)))))))
+        (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (this :f_name)) :jm_append (_commonSeps :f_COLON)) :jm_appendlong (this :f_score)) :jm_append (_commonSeps :f_FORWARD_SLASH)) :jm_append (this :f_scoreString)) :jm_toString)))
 
-(set jproto @{:jm_getId jm_getId :jm_getName jm_getName :jm_getScore jm_getScore :jm_getAsBytes jm_getAsBytes :jm_getGameInfo jm_getGameInfo :jm_getScoreString jm_getScoreString :jm_setName jm_setName :jm_toString jm_toString})
+(set jproto @{:java-type "HighScore" :java-interfaces [] :jm_getId jm_getId :jm_getId_0 jm_getId :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getScore jm_getScore :jm_getScore_0 jm_getScore :jm_getAsBytes jm_getAsBytes :jm_getAsBytes_0 jm_getAsBytes :jm_getGameInfo jm_getGameInfo :jm_getGameInfo_0 jm_getGameInfo :jm_getScoreString jm_getScoreString :jm_getScoreString_0 jm_getScoreString :jm_setName jm_setName :types_jm_setName_1 ["Any" "String" ]  :jm_setName_1 jm_setName :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

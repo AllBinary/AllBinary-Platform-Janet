@@ -28,7 +28,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_reduceTimeFactor]
-    (var this (table/setproto @{:jclass "AnalogControllerHelper" :f_reduceTimeFactor 0 :f_SCALE_VALUE 0 :f_rightTimeElapsedHelper nil :f_leftTimeElapsedHelper nil :f_downTimeElapsedHelper nil :f_upTimeElapsedHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AnalogControllerHelper" :jname "org.allbinary.android.input.motion.AnalogControllerHelper" :f_reduceTimeFactor 0 :f_SCALE_VALUE 0 :f_rightTimeElapsedHelper nil :f_leftTimeElapsedHelper nil :f_downTimeElapsedHelper nil :f_upTimeElapsedHelper nil} jproto))
     
     (put this :f_SCALE_VALUE ((AnalogControllerConfigurationFactory/jm_getInstance) :f_SCALE_VALUE))
     (put this :f_rightTimeElapsedHelper (TimeDelayHelper/jnew_1 0))
@@ -40,28 +40,28 @@
     
 (set jm_right (fn jm_right [this _collidableDestroyableDamageableLayer _xAnalogValue]
         (set ((this :f_rightTimeElapsedHelper) :f_delay) (brshift (JR/i32 (- (this :f_SCALE_VALUE) _xAnalogValue)) (this :f_reduceTimeFactor)))
-        (if (:jm_isTimeTNT (this :f_rightTimeElapsedHelper))
+        (if (JR/invoke (this :f_rightTimeElapsedHelper) :jm_isTimeTNT)
             (do
-            (:jm_right _collidableDestroyableDamageableLayer)))))
+            (JR/invoke _collidableDestroyableDamageableLayer :jm_right)))))
     
 (set jm_left (fn jm_left [this _collidableDestroyableDamageableLayer _xAnalogValue]
         (set ((this :f_leftTimeElapsedHelper) :f_delay) (brshift (JR/i32 (+ (this :f_SCALE_VALUE) _xAnalogValue)) (this :f_reduceTimeFactor)))
-        (if (:jm_isTimeTNT (this :f_leftTimeElapsedHelper))
+        (if (JR/invoke (this :f_leftTimeElapsedHelper) :jm_isTimeTNT)
             (do
-            (:jm_left _collidableDestroyableDamageableLayer)))))
+            (JR/invoke _collidableDestroyableDamageableLayer :jm_left)))))
     
 (set jm_up (fn jm_up [this _collidableDestroyableDamageableLayer _xAnalogValue]
         (set ((this :f_upTimeElapsedHelper) :f_delay) (brshift (JR/i32 (- (this :f_SCALE_VALUE) _xAnalogValue)) (this :f_reduceTimeFactor)))
-        (if (:jm_isTimeTNT (this :f_upTimeElapsedHelper))
+        (if (JR/invoke (this :f_upTimeElapsedHelper) :jm_isTimeTNT)
             (do
-            (:jm_up _collidableDestroyableDamageableLayer)))))
+            (JR/invoke _collidableDestroyableDamageableLayer :jm_up)))))
     
 (set jm_down (fn jm_down [this _collidableDestroyableDamageableLayer _xAnalogValue]
         (set ((this :f_downTimeElapsedHelper) :f_delay) (brshift (JR/i32 (+ (this :f_SCALE_VALUE) _xAnalogValue)) (this :f_reduceTimeFactor)))
-        (if (:jm_isTimeTNT (this :f_downTimeElapsedHelper))
+        (if (JR/invoke (this :f_downTimeElapsedHelper) :jm_isTimeTNT)
             (do
-            (:jm_down _collidableDestroyableDamageableLayer)))))
+            (JR/invoke _collidableDestroyableDamageableLayer :jm_down)))))
 
-(set jproto @{:jm_right jm_right :jm_left jm_left :jm_up jm_up :jm_down jm_down})
+(set jproto @{:java-type "AnalogControllerHelper" :java-interfaces [] :jm_right jm_right :types_jm_right_2 ["Any" "CollidableDestroyableDamageableLayer" "INT" ]  :jm_right_2 jm_right :jm_left jm_left :types_jm_left_2 ["Any" "CollidableDestroyableDamageableLayer" "INT" ]  :jm_left_2 jm_left :jm_up jm_up :types_jm_up_2 ["Any" "CollidableDestroyableDamageableLayer" "INT" ]  :jm_up_2 jm_up :jm_down jm_down :types_jm_down_2 ["Any" "CollidableDestroyableDamageableLayer" "INT" ]  :jm_down_2 jm_down})
 
 

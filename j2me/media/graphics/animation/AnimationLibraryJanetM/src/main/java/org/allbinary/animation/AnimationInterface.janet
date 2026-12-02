@@ -24,7 +24,7 @@
 (var jm_paintThreedXYZ nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationInterface" :jname "org.allbinary.animation.AnimationInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_paintThreedXYZ (fn jm_paintThreedXYZ [this _graphics _x _y _z]
     (error (JR/newException "AbstractMethodError" "paintThreedXYZ"))))
 
-(set jproto @{:jm_nextFrame jm_nextFrame :jm_paintThreedXYZ jm_paintThreedXYZ})
+(set jproto @{:java-type "AnimationInterface" :java-interfaces ["LocationPaintableInterface" ] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_paintThreedXYZ jm_paintThreedXYZ :types_jm_paintThreedXYZ_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paintThreedXYZ_4 jm_paintThreedXYZ})
 
 

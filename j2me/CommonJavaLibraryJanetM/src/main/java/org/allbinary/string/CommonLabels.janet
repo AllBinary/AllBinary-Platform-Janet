@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CommonLabels" :f_WIDTH_LABEL nil :f_HEIGHT_LABEL nil :f_END_LABEL nil :f_TOTAL_LABEL nil :f_INDEX_LABEL nil :f_START_LABEL nil :f_COMMAND_LABEL nil :f_NAME_LABEL nil :f_START nil :f_ELAPSED nil :f_CURRENT nil :f_NEXT nil :f_ITEM_LABEL nil :f_RESULT_ nil :f_COLON_SEP nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommonLabels" :jname "org.allbinary.string.CommonLabels" :f_WIDTH_LABEL nil :f_HEIGHT_LABEL nil :f_END_LABEL nil :f_TOTAL_LABEL nil :f_INDEX_LABEL nil :f_START_LABEL nil :f_COMMAND_LABEL nil :f_NAME_LABEL nil :f_START nil :f_ELAPSED nil :f_CURRENT nil :f_NEXT nil :f_ITEM_LABEL nil :f_RESULT_ nil :f_COLON_SEP nil} jproto))
     (put this :f_WIDTH_LABEL " Width: ")
     (put this :f_HEIGHT_LABEL " Height: ")
     (put this :f_END_LABEL "End: ")
@@ -50,9 +50,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "CommonLabels" :java-interfaces [] })
 
 

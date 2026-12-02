@@ -52,7 +52,7 @@
             (do
             (set _className (JR/className _anyType))))
         (var _message (:jm_get (LogFormatUtil/jm_getInstance) _className _functionName _specialMessage _exception))
-        (prin (JR/str (jstatic_LOG_SUCCESS)))
+        (prin (jstatic_LOG_SUCCESS))
         (print _message)))
     
 (set jm_putS (fn jm_putS [_specialMessage _className _functionName]
@@ -60,7 +60,7 @@
     
 (set jm_putSE (fn jm_putSE [_specialMessage _className _functionName _exception]
         (var _message (:jm_get (LogFormatUtil/jm_getInstance) _className _functionName _specialMessage _exception))
-        (prin (JR/str (jstatic_LOG_SUCCESS)))
+        (prin (jstatic_LOG_SUCCESS))
         (print _message)))
     
 (set jm_getClassName (fn jm_getClassName [_anyType]

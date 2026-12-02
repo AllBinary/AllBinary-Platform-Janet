@@ -32,9 +32,9 @@
 (var jm_getList nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicNeededTouchButtonsBuilder" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicNeededTouchButtonsBuilder" :jname "org.allbinary.input.motion.button.BasicNeededTouchButtonsBuilder" :f_logUtil nil} jproto))
+    (JR/initReceiver this BaseTouchInput/jproto BaseTouchInput/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
-    (JR/superInit this (BaseTouchInput/jnew_0))
     this))
 
     
@@ -42,25 +42,25 @@
     (label jreturn
         (try
             (do
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
             (var _list (BasicArrayListD/jnew_0))
             (var _touchButtonLocationHelper (TouchButtonLocationHelper/jnew_0))
             (var _basicTouchButtonCellPositionFactory (BasicTouchButtonCellPositionFactory/jnew_0))
             (var _commonButtons (CommonButtons/jm_getInstance))
-            (var _animationInterface (JR/className (NullAnimationFactory/jm_getFactoryInstance)))
-            (var _UP (TouchButton/jnew_7 ((BasicTouchInputFactory/jm_getInstance) :f_UP) _animationInterface _animationInterface (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_SECOND_FROM_BOTTOM_LEFT) (:jm_getColumnsRemainderHalf _touchButtonLocationHelper) (:jm_getRowsRemainderHalf _touchButtonLocationHelper)))
-            (var _DOWN (TouchButton/jnew_7 ((BasicTouchInputFactory/jm_getInstance) :f_DOWN) _animationInterface _animationInterface (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_BOTTOM_LEFT) (:jm_getColumnsRemainderHalf _touchButtonLocationHelper) (:jm_getRowsRemainderHalf _touchButtonLocationHelper)))
-            (var _LEFT (TouchButton/jnew_7 ((BasicTouchInputFactory/jm_getInstance) :f_LEFT) _animationInterface _animationInterface (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_BOTTOM_SECOND_FROM_RIGHT) (:jm_getColumnsRemainderHalf _touchButtonLocationHelper) (:jm_getRowsRemainderHalf _touchButtonLocationHelper)))
-            (var _RIGHT (TouchButton/jnew_7 ((BasicTouchInputFactory/jm_getInstance) :f_RIGHT) _animationInterface _animationInterface (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_BOTTOM_RIGHT) (:jm_getColumnsRemainderHalf _touchButtonLocationHelper) (:jm_getRowsRemainderHalf _touchButtonLocationHelper)))
-            (:jm_add _list _UP)
-            (:jm_add _list _DOWN)
-            (:jm_add _list _LEFT)
-            (:jm_add _list _RIGHT)
+            (var _animationInterface (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0))
+            (var _UP (TouchButton/jnew_7 ((BasicTouchInputFactory/jm_getInstance) :f_UP) _animationInterface _animationInterface (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_SECOND_FROM_BOTTOM_LEFT) (JR/invoke _touchButtonLocationHelper :jm_getColumnsRemainderHalf) (JR/invoke _touchButtonLocationHelper :jm_getRowsRemainderHalf)))
+            (var _DOWN (TouchButton/jnew_7 ((BasicTouchInputFactory/jm_getInstance) :f_DOWN) _animationInterface _animationInterface (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_BOTTOM_LEFT) (JR/invoke _touchButtonLocationHelper :jm_getColumnsRemainderHalf) (JR/invoke _touchButtonLocationHelper :jm_getRowsRemainderHalf)))
+            (var _LEFT (TouchButton/jnew_7 ((BasicTouchInputFactory/jm_getInstance) :f_LEFT) _animationInterface _animationInterface (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_BOTTOM_SECOND_FROM_RIGHT) (JR/invoke _touchButtonLocationHelper :jm_getColumnsRemainderHalf) (JR/invoke _touchButtonLocationHelper :jm_getRowsRemainderHalf)))
+            (var _RIGHT (TouchButton/jnew_7 ((BasicTouchInputFactory/jm_getInstance) :f_RIGHT) _animationInterface _animationInterface (_commonButtons :f_NORMAL_BUTTON) (_basicTouchButtonCellPositionFactory :f_BOTTOM_RIGHT) (JR/invoke _touchButtonLocationHelper :jm_getColumnsRemainderHalf) (JR/invoke _touchButtonLocationHelper :jm_getRowsRemainderHalf)))
+            (JR/invoke _list :jm_add _UP)
+            (JR/invoke _list :jm_add _DOWN)
+            (JR/invoke _list :jm_add _LEFT)
+            (JR/invoke _list :jm_add _RIGHT)
             (return jreturn _list))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_GET_LIST) _e)
-            (return jreturn (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_GET_LIST) _e)
+            (return jreturn (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))))))))
 
-(set jproto (table/setproto @{:jm_getList jm_getList} BaseTouchInput/jproto))
+(set jproto (table/setproto @{:java-type "BasicNeededTouchButtonsBuilder" :java-interfaces [] :jm_getList jm_getList :jm_getList_0 jm_getList} BaseTouchInput/jproto))
 
 

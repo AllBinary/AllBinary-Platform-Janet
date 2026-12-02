@@ -26,7 +26,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_runnable]
-    (var this (table/setproto @{:jclass "RunAtEndAnimationListener" :f_runnable nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RunAtEndAnimationListener" :jname "org.allbinary.animation.transition.RunAtEndAnimationListener" :f_runnable nil} jproto))
     
         (set (this :f_runnable) _runnable)
     this))
@@ -40,6 +40,6 @@
 (set jm_onPlatformAnimationRepeat (fn jm_onPlatformAnimationRepeat [this]
     nil))
 
-(set jproto @{:jm_onPlatformAnimationStart jm_onPlatformAnimationStart :jm_onPlatformAnimationEnd jm_onPlatformAnimationEnd :jm_onPlatformAnimationRepeat jm_onPlatformAnimationRepeat})
+(set jproto @{:java-type "RunAtEndAnimationListener" :java-interfaces ["AnimationListenerInterface" ] :jm_onPlatformAnimationStart jm_onPlatformAnimationStart :jm_onPlatformAnimationStart_0 jm_onPlatformAnimationStart :jm_onPlatformAnimationEnd jm_onPlatformAnimationEnd :jm_onPlatformAnimationEnd_0 jm_onPlatformAnimationEnd :jm_onPlatformAnimationRepeat jm_onPlatformAnimationRepeat :jm_onPlatformAnimationRepeat_0 jm_onPlatformAnimationRepeat})
 
 

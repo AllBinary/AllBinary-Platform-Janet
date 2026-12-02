@@ -21,10 +21,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLESGraphics" :f_commonStrings nil :f_gl nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESGraphics" :jname "org.allbinary.device.OpenGLESGraphics" :f_commonStrings nil :f_gl nil} jproto))
+    (JR/initReceiver this Graphics/jproto Graphics/jnew_0)
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_gl (NullGL10/jstatic_NULL_GL10))
-    (JR/superInit this (Graphics/jnew_0))
     this))
     
 (set jm_updateGL (fn jm_updateGL [this _gl]
@@ -46,12 +46,11 @@
     nil))
     
 (set jm_getGl10 (fn jm_getGl10 [this]
-    (label jreturn
-        (return jreturn (this :f_gl)))))
+        (this :f_gl)))
     
 (set jm_setFontDebug (fn jm_setFontDebug [this _font _fontDebug]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto (table/setproto @{:jm_updateGL jm_updateGL :jm_set jm_set :jm_init jm_init :jm_update jm_update :jm_setOrthoginalMode jm_setOrthoginalMode :jm_setCameraMode jm_setCameraMode :jm_getGl10 jm_getGl10 :jm_setFontDebug jm_setFontDebug} Graphics/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLESGraphics" :java-interfaces ["OpenGLSurfaceChangedInterface" "GraphicsInterface" ] :jm_updateGL jm_updateGL :types_jm_updateGL_1 ["Any" "GL" ]  :jm_updateGL_1 jm_updateGL :jm_set jm_set :types_jm_set_1 ["Any" "GL" ]  :jm_set_1 jm_set :jm_init jm_init :jm_init_0 jm_init :jm_update jm_update :jm_update_0 jm_update :jm_setOrthoginalMode jm_setOrthoginalMode :jm_setOrthoginalMode_0 jm_setOrthoginalMode :jm_setCameraMode jm_setCameraMode :jm_setCameraMode_0 jm_setCameraMode :jm_getGl10 jm_getGl10 :jm_getGl10_0 jm_getGl10 :jm_setFontDebug jm_setFontDebug :types_jm_setFontDebug_2 ["Any" "Font" "FontDebugBase" ]  :jm_setFontDebug_2 jm_setFontDebug} Graphics/jproto))
 
 

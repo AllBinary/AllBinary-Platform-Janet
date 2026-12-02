@@ -36,14 +36,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setFilePath (fn jm_setFilePath [this _filePath]
     nil))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LicenseInitInfoUtil" :f_INITFILENAME nil :f_ABOUT nil :f_PRIVACY_POLICY nil :f_OFFICIAL_ALLBINARY_SERVICES_SERVER nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LicenseInitInfoUtil" :jname "org.allbinary.business.init.LicenseInitInfoUtil" :f_INITFILENAME nil :f_ABOUT nil :f_PRIVACY_POLICY nil :f_OFFICIAL_ALLBINARY_SERVICES_SERVER nil} jproto))
     (put this :f_INITFILENAME "licenseinitdata.dat")
     (put this :f_ABOUT "about")
     (put this :f_PRIVACY_POLICY "privacy_policy")
@@ -54,16 +53,14 @@
     nil))
     
 (set jm_read (fn jm_read [this]
-    (label jreturn
-        (return jreturn (:jm_readAgain this 0)))))
+        (JR/invoke this :jm_readAgain 0)))
     
 (set jm_readAgain (fn jm_readAgain [this _initializeCounter]
-    (label jreturn
         (var _licenseInitInfo (LicenseInitInfo/jnew_0))
-        (:jm_clearServers _licenseInitInfo)
-        (:jm_addServer _licenseInitInfo (this :f_OFFICIAL_ALLBINARY_SERVICES_SERVER))
-        (return jreturn _licenseInitInfo))))
+        (JR/invoke _licenseInitInfo :jm_clearServers)
+        (JR/invoke _licenseInitInfo :jm_addServer (this :f_OFFICIAL_ALLBINARY_SERVICES_SERVER))
+        _licenseInitInfo))
 
-(set jproto @{:jm_setFilePath jm_setFilePath :jm_write jm_write :jm_read jm_read :jm_readAgain jm_readAgain})
+(set jproto @{:java-type "LicenseInitInfoUtil" :java-interfaces [] :jm_setFilePath jm_setFilePath :types_jm_setFilePath_1 ["Any" "String" ]  :jm_setFilePath_1 jm_setFilePath :jm_write jm_write :types_jm_write_1 ["Any" "LicenseInitInfo" ]  :jm_write_1 jm_write :jm_read jm_read :jm_read_0 jm_read :jm_readAgain jm_readAgain :jm_readAgain_1 jm_readAgain})
 
 

@@ -28,18 +28,16 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "AbFileInputStream"} jproto))
-        (JR/superInit this (FileInputStream/jnew_1 _name))
+    (var this (JR/constructorTable @{:jclass "AbFileInputStream" :jname "org.allbinary.logic.io.AbFileInputStream"} jproto))
+        (JR/initReceiver this FileInputStream/jproto FileInputStream/jnew_1 _name)
     this))
     
 (set jm_createFromAbFile (fn jm_createFromAbFile [_file]
-    (label jreturn
-        (return jreturn (jnew_1 (JR/className (AbFileNativeUtil/jm_get _file)))))))
+        (jnew_1 (JR/invoke (AbFileNativeUtil/jm_get _file) :jm_getPath))))
     
 (set jm_createFromFile (fn jm_createFromFile [_file]
-    (label jreturn
-        (return jreturn (jnew_1 (:jm_getPath _file))))))
+        (jnew_1 (JR/invoke _file :jm_getPath))))
 
-(set jproto (table/setproto @{} FileInputStream/jproto))
+(set jproto (table/setproto @{:java-type "AbFileInputStream" :java-interfaces [] } FileInputStream/jproto))
 
 

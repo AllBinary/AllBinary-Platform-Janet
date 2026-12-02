@@ -22,13 +22,13 @@
 (var jm_getCollidableInferface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollidableInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableInterfaceCompositeInterface" :jname "org.allbinary.game.collision.CollidableInterfaceCompositeInterface"} jproto))
     this))
 
     
 (set jm_getCollidableInferface (fn jm_getCollidableInferface [this]
     (error (JR/newException "AbstractMethodError" "getCollidableInferface"))))
 
-(set jproto @{:jm_getCollidableInferface jm_getCollidableInferface})
+(set jproto @{:java-type "CollidableInterfaceCompositeInterface" :java-interfaces [] :jm_getCollidableInferface jm_getCollidableInferface :jm_getCollidableInferface_0 jm_getCollidableInferface})
 
 

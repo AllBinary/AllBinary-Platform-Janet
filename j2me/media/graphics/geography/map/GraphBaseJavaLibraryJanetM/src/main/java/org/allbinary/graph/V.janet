@@ -10,14 +10,13 @@
 (var jm_getId nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "V"} jproto))
+    (var this (JR/constructorTable @{:jclass "V" :jname "org.allbinary.graph.V"} jproto))
     this))
 
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_getId jm_getId})
+(set jproto @{:java-type "V" :java-interfaces [] :jm_getId jm_getId :jm_getId_0 jm_getId})
 
 

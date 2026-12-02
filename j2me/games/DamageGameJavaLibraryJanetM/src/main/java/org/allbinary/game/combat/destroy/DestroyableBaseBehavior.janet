@@ -34,17 +34,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DestroyableBaseBehavior"} jproto))
+    (var this (JR/constructorTable @{:jclass "DestroyableBaseBehavior" :jname "org.allbinary.game.combat.destroy.DestroyableBaseBehavior"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (JR/className this)))))
+        (JR/invoke (JR/classOf this) :jm_getName)))
     
 (set jm_isDestroyed (fn jm_isDestroyed [this]
         (error (JR/newException "Exception" ((CommonStrings/jm_getInstance) :f_NOT_IMPLEMENTED)))))
@@ -52,6 +50,6 @@
 (set jm_setDestroyed (fn jm_setDestroyed [this _destroyed]
     nil))
 
-(set jproto @{:jm_getName jm_getName :jm_isDestroyed jm_isDestroyed :jm_setDestroyed jm_setDestroyed})
+(set jproto @{:java-type "DestroyableBaseBehavior" :java-interfaces ["DestroyableInterface" ] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_isDestroyed jm_isDestroyed :jm_isDestroyed_0 jm_isDestroyed :jm_setDestroyed jm_setDestroyed :jm_setDestroyed_1 jm_setDestroyed})
 
 

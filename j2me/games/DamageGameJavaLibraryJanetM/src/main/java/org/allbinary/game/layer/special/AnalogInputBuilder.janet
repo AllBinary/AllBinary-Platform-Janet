@@ -50,13 +50,12 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnalogInputBuilder"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnalogInputBuilder" :jname "org.allbinary.game.layer.special.AnalogInputBuilder"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_disable (fn jm_disable [this _inputProcessorArray _collidableDestroyableDamageableLayer]
         (set (_inputProcessorArray (Canvas/jstatic_UP)) (SpecialUpGameInputProcessor/jnew_1 _collidableDestroyableDamageableLayer))
@@ -74,6 +73,6 @@
         (set (_inputProcessorArray (Canvas/jstatic_KEY_NUM0)) (SpecialAnalogLeftTriggerGameInputProcessor/jnew_1 _collidableDestroyableDamageableLayer))
         (set (_inputProcessorArray (Canvas/jstatic_KEY_NUM5)) (SpecialAnalogRightTriggerGameInputProcessor/jnew_1 _collidableDestroyableDamageableLayer))))
 
-(set jproto @{:jm_disable jm_disable :jm_enable jm_enable})
+(set jproto @{:java-type "AnalogInputBuilder" :java-interfaces [] :jm_disable jm_disable :types_jm_disable_2 ["Any" "[GameInputProcessor" "CollidableDestroyableDamageableLayer" ]  :jm_disable_2 jm_disable :jm_enable jm_enable :types_jm_enable_2 ["Any" "[GameInputProcessor" "CollidableDestroyableDamageableLayer" ]  :jm_enable_2 jm_enable})
 
 

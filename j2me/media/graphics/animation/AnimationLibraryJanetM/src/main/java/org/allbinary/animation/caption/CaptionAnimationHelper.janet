@@ -34,37 +34,36 @@
 
     
 (set jnew_5 (fn jnew_5 [_captionAnimation _captionDx _captionDy _dx _dy]
-    (var this (table/setproto @{:jclass "CaptionAnimationHelper" :f_timeHelper nil :f_textAnimation nil :f_captionAnimation nil :f_animation nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CaptionAnimationHelper" :jname "org.allbinary.animation.caption.CaptionAnimationHelper" :f_timeHelper nil :f_textAnimation nil :f_captionAnimation nil :f_animation nil} jproto))
+    (JR/initReceiver this CaptionAnimationHelperBase/jproto CaptionAnimationHelperBase/jnew_0)
     (put this :f_timeHelper (TimeDelayHelper/jnew_1 620))
     (put this :f_textAnimation (TextAnimation/jnew_2 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (AnimationBehavior/jm_getInstance)))
     
-    (put this :f_animation (JR/className (NullAnimationFactory/jm_getFactoryInstance)))
-    (JR/superInit this (CaptionAnimationHelperBase/jnew_0))
+    (put this :f_animation (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0))
         (set (this :f_captionAnimation) (CaptionAnimation/jnew_6 _captionAnimation (this :f_textAnimation) _captionDx _captionDy _dx _dy))
     this))
     
 (set jm_isShowing (fn jm_isShowing [this]
-    (label jreturn
         (if (= (this :f_animation) (this :f_captionAnimation))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_tick (fn jm_tick [this]
-        (if (:jm_isTime (this :f_timeHelper) ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
+        (if (JR/invoke (this :f_timeHelper) :jm_isTime ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
             (do
-            (set (this :f_animation) (JR/className (NullAnimationFactory/jm_getFactoryInstance)))))))
+            (set (this :f_animation) (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0))))))
     
 (set jm_update (fn jm_update [this _message _basicColor]
-        (:jm_setBasicColorP (this :f_textAnimation) _basicColor)
-        (:jm_setText (this :f_textAnimation) _message)
+        (JR/invoke (this :f_textAnimation) :jm_setBasicColorP _basicColor)
+        (JR/invoke (this :f_textAnimation) :jm_setText _message)
         (set (this :f_animation) (this :f_captionAnimation))
-        (:jm_setStartTimeTNT (this :f_timeHelper))))
+        (JR/invoke (this :f_timeHelper) :jm_setStartTimeTNT)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_paintXY (this :f_animation) _graphics _x _y)))
+        (JR/invoke (this :f_animation) :jm_paintXY _graphics _x _y)))
 
-(set jproto (table/setproto @{:jm_isShowing jm_isShowing :jm_tick jm_tick :jm_update jm_update :jm_paintXY jm_paintXY} CaptionAnimationHelperBase/jproto))
+(set jproto (table/setproto @{:java-type "CaptionAnimationHelper" :java-interfaces [] :jm_isShowing jm_isShowing :jm_isShowing_0 jm_isShowing :jm_tick jm_tick :jm_tick_0 jm_tick :jm_update jm_update :types_jm_update_2 ["Any" "String" "BasicColor" ]  :jm_update_2 jm_update :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} CaptionAnimationHelperBase/jproto))
 
 

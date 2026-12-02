@@ -39,13 +39,12 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TrueTypeFontUtil" :f_fontImage nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TrueTypeFontUtil" :jname "org.allbinary.emulator.device.TrueTypeFontUtil" :f_fontImage nil} jproto))
+        (JR/initReceiver this TrueTypeFontUtilBase/jproto TrueTypeFontUtilBase/jnew_1 1)
     (put this :f_fontImage (OpenGLESImage/jstatic_NULL_OPENGL_IMAGE))
-        (JR/superInit this (TrueTypeFontUtilBase/jnew_1 1))
     this))
     
 (set jm_getAsTextureSize (fn jm_getAsTextureSize [this _textureSize]
@@ -66,6 +65,6 @@
 (set jm_getFontWidths (fn jm_getFontWidths [this _filename _fontSize]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto (table/setproto @{:jm_getAsTextureSize jm_getAsTextureSize :jm_getCellSize jm_getCellSize :jm_getFontBitmap jm_getFontBitmap :jm_saveFontAtlasAsFile jm_saveFontAtlasAsFile :jm_getFontBitmapGL jm_getFontBitmapGL :jm_getFontWidths jm_getFontWidths} TrueTypeFontUtilBase/jproto))
+(set jproto (table/setproto @{:java-type "TrueTypeFontUtil" :java-interfaces [] :jm_getAsTextureSize jm_getAsTextureSize :jm_getAsTextureSize_1 jm_getAsTextureSize :jm_getCellSize jm_getCellSize :jm_getCellSize_1 jm_getCellSize :jm_getFontBitmap jm_getFontBitmap :types_jm_getFontBitmap_4 ["Any" "String" "INT" "INT" "BasicColor" ]  :jm_getFontBitmap_4 jm_getFontBitmap :jm_saveFontAtlasAsFile jm_saveFontAtlasAsFile :jm_saveFontAtlasAsFile_0 jm_saveFontAtlasAsFile :jm_getFontBitmapGL jm_getFontBitmapGL :types_jm_getFontBitmapGL_4 ["Any" "GL10" "String" "INT" "BasicColor" ]  :jm_getFontBitmapGL_4 jm_getFontBitmapGL :jm_getFontWidths jm_getFontWidths :types_jm_getFontWidths_2 ["Any" "String" "INT" ]  :jm_getFontWidths_2 jm_getFontWidths} TrueTypeFontUtilBase/jproto))
 
 

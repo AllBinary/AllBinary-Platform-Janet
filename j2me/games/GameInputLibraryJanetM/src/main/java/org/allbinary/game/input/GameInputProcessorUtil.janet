@@ -24,7 +24,7 @@
 (var jm_init nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInputProcessorUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInputProcessorUtil" :jname "org.allbinary.game.input.GameInputProcessorUtil"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
                 (set (_inputProcessorArray _index) _noInputProcessor))))
                 (do (set _index (JR/i32 (+ _index 1))))))))
 
-(set jproto @{})
+(set jproto @{:java-type "GameInputProcessorUtil" :java-interfaces [] })
 
 

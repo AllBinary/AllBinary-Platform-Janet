@@ -33,14 +33,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SelectSound"} jproto))
-        (JR/superInit this (CompositeSound/jnew_1 "resource:/wav/select.wav"))
+    (var this (JR/constructorTable @{:jclass "SelectSound" :jname "org.allbinary.media.audio.SelectSound"} jproto))
+        (JR/initReceiver this CompositeSound/jproto CompositeSound/jnew_1 "resource:/wav/select.wav")
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_soundInterface)))))
+        (jstatic_soundInterface)))
 
-(set jproto (table/setproto @{} CompositeSound/jproto))
+(set jproto (table/setproto @{:java-type "SelectSound" :java-interfaces [] } CompositeSound/jproto))
 
 

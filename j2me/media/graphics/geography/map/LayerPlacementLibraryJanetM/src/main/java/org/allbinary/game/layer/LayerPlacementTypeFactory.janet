@@ -33,19 +33,18 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerPlacementTypeFactory" :f_MAP nil :f_LEFT nil :f_DOWN nil :f_UP nil :f_RIGHT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerPlacementTypeFactory" :jname "org.allbinary.game.layer.LayerPlacementTypeFactory" :f_MAP nil :f_LEFT nil :f_DOWN nil :f_UP nil :f_RIGHT nil} jproto))
     (put this :f_MAP (LayerPlacementType/jnew_1 (Integer/jstatic_MAX_VALUE)))
-    (put this :f_LEFT (LayerPlacementType/jnew_1 (JR/className ((DirectionFactory/jm_getInstance) :f_LEFT))))
-    (put this :f_DOWN (LayerPlacementType/jnew_1 (JR/className ((DirectionFactory/jm_getInstance) :f_DOWN))))
-    (put this :f_UP (LayerPlacementType/jnew_1 (JR/className ((DirectionFactory/jm_getInstance) :f_UP))))
-    (put this :f_RIGHT (LayerPlacementType/jnew_1 (JR/className ((DirectionFactory/jm_getInstance) :f_RIGHT))))
+    (put this :f_LEFT (LayerPlacementType/jnew_1 (JR/invoke ((DirectionFactory/jm_getInstance) :f_LEFT) :jm_getValue)))
+    (put this :f_DOWN (LayerPlacementType/jnew_1 (JR/invoke ((DirectionFactory/jm_getInstance) :f_DOWN) :jm_getValue)))
+    (put this :f_UP (LayerPlacementType/jnew_1 (JR/invoke ((DirectionFactory/jm_getInstance) :f_UP) :jm_getValue)))
+    (put this :f_RIGHT (LayerPlacementType/jnew_1 (JR/invoke ((DirectionFactory/jm_getInstance) :f_RIGHT) :jm_getValue)))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "LayerPlacementTypeFactory" :java-interfaces [] })
 
 

@@ -33,16 +33,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryMediaManagerShutdown"} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryMediaManagerShutdown" :jname "org.allbinary.media.audio.AllBinaryMediaManagerShutdown"} jproto))
     this))
 
     
 (set jm_shutdown (fn jm_shutdown [_soundsFactoryInterface]
         (var _logUtil (LogUtil/jm_getInstance))
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF _logUtil (_commonStrings :f_START) (jstatic_instance) "shutdown")
+        (JR/invoke _logUtil :jm_putF (_commonStrings :f_START) (jstatic_instance) "shutdown")
         (AllBinaryMediaManager/jm_shutdown _soundsFactoryInterface)))
 
-(set jproto @{})
+(set jproto @{:java-type "AllBinaryMediaManagerShutdown" :java-interfaces [] })
 
 

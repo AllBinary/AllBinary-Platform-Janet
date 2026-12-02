@@ -35,20 +35,19 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SmallBasicColorCacheFactory" :f_SIZE 0 :f_INDEX_TO_COLOR nil :f_BASIC_COLOR_ARRAY nil :f_colorIndex 0} jproto))
+    (var this (JR/constructorTable @{:jclass "SmallBasicColorCacheFactory" :jname "org.allbinary.graphics.color.SmallBasicColorCacheFactory" :f_SIZE 0 :f_INDEX_TO_COLOR nil :f_BASIC_COLOR_ARRAY nil :f_colorIndex 0} jproto))
     (put this :f_SIZE 255)
-    (put this :f_INDEX_TO_COLOR (array/new-filled (this :f_SIZE) 0))
+    (put this :f_INDEX_TO_COLOR (JR/tagArray "I" (array/new-filled (this :f_SIZE) 0)))
     (put this :f_BASIC_COLOR_ARRAY (array/new-filled (this :f_SIZE) nil))
     (put this :f_colorIndex 0)
     this))
     
 (set jm_add (fn jm_add [this _basicDefaultColor]
         (set ((this :f_BASIC_COLOR_ARRAY) (this :f_colorIndex)) _basicDefaultColor)
-        (set ((this :f_INDEX_TO_COLOR) (this :f_colorIndex)) (:jm_intValue _basicDefaultColor))
+        (set ((this :f_INDEX_TO_COLOR) (this :f_colorIndex)) (JR/invoke _basicDefaultColor :jm_intValue))
         (set (this :f_colorIndex) (JR/i32 (+ (this :f_colorIndex) 1)))))
     
 (set jm_getAndOrCreate (fn jm_getAndOrCreate [this _colorAsInt]
@@ -62,11 +61,11 @@
                 (do
                 (return jreturn ((this :f_BASIC_COLOR_ARRAY) _index)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (var _ALPHA_MASK 0xFF000000)
-        (set _basicColor (:jm_createInstanceAN (BasicColorFactory/jm_getInstance) (band _colorAsInt _ALPHA_MASK) (band _colorAsInt 0x00FFFFFF) ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
-        (:jm_add this _basicColor)
+        (var _ALPHA_MASK (JR/i32 0xFF000000))
+        (set _basicColor (JR/invoke (BasicColorFactory/jm_getInstance) :jm_createInstanceAN (JR/bitAnd _colorAsInt _ALPHA_MASK) (JR/bitAnd _colorAsInt 0x00FFFFFF) ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
+        (JR/invoke this :jm_add _basicColor)
         (return jreturn _basicColor))))
 
-(set jproto @{:jm_add jm_add :jm_getAndOrCreate jm_getAndOrCreate})
+(set jproto @{:java-type "SmallBasicColorCacheFactory" :java-interfaces [] :jm_add jm_add :types_jm_add_1 ["Any" "BasicColor" ]  :jm_add_1 jm_add :jm_getAndOrCreate jm_getAndOrCreate :jm_getAndOrCreate_1 jm_getAndOrCreate})
 
 

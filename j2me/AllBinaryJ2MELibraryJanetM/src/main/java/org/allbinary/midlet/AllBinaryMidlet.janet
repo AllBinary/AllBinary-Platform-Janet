@@ -58,49 +58,45 @@
 
     
 (set jm_getNullInstance (fn jm_getNullInstance []
-    (label jreturn
         (if (= (jstatic_NULL_ALLBINARY_MIDLET) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_NULL_ALLBINARY_MIDLET (jnew_0))))
-        (return jreturn (jstatic_NULL_ALLBINARY_MIDLET)))))
+        (jstatic_NULL_ALLBINARY_MIDLET)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryMidlet" :f_logUtil nil :f_commonStrings nil :f_SET_DISPLAY nil :f_SETTING_ nil :f__DISPLAY_ nil :f_SETTING_NO_TITLE nil :f_hashtable nil :f_midletDestroyed false} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryMidlet" :jname "org.allbinary.midlet.AllBinaryMidlet" :f_logUtil nil :f_commonStrings nil :f_SET_DISPLAY nil :f_SETTING_ nil :f__DISPLAY_ nil :f_SETTING_NO_TITLE nil :f_hashtable nil :f_midletDestroyed false} jproto))
+    (JR/initReceiver this MIDlet/jproto MIDlet/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_SET_DISPLAY "setDisplay")
     (put this :f_SETTING_ "Setting: ")
     (put this :f__DISPLAY_ " Display: ")
     (put this :f_SETTING_NO_TITLE "Setting: No Title, Display: ")
-    (put this :f_hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
+    (put this :f_hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
     
-    (JR/superInit this (MIDlet/jnew_0))
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_CONSTRUCTOR) this "AllBinaryMidlet::AllBinaryMidlet")
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_CONSTRUCTOR) this "AllBinaryMidlet::AllBinaryMidlet")
     this))
     
 (set jm_setDisplay (fn jm_setDisplay [this _newDisplay]
         (var _title ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
         (if (not= _newDisplay (NullCanvas/jstatic_NULL_CANVAS))
             (do
-            (set _title (:jm_getTitle _newDisplay))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) (this :f_SETTING_)) _title) (this :f__DISPLAY_)) (:jm_toString_1 (StringUtil/jm_getInstance) _newDisplay))) this (this :f_SET_DISPLAY))))
-        (var _display (:jm_getDisplay this))
-        (:jm_setCurrent _display _newDisplay)))
+            (set _title (JR/invoke _newDisplay :jm_getTitle))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (this :f_SETTING_)) :jm_append (or _title "No Title")) :jm_append (this :f__DISPLAY_)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _newDisplay)) :jm_toString) this (this :f_SET_DISPLAY))))
+        (var _display (JR/invoke this :jm_getDisplay))
+        (JR/invoke _display :jm_setCurrent _newDisplay)))
     
 (set jm_getDisplay (fn jm_getDisplay [this]
-    (label jreturn
-        (return jreturn (Display/jm_getDisplay this)))))
+        (Display/jm_getDisplay this)))
     
 (set jm_getCurrentDisplayable (fn jm_getCurrentDisplayable [this]
-    (label jreturn
-        (return jreturn (JR/className (Display/jm_getDisplay this))))))
+        (JR/invoke (Display/jm_getDisplay this) :jm_getCurrent)))
     
 (set jm_setDestroyed (fn jm_setDestroyed [this _destroyed]
         (set (this :f_midletDestroyed) _destroyed)))
     
 (set jm_isDestroyed (fn jm_isDestroyed [this]
-    (label jreturn
-        (return jreturn (this :f_midletDestroyed)))))
+        (this :f_midletDestroyed)))
     
 (set jm_startApp (fn jm_startApp [this]
         (ForcedLogUtil/jm_log ((EventStrings/jm_getInstance) :f_PERFORMANCE_MESSAGE) this)))
@@ -115,29 +111,27 @@
         (var _METHOD_NAME "AllBinaryMidlet::destroyApp")
         (try
             (do
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this _METHOD_NAME)
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this _METHOD_NAME)
             (PreLogUtil/jm_put (Memory/jm_getInfo) this _METHOD_NAME)
-            (:jm_setDestroyed this true))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this _METHOD_NAME _e))))))
+            (JR/invoke this :jm_setDestroyed true))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this _METHOD_NAME _e))))))
     
 (set jm_setStartStateHashtable (fn jm_setStartStateHashtable [this _hashtable]
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_START_LABEL)) (:jm_toString_1 (StringUtil/jm_getInstance) _hashtable))) this "setStartStateHashtable")
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _hashtable)) :jm_toString) this "setStartStateHashtable")
         (set (this :f_hashtable) _hashtable)))
     
 (set jm_getStartStateHashtable (fn jm_getStartStateHashtable [this]
-    (label jreturn
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_START_LABEL)) (:jm_toString_1 (StringUtil/jm_getInstance) (this :f_hashtable)))) this "getStartStateHashtable")
-        (return jreturn (this :f_hashtable)))))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (this :f_hashtable))) :jm_toString) this "getStartStateHashtable")
+        (this :f_hashtable)))
     
 (set jm_getCurrentStateHashtable (fn jm_getCurrentStateHashtable [this]
-    (label jreturn
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this "getStateHashtable")
-        (return jreturn ((StdUtil/jm_getInstance) :f_NULL_TABLE)))))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this "getStateHashtable")
+        ((StdUtil/jm_getInstance) :f_NULL_TABLE)))
     
 (set jm_commandAction (fn jm_commandAction [this _command _displayable]
     nil))
 
-(set jproto (table/setproto @{:jm_setDisplay jm_setDisplay :jm_getDisplay jm_getDisplay :jm_getCurrentDisplayable jm_getCurrentDisplayable :jm_setDestroyed jm_setDestroyed :jm_isDestroyed jm_isDestroyed :jm_startApp jm_startApp :jm_pauseApp jm_pauseApp :jm_destroyAppInRunnable jm_destroyAppInRunnable :jm_destroyApp jm_destroyApp :jm_setStartStateHashtable jm_setStartStateHashtable :jm_getStartStateHashtable jm_getStartStateHashtable :jm_getCurrentStateHashtable jm_getCurrentStateHashtable :jm_commandAction jm_commandAction} MIDlet/jproto))
+(set jproto (table/setproto @{:java-type "AllBinaryMidlet" :java-interfaces ["CommandListener" ] :jm_setDisplay jm_setDisplay :types_jm_setDisplay_1 ["Any" "Displayable" ]  :jm_setDisplay_1 jm_setDisplay :jm_getDisplay jm_getDisplay :jm_getDisplay_0 jm_getDisplay :jm_getCurrentDisplayable jm_getCurrentDisplayable :jm_getCurrentDisplayable_0 jm_getCurrentDisplayable :jm_setDestroyed jm_setDestroyed :jm_setDestroyed_1 jm_setDestroyed :jm_isDestroyed jm_isDestroyed :jm_isDestroyed_0 jm_isDestroyed :jm_startApp jm_startApp :jm_startApp_0 jm_startApp :jm_pauseApp jm_pauseApp :jm_pauseApp_0 jm_pauseApp :jm_destroyAppInRunnable jm_destroyAppInRunnable :jm_destroyAppInRunnable_2 jm_destroyAppInRunnable :jm_destroyApp jm_destroyApp :jm_destroyApp_1 jm_destroyApp :jm_setStartStateHashtable jm_setStartStateHashtable :types_jm_setStartStateHashtable_1 ["Any" "ABHashtable" ]  :jm_setStartStateHashtable_1 jm_setStartStateHashtable :jm_getStartStateHashtable jm_getStartStateHashtable :jm_getStartStateHashtable_0 jm_getStartStateHashtable :jm_getCurrentStateHashtable jm_getCurrentStateHashtable :jm_getCurrentStateHashtable_0 jm_getCurrentStateHashtable :jm_commandAction jm_commandAction :types_jm_commandAction_2 ["Any" "Command" "Displayable" ]  :jm_commandAction_2 jm_commandAction} MIDlet/jproto))
 
 

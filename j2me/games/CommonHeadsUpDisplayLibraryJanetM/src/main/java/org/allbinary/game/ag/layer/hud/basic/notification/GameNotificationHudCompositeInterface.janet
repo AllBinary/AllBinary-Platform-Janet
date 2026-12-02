@@ -22,13 +22,13 @@
 (var jm_getGameNotificationHud nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameNotificationHudCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameNotificationHudCompositeInterface" :jname "org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface"} jproto))
     this))
 
     
 (set jm_getGameNotificationHud (fn jm_getGameNotificationHud [this]
     (error (JR/newException "AbstractMethodError" "getGameNotificationHud"))))
 
-(set jproto @{:jm_getGameNotificationHud jm_getGameNotificationHud})
+(set jproto @{:java-type "GameNotificationHudCompositeInterface" :java-interfaces [] :jm_getGameNotificationHud jm_getGameNotificationHud :jm_getGameNotificationHud_0 jm_getGameNotificationHud})
 
 

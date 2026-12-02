@@ -57,21 +57,21 @@
 
     
 (set jnew_4 (fn jnew_4 [_commandListener _title _backgrounBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "InGameOptionsForm"} jproto))
-        (JR/superInit this (CommandForm/jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor))
-        (JR/className (this :f_logUtil))
+    (var this (JR/constructorTable @{:jclass "InGameOptionsForm" :jname "org.allbinary.game.configuration.InGameOptionsForm"} jproto))
+        (JR/initReceiver this CommandForm/jproto CommandForm/jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
         (var _gameFeatureFormUtil (GameFeatureFormUtil/jm_getInstance))
-        (:jm_addChoiceGroup _gameFeatureFormUtil this (JR/className (InGameFeatureChoiceGroups/jm_getExclusiveInstance)) (Choice/jstatic_EXCLUSIVE))
-        (:jm_addChoiceGroup _gameFeatureFormUtil this (JR/className (InGameFeatureChoiceGroups/jm_getMultipleInstance)) (Choice/jstatic_MULTIPLE))
-        (:jm_initCommands this _commandListener)
+        (JR/invoke _gameFeatureFormUtil :jm_addChoiceGroup this (JR/invoke (InGameFeatureChoiceGroups/jm_getExclusiveInstance) :jm_get) (Choice/jstatic_EXCLUSIVE))
+        (JR/invoke _gameFeatureFormUtil :jm_addChoiceGroup this (JR/invoke (InGameFeatureChoiceGroups/jm_getMultipleInstance) :jm_get) (Choice/jstatic_MULTIPLE))
+        (JR/invoke this :jm_initCommands _commandListener)
     this))
     
 (set jm_initCommands (fn jm_initCommands [this _cmdListener]
-        (:jm_removeAllCommands this)
-        (:jm_addCommand this ((GameCommandsFactory/jm_getInstance) :f_CLOSE_AND_SHOW_GAME_CANVAS))
-        (:jm_addCommand this (jstatic_DEFAULT))
-        (:jm_setCommandListener this _cmdListener)))
+        (JR/invoke this :jm_removeAllCommands)
+        (JR/invoke this :jm_addCommand ((GameCommandsFactory/jm_getInstance) :f_CLOSE_AND_SHOW_GAME_CANVAS))
+        (JR/invoke this :jm_addCommand (jstatic_DEFAULT))
+        (JR/invoke this :jm_setCommandListener _cmdListener)))
 
-(set jproto (table/setproto @{:jm_initCommands jm_initCommands} CommandForm/jproto))
+(set jproto (table/setproto @{:java-type "InGameOptionsForm" :java-interfaces [] :jm_initCommands jm_initCommands :types_jm_initCommands_1 ["Any" "CommandListener" ]  :jm_initCommands_1 jm_initCommands} CommandForm/jproto))
 
 

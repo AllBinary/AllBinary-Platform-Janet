@@ -22,13 +22,13 @@
 (var jm_setFontDebug nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GraphicsInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GraphicsInterface" :jname "org.allbinary.device.GraphicsInterface"} jproto))
     this))
 
     
 (set jm_setFontDebug (fn jm_setFontDebug [this _font _fontDebug]
     (error (JR/newException "AbstractMethodError" "setFontDebug"))))
 
-(set jproto @{:jm_setFontDebug jm_setFontDebug})
+(set jproto @{:java-type "GraphicsInterface" :java-interfaces [] :jm_setFontDebug jm_setFontDebug :types_jm_setFontDebug_2 ["Any" "Font" "FontDebugBase" ]  :jm_setFontDebug_2 jm_setFontDebug})
 
 

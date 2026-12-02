@@ -22,13 +22,13 @@
 (var jm_getAnimationInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationInterfaceCompositeInterface" :jname "org.allbinary.animation.AnimationInterfaceCompositeInterface"} jproto))
     this))
 
     
 (set jm_getAnimationInterface (fn jm_getAnimationInterface [this]
     (error (JR/newException "AbstractMethodError" "getAnimationInterface"))))
 
-(set jproto @{:jm_getAnimationInterface jm_getAnimationInterface})
+(set jproto @{:java-type "AnimationInterfaceCompositeInterface" :java-interfaces [] :jm_getAnimationInterface jm_getAnimationInterface :jm_getAnimationInterface_0 jm_getAnimationInterface})
 
 

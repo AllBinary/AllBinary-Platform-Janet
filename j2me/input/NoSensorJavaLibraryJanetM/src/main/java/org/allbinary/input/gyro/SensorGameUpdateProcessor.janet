@@ -28,7 +28,7 @@
 (var jm_setNoSensors nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SensorGameUpdateProcessor" :f_inputSensor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SensorGameUpdateProcessor" :jname "org.allbinary.input.gyro.SensorGameUpdateProcessor" :f_inputSensor nil} jproto))
     (put this :f_inputSensor (NoAllBinarySensor/jm_getInstance))
     this))
 
@@ -37,8 +37,7 @@
         (set (this :f_inputSensor) _inputSensor)))
     
 (set jm_getInputSensor (fn jm_getInputSensor [this]
-    (label jreturn
-        (return jreturn (this :f_inputSensor)))))
+        (this :f_inputSensor)))
     
 (set jm_process (fn jm_process [this _anyType]
     nil))
@@ -47,16 +46,15 @@
     nil))
     
 (set jm_isAnySensor (fn jm_isAnySensor [this]
-    (label jreturn
         (if (= (this :f_inputSensor) (NoAllBinarySensor/jm_getInstance))
             (do
-            (return jreturn false))
+            (break false))
             (do
-            (return jreturn true))))))
+            (break true)))))
     
 (set jm_setNoSensors (fn jm_setNoSensors [this]
-        (:jm_setInputSensor this (NoAllBinarySensor/jm_getInstance))))
+        (JR/invoke this :jm_setInputSensor (NoAllBinarySensor/jm_getInstance))))
 
-(set jproto @{:jm_setInputSensor jm_setInputSensor :jm_getInputSensor jm_getInputSensor :jm_process jm_process :jm_sendNotifications jm_sendNotifications :jm_isAnySensor jm_isAnySensor :jm_setNoSensors jm_setNoSensors})
+(set jproto @{:java-type "SensorGameUpdateProcessor" :java-interfaces [] :jm_setInputSensor jm_setInputSensor :types_jm_setInputSensor_1 ["Any" "AllBinarySensor" ]  :jm_setInputSensor_1 jm_setInputSensor :jm_getInputSensor jm_getInputSensor :jm_getInputSensor_0 jm_getInputSensor :jm_process jm_process :types_jm_process_1 ["Any" "Any" ]  :jm_process_1 jm_process :jm_sendNotifications jm_sendNotifications :types_jm_sendNotifications_1 ["Any" "Any" ]  :jm_sendNotifications_1 jm_sendNotifications :jm_isAnySensor jm_isAnySensor :jm_isAnySensor_0 jm_isAnySensor :jm_setNoSensors jm_setNoSensors :jm_setNoSensors_0 jm_setNoSensors})
 
 

@@ -36,31 +36,27 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FileFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "FileFactory" :jname "org.allbinary.logic.io.file.FileFactory"} jproto))
     this))
 
     
 (set jm_getInstance_0 (fn jm_getInstance_0 []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInstance_1 (fn jm_getInstance_1 [this _filePath]
-    (label jreturn
-        (return jreturn (AbFile/jm_createAbFileFromRawPath _filePath)))))
+        (AbFile/jm_createAbFileFromRawPath _filePath)))
     
 (set jm_getInstance_2 (fn jm_getInstance_2 [this _file _childFilePath]
-    (label jreturn
-        (return jreturn (AbFile/jm_createAbFileWithChild _file _childFilePath)))))
+        (AbFile/jm_createAbFileWithChild _file _childFilePath)))
     
 (set jm_isFile (fn jm_isFile [this _path]
-    (label jreturn
         (var _file (AbFile/jm_createAbFile _path))
-        (if (:jm_exists _file)
+        (if (JR/invoke _file :jm_exists)
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
 
-(set jproto @{:jm_getInstance_1 jm_getInstance_1 :jm_getInstance_2 jm_getInstance_2 :jm_isFile jm_isFile})
+(set jproto @{:java-type "FileFactory" :java-interfaces [] :jm_getInstance_1 jm_getInstance_1 :types_jm_getInstance_1 ["Any" "String" ]  :jm_getInstance_2 jm_getInstance_2 :types_jm_getInstance_2 ["Any" "AbFile" "String" ]  :jm_isFile jm_isFile :types_jm_isFile_1 ["Any" "String" ]  :jm_isFile_1 jm_isFile})
 
 

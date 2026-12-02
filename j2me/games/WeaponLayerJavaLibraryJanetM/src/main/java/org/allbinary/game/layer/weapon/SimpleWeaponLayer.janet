@@ -28,15 +28,14 @@
 
     
 (set jm_createDestroyed (fn jm_createDestroyed []
-    (label jreturn
-        (return jreturn (JR/className (:jm_getProcedural (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) ((ExplosionResources/jm_getInstance) :f_THIRD_EXPLOSION_RESOURCE)))))))
+        (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_getProcedural ((ExplosionResources/jm_getInstance) :f_THIRD_EXPLOSION_RESOURCE)) :jm_getInstanceAnimation (JR/invoke (NullIndexedAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0))))
     
 (set jnew_8 (fn jnew_8 [_name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition]
-    (var this (table/setproto @{:jclass "SimpleWeaponLayer"} jproto))
-        (JR/superInit this (WeaponLayer/jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition))
-        (:jm_setCollidableInferface this (CollidableWeaponBehavior/jnew_1 true))
+    (var this (JR/constructorTable @{:jclass "SimpleWeaponLayer" :jname "org.allbinary.game.layer.weapon.SimpleWeaponLayer"} jproto))
+        (JR/initReceiver this WeaponLayer/jproto WeaponLayer/jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+        (JR/invoke this :jm_setCollidableInferface (CollidableWeaponBehavior/jnew_1 true))
     this))
 
-(set jproto (table/setproto @{} WeaponLayer/jproto))
+(set jproto (table/setproto @{:java-type "SimpleWeaponLayer" :java-interfaces [] } WeaponLayer/jproto))
 
 

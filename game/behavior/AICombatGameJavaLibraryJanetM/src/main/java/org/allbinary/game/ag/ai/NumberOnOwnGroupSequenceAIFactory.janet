@@ -29,13 +29,12 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NumberOnOwnGroupSequenceAIFactory" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NumberOnOwnGroupSequenceAIFactory" :jname "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAIFactory" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _hashtable _artificialIntelligenceInterface _ownerLayerInterface _gameInput]
-    (label jreturn
         (var _integerArray ((NumberInSameGroupSequence/jm_getInstance) :f_NUMBER_ON_SAME_TEAM_SEQUENCE))
         (var _list (BasicArrayListD/jnew_0))
         (do
@@ -43,35 +42,35 @@
             (var jbreak false)
             (while (and (not jbreak) (< _index (length _integerArray)))
                 (label jcontinue
-            (var _integerCanBeNull (:jm_get _hashtable (_integerArray _index)))
+            (var _integerCanBeNull (JR/invoke _hashtable :jm_get (_integerArray _index)))
             (if (nil? _integerCanBeNull)
                 (do
                 (do (set jbreak true) (return jcontinue))))
-            (:jm_add _list _integerCanBeNull))
+            (JR/invoke _list :jm_add _integerCanBeNull))
                 (unless jbreak (set _index (JR/i32 (+ _index 1))))))
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "Total AI Properties: ")
-        (:jm_appendint _stringBuffer (:jm_size _list))
-        (:jm_append _stringBuffer " == Total AI: ")
-        (:jm_appendint _stringBuffer (length _artificialIntelligenceInterface))
-        (:jm_append _stringBuffer " + 1")
+        (JR/invoke _stringBuffer :jm_append "Total AI Properties: ")
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke _list :jm_size))
+        (JR/invoke _stringBuffer :jm_append " == Total AI: ")
+        (JR/invoke _stringBuffer :jm_appendint (length _artificialIntelligenceInterface))
+        (JR/invoke _stringBuffer :jm_append " + 1")
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this (_commonStrings :f_GET_INSTANCE))
-        (if (> (JR/i32 (- (length _artificialIntelligenceInterface) 1)) (:jm_size _list))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _stringBuffer :jm_toString) this (_commonStrings :f_GET_INSTANCE))
+        (if (> (JR/i32 (- (length _artificialIntelligenceInterface) 1)) (JR/invoke _list :jm_size))
             (do
             (error (JR/newException "Exception" "Not enough AI properties."))))
-        (if (< (JR/i32 (- (length _artificialIntelligenceInterface) 1)) (:jm_size _list))
+        (if (< (JR/i32 (- (length _artificialIntelligenceInterface) 1)) (JR/invoke _list :jm_size))
             (do
             (error (JR/newException "Exception" "Too Many AI properties."))))
-        (var _numberOnSameTeam (array/new-filled (:jm_size _list) nil))
+        (var _numberOnSameTeam (array/new-filled (JR/invoke _list :jm_size) nil))
         (do
             (var _index 0)
             (while (< _index (length _numberOnSameTeam))
                 (do
             (set (_numberOnSameTeam _index) ((_list :f_objectArray) _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (NumberOnOwnGroupSequenceAI/jnew_4 _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))
+        (NumberOnOwnGroupSequenceAI/jnew_4 _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "NumberOnOwnGroupSequenceAIFactory" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_4 ["Any" "ABHashtable" "[ArtificialIntelligenceInterface" "AllBinaryLayer" "GameInput" ]  :jm_getInstance_4 jm_getInstance})
 
 

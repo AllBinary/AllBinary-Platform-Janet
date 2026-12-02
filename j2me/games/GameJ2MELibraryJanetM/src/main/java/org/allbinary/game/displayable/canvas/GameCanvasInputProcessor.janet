@@ -36,56 +36,56 @@
 
     
 (set jnew_1 (fn jnew_1 [_allBinaryGameCanvas]
-    (var this (table/setproto @{:jclass "GameCanvasInputProcessor" :f_logUtil nil :f_allBinaryGameCanvas nil :f_downGameKeyEventHandler nil :f_upGameKeyEventHandler nil :f_downKeyEventHandler nil :f_smallIntegerSingletonFactory nil :f_inputToGameKeyMapping nil :f_NONE nil :f_gameKeyEventFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameCanvasInputProcessor" :jname "org.allbinary.game.displayable.canvas.GameCanvasInputProcessor" :f_logUtil nil :f_allBinaryGameCanvas nil :f_downGameKeyEventHandler nil :f_upGameKeyEventHandler nil :f_downKeyEventHandler nil :f_smallIntegerSingletonFactory nil :f_inputToGameKeyMapping nil :f_NONE nil :f_gameKeyEventFactory nil} jproto))
+    (JR/initReceiver this InputProcessor/jproto InputProcessor/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     (put this :f_downGameKeyEventHandler (DownGameKeyEventHandler/jm_getInstance))
     (put this :f_upGameKeyEventHandler (UpGameKeyEventHandler/jm_getInstance))
     (put this :f_downKeyEventHandler (DownKeyEventHandler/jm_getInstance))
     (put this :f_smallIntegerSingletonFactory (SmallIntegerSingletonFactory/jm_getInstance))
-    (put this :f_inputToGameKeyMapping (JR/className (:jm_getPersistentInputMappingInstance (PlatformInputMappingFactory/jm_getInstance))))
+    (put this :f_inputToGameKeyMapping (JR/invoke (JR/invoke (PlatformInputMappingFactory/jm_getInstance) :jm_getPersistentInputMappingInstance) :jm_getInputMapping))
     (put this :f_NONE ((GameKeyFactory/jm_getInstance) :f_NONE))
     (put this :f_gameKeyEventFactory (GameKeyEventFactory/jm_getInstance))
-    (JR/superInit this (InputProcessor/jnew_0))
         (set (this :f_allBinaryGameCanvas) _allBinaryGameCanvas)
-        (:jm_init (this :f_inputToGameKeyMapping) (this :f_allBinaryGameCanvas))
+        (JR/invoke (this :f_inputToGameKeyMapping) :jm_init (this :f_allBinaryGameCanvas))
     this))
     
 (set jm_keyPressedByDevice (fn jm_keyPressedByDevice [this _keyCode _deviceId]
         (try
             (do
-            (var _gameKey (:jm_getInstanceForCanvas (this :f_inputToGameKeyMapping) (this :f_allBinaryGameCanvas) _keyCode))
+            (var _gameKey (JR/invoke (this :f_inputToGameKeyMapping) :jm_getInstanceForCanvas (this :f_allBinaryGameCanvas) _keyCode))
             (if (not= _gameKey (this :f_NONE))
                 (do
-                (var _gameKeyEvent (:jm_getInstanceForInput (this :f_gameKeyEventFactory) (this :f_allBinaryGameCanvas) _gameKey))
-                (:jm_fireEvent (this :f_downGameKeyEventHandler) _gameKeyEvent)
-                (JR/className (:jm_getInstanceForDevice (this :f_downGameKeyEventHandler) _deviceId)))
+                (var _gameKeyEvent (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForInput (this :f_allBinaryGameCanvas) _gameKey))
+                (JR/invoke (this :f_downGameKeyEventHandler) :jm_fireEvent _gameKeyEvent)
+                (JR/invoke (JR/invoke (this :f_downGameKeyEventHandler) :jm_getInstanceForDevice _deviceId) :jm_fireEvent _gameKeyEvent))
                 (do
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) ((this :f_gameInputStrings) :f_NO_KEY)) _keyCode)) this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT))))
-            (var _keyCodeAsInteger (:jm_getAtNoThrow (this :f_smallIntegerSingletonFactory) _keyCode))
-            (:jm_fireEventI (this :f_downKeyEventHandler) _keyCodeAsInteger)
-            (JR/className (:jm_getInstanceForDevice (this :f_downKeyEventHandler) _deviceId)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) "Key Event Error" this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT) _e))))))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_gameInputStrings) :f_NO_KEY)) :jm_appendint _keyCode) :jm_toString) this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT))))
+            (var _keyCodeAsInteger (JR/invoke (this :f_smallIntegerSingletonFactory) :jm_getAtNoThrow _keyCode))
+            (JR/invoke (this :f_downKeyEventHandler) :jm_fireEventI _keyCodeAsInteger)
+            (JR/invoke (JR/invoke (this :f_downKeyEventHandler) :jm_getInstanceForDevice _deviceId) :jm_fireEventI _keyCodeAsInteger))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put "Key Event Error" this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT) _e))))))
     
 (set jm_keyReleasedByDevice (fn jm_keyReleasedByDevice [this _canvas _keyCode _deviceId]
-        (:jm_removeGameKeyEvent this _canvas _keyCode _deviceId false)))
+        (JR/invoke this :jm_removeGameKeyEvent _canvas _keyCode _deviceId false)))
     
 (set jm_removeGameKeyEvent (fn jm_removeGameKeyEvent [this _canvas _keyCode _deviceId _repeated]
         (try
             (do
-            (var _gameKey (:jm_getInstanceForCanvas (this :f_inputToGameKeyMapping) _canvas _keyCode))
+            (var _gameKey (JR/invoke (this :f_inputToGameKeyMapping) :jm_getInstanceForCanvas _canvas _keyCode))
             (if (not= _gameKey (this :f_NONE))
                 (do
                 (var _gameKeyEventSourceInterface _canvas)
-                (var _gameKeyEvent (:jm_getInstanceForInput (this :f_gameKeyEventFactory) _gameKeyEventSourceInterface _gameKey))
-                (:jm_fireEvent (this :f_upGameKeyEventHandler) _gameKeyEvent)
-                (JR/className (:jm_getInstanceForDevice (this :f_upGameKeyEventHandler) _deviceId)))
+                (var _gameKeyEvent (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForInput _gameKeyEventSourceInterface _gameKey))
+                (JR/invoke (this :f_upGameKeyEventHandler) :jm_fireEvent _gameKeyEvent)
+                (JR/invoke (JR/invoke (this :f_upGameKeyEventHandler) :jm_getInstanceForDevice _deviceId) :jm_fireEvent _gameKeyEvent))
                 (do
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) ((this :f_gameInputStrings) :f_NO_KEY)) _keyCode)) this ((this :f_gameInputStrings) :f_REMOVE_KEY_EVENT)))))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) "Key Event Error" this ((this :f_gameInputStrings) :f_REMOVE_KEY_EVENT) _e))))))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_gameInputStrings) :f_NO_KEY)) :jm_appendint _keyCode) :jm_toString) this ((this :f_gameInputStrings) :f_REMOVE_KEY_EVENT)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put "Key Event Error" this ((this :f_gameInputStrings) :f_REMOVE_KEY_EVENT) _e))))))
 
-(set jproto (table/setproto @{:jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice :jm_removeGameKeyEvent jm_removeGameKeyEvent} InputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "GameCanvasInputProcessor" :java-interfaces [] :jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyPressedByDevice_2 jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice :types_jm_keyReleasedByDevice_3 ["Any" "Canvas" "INT" "INT" ]  :jm_keyReleasedByDevice_3 jm_keyReleasedByDevice :jm_removeGameKeyEvent jm_removeGameKeyEvent :types_jm_removeGameKeyEvent_4 ["Any" "Canvas" "INT" "INT" "BOOLEAN" ]  :jm_removeGameKeyEvent_4 jm_removeGameKeyEvent} InputProcessor/jproto))
 
 

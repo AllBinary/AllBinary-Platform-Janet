@@ -33,24 +33,21 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VectorUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorUtil" :jname "org.allbinary.logic.VectorUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getSize (fn jm_getSize [this _anyType]
-    (label jreturn
         (var _vector _anyType)
-        (return jreturn (:jm_size _vector)))))
+        (JR/invoke _vector :jm_size)))
     
 (set jm_elementAt (fn jm_elementAt [this _anyType _index]
-    (label jreturn
         (var _vector _anyType)
-        (return jreturn (:jm_elementAt _vector _index)))))
+        (JR/invoke _vector :jm_elementAt _index)))
 
-(set jproto @{:jm_getSize jm_getSize :jm_elementAt jm_elementAt})
+(set jproto @{:java-type "VectorUtil" :java-interfaces [] :jm_getSize jm_getSize :types_jm_getSize_1 ["Any" "Any" ]  :jm_getSize_1 jm_getSize :jm_elementAt jm_elementAt :types_jm_elementAt_2 ["Any" "Any" "INT" ]  :jm_elementAt_2 jm_elementAt})
 
 

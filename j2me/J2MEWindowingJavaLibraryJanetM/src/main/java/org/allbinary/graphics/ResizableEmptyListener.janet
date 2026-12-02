@@ -22,13 +22,13 @@
 (var jm_onResizable nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResizableEmptyListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "ResizableEmptyListener" :jname "org.allbinary.graphics.ResizableEmptyListener"} jproto))
     this))
 
     
 (set jm_onResizable (fn jm_onResizable [this _isResizable]
     nil))
 
-(set jproto @{:jm_onResizable jm_onResizable})
+(set jproto @{:java-type "ResizableEmptyListener" :java-interfaces ["ResizableListenerInterface" ] :jm_onResizable jm_onResizable :jm_onResizable_1 jm_onResizable})
 
 

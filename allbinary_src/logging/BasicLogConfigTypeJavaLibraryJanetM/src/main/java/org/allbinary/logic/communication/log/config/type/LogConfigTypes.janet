@@ -31,9 +31,9 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LogConfigTypes"} jproto))
+    (var this (JR/constructorTable @{:jclass "LogConfigTypes" :jname "org.allbinary.logic.communication.log.config.type.LogConfigTypes"} jproto))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "LogConfigTypes" :java-interfaces [] })
 
 

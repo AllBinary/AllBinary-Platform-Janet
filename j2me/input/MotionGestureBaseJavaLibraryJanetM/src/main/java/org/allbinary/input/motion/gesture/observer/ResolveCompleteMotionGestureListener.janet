@@ -28,30 +28,30 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResolveCompleteMotionGestureListener" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ResolveCompleteMotionGestureListener" :jname "org.allbinary.input.motion.gesture.observer.ResolveCompleteMotionGestureListener" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF (this :f_logUtil) "MotionGesture to CompleteMotionGesture Reciever" this (_commonStrings :f_CONSTRUCTOR))
-        (:jm_addListener (CompleteMotionGestureInputEventHandler/jm_getInstance) (GameKeyFromMotionGestureEventListener/jnew_0))
+        (JR/invoke (this :f_logUtil) :jm_putF "MotionGesture to CompleteMotionGesture Reciever" this (_commonStrings :f_CONSTRUCTOR))
+        (JR/invoke (CompleteMotionGestureInputEventHandler/jm_getInstance) :jm_addListener (GameKeyFromMotionGestureEventListener/jnew_0))
     this))
     
 (set jm_onMotionGestureCompleted (fn jm_onMotionGestureCompleted [this _list]
         (var _configuration (MotionGestureConfigurationFactory/jm_getInstance))
-        (var _commandActionsList (:jm_getAssociateCommandActionsList _configuration))
-        (var _size (:jm_size _commandActionsList))
+        (var _commandActionsList (JR/invoke _configuration :jm_getAssociateCommandActionsList))
+        (var _size (JR/invoke _commandActionsList :jm_size))
         (do
             (var _index (JR/i32 (- _size 1)))
             (var jbreak false)
             (while (and (not jbreak) (>= _index 0))
                 (label jcontinue
             (var _association ((_commandActionsList :f_objectArray) _index))
-            (if (= (:jm_isMotionGestureArrayEquals _association _list) true)
+            (if (= (JR/invoke _association :jm_isMotionGestureArrayEquals _list) true)
                 (do
-                (var _completeMotionGestureInputEvent (:jm_getCommandAction _association))
-                (:jm_fireEvent (CompleteMotionGestureInputEventHandler/jm_getInstance) _completeMotionGestureInputEvent)
+                (var _completeMotionGestureInputEvent (JR/invoke _association :jm_getCommandAction))
+                (JR/invoke (CompleteMotionGestureInputEventHandler/jm_getInstance) :jm_fireEvent _completeMotionGestureInputEvent)
                 (do (set jbreak true) (return jcontinue)))))
                 (unless jbreak (set _index (JR/i32 (- _index 1))))))))
 
-(set jproto @{:jm_onMotionGestureCompleted jm_onMotionGestureCompleted})
+(set jproto @{:java-type "ResolveCompleteMotionGestureListener" :java-interfaces ["CompleteMotionGestureListenerInterface" ] :jm_onMotionGestureCompleted jm_onMotionGestureCompleted :types_jm_onMotionGestureCompleted_1 ["Any" "BasicArrayList" ]  :jm_onMotionGestureCompleted_1 jm_onMotionGestureCompleted})
 
 

@@ -38,7 +38,7 @@
 (var jm_getHashtable nil)
 
 (set jstatic_hashtable (fn jstatic_hashtable []
-  (when (= jcell_hashtable :jnone) (set jcell_hashtable (:jm_createHashtable (StdUtil/jm_getInstance))))
+  (when (= jcell_hashtable :jnone) (set jcell_hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable)))
   jcell_hashtable))
 (set jsetstatic_hashtable (fn jsetstatic_hashtable [value] (set jcell_hashtable value)))
 
@@ -54,37 +54,34 @@
 
     
 (set jnew_2 (fn jnew_2 [_label _text]
-    (var this (table/setproto @{:jclass "GameConfigurationTextInput" :f_label nil :f_text nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameConfigurationTextInput" :jname "org.allbinary.game.configuration.GameConfigurationTextInput" :f_label nil :f_text nil} jproto))
     (put this :f_label ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
     (put this :f_text ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
-        (:jm_setText this _text)
-        (:jm_setLabel this _label)
-        (JR/className (jstatic_hashtable))
+        (JR/invoke this :jm_setText _text)
+        (JR/invoke this :jm_setLabel _label)
+        (JR/invoke (jstatic_hashtable) :jm_put (JR/invoke this :jm_getLabel) this)
     this))
     
 (set jm_update (fn jm_update [_textField]
-        (var _anyType (:jm_getLabel _textField))
-        (var _gameConfigurationTextInput (JR/className (jstatic_hashtable)))
-        (:jm_setText _gameConfigurationTextInput (:jm_getString _textField))))
+        (var _anyType (JR/invoke _textField :jm_getLabel))
+        (var _gameConfigurationTextInput (JR/invoke (jstatic_hashtable) :jm_get _anyType))
+        (JR/invoke _gameConfigurationTextInput :jm_setText (JR/invoke _textField :jm_getString))))
     
 (set jm_setText (fn jm_setText [this _text]
         (set (this :f_text) _text)))
     
 (set jm_getText (fn jm_getText [this]
-    (label jreturn
-        (return jreturn (this :f_text)))))
+        (this :f_text)))
     
 (set jm_setLabel (fn jm_setLabel [this _label]
         (set (this :f_label) _label)))
     
 (set jm_getLabel (fn jm_getLabel [this]
-    (label jreturn
-        (return jreturn (this :f_label)))))
+        (this :f_label)))
     
 (set jm_getHashtable (fn jm_getHashtable []
-    (label jreturn
-        (return jreturn (jstatic_hashtable)))))
+        (jstatic_hashtable)))
 
-(set jproto @{:jm_setText jm_setText :jm_getText jm_getText :jm_setLabel jm_setLabel :jm_getLabel jm_getLabel})
+(set jproto @{:java-type "GameConfigurationTextInput" :java-interfaces [] :jm_setText jm_setText :types_jm_setText_1 ["Any" "String" ]  :jm_setText_1 jm_setText :jm_getText jm_getText :jm_getText_0 jm_getText :jm_setLabel jm_setLabel :types_jm_setLabel_1 ["Any" "String" ]  :jm_setLabel_1 jm_setLabel :jm_getLabel jm_getLabel :jm_getLabel_0 jm_getLabel})
 
 

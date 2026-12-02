@@ -36,20 +36,18 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TimeStampUtil" :f_simpleDataFormat nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TimeStampUtil" :jname "org.allbinary.time.TimeStampUtil" :f_simpleDataFormat nil} jproto))
     (put this :f_simpleDataFormat (SimpleDateFormat/jnew_1 "yyyy-MM-dd HH:mm:ss.SSS"))
     this))
     
 (set jm_getAsString (fn jm_getAsString [this]
-    (label jreturn
         (var _calendar (Calendar/jm_getInstance))
-        (var _date (:jm_getTime _calendar))
-        (return jreturn (:jm_format (this :f_simpleDataFormat) _date)))))
+        (var _date (JR/invoke _calendar :jm_getTime))
+        (JR/invoke (this :f_simpleDataFormat) :jm_format _date)))
 
-(set jproto @{:jm_getAsString jm_getAsString})
+(set jproto @{:java-type "TimeStampUtil" :java-interfaces [] :jm_getAsString jm_getAsString :jm_getAsString_0 jm_getAsString})
 
 

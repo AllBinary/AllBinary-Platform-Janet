@@ -26,17 +26,16 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoAccelerometerSensor"} jproto))
-    (JR/superInit this (AllBinaryOrientationSensor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NoAccelerometerSensor" :jname "org.allbinary.input.accelerometer.NoAccelerometerSensor"} jproto))
+    (JR/initReceiver this AllBinaryOrientationSensor/jproto AllBinaryOrientationSensor/jnew_0)
     this))
     
 (set jm_getOrientation (fn jm_getOrientation [this]
-    (label jreturn
-        (return jreturn (Orientation/jstatic_NONE)))))
+        (Orientation/jstatic_NONE)))
     
 (set jm_onSensorChange (fn jm_onSensorChange [this]
     nil))
 
-(set jproto (table/setproto @{:jm_getOrientation jm_getOrientation :jm_onSensorChange jm_onSensorChange} AllBinaryOrientationSensor/jproto))
+(set jproto (table/setproto @{:java-type "NoAccelerometerSensor" :java-interfaces [] :jm_getOrientation jm_getOrientation :jm_getOrientation_0 jm_getOrientation :jm_onSensorChange jm_onSensorChange :jm_onSensorChange_0 jm_onSensorChange} AllBinaryOrientationSensor/jproto))
 
 

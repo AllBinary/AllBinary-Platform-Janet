@@ -84,59 +84,53 @@
 
     
 (set jnew_3 (fn jnew_3 [_name _rectangle _viewPosition]
-    (var this (table/setproto @{:jclass "AllBinaryLayer" :f_viewPositionEvent nil :f_halfWidth 0 :f_halfHeight 0 :f_name nil :f_viewPosition nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryLayer" :jname "org.allbinary.layer.AllBinaryLayer" :f_viewPositionEvent nil :f_halfWidth 0 :f_halfHeight 0 :f_name nil :f_viewPosition nil} jproto))
+        (JR/initReceiver this Layer/jproto Layer/jnew_2 (JR/invoke _rectangle :jm_getWidth) (JR/invoke _rectangle :jm_getHeight))
     (put this :f_viewPositionEvent (ViewPositionEvent/jnew_1 this))
     
     
     
     (put this :f_viewPosition (ViewPositionBase/jstatic_NULL_VIEW_POSITION))
-        (JR/superInit this (Layer/jnew_2 (:jm_getWidth _rectangle) (:jm_getHeight _rectangle)))
         (var _localName nil)
-        (set _localName (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) _name) ((CommonSeps/jm_getInstance) :f_COLON)) (Integer/jm_toHexString (:jm_hashCode_1 (TsUtil/jm_getInstance) this)))))
+        (set _localName (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append _name) :jm_append ((CommonSeps/jm_getInstance) :f_COLON)) :jm_append (Integer/jm_toHexString (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this))) :jm_toString))
         (set (this :f_name) _localName)
-        (var _point (:jm_getPoint _rectangle))
-        (:jm_setPosition this (:jm_getX _point) (:jm_getY _point) (:jm_getZ _point))
-        (:jm_setHalfWidth this (brshift (:jm_getWidth this) 1))
-        (:jm_setHalfHeight this (brshift (:jm_getHeight this) 1))
+        (var _point (JR/invoke _rectangle :jm_getPoint))
+        (JR/invoke this :jm_setPosition (JR/invoke _point :jm_getX) (JR/invoke _point :jm_getY) (JR/invoke _point :jm_getZ))
+        (JR/invoke this :jm_setHalfWidth (brshift (JR/invoke this :jm_getWidth) 1))
+        (JR/invoke this :jm_setHalfHeight (brshift (JR/invoke this :jm_getHeight) 1))
         (set (this :f_viewPosition) _viewPosition)
-        (:jm_setAllbinaryLayer (this :f_viewPosition) this)
+        (JR/invoke (this :f_viewPosition) :jm_setAllbinaryLayer this)
     this))
     
 (set jm_setPosition (fn jm_setPosition [this _x _y _z]
-        ((get Layer/jproto :jm_setPosition) this _x _y _z)))
+        (JR/invokeFrom Layer/jproto this :jm_setPosition _x _y _z)))
     
 (set jm_moveDXYZ (fn jm_moveDXYZ [this _dx _dy _dz]
-        ((get Layer/jproto :jm_moveDXYZ) this _dx _dy _dz)))
+        (JR/invokeFrom Layer/jproto this :jm_moveDXYZ _dx _dy _dz)))
     
 (set jm_getXP (fn jm_getXP [this]
-    (label jreturn
-        (return jreturn ((get Layer/jproto :jm_getXP) this)))))
+        (JR/invokeFrom Layer/jproto this :jm_getXP)))
     
 (set jm_getYP (fn jm_getYP [this]
-    (label jreturn
-        (return jreturn ((get Layer/jproto :jm_getYP) this)))))
+        (JR/invokeFrom Layer/jproto this :jm_getYP)))
     
 (set jm_getZP (fn jm_getZP [this]
-    (label jreturn
-        (return jreturn ((get Layer/jproto :jm_getZP) this)))))
+        (JR/invokeFrom Layer/jproto this :jm_getZP)))
     
 (set jm_getWidth (fn jm_getWidth [this]
-    (label jreturn
-        (return jreturn ((get Layer/jproto :jm_getWidth) this)))))
+        (JR/invokeFrom Layer/jproto this :jm_getWidth)))
     
 (set jm_getHeight (fn jm_getHeight [this]
-    (label jreturn
-        (return jreturn ((get Layer/jproto :jm_getHeight) this)))))
+        (JR/invokeFrom Layer/jproto this :jm_getHeight)))
     
 (set jm_setVisible (fn jm_setVisible [this _visible]
-        ((get Layer/jproto :jm_setVisible) this _visible)))
+        (JR/invokeFrom Layer/jproto this :jm_setVisible _visible)))
     
 (set jm_isVisible (fn jm_isVisible [this]
-    (label jreturn
-        (return jreturn ((get Layer/jproto :jm_isVisible) this)))))
+        (JR/invokeFrom Layer/jproto this :jm_isVisible)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        ((get Layer/jproto :jm_paint) this _graphics)))
+        (JR/invokeFrom Layer/jproto this :jm_paint _graphics)))
     
 (set jm_onChangeEvent (fn jm_onChangeEvent [this _layerManagerEvent]
     nil))
@@ -145,108 +139,91 @@
     nil))
     
 (set jm_getX2 (fn jm_getX2 [this]
-    (label jreturn
-        (return jreturn (JR/i32 (+ (:jm_getXP this) (:jm_getWidth this)))))))
+        (JR/i32 (+ (JR/invoke this :jm_getXP) (JR/invoke this :jm_getWidth)))))
     
 (set jm_getY2 (fn jm_getY2 [this]
-    (label jreturn
-        (return jreturn (JR/i32 (+ (:jm_getYP this) (:jm_getHeight this)))))))
+        (JR/i32 (+ (JR/invoke this :jm_getYP) (JR/invoke this :jm_getHeight)))))
     
 (set jm_getZ2 (fn jm_getZ2 [this]
-    (label jreturn
-        (return jreturn (JR/i32 (+ (:jm_getZP this) (:jm_getDepth this)))))))
+        (JR/i32 (+ (JR/invoke this :jm_getZP) (JR/invoke this :jm_getDepth)))))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_setHalfWidth (fn jm_setHalfWidth [this _halfWidth]
         (set (this :f_halfWidth) _halfWidth)))
     
 (set jm_getHalfWidth (fn jm_getHalfWidth [this]
-    (label jreturn
-        (return jreturn (this :f_halfWidth)))))
+        (this :f_halfWidth)))
     
 (set jm_setHalfHeight (fn jm_setHalfHeight [this _halfHeight]
         (set (this :f_halfHeight) _halfHeight)))
     
 (set jm_getHalfHeight (fn jm_getHalfHeight [this]
-    (label jreturn
-        (return jreturn (this :f_halfHeight)))))
+        (this :f_halfHeight)))
     
 (set jm_getHalfDepth (fn jm_getHalfDepth [this]
-    (label jreturn
-        (return jreturn (JR/idiv (:jm_getDepth this) 2)))))
+        (JR/idiv (JR/i32 (JR/invoke this :jm_getDepth)) 2)))
     
 (set jm_getViewPosition (fn jm_getViewPosition [this]
-    (label jreturn
-        (return jreturn (this :f_viewPosition)))))
+        (this :f_viewPosition)))
     
 (set jm_setViewPosition (fn jm_setViewPosition [this _viewPosition]
         (set (this :f_viewPosition) _viewPosition)))
     
 (set jm_getGroupInterface (fn jm_getGroupInterface [this]
-    (label jreturn
-        (return jreturn ((BasicGroupFactory/jm_getInstance) :f_NONE_ARRAY)))))
+        ((BasicGroupFactory/jm_getInstance) :f_NONE_ARRAY)))
     
 (set jm_implmentsTickableInterface (fn jm_implmentsTickableInterface [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_implmentsGameInputInterface (fn jm_implmentsGameInputInterface [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_implmentsArtificialIntelligenceCompositeInterface (fn jm_implmentsArtificialIntelligenceCompositeInterface [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_implmentsCollidableInterface (fn jm_implmentsCollidableInterface [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_implementsThreedInterface (fn jm_implementsThreedInterface [this]
-    (label jreturn
-        (return jreturn (:jm_isAnyThreed (OpenGLFeatureUtil/jm_getInstance))))))
+        (JR/invoke (OpenGLFeatureUtil/jm_getInstance) :jm_isAnyThreed)))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
     
 (set jm_getMultiPlayerType (fn jm_getMultiPlayerType [this]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
     
 (set jm_toStringAppend (fn jm_toStringAppend [this _stringBuffer]
         (var _commonSeps (CommonSeps/jm_getInstance))
         (var _positionStrings (PositionStrings/jm_getInstance))
         (var _commonLabels (CommonLabels/jm_getInstance))
-        (:jm_append _stringBuffer (:jm_getName this))
-        (:jm_append _stringBuffer (_commonSeps :f_COLON))
-        (:jm_append _stringBuffer (jstatic_TYPE))
-        (:jm_appendint _stringBuffer (:jm_getType this))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_X_LABEL))
-        (:jm_appendint _stringBuffer (:jm_getXP this))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_Y_LABEL))
-        (:jm_appendint _stringBuffer (:jm_getYP this))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_Z_LABEL))
-        (:jm_appendint _stringBuffer (:jm_getZP this))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_commonLabels :f_WIDTH_LABEL))
-        (:jm_appendint _stringBuffer (:jm_getWidth this))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (_commonLabels :f_HEIGHT_LABEL))
-        (:jm_appendint _stringBuffer (:jm_getHeight this))))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke this :jm_getName))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COLON))
+        (JR/invoke _stringBuffer :jm_append (jstatic_TYPE))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getType))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_X_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getXP))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Y_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getYP))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Z_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getZP))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_commonLabels :f_WIDTH_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getWidth))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_commonLabels :f_HEIGHT_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getHeight))))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_toStringAppend this _stringBuffer)
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke this :jm_toStringAppend _stringBuffer)
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_setPosition jm_setPosition :jm_moveDXYZ jm_moveDXYZ :jm_getXP jm_getXP :jm_getYP jm_getYP :jm_getZP jm_getZP :jm_getWidth jm_getWidth :jm_getHeight jm_getHeight :jm_setVisible jm_setVisible :jm_isVisible jm_isVisible :jm_paint jm_paint :jm_onChangeEvent jm_onChangeEvent :jm_paintThreed jm_paintThreed :jm_getX2 jm_getX2 :jm_getY2 jm_getY2 :jm_getZ2 jm_getZ2 :jm_getName jm_getName :jm_setHalfWidth jm_setHalfWidth :jm_getHalfWidth jm_getHalfWidth :jm_setHalfHeight jm_setHalfHeight :jm_getHalfHeight jm_getHalfHeight :jm_getHalfDepth jm_getHalfDepth :jm_getViewPosition jm_getViewPosition :jm_setViewPosition jm_setViewPosition :jm_getGroupInterface jm_getGroupInterface :jm_implmentsTickableInterface jm_implmentsTickableInterface :jm_implmentsGameInputInterface jm_implmentsGameInputInterface :jm_implmentsArtificialIntelligenceCompositeInterface jm_implmentsArtificialIntelligenceCompositeInterface :jm_implmentsCollidableInterface jm_implmentsCollidableInterface :jm_implementsThreedInterface jm_implementsThreedInterface :jm_getType jm_getType :jm_getMultiPlayerType jm_getMultiPlayerType :jm_toStringAppend jm_toStringAppend :jm_toString jm_toString} Layer/jproto))
+(set jproto (table/setproto @{:java-type "AllBinaryLayer" :java-interfaces ["LayerInterface" ] :jm_setPosition jm_setPosition :jm_setPosition_3 jm_setPosition :jm_moveDXYZ jm_moveDXYZ :jm_moveDXYZ_3 jm_moveDXYZ :jm_getXP jm_getXP :jm_getXP_0 jm_getXP :jm_getYP jm_getYP :jm_getYP_0 jm_getYP :jm_getZP jm_getZP :jm_getZP_0 jm_getZP :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth :jm_getHeight jm_getHeight :jm_getHeight_0 jm_getHeight :jm_setVisible jm_setVisible :jm_setVisible_1 jm_setVisible :jm_isVisible jm_isVisible :jm_isVisible_0 jm_isVisible :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_onChangeEvent jm_onChangeEvent :types_jm_onChangeEvent_1 ["Any" "ViewPositionEvent" ]  :jm_onChangeEvent_1 jm_onChangeEvent :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed :jm_getX2 jm_getX2 :jm_getX2_0 jm_getX2 :jm_getY2 jm_getY2 :jm_getY2_0 jm_getY2 :jm_getZ2 jm_getZ2 :jm_getZ2_0 jm_getZ2 :jm_getName jm_getName :jm_getName_0 jm_getName :jm_setHalfWidth jm_setHalfWidth :jm_setHalfWidth_1 jm_setHalfWidth :jm_getHalfWidth jm_getHalfWidth :jm_getHalfWidth_0 jm_getHalfWidth :jm_setHalfHeight jm_setHalfHeight :jm_setHalfHeight_1 jm_setHalfHeight :jm_getHalfHeight jm_getHalfHeight :jm_getHalfHeight_0 jm_getHalfHeight :jm_getHalfDepth jm_getHalfDepth :jm_getHalfDepth_0 jm_getHalfDepth :jm_getViewPosition jm_getViewPosition :jm_getViewPosition_0 jm_getViewPosition :jm_setViewPosition jm_setViewPosition :types_jm_setViewPosition_1 ["Any" "ViewPositionBase" ]  :jm_setViewPosition_1 jm_setViewPosition :jm_getGroupInterface jm_getGroupInterface :jm_getGroupInterface_0 jm_getGroupInterface :jm_implmentsTickableInterface jm_implmentsTickableInterface :jm_implmentsTickableInterface_0 jm_implmentsTickableInterface :jm_implmentsGameInputInterface jm_implmentsGameInputInterface :jm_implmentsGameInputInterface_0 jm_implmentsGameInputInterface :jm_implmentsArtificialIntelligenceCompositeInterface jm_implmentsArtificialIntelligenceCompositeInterface :jm_implmentsArtificialIntelligenceCompositeInterface_0 jm_implmentsArtificialIntelligenceCompositeInterface :jm_implmentsCollidableInterface jm_implmentsCollidableInterface :jm_implmentsCollidableInterface_0 jm_implmentsCollidableInterface :jm_implementsThreedInterface jm_implementsThreedInterface :jm_implementsThreedInterface_0 jm_implementsThreedInterface :jm_getType jm_getType :jm_getType_0 jm_getType :jm_getMultiPlayerType jm_getMultiPlayerType :jm_getMultiPlayerType_0 jm_getMultiPlayerType :jm_toStringAppend jm_toStringAppend :types_jm_toStringAppend_1 ["Any" "StringMaker" ]  :jm_toStringAppend_1 jm_toStringAppend :jm_toString jm_toString :jm_toString_0 jm_toString} Layer/jproto))
 
 

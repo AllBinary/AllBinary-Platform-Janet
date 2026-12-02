@@ -39,45 +39,44 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PressGameKeyEventHandler" :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PressGameKeyEventHandler" :jname "org.allbinary.game.input.event.PressGameKeyEventHandler" :f_list nil} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     (put this :f_list (BasicArrayListD/jnew_0))
-    (JR/superInit this (BasicEventHandler/jnew_0))
     this))
     
 (set jm_addListener (fn jm_addListener [this _playerGameInput]
-        (if (not (:jm_contains (this :f_list) _playerGameInput))
+        (if (not (JR/invoke (this :f_list) :jm_contains _playerGameInput))
             (do
-            (:jm_add (this :f_list) _playerGameInput)))))
+            (JR/invoke (this :f_list) :jm_add _playerGameInput)))))
     
 (set jm_removeAllListeners (fn jm_removeAllListeners [this]
-        (:jm_clear (this :f_list))
-        ((get BasicEventHandler/jproto :jm_removeAllListeners) this)))
+        (JR/invoke (this :f_list) :jm_clear)
+        (JR/invokeFrom BasicEventHandler/jproto this :jm_removeAllListeners)))
     
 (set jm_removeListener (fn jm_removeListener [this _eventListenerInterface]
-        (:jm_remove (this :f_list) _eventListenerInterface)
-        ((get BasicEventHandler/jproto :jm_removeListener) this _eventListenerInterface)))
+        (JR/invoke (this :f_list) :jm_remove _eventListenerInterface)
+        (JR/invokeFrom BasicEventHandler/jproto this :jm_removeListener _eventListenerInterface)))
     
 (set jm_fireEvent (fn jm_fireEvent [this _eventObject]
         (do
-            (var _index (:jm_size (this :f_list)))
+            (var _index (JR/invoke (this :f_list) :jm_size))
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
             (try
                 (do
                 (var _playerGameInput (((this :f_list) :f_objectArray) _index))
-                (:jm_onPressGameKeyEvent _playerGameInput _eventObject))
-                ([_e] (do
-                (JR/className (this :f_logUtil))))))))
-        ((get BasicEventHandler/jproto :jm_fireEvent) this _eventObject)))
+                (JR/invoke _playerGameInput :jm_onPressGameKeyEvent _eventObject))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((EventStrings/jm_getInstance) :f_FIRE_EVENT) _e)))))))
+        (JR/invokeFrom BasicEventHandler/jproto this :jm_fireEvent _eventObject)))
     
 (set jm_process (fn jm_process [this _eventObject _eventListenerInterface]
         (var _pressGameKeyEventListenerInterface _eventListenerInterface)
-        (:jm_onPressGameKeyEvent _pressGameKeyEventListenerInterface _eventObject)))
+        (JR/invoke _pressGameKeyEventListenerInterface :jm_onPressGameKeyEvent _eventObject)))
 
-(set jproto (table/setproto @{:jm_addListener jm_addListener :jm_removeAllListeners jm_removeAllListeners :jm_removeListener jm_removeListener :jm_fireEvent jm_fireEvent :jm_process jm_process} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "PressGameKeyEventHandler" :java-interfaces [] :jm_addListener jm_addListener :types_jm_addListener_1 ["Any" "PlayerGameInput" ]  :jm_addListener_1 jm_addListener :jm_removeAllListeners jm_removeAllListeners :jm_removeAllListeners_0 jm_removeAllListeners :jm_removeListener jm_removeListener :types_jm_removeListener_1 ["Any" "EventListenerInterface" ]  :jm_removeListener_1 jm_removeListener :jm_fireEvent jm_fireEvent :types_jm_fireEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_fireEvent_1 jm_fireEvent :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryEventObject" "EventListenerInterface" ]  :jm_process_2 jm_process} BasicEventHandler/jproto))
 
 

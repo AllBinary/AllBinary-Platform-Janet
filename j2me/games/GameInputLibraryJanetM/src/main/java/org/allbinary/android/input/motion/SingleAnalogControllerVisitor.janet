@@ -25,16 +25,16 @@
 
     
 (set jnew_1 (fn jnew_1 [_playerInputId]
-    (var this (table/setproto @{:jclass "SingleAnalogControllerVisitor" :f_playerInputId 0} jproto))
+    (var this (JR/constructorTable @{:jclass "SingleAnalogControllerVisitor" :jname "org.allbinary.android.input.motion.SingleAnalogControllerVisitor" :f_playerInputId 0} jproto))
+    (JR/initReceiver this AnalogControllerVisitor/jproto AnalogControllerVisitor/jnew_0)
     
-    (JR/superInit this (AnalogControllerVisitor/jnew_0))
         (set (this :f_playerInputId) _playerInputId)
     this))
     
 (set jm_process (fn jm_process [this _allbinaryLayerManager _analogLocationInputProcessor]
-        (var _analogLocationInput (:jm_getInstanceForPlayer (AnalogLocationInputFactory/jm_getInstance) (this :f_playerInputId)))
-        (:jm_process _analogLocationInputProcessor _allbinaryLayerManager _analogLocationInput)))
+        (var _analogLocationInput (JR/invoke (AnalogLocationInputFactory/jm_getInstance) :jm_getInstanceForPlayer (this :f_playerInputId)))
+        (JR/invoke _analogLocationInputProcessor :jm_process _allbinaryLayerManager _analogLocationInput)))
 
-(set jproto (table/setproto @{:jm_process jm_process} AnalogControllerVisitor/jproto))
+(set jproto (table/setproto @{:java-type "SingleAnalogControllerVisitor" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryLayerManager" "AnalogLocationInputProcessor" ]  :jm_process_2 jm_process} AnalogControllerVisitor/jproto))
 
 

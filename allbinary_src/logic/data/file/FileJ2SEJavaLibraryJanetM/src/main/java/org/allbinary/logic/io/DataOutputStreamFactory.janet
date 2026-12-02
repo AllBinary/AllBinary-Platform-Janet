@@ -35,27 +35,24 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DataOutputStreamFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "DataOutputStreamFactory" :jname "org.allbinary.logic.io.DataOutputStreamFactory"} jproto))
     this))
 
     
 (set jm_getInstance_0 (fn jm_getInstance_0 []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInstanceForAbFile (fn jm_getInstanceForAbFile [this _file]
-    (label jreturn
         (var _idFileOutputStream (AbFileOutputStream/jm_createFromAbFile _file))
         (var _idOutData (AbDataOutputStream/jnew_1 _idFileOutputStream))
-        (return jreturn _idOutData))))
+        _idOutData))
     
 (set jm_getInstance_2 (fn jm_getInstance_2 [this _filePath _fileName]
-    (label jreturn
         (var _fileStreamFactory (FileStreamFactory/jm_getInstance_0))
-        (var _fileOutputStream (:jm_getFileOutputStreamInstance _fileStreamFactory _filePath _fileName))
+        (var _fileOutputStream (JR/invoke _fileStreamFactory :jm_getFileOutputStreamInstance _filePath _fileName))
         (var _idOutData (AbDataOutputStream/jnew_1 _fileOutputStream))
-        (return jreturn _idOutData))))
+        _idOutData))
 
-(set jproto @{:jm_getInstanceForAbFile jm_getInstanceForAbFile :jm_getInstance_2 jm_getInstance_2})
+(set jproto @{:java-type "DataOutputStreamFactory" :java-interfaces [] :jm_getInstanceForAbFile jm_getInstanceForAbFile :types_jm_getInstanceForAbFile_1 ["Any" "AbFile" ]  :jm_getInstanceForAbFile_1 jm_getInstanceForAbFile :jm_getInstance_2 jm_getInstance_2 :types_jm_getInstance_2 ["Any" "String" "String" ] })
 
 

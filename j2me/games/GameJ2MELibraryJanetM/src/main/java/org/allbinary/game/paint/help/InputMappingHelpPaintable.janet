@@ -62,7 +62,8 @@
 
     
 (set jnew_3 (fn jnew_3 [_gameInputMappingArray _backgroundBasicColor _basicColor]
-    (var this (table/setproto @{:jclass "InputMappingHelpPaintable" :f_logUtil nil :f_commonStrings nil :f_commonSeps nil :f_stringUtil nil :f_basicColorFactory nil :f_NONE nil :f_EMPTY_STRING nil :f_gameInputMappingArray nil :f_keyMappingArray nil :f_actionBasicColor nil :f_inputBasicColorArray nil :f_selectedBasicColor nil :f_updateMyFontProperties nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InputMappingHelpPaintable" :jname "org.allbinary.game.paint.help.InputMappingHelpPaintable" :f_logUtil nil :f_commonStrings nil :f_commonSeps nil :f_stringUtil nil :f_basicColorFactory nil :f_NONE nil :f_EMPTY_STRING nil :f_gameInputMappingArray nil :f_keyMappingArray nil :f_actionBasicColor nil :f_inputBasicColorArray nil :f_selectedBasicColor nil :f_updateMyFontProperties nil} jproto))
+        (JR/initReceiver this HelpPaintable/jproto HelpPaintable/jnew_3 "Input Mapping" _backgroundBasicColor _basicColor)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_commonSeps (CommonSeps/jm_getInstance))
@@ -76,9 +77,8 @@
     (put this :f_inputBasicColorArray (seq [jindex1 :range [0 0]] (array/new-filled 0 nil)))
     
     (put this :f_updateMyFontProperties (UpdateMyFontProperties/jnew_0))
-        (JR/superInit this (HelpPaintable/jnew_3 "Input Mapping" _backgroundBasicColor _basicColor))
         (set (this :f_gameInputMappingArray) _gameInputMappingArray)
-        (:jm_update this (this :f_NONE) (this :f_NONE))
+        (JR/invoke this :jm_update (this :f_NONE) (this :f_NONE))
         (if (or (= _backgroundBasicColor ((this :f_basicColorFactory) :f_WHITE)) (= _basicColor ((this :f_basicColorFactory) :f_WHITE)))
             (do
             (set (this :f_selectedBasicColor) ((this :f_basicColorFactory) :f_RED)))
@@ -87,15 +87,15 @@
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
+        (var _font (JR/invoke _graphics :jm_getFont))
         (var _updateMyFontProperties (UpdateMyFontProperties/jnew_0))
-        (set (_updateMyFontProperties :f_charHeight) (:jm_getHeight _font))
+        (set (_updateMyFontProperties :f_charHeight) (JR/invoke _font :jm_getHeight))
         (var _stringMaker (StringMaker/jnew_0))
         (var _inputInfo (this :f_inputInfo))
         (var _size (length _inputInfo))
         (set (_updateMyFontProperties :f_actionStringArray) (array/new-filled _size nil))
-        (set (_updateMyFontProperties :f_keymappingBeginWidthArray) (array/new-filled _size 0))
-        (set (_updateMyFontProperties :f_actionStringDeltaXArray) (array/new-filled _size 0))
+        (set (_updateMyFontProperties :f_keymappingBeginWidthArray) (JR/tagArray "I" (array/new-filled _size 0)))
+        (set (_updateMyFontProperties :f_actionStringDeltaXArray) (JR/tagArray "I" (array/new-filled _size 0)))
         (set (_updateMyFontProperties :f_inputDeltaXArray) (seq [jindex1 :range [0 _size]] (array/new-filled 0 0)))
         (set (_updateMyFontProperties :f_sepArray) (seq [jindex1 :range [0 _size]] (array/new-filled 0 nil)))
         (set (_updateMyFontProperties :f_sepWidthArray) (seq [jindex1 :range [0 _size]] (array/new-filled 0 0)))
@@ -109,47 +109,47 @@
             (while (< _index _size)
                 (do
             (set _list ((this :f_keyMappingArray) _index))
-            (set _keyMappings (:jm_get this _list))
-            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-            (set _actionString (:jm_toString (:jm_append (:jm_append (:jm_append (:jm_append _stringMaker (_inputInfo _index)) ((this :f_commonSeps) :f_COLON)) ((this :f_commonSeps) :f_SPACE)) ((this :f_commonSeps) :f_SPACE))))
+            (set _keyMappings (JR/invoke this :jm_get _list))
+            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+            (set _actionString (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (_inputInfo _index)) :jm_append ((this :f_commonSeps) :f_COLON)) :jm_append ((this :f_commonSeps) :f_SPACE)) :jm_append ((this :f_commonSeps) :f_SPACE)) :jm_toString))
             (set ((_updateMyFontProperties :f_actionStringArray) _index) _actionString)
-            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-            (set ((_updateMyFontProperties :f_keymappingBeginWidthArray) _index) (brshift (:jm_stringWidth _font (:jm_toString (:jm_append (:jm_append _stringMaker ((_updateMyFontProperties :f_actionStringArray) _index)) _keyMappings))) 1))
-            (set ((_updateMyFontProperties :f_actionStringDeltaXArray) _index) (:jm_stringWidth _font _actionString))
-            (set _size2 (:jm_size _list))
-            (set ((_updateMyFontProperties :f_inputDeltaXArray) _index) (array/new-filled _size2 0))
+            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+            (set ((_updateMyFontProperties :f_keymappingBeginWidthArray) _index) (brshift (JR/invoke _font :jm_stringWidth (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append ((_updateMyFontProperties :f_actionStringArray) _index)) :jm_append _keyMappings) :jm_toString)) 1))
+            (set ((_updateMyFontProperties :f_actionStringDeltaXArray) _index) (JR/invoke _font :jm_stringWidth _actionString))
+            (set _size2 (JR/invoke _list :jm_size))
+            (set ((_updateMyFontProperties :f_inputDeltaXArray) _index) (JR/tagArray "I" (array/new-filled _size2 0)))
             (set ((_updateMyFontProperties :f_sepArray) _index) (array/new-filled _size2 nil))
-            (set ((_updateMyFontProperties :f_sepWidthArray) _index) (array/new-filled _size2 0))
+            (set ((_updateMyFontProperties :f_sepWidthArray) _index) (JR/tagArray "I" (array/new-filled _size2 0)))
             (do
                 (var _index2 0)
                 (while (< _index2 _size2)
                     (do
                 (set _input ((_list :f_objectArray) _index2))
-                (set (((_updateMyFontProperties :f_inputDeltaXArray) _index) _index2) (:jm_stringWidth _font (:jm_getName _input)))
+                (set (((_updateMyFontProperties :f_inputDeltaXArray) _index) _index2) (JR/invoke _font :jm_stringWidth (JR/invoke _input :jm_getName)))
                 (set (((_updateMyFontProperties :f_sepArray) _index) _index2) (this :f_EMPTY_STRING))
-                (if (< (JR/i32 (+ _index2 1)) (:jm_size _list))
+                (if (< (JR/i32 (+ _index2 1)) (JR/invoke _list :jm_size))
                     (do
-                    (if (= (:jm_size _list) 2)
+                    (if (= (JR/invoke _list :jm_size) 2)
                         (do
                         (set (((_updateMyFontProperties :f_sepArray) _index) _index2) (jstatic_AND)))
                         (do
-                        (if (= (JR/i32 (+ _index2 2)) (:jm_size _list))
+                        (if (= (JR/i32 (+ _index2 2)) (JR/invoke _list :jm_size))
                             (do
                             (set (((_updateMyFontProperties :f_sepArray) _index) _index2) (jstatic_MORE_THAN_TWO_IN_LIST_AND)))
                             (do
                             (set (((_updateMyFontProperties :f_sepArray) _index) _index2) (jstatic_SEP))))))))
                 (if (not= (((_updateMyFontProperties :f_sepArray) _index) _index2) (this :f_EMPTY_STRING))
                     (do
-                    (set (((_updateMyFontProperties :f_sepWidthArray) _index) _index2) (:jm_stringWidth _font (((_updateMyFontProperties :f_sepArray) _index) _index2))))))
+                    (set (((_updateMyFontProperties :f_sepWidthArray) _index) _index2) (JR/invoke _font :jm_stringWidth (((_updateMyFontProperties :f_sepArray) _index) _index2))))))
                     (do (set _index2 (JR/i32 (+ _index2 1)))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
         (set (this :f_updateMyFontProperties) _updateMyFontProperties)
-        ((get HelpPaintable/jproto :jm_updateMeasurement) this _graphics)))
+        (JR/invokeFrom HelpPaintable/jproto this :jm_updateMeasurement _graphics)))
     
 (set jm_update (fn jm_update [this _selectedGameKey _selectedInput]
         (var _stringMaker (StringMaker/jnew_0))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_append (:jm_append (:jm_append _stringMaker ((CommonLabels/jm_getInstance) :f_START_LABEL)) "selected GameKey: ") (:jm_toString_1 (this :f_stringUtil) _selectedGameKey)) " Input: ") (:jm_toString_1 (this :f_stringUtil) _selectedInput))) this ((this :f_commonStrings) :f_UPDATE))
-        (var _gameKeyMapping (:jm_getPersistentInputMappingInstance (PlatformInputMappingFactory/jm_getInstance)))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_append "selected GameKey: ") :jm_append (JR/invoke (this :f_stringUtil) :jm_toString _selectedGameKey)) :jm_append " Input: ") :jm_append (JR/invoke (this :f_stringUtil) :jm_toString _selectedInput)) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
+        (var _gameKeyMapping (JR/invoke (PlatformInputMappingFactory/jm_getInstance) :jm_getPersistentInputMappingInstance))
         (var _size (length (this :f_gameInputMappingArray)))
         (var _keyInfo (array/new-filled _size nil))
         (var _keyMappingArray (array/new-filled _size nil))
@@ -163,9 +163,9 @@
             (while (< _index _size)
                 (do
             (set _gameInputMapping ((this :f_gameInputMappingArray) _index))
-            (set _gameKey (:jm_getGameKey _gameInputMapping))
-            (set _list (JR/className (:jm_getInputMapping _gameKeyMapping)))
-            (var _size2 (:jm_size _list))
+            (set _gameKey (JR/invoke _gameInputMapping :jm_getGameKey))
+            (set _list (JR/invoke (JR/invoke _gameKeyMapping :jm_getInputMapping) :jm_getMappedInput _gameKey))
+            (var _size2 (JR/invoke _list :jm_size))
             (set (_inputBasicColorArray _index) (array/new-filled _size2 nil))
             (do
                 (var _index2 0)
@@ -175,56 +175,55 @@
                     (do (set _index2 (JR/i32 (+ _index2 1))))))
             (if (= _gameKey _selectedGameKey)
                 (do
-                (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append _stringMaker "Found: selected GameKey: ") (:jm_toString_1 (this :f_stringUtil) _selectedGameKey))) this ((this :f_commonStrings) :f_UPDATE))
+                (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append "Found: selected GameKey: ") :jm_append (JR/invoke (this :f_stringUtil) :jm_toString _selectedGameKey)) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
                 (set (_actionBasicColor _index) (this :f_selectedBasicColor))
-                (var _indexOfSelectedInput (:jm_indexOf _list _selectedInput))
+                (var _indexOfSelectedInput (JR/invoke _list :jm_indexOf _selectedInput))
                 (if (>= _indexOfSelectedInput 0)
                     (do
-                    (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                    (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append _stringMaker "Found: selected Input: ") (:jm_toString_1 (this :f_stringUtil) _selectedInput))) this ((this :f_commonStrings) :f_UPDATE))
+                    (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                    (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append "Found: selected Input: ") :jm_append (JR/invoke (this :f_stringUtil) :jm_toString _selectedInput)) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
                     (set ((_inputBasicColorArray _index) _indexOfSelectedInput) (this :f_selectedBasicColor)))))
                 (do
                 (set (_actionBasicColor _index) (this :f_basicColor))))
-            (set (_keyInfo _index) (:jm_getName _gameInputMapping))
+            (set (_keyInfo _index) (JR/invoke _gameInputMapping :jm_getName))
             (set (_keyMappingArray _index) _list))
                 (do (set _index (JR/i32 (+ _index 1))))))
         (set (this :f_keyMappingArray) _keyMappingArray)
         (set (this :f_actionBasicColor) _actionBasicColor)
         (set (this :f_inputBasicColorArray) _inputBasicColorArray)
-        ((get HelpPaintable/jproto :jm_setInputInfoP) this _keyInfo)
+        (JR/invokeFrom HelpPaintable/jproto this :jm_setInputInfoP _keyInfo)
         (set (this :f_myFontProcessor) (this :f_updateMyFontProcessor))))
     
 (set jm_get (fn jm_get [this _keyList]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (var _key nil)
-        (var _size (:jm_size _keyList))
+        (var _size (JR/invoke _keyList :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (set _key ((_keyList :f_objectArray) _index))
-            (:jm_append _stringBuffer (:jm_getName _key))
-            (if (< (JR/i32 (+ _index 1)) (:jm_size _keyList))
+            (JR/invoke _stringBuffer :jm_append (JR/invoke _key :jm_getName))
+            (if (< (JR/i32 (+ _index 1)) (JR/invoke _keyList :jm_size))
                 (do
-                (if (= (:jm_size _keyList) 2)
+                (if (= (JR/invoke _keyList :jm_size) 2)
                     (do
-                    (:jm_append _stringBuffer (jstatic_AND)))
+                    (JR/invoke _stringBuffer :jm_append (jstatic_AND)))
                     (do
-                    (if (= (JR/i32 (+ _index 2)) (:jm_size _keyList))
+                    (if (= (JR/i32 (+ _index 2)) (JR/invoke _keyList :jm_size))
                         (do
-                        (:jm_append _stringBuffer (jstatic_MORE_THAN_TWO_IN_LIST_AND)))
+                        (JR/invoke _stringBuffer :jm_append (jstatic_MORE_THAN_TWO_IN_LIST_AND)))
                         (do
-                        (:jm_append _stringBuffer (jstatic_SEP)))))))))
+                        (JR/invoke _stringBuffer :jm_append (jstatic_SEP)))))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_toString)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (JR/className (this :f_myFontProcessor))
-        (var _halfWidth (JR/className (this :f_displayInfo)))
-        (:jm_setColor _graphics (:jm_intValue (this :f_basicColor)))
-        (:jm_drawString _graphics (this :f_title) (JR/i32 (- _halfWidth (this :f_titleBeginWidth))) ((this :f_updateMyFontProperties) :f_charHeight) (this :f_anchor))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (var _halfWidth (JR/invoke (this :f_displayInfo) :jm_getLastHalfWidth))
+        (JR/invoke _graphics :jm_setColor (JR/invoke (this :f_basicColor) :jm_intValue))
+        (JR/invoke _graphics :jm_drawString (this :f_title) (JR/i32 (- _halfWidth (this :f_titleBeginWidth))) ((this :f_updateMyFontProperties) :f_charHeight) (this :f_anchor))
         (var _inputInfo (this :f_inputInfo))
         (var _size (length _inputInfo))
         (var _y 0)
@@ -242,27 +241,27 @@
             (set _y (JR/i32 (* (JR/i32 (+ _index 3)) ((this :f_updateMyFontProperties) :f_charHeight))))
             (set _deltaX 0)
             (set _list ((this :f_keyMappingArray) _index))
-            (set _size2 (:jm_size _list))
+            (set _size2 (JR/invoke _list :jm_size))
             (set _beginWidth (((this :f_updateMyFontProperties) :f_keymappingBeginWidthArray) _index))
-            (:jm_setColor _graphics (JR/className ((this :f_actionBasicColor) _index)))
+            (JR/invoke _graphics :jm_setColor (JR/invoke ((this :f_actionBasicColor) _index) :jm_intValue))
             (set _actionString (((this :f_updateMyFontProperties) :f_actionStringArray) _index))
-            (:jm_drawString _graphics _actionString (JR/i32 (+ (JR/i32 (- _halfWidth _beginWidth)) _deltaX)) _y (this :f_anchor))
+            (JR/invoke _graphics :jm_drawString _actionString (JR/i32 (+ (JR/i32 (- _halfWidth _beginWidth)) _deltaX)) _y (this :f_anchor))
             (set _deltaX (JR/i32 (+ _deltaX (((this :f_updateMyFontProperties) :f_actionStringDeltaXArray) _index))))
             (do
                 (var _index2 0)
                 (while (< _index2 _size2)
                     (do
                 (set _input ((_list :f_objectArray) _index2))
-                (:jm_setColor _graphics (JR/className (((this :f_inputBasicColorArray) _index) _index2)))
-                (:jm_drawString _graphics (:jm_getName _input) (JR/i32 (+ (JR/i32 (- _halfWidth _beginWidth)) _deltaX)) _y (this :f_anchor))
+                (JR/invoke _graphics :jm_setColor (JR/invoke (((this :f_inputBasicColorArray) _index) _index2) :jm_intValue))
+                (JR/invoke _graphics :jm_drawString (JR/invoke _input :jm_getName) (JR/i32 (+ (JR/i32 (- _halfWidth _beginWidth)) _deltaX)) _y (this :f_anchor))
                 (set _deltaX (JR/i32 (+ _deltaX ((((this :f_updateMyFontProperties) :f_inputDeltaXArray) _index) _index2))))
                 (set _sep ((((this :f_updateMyFontProperties) :f_sepArray) _index) _index2))
-                (:jm_setColor _graphics (:jm_intValue (this :f_basicColor)))
-                (:jm_drawString _graphics _sep (JR/i32 (+ (JR/i32 (- _halfWidth _beginWidth)) _deltaX)) _y (this :f_anchor))
+                (JR/invoke _graphics :jm_setColor (JR/invoke (this :f_basicColor) :jm_intValue))
+                (JR/invoke _graphics :jm_drawString _sep (JR/i32 (+ (JR/i32 (- _halfWidth _beginWidth)) _deltaX)) _y (this :f_anchor))
                 (set _deltaX (JR/i32 (+ _deltaX ((((this :f_updateMyFontProperties) :f_sepWidthArray) _index) _index2)))))
                     (do (set _index2 (JR/i32 (+ _index2 1)))))))
                 (do (set _index (JR/i32 (+ _index 1))))))))
 
-(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_update jm_update :jm_get jm_get :jm_paint jm_paint} HelpPaintable/jproto))
+(set jproto (table/setproto @{:java-type "InputMappingHelpPaintable" :java-interfaces [] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_update jm_update :types_jm_update_2 ["Any" "GameKey" "Input" ]  :jm_update_2 jm_update :jm_get jm_get :types_jm_get_1 ["Any" "BasicArrayList" ]  :jm_get_1 jm_get :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} HelpPaintable/jproto))
 
 

@@ -39,28 +39,27 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ReleaseTouchInputToGameKeyEventAction" :f_NONE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ReleaseTouchInputToGameKeyEventAction" :jname "org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction" :f_NONE nil} jproto))
+        (JR/initReceiver this GameKeyCompleteMotionGestureInputEvent/jproto GameKeyCompleteMotionGestureInputEvent/jnew_3 "Release Action" ((TouchMotionGestureFactory/jm_getInstance) :f_RELEASED) (JR/invoke (JR/invoke (PlatformInputMappingFactory/jm_getInstance) :jm_getPersistentInputMappingInstance) :jm_getInputMapping))
     (put this :f_NONE ((GameKeyFactory/jm_getInstance) :f_NONE))
-        (JR/superInit this (GameKeyCompleteMotionGestureInputEvent/jnew_3 "Release Action" ((TouchMotionGestureFactory/jm_getInstance) :f_RELEASED) (JR/className (:jm_getPersistentInputMappingInstance (PlatformInputMappingFactory/jm_getInstance)))))
         (try
             (do
-            (:jm_setGameKey this (this :f_NONE))
-            (:jm_setGameKeyEvent this (:jm_getInstanceForInput (GameKeyEventFactory/jm_getInstance) this (this :f_NONE))))
-            ([_e] (do
+            (JR/invoke this :jm_setGameKey (this :f_NONE))
+            (JR/invoke this :jm_setGameKeyEvent (JR/invoke (GameKeyEventFactory/jm_getInstance) :jm_getInstanceForInput this (this :f_NONE))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (JR/className (this :f_logUtil)))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CONSTRUCTOR) _e))))
     this))
     
 (set jm_update (fn jm_update [this]
     nil))
 
-(set jproto (table/setproto @{:jm_update jm_update} GameKeyCompleteMotionGestureInputEvent/jproto))
+(set jproto (table/setproto @{:java-type "ReleaseTouchInputToGameKeyEventAction" :java-interfaces [] :jm_update jm_update :jm_update_0 jm_update} GameKeyCompleteMotionGestureInputEvent/jproto))
 
 

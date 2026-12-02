@@ -33,20 +33,18 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlatformAssetManager"} jproto))
+    (var this (JR/constructorTable @{:jclass "PlatformAssetManager" :jname "org.allbinary.logic.system.PlatformAssetManager"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getResourceAsStream (fn jm_getResourceAsStream [this _resource]
-    (label jreturn
         (var _resourceUtil (ResourceUtil/jm_getInstance))
-        (var _inputStream (:jm_getResourceAsStream _resourceUtil _resource))
-        (return jreturn _inputStream))))
+        (var _inputStream (JR/invoke _resourceUtil :jm_getResourceAsStream _resource))
+        _inputStream))
 
-(set jproto @{:jm_getResourceAsStream jm_getResourceAsStream})
+(set jproto @{:java-type "PlatformAssetManager" :java-interfaces [] :jm_getResourceAsStream jm_getResourceAsStream :types_jm_getResourceAsStream_1 ["Any" "String" ]  :jm_getResourceAsStream_1 jm_getResourceAsStream})
 
 

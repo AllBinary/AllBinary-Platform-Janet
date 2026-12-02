@@ -52,14 +52,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TestingInputSingleton" :f_inputProcessorArray nil :f_testInputPaintable nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TestingInputSingleton" :jname "org.allbinary.game.input.TestingInputSingleton" :f_inputProcessorArray nil :f_testInputPaintable nil} jproto))
+        (JR/initReceiver this AllBinaryGameLayer/jproto AllBinaryGameLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (RectangleFactory/jstatic_SINGLETON) (ViewPosition/jm_getInstanceD))
     (put this :f_inputProcessorArray (array/new-filled ((InputFactory/jm_getInstance) :f_MAX) nil))
     (put this :f_testInputPaintable (NullPaintable/jm_getInstance))
-        (JR/superInit this (AllBinaryGameLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (RectangleFactory/jstatic_SINGLETON) (ViewPosition/jm_getInstanceD)))
         (GameInputProcessorUtil/jm_init (this :f_inputProcessorArray))
     this))
     
@@ -69,38 +68,43 @@
 (set jm_initInputProcessorsForTestInput (fn jm_initInputProcessorsForTestInput [this _aTestInputInterface]
         (var _testInputInterface _aTestInputInterface)
         (set (this :f_testInputPaintable) _testInputInterface)
-        (set ((this :f_inputProcessorArray) (Canvas/jstatic_UP)) (GameInputProcessor/jnew_0))
-        (set ((this :f_inputProcessorArray) (Canvas/jstatic_DOWN)) (GameInputProcessor/jnew_0))
-        (set ((this :f_inputProcessorArray) (Canvas/jstatic_LEFT)) (GameInputProcessor/jnew_0))
-        (set ((this :f_inputProcessorArray) (Canvas/jstatic_RIGHT)) (GameInputProcessor/jnew_0))
-        (set ((this :f_inputProcessorArray) (Canvas/jstatic_KEY_NUM7)) (GameInputProcessor/jnew_0))
-        (set ((this :f_inputProcessorArray) (Canvas/jstatic_KEY_NUM9)) (GameInputProcessor/jnew_0))
+        (set ((this :f_inputProcessorArray) (Canvas/jstatic_UP)) (let [janonymousThis (GameInputProcessor/jnew_0)] (put janonymousThis :jm_processEvent_2 (fn [janonymousThis _allbinaryLayerManager _gameKeyEvent]
+                (JR/invoke _testInputInterface :jm_up))) (put janonymousThis :jm_processEvent (get janonymousThis :jm_processEvent_2)) janonymousThis))
+        (set ((this :f_inputProcessorArray) (Canvas/jstatic_DOWN)) (let [janonymousThis (GameInputProcessor/jnew_0)] (put janonymousThis :jm_processEvent_2 (fn [janonymousThis _allbinaryLayerManager _gameKeyEvent]
+                (JR/invoke _testInputInterface :jm_down))) (put janonymousThis :jm_processEvent (get janonymousThis :jm_processEvent_2)) janonymousThis))
+        (set ((this :f_inputProcessorArray) (Canvas/jstatic_LEFT)) (let [janonymousThis (GameInputProcessor/jnew_0)] (put janonymousThis :jm_processEvent_2 (fn [janonymousThis _allbinaryLayerManager _gameKeyEvent]
+                (JR/invoke _testInputInterface :jm_left))) (put janonymousThis :jm_processEvent (get janonymousThis :jm_processEvent_2)) janonymousThis))
+        (set ((this :f_inputProcessorArray) (Canvas/jstatic_RIGHT)) (let [janonymousThis (GameInputProcessor/jnew_0)] (put janonymousThis :jm_processEvent_2 (fn [janonymousThis _allbinaryLayerManager _gameKeyEvent]
+                (JR/invoke _testInputInterface :jm_right))) (put janonymousThis :jm_processEvent (get janonymousThis :jm_processEvent_2)) janonymousThis))
+        (set ((this :f_inputProcessorArray) (Canvas/jstatic_KEY_NUM7)) (let [janonymousThis (GameInputProcessor/jnew_0)] (put janonymousThis :jm_processEvent_2 (fn [janonymousThis _allbinaryLayerManager _gameKeyEvent]
+                (JR/invoke _testInputInterface :jm_strafeLeft))) (put janonymousThis :jm_processEvent (get janonymousThis :jm_processEvent_2)) janonymousThis))
+        (set ((this :f_inputProcessorArray) (Canvas/jstatic_KEY_NUM9)) (let [janonymousThis (GameInputProcessor/jnew_0)] (put janonymousThis :jm_processEvent_2 (fn [janonymousThis _allbinaryLayerManager _gameKeyEvent]
+                (JR/invoke _testInputInterface :jm_strafeRight))) (put janonymousThis :jm_processEvent (get janonymousThis :jm_processEvent_2)) janonymousThis))
         (GameInputProcessorUtil/jm_init (this :f_inputProcessorArray))))
     
 (set jm_processInputList (fn jm_processInputList [this _allbinaryLayerManager _list]
         (var _key 0)
         (var _gameKeyEvent nil)
-        (var _size (:jm_size _list))
+        (var _size (JR/invoke _list :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (set _gameKeyEvent ((_list :f_objectArray) _index))
-            (set _key (:jm_getKey _gameKeyEvent))
-            (JR/className ((this :f_inputProcessorArray) _key)))
+            (set _key (JR/invoke _gameKeyEvent :jm_getKey))
+            (JR/invoke ((this :f_inputProcessorArray) _key) :jm_processEvent _allbinaryLayerManager (GameKeyEvent/jstatic_NONE)))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_processInput (fn jm_processInput [this _allbinaryLayerManager]
-        (:jm_processInputList this _allbinaryLayerManager (:jm_getGameKeyEventList this))
-        (JR/className (:jm_getGameKeyEventList this))))
+        (JR/invoke this :jm_processInputList _allbinaryLayerManager (JR/invoke this :jm_getGameKeyEventList))
+        (JR/invoke (JR/invoke this :jm_getGameKeyEventList) :jm_clear)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint (this :f_testInputPaintable) _graphics)))
+        (JR/invoke (this :f_testInputPaintable) :jm_paint _graphics)))
     
 (set jm_implmentsGameInputInterface (fn jm_implmentsGameInputInterface [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto (table/setproto @{:jm_initInputProcessors jm_initInputProcessors :jm_initInputProcessorsForTestInput jm_initInputProcessorsForTestInput :jm_processInputList jm_processInputList :jm_processInput jm_processInput :jm_paint jm_paint :jm_implmentsGameInputInterface jm_implmentsGameInputInterface} AllBinaryGameLayer/jproto))
+(set jproto (table/setproto @{:java-type "TestingInputSingleton" :java-interfaces ["GameInputInterface" ] :jm_initInputProcessors jm_initInputProcessors :jm_initInputProcessors_0 jm_initInputProcessors :jm_initInputProcessorsForTestInput jm_initInputProcessorsForTestInput :types_jm_initInputProcessorsForTestInput_1 ["Any" "TestInputInterface" ]  :jm_initInputProcessorsForTestInput_1 jm_initInputProcessorsForTestInput :jm_processInputList jm_processInputList :types_jm_processInputList_2 ["Any" "AllBinaryLayerManager" "BasicArrayList" ]  :jm_processInputList_2 jm_processInputList :jm_processInput jm_processInput :types_jm_processInput_1 ["Any" "AllBinaryLayerManager" ]  :jm_processInput_1 jm_processInput :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_implmentsGameInputInterface jm_implmentsGameInputInterface :jm_implmentsGameInputInterface_0 jm_implmentsGameInputInterface} AllBinaryGameLayer/jproto))
 
 

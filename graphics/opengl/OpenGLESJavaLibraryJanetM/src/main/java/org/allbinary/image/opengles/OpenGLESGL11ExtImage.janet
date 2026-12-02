@@ -21,7 +21,6 @@
 (defn- OpenGLLogUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/opengles/OpenGLLogUtil" "jm_getInstance" args))
 (defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
 (import ./OpenGLESImage :as OpenGLESImage)
-(defn- GL10/jstatic_GL_TEXTURE_2D [& args] (JR/call jfile "./GL10" "jstatic_GL_TEXTURE_2D" args))
 
 #Many devices don't support this even though it is supposed to
 # Java class OpenGLESGL11ExtImage
@@ -33,40 +32,40 @@
 
     
 (set jnew_3 (fn jnew_3 [_image _bitmapFactory _textureFactory]
-    (var this (table/setproto @{:jclass "OpenGLESGL11ExtImage" :f_logUtil nil :f_a 0 :f_rectangle nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESGL11ExtImage" :jname "org.allbinary.image.opengles.OpenGLESGL11ExtImage" :f_logUtil nil :f_a 0 :f_rectangle nil} jproto))
+        (JR/initReceiver this OpenGLESImage/jproto OpenGLESImage/jnew_3 _image _bitmapFactory _textureFactory)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     
-        (JR/superInit this (OpenGLESImage/jnew_3 _image _bitmapFactory _textureFactory))
-        (:jm_onDisplayChangeEvent this ((DisplayInfoSingleton/jm_getInstance) :f_displayChangeEvent))
-        (set (this :f_rectangle) @[0 (:jm_getHeight this) (:jm_getWidth this) (JR/i32 (- (:jm_getHeight this)))])
+        (JR/invoke this :jm_onDisplayChangeEvent ((DisplayInfoSingleton/jm_getInstance) :f_displayChangeEvent))
+        (set (this :f_rectangle) @[0 (JR/invoke this :jm_getHeight) (JR/invoke this :jm_getWidth) (JR/i32 (- (JR/invoke this :jm_getHeight)))])
     this))
     
 (set jm_onDisplayChangeEvent (fn jm_onDisplayChangeEvent [this _displayChangeEvent]
         (try
             (do
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this "onResize")
-            (set (this :f_a) (JR/i32 (- (:jm_getLastHeight (DisplayInfoSingleton/jm_getInstance)) (:jm_getHeight this)))))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this "onResize" _e))))))
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this "onResize")
+            (set (this :f_a) (JR/i32 (- (JR/invoke (DisplayInfoSingleton/jm_getInstance) :jm_getLastHeight) (JR/invoke this :jm_getHeight)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "onResize" _e))))))
     
 (set jm_set (fn jm_set [this _gl]
-        (:jm_onDisplayChangeEvent this ((DisplayInfoSingleton/jm_getInstance) :f_displayChangeEvent))
+        (JR/invoke this :jm_onDisplayChangeEvent ((DisplayInfoSingleton/jm_getInstance) :f_displayChangeEvent))
         (var _gl11 _gl)
-        (if ((get OpenGLESImage/jproto :jm_initTexture) this _gl11)
+        (if (JR/invokeFrom OpenGLESImage/jproto this :jm_initTexture _gl11)
             (do
-            (JR/className (this :f_textureFactory))
-            (:jm_glTexParameteriv _gl11 (GL10/jstatic_GL_TEXTURE_2D) (GL11Ext/jstatic_GL_TEXTURE_CROP_RECT_OES) (this :f_rectangle) 0)
-            (:jm_glDisable _gl11 (GL10/jstatic_GL_TEXTURE_2D))
-            (:jm_logError (OpenGLLogUtil/jm_getInstance) _gl11 this)))))
+            (JR/invoke (this :f_textureFactory) :jm_load _gl11 (GL10/jstatic_GL_TEXTURE_2D) 0 this 0 true)
+            (JR/invoke _gl11 :jm_glTexParameteriv (GL10/jstatic_GL_TEXTURE_2D) (GL11Ext/jstatic_GL_TEXTURE_CROP_RECT_OES) (this :f_rectangle) 0)
+            (JR/invoke _gl11 :jm_glDisable (GL10/jstatic_GL_TEXTURE_2D))
+            (JR/invoke (OpenGLLogUtil/jm_getInstance) :jm_logError _gl11 this)))))
     
 (set jm_draw (fn jm_draw [this _gl _x _y _z]
-        (:jm_glEnable _gl (GL10/jstatic_GL_TEXTURE_2D))
-        (:jm_glBindTexture _gl (GL10/jstatic_GL_TEXTURE_2D) ((this :f_openGLESImageProperties) :f_textureID))
+        (JR/invoke _gl :jm_glEnable (GL10/jstatic_GL_TEXTURE_2D))
+        (JR/invoke _gl :jm_glBindTexture (GL10/jstatic_GL_TEXTURE_2D) ((this :f_openGLESImageProperties) :f_textureID))
         (var _gl11Ext _gl)
-        (:jm_glDrawTexfOES _gl11Ext _x (JR/i32 (- (this :f_a) _y)) _z (:jm_getWidth this) (:jm_getHeight this))
-        (:jm_glDisable _gl (GL10/jstatic_GL_TEXTURE_2D))))
+        (JR/invoke _gl11Ext :jm_glDrawTexfOES _x (JR/i32 (- (this :f_a) _y)) _z (JR/invoke this :jm_getWidth) (JR/invoke this :jm_getHeight))
+        (JR/invoke _gl :jm_glDisable (GL10/jstatic_GL_TEXTURE_2D))))
 
-(set jproto (table/setproto @{:jm_onDisplayChangeEvent jm_onDisplayChangeEvent :jm_set jm_set :jm_draw jm_draw} OpenGLESImage/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLESGL11ExtImage" :java-interfaces [] :jm_onDisplayChangeEvent jm_onDisplayChangeEvent :types_jm_onDisplayChangeEvent_1 ["Any" "DisplayChangeEvent" ]  :jm_onDisplayChangeEvent_1 jm_onDisplayChangeEvent :jm_set jm_set :types_jm_set_1 ["Any" "GL" ]  :jm_set_1 jm_set :jm_draw jm_draw :types_jm_draw_4 ["Any" "GL10" "INT" "INT" "INT" ]  :jm_draw_4 jm_draw} OpenGLESImage/jproto))
 
 

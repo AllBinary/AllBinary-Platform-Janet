@@ -40,29 +40,24 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ValidatorBase"} jproto))
+    (var this (JR/constructorTable @{:jclass "ValidatorBase" :jname "org.allbinary.logic.control.validate.ValidatorBase"} jproto))
     this))
     
 (set jm_isValid (fn jm_isValid [this]
-    (label jreturn
-        (return jreturn ((BooleanFactory/jm_getInstance) :f_TRUE)))))
+        ((BooleanFactory/jm_getInstance) :f_TRUE)))
     
 (set jm_validationInfo (fn jm_validationInfo [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_toHashtable (fn jm_toHashtable [this]
-    (label jreturn
-        (return jreturn ((StdUtil/jm_getInstance) :f_NULL_TABLE)))))
+        ((StdUtil/jm_getInstance) :f_NULL_TABLE)))
     
 (set jm_toList (fn jm_toList [this]
-    (label jreturn
-        (return jreturn (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance))))))
+        (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance)))
 
-(set jproto @{:jm_isValid jm_isValid :jm_validationInfo jm_validationInfo :jm_toHashtable jm_toHashtable :jm_toList jm_toList})
+(set jproto @{:java-type "ValidatorBase" :java-interfaces ["ValidatorBaseInterface" ] :jm_isValid jm_isValid :jm_isValid_0 jm_isValid :jm_validationInfo jm_validationInfo :jm_validationInfo_0 jm_validationInfo :jm_toHashtable jm_toHashtable :jm_toHashtable_0 jm_toHashtable :jm_toList jm_toList :jm_toList_0 jm_toList})
 
 

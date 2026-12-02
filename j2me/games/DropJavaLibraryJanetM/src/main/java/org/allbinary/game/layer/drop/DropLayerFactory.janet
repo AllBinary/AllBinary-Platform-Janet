@@ -38,33 +38,29 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DropLayerFactory" :f_list nil :f_basicArrayListUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DropLayerFactory" :jname "org.allbinary.game.layer.drop.DropLayerFactory" :f_list nil :f_basicArrayListUtil nil} jproto))
     (put this :f_list (BasicArrayListD/jnew_0))
     (put this :f_basicArrayListUtil (BasicArrayListUtil/jm_getInstance))
     this))
     
 (set jm_clear (fn jm_clear [this]
-        (:jm_clear (this :f_list))))
+        (JR/invoke (this :f_list) :jm_clear)))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_DROP_LAYER_FACTORY)))))
+        (jstatic_DROP_LAYER_FACTORY)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn (:jm_size (this :f_list))))))
+        (JR/invoke (this :f_list) :jm_size)))
     
 (set jm_getRandomInstance (fn jm_getRandomInstance [this]
-    (label jreturn
-        (return jreturn (:jm_getRandom (this :f_basicArrayListUtil) (this :f_list))))))
+        (JR/invoke (this :f_basicArrayListUtil) :jm_getRandom (this :f_list))))
     
 (set jm_add (fn jm_add [this _layerInterfaceFactoryInterface]
-        (:jm_add (this :f_list) _layerInterfaceFactoryInterface)))
+        (JR/invoke (this :f_list) :jm_add _layerInterfaceFactoryInterface)))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
 
-(set jproto @{:jm_clear jm_clear :jm_getSize jm_getSize :jm_getRandomInstance jm_getRandomInstance :jm_add jm_add :jm_getList jm_getList})
+(set jproto @{:java-type "DropLayerFactory" :java-interfaces [] :jm_clear jm_clear :jm_clear_0 jm_clear :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_getRandomInstance jm_getRandomInstance :jm_getRandomInstance_0 jm_getRandomInstance :jm_add jm_add :types_jm_add_1 ["Any" "PickedUpLayerInterfaceFactoryInterface" ]  :jm_add_1 jm_add :jm_getList jm_getList :jm_getList_0 jm_getList})
 
 

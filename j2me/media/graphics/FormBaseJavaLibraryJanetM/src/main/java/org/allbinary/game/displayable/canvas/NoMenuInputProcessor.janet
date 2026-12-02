@@ -37,12 +37,11 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoMenuInputProcessor"} jproto))
-        (JR/superInit this (BasicMenuInputProcessor/jnew_3 (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)) (JR/i32 (- 1)) (NullCanvas/jstatic_NULL_CANVAS)))
+    (var this (JR/constructorTable @{:jclass "NoMenuInputProcessor" :jname "org.allbinary.game.displayable.canvas.NoMenuInputProcessor"} jproto))
+        (JR/initReceiver this BasicMenuInputProcessor/jproto BasicMenuInputProcessor/jnew_3 (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance) (JR/i32 (- 1)) (NullCanvas/jstatic_NULL_CANVAS))
     this))
     
 (set jm_onDownGameKeyEvent (fn jm_onDownGameKeyEvent [this _gameKeyEvent]
@@ -54,6 +53,6 @@
 (set jm_onMotionGestureEvent (fn jm_onMotionGestureEvent [this _motionGestureEvent]
     nil))
 
-(set jproto (table/setproto @{:jm_onDownGameKeyEvent jm_onDownGameKeyEvent :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :jm_onMotionGestureEvent jm_onMotionGestureEvent} BasicMenuInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "NoMenuInputProcessor" :java-interfaces [] :jm_onDownGameKeyEvent jm_onDownGameKeyEvent :types_jm_onDownGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onDownGameKeyEvent_1 jm_onDownGameKeyEvent :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :types_jm_onUpGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onUpGameKeyEvent_1 jm_onUpGameKeyEvent :jm_onMotionGestureEvent jm_onMotionGestureEvent :types_jm_onMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onMotionGestureEvent_1 jm_onMotionGestureEvent} BasicMenuInputProcessor/jproto))
 
 

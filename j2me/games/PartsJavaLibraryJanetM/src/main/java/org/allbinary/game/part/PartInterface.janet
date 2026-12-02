@@ -15,6 +15,7 @@
 
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../../org/allbinary/animation/AnimationInterfaceCompositeInterface :as AnimationInterfaceCompositeInterface)
 (import ../../../../org/allbinary/graphics/paint/PaintableInterface :as PaintableInterface)
 
 # Java class PartInterface
@@ -22,10 +23,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PartInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PartInterface" :jname "org.allbinary.game.part.PartInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "PartInterface" :java-interfaces ["PaintableInterface" "AnimationInterfaceCompositeInterface" ] })
 
 

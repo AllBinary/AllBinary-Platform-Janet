@@ -32,7 +32,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PickedUpLayerTypeFactory" :f_NONE nil :f_BEAM nil :f_MINE nil :f_PROJECTILE nil :f_ENHANCEMENT nil :f_MORPH nil :f_PART nil :f_HEAL nil :f_LIFE nil :f_POINTS nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PickedUpLayerTypeFactory" :jname "org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory" :f_NONE nil :f_BEAM nil :f_MINE nil :f_PROJECTILE nil :f_ENHANCEMENT nil :f_MORPH nil :f_PART nil :f_HEAL nil :f_LIFE nil :f_POINTS nil} jproto))
     (put this :f_NONE (PickedUpLayerType/jnew_1 ((StringUtil/jm_getInstance) :f_NULL_STRING)))
     (put this :f_BEAM (PickedUpLayerType/jnew_1 "BEAM"))
     (put this :f_MINE (PickedUpLayerType/jnew_1 "MINE"))
@@ -47,9 +47,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "PickedUpLayerTypeFactory" :java-interfaces [] })
 
 

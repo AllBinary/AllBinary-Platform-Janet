@@ -25,11 +25,11 @@
 
     
 (set jnew_6 (fn jnew_6 [_image _angleInfo _totalAngle _dx _dy _animationBehavior]
-    (var this (table/setproto @{:jclass "AdjustedImageBaseRotationAnimation" :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AdjustedImageBaseRotationAnimation" :jname "org.allbinary.animation.image.AdjustedImageBaseRotationAnimation" :f_dx 0 :f_dy 0} jproto))
+        (JR/initReceiver this ImageBaseRotationAnimation/jproto ImageBaseRotationAnimation/jnew_4 _image _angleInfo _totalAngle _animationBehavior)
     
     
-        (JR/superInit this (ImageBaseRotationAnimation/jnew_4 _image _angleInfo _totalAngle _animationBehavior))
-        (:jm_init this _dx _dy)
+        (JR/invoke this :jm_init _dx _dy)
     this))
     
 (set jm_init (fn jm_init [this _dx _dy]
@@ -37,8 +37,8 @@
         (set (this :f_dy) _dy)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        ((get ImageBaseRotationAnimation/jproto :jm_paintXY) this _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
+        (JR/invokeFrom ImageBaseRotationAnimation/jproto this :jm_paintXY _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_paintXY jm_paintXY} ImageBaseRotationAnimation/jproto))
+(set jproto (table/setproto @{:java-type "AdjustedImageBaseRotationAnimation" :java-interfaces [] :jm_init jm_init :jm_init_2 jm_init :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} ImageBaseRotationAnimation/jproto))
 
 

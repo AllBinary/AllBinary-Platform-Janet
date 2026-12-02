@@ -66,7 +66,7 @@
         (var _recordStore _anyType)
         (var _data nil)
         (do
-            (set _data (array/new-filled (:jm_getRecordSize _recordStore _recordId) 0))
+            (set _data (JR/tagArray "B" (array/new-filled (:jm_getRecordSize _recordStore _recordId) 0)))
             (:jm_getRecord _recordStore _recordId _data 0))
         (return jreturn (if (< (length _data) 1) ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY) _data)))))
     

@@ -33,14 +33,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FireworksSound"} jproto))
-        (JR/superInit this (CompositeSound/jnew_1 "resource:/wav/fireworks.wav"))
+    (var this (JR/constructorTable @{:jclass "FireworksSound" :jname "org.allbinary.media.audio.FireworksSound"} jproto))
+        (JR/initReceiver this CompositeSound/jproto CompositeSound/jnew_1 "resource:/wav/fireworks.wav")
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_soundInterface)))))
+        (jstatic_soundInterface)))
 
-(set jproto (table/setproto @{} CompositeSound/jproto))
+(set jproto (table/setproto @{:java-type "FireworksSound" :java-interfaces [] } CompositeSound/jproto))
 
 

@@ -33,7 +33,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoreCommands" :f_DISPLAY nil :f_PERSONAL nil :f_WORLD nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoreCommands" :jname "org.allbinary.game.score.HighScoreCommands" :f_DISPLAY nil :f_PERSONAL nil :f_WORLD nil} jproto))
     (put this :f_DISPLAY (Command/jnew_4 "Scores" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 1))
     (put this :f_PERSONAL (Command/jnew_4 "Personal" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 1))
     (put this :f_WORLD (Command/jnew_4 "World" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 1))
@@ -41,9 +41,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "HighScoreCommands" :java-interfaces [] })
 
 

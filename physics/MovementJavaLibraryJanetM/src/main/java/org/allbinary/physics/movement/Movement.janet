@@ -25,7 +25,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Movement"} jproto))
+    (var this (JR/constructorTable @{:jclass "Movement" :jname "org.allbinary.physics.movement.Movement"} jproto))
     this))
     
 (set jm_init (fn jm_init [this _speedBasicDecimal _angle _otherAngle]
@@ -37,6 +37,6 @@
 (set jm_stop (fn jm_stop [this]
     nil))
 
-(set jproto @{:jm_init jm_init :jm_process jm_process :jm_stop jm_stop})
+(set jproto @{:java-type "Movement" :java-interfaces ["MovementInterface" ] :jm_init jm_init :types_jm_init_3 ["Any" "BasicDecimal" "INT" "INT" ]  :jm_init_3 jm_init :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryGameLayer" ]  :jm_process_1 jm_process :jm_stop jm_stop :jm_stop_0 jm_stop})
 
 

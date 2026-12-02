@@ -43,7 +43,7 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PCKeyFactory" :f_keyEventWrapper nil :f_UNKNOWN nil :f_ENTER nil :f__A nil :f__B nil :f__C nil :f__D nil :f__E nil :f__F nil :f__G nil :f__H nil :f__I nil :f__J nil :f__K nil :f__L nil :f__M nil :f__N nil :f__O nil :f__P nil :f__Q nil :f__R nil :f__S nil :f__T nil :f__U nil :f__V nil :f__W nil :f__X nil :f__Y nil :f__Z nil :f_a nil :f_b nil :f_c nil :f_d nil :f_e nil :f_f nil :f_g nil :f_h nil :f_i nil :f_j nil :f_k nil :f_l nil :f_m nil :f_n nil :f_o nil :f_p nil :f_q nil :f_r nil :f_s nil :f_t nil :f_u nil :f_v nil :f_w nil :f_x nil :f_y nil :f_z nil :f_ZERO nil :f_ONE nil :f_TWO nil :f_THREE nil :f_FOUR nil :f_FIVE nil :f_SIX nil :f_SEVEN nil :f_EIGHT nil :f_NINE nil :f_DPAD_UP nil :f_DPAD_DOWN nil :f_DPAD_LEFT nil :f_DPAD_RIGHT nil :f_DPAD_UP2 nil :f_DPAD_DOWN2 nil :f_DPAD_LEFT2 nil :f_DPAD_RIGHT2 nil :f_COMMA nil :f_SPACE nil :f_DEL nil :f_STAR nil :f_QUESTION nil :f_PERIOD nil :f_ESCAPE nil :f_BACK_SPACE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PCKeyFactory" :jname "org.allbinary.game.input.PCKeyFactory" :f_keyEventWrapper nil :f_UNKNOWN nil :f_ENTER nil :f__A nil :f__B nil :f__C nil :f__D nil :f__E nil :f__F nil :f__G nil :f__H nil :f__I nil :f__J nil :f__K nil :f__L nil :f__M nil :f__N nil :f__O nil :f__P nil :f__Q nil :f__R nil :f__S nil :f__T nil :f__U nil :f__V nil :f__W nil :f__X nil :f__Y nil :f__Z nil :f_a nil :f_b nil :f_c nil :f_d nil :f_e nil :f_f nil :f_g nil :f_h nil :f_i nil :f_j nil :f_k nil :f_l nil :f_m nil :f_n nil :f_o nil :f_p nil :f_q nil :f_r nil :f_s nil :f_t nil :f_u nil :f_v nil :f_w nil :f_x nil :f_y nil :f_z nil :f_ZERO nil :f_ONE nil :f_TWO nil :f_THREE nil :f_FOUR nil :f_FIVE nil :f_SIX nil :f_SEVEN nil :f_EIGHT nil :f_NINE nil :f_DPAD_UP nil :f_DPAD_DOWN nil :f_DPAD_LEFT nil :f_DPAD_RIGHT nil :f_DPAD_UP2 nil :f_DPAD_DOWN2 nil :f_DPAD_LEFT2 nil :f_DPAD_RIGHT2 nil :f_COMMA nil :f_SPACE nil :f_DEL nil :f_STAR nil :f_QUESTION nil :f_PERIOD nil :f_ESCAPE nil :f_BACK_SPACE nil} jproto))
     (put this :f_keyEventWrapper (ABKeyEventWrapper/jm_getInstance))
     (put this :f_UNKNOWN (PCGameKey/jnew_2 ((this :f_keyEventWrapper) :f_VK_UNDEFINED) "UNKNOWN"))
     (put this :f_ENTER (PCGameKey/jnew_2 5 "Enter"))
@@ -129,65 +129,56 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_isSubmission (fn jm_isSubmission [this _input]
-    (label jreturn
         (if (= _input (this :f_ENTER))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isDelete (fn jm_isDelete [this _input]
-    (label jreturn
         (if (= _input (this :f_DEL))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isBackSpace (fn jm_isBackSpace [this _input]
-    (label jreturn
         (if (= _input (this :f_BACK_SPACE))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isUp (fn jm_isUp [this _input]
-    (label jreturn
         (if (or (= _input (this :f_DPAD_UP)) (= _input (this :f_DPAD_UP2)))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isDown (fn jm_isDown [this _input]
-    (label jreturn
         (if (or (= _input (this :f_DPAD_DOWN)) (= _input (this :f_DPAD_DOWN2)))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isLeft (fn jm_isLeft [this _input]
-    (label jreturn
         (if (or (= _input (this :f_DPAD_LEFT)) (= _input (this :f_DPAD_LEFT2)))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isRight (fn jm_isRight [this _input]
-    (label jreturn
         (if (or (= _input (this :f_DPAD_RIGHT)) (= _input (this :f_DPAD_RIGHT2)))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isEnter (fn jm_isEnter [this _input]
-    (label jreturn
         (if (= _input (this :f_ENTER))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
 
-(set jproto @{:jm_isSubmission jm_isSubmission :jm_isDelete jm_isDelete :jm_isBackSpace jm_isBackSpace :jm_isUp jm_isUp :jm_isDown jm_isDown :jm_isLeft jm_isLeft :jm_isRight jm_isRight :jm_isEnter jm_isEnter})
+(set jproto @{:java-type "PCKeyFactory" :java-interfaces [] :jm_isSubmission jm_isSubmission :types_jm_isSubmission_1 ["Any" "Input" ]  :jm_isSubmission_1 jm_isSubmission :jm_isDelete jm_isDelete :types_jm_isDelete_1 ["Any" "Input" ]  :jm_isDelete_1 jm_isDelete :jm_isBackSpace jm_isBackSpace :types_jm_isBackSpace_1 ["Any" "Input" ]  :jm_isBackSpace_1 jm_isBackSpace :jm_isUp jm_isUp :types_jm_isUp_1 ["Any" "Input" ]  :jm_isUp_1 jm_isUp :jm_isDown jm_isDown :types_jm_isDown_1 ["Any" "Input" ]  :jm_isDown_1 jm_isDown :jm_isLeft jm_isLeft :types_jm_isLeft_1 ["Any" "Input" ]  :jm_isLeft_1 jm_isLeft :jm_isRight jm_isRight :types_jm_isRight_1 ["Any" "Input" ]  :jm_isRight_1 jm_isRight :jm_isEnter jm_isEnter :types_jm_isEnter_1 ["Any" "Input" ]  :jm_isEnter_1 jm_isEnter})
 
 

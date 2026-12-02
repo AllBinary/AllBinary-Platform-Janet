@@ -23,13 +23,13 @@
 (var jm_get nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AutomaticCacheInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AutomaticCacheInterface" :jname "org.allbinary.logic.util.cache.AutomaticCacheInterface"} jproto))
     this))
 
     
 (set jm_get (fn jm_get [this _key]
     (error (JR/newException "AbstractMethodError" "get"))))
 
-(set jproto @{:jm_get jm_get})
+(set jproto @{:java-type "AutomaticCacheInterface" :java-interfaces ["CacheInterface" ] :jm_get jm_get :types_jm_get_1 ["Any" "Any" ]  :jm_get_1 jm_get})
 
 

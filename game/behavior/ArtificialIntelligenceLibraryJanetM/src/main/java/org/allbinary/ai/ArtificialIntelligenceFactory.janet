@@ -22,13 +22,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligenceFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligenceFactory" :jname "org.allbinary.ai.ArtificialIntelligenceFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _anyType]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "ArtificialIntelligenceFactory" :java-interfaces ["ArtificialIntelligenceFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_1 ["Any" "Any" ]  :jm_getInstance_1 jm_getInstance})
 
 

@@ -24,15 +24,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_updateMeasurementProcessor]
-    (var this (table/setproto @{:jclass "SetAndRemoveProcessor" :f_updateMeasurementProcessor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SetAndRemoveProcessor" :jname "org.allbinary.game.ag.layer.hud.basic.SetAndRemoveProcessor" :f_updateMeasurementProcessor nil} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     
-    (JR/superInit this (Processor/jnew_0))
         (set (this :f_updateMeasurementProcessor) _updateMeasurementProcessor)
     this))
     
 (set jm_process (fn jm_process [this]
-        (:jm_setAndRemoveProcess (this :f_updateMeasurementProcessor))))
+        (JR/invoke (this :f_updateMeasurementProcessor) :jm_setAndRemoveProcess)))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "SetAndRemoveProcessor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

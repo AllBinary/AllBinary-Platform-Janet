@@ -34,14 +34,13 @@
 
     
 (set jnew_2 (fn jnew_2 [_key _name]
-    (var this (table/setproto @{:jclass "GameKey"} jproto))
-        (JR/superInit this (Input/jnew_2 _key _name))
+    (var this (JR/constructorTable @{:jclass "GameKey" :jname "org.allbinary.game.input.GameKey"} jproto))
+        (JR/initReceiver this Input/jproto Input/jnew_2 _key _name)
     this))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "GameKey ") ((get Input/jproto :jm_toString) this)))))))
+        (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "GameKey ") :jm_append (JR/invokeFrom Input/jproto this :jm_toString)) :jm_toString)))
 
-(set jproto (table/setproto @{:jm_toString jm_toString} Input/jproto))
+(set jproto (table/setproto @{:java-type "GameKey" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString} Input/jproto))
 
 

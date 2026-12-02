@@ -31,47 +31,41 @@
 
     
 (set jnew_4 (fn jnew_4 [_column _row _columns _rows]
-    (var this (table/setproto @{:jclass "CellPosition" :f_id 0 :f_column 0 :f_row 0} jproto))
+    (var this (JR/constructorTable @{:jclass "CellPosition" :jname "org.allbinary.graphics.CellPosition" :f_id 0 :f_column 0 :f_row 0} jproto))
+    (JR/initReceiver this V/jproto V/jnew_0)
     
     
     
-    (JR/superInit this (V/jnew_0))
         (set (this :f_column) _column)
         (set (this :f_row) _row)
         (set (this :f_id) (JR/i32 (+ (JR/i32 (* _row _columns)) _column)))
     this))
     
 (set jm_getColumn (fn jm_getColumn [this]
-    (label jreturn
-        (return jreturn (this :f_column)))))
+        (this :f_column)))
     
 (set jm_getRow (fn jm_getRow [this]
-    (label jreturn
-        (return jreturn (this :f_row)))))
+        (this :f_row)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (jm_toStringColRow (:jm_getColumn this) (:jm_getRow this))))))
+        (jm_toStringColRow (JR/invoke this :jm_getColumn) (JR/invoke this :jm_getRow))))
     
 (set jm_toStringCellPosition (fn jm_toStringCellPosition [_basicGeographicMapCellPosition]
-    (label jreturn
-        (return jreturn (jm_toStringColRow (:jm_getColumn _basicGeographicMapCellPosition) (:jm_getRow _basicGeographicMapCellPosition))))))
+        (jm_toStringColRow (JR/invoke _basicGeographicMapCellPosition :jm_getColumn) (JR/invoke _basicGeographicMapCellPosition :jm_getRow))))
     
 (set jm_toStringColRow (fn jm_toStringColRow [_i_column _i_row]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (var _commonSeps (CommonSeps/jm_getInstance))
-        (:jm_append _stringBuffer (_commonSeps :f_PARENTHESIS_OPEN))
-        (:jm_appendint _stringBuffer _i_column)
-        (:jm_append _stringBuffer (_commonSeps :f_COMMA))
-        (:jm_appendint _stringBuffer _i_row)
-        (:jm_append _stringBuffer (_commonSeps :f_PARENTHESIS_CLOSE))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_PARENTHESIS_OPEN))
+        (JR/invoke _stringBuffer :jm_appendint _i_column)
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COMMA))
+        (JR/invoke _stringBuffer :jm_appendint _i_row)
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_PARENTHESIS_CLOSE))
+        (JR/invoke _stringBuffer :jm_toString)))
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn (this :f_id)))))
+        (this :f_id)))
 
-(set jproto (table/setproto @{:jm_getColumn jm_getColumn :jm_getRow jm_getRow :jm_toString jm_toString :jm_getId jm_getId} V/jproto))
+(set jproto (table/setproto @{:java-type "CellPosition" :java-interfaces [] :jm_getColumn jm_getColumn :jm_getColumn_0 jm_getColumn :jm_getRow jm_getRow :jm_getRow_0 jm_getRow :jm_toString jm_toString :jm_toString_0 jm_toString :jm_getId jm_getId :jm_getId_0 jm_getId} V/jproto))
 
 

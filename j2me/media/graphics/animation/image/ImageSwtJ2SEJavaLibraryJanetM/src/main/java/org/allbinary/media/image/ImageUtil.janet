@@ -29,9 +29,6 @@
 (defn- Transform/jnew_1 [& args] (JR/call jfile "../../../../org/eclipse/swt/graphics/Transform" "jnew_1" args))
 (defn- BareMain/jstatic_shell [& args] (JR/call jfile "../../../../org/microemu/app/BareMain" "jstatic_shell" args))
 (defn- Image/jnew_3 [& args] (JR/call jfile "../../../../org/eclipse/swt/graphics/Image" "jnew_3" args))
-(defn- SWT/jstatic_NONE [& args] (JR/call jfile "./SWT" "jstatic_NONE" args))
-(defn- SWT/jstatic_ON [& args] (JR/call jfile "./SWT" "jstatic_ON" args))
-(defn- SWT/jstatic_HIGH [& args] (JR/call jfile "./SWT" "jstatic_HIGH" args))
 
 # Java class ImageUtil
 (var jproto nil)
@@ -57,11 +54,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageUtil" :f_logUtil nil :f_commonStrings nil :f_commonSeps nil :f_IIOIMAGE_POOL_NAME nil :f_CREATE_BUFFERED_IMAGE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageUtil" :jname "org.allbinary.media.image.ImageUtil" :f_logUtil nil :f_commonStrings nil :f_commonSeps nil :f_IIOIMAGE_POOL_NAME nil :f_CREATE_BUFFERED_IMAGE nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_commonSeps (CommonSeps/jm_getInstance))
@@ -69,18 +65,16 @@
     (put this :f_CREATE_BUFFERED_IMAGE "createBufferedImage")
         (try
             (do
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
     this))
     
 (set jm_create (fn jm_create [this _width _height]
-    (label jreturn
-        (var _display (JR/className (BareMain/jstatic_shell)))
-        (return jreturn (Image/jnew_3 _display _width _height)))))
+        (var _display (JR/invoke (BareMain/jstatic_shell) :jm_getDisplay))
+        (Image/jnew_3 _display _width _height)))
     
 (set jm_createBufferedImage (fn jm_createBufferedImage [this _bufferedImageArray _percent _scale]
-    (label jreturn
         (var _size (length _bufferedImageArray))
         (var _scaledBufferedImageArray (array/new-filled _size nil))
         (var _bufferedImage nil)
@@ -90,15 +84,14 @@
             (while (< _index _size)
                 (do
             (set _bufferedImage (_bufferedImageArray _index))
-            (set _imageData (:jm_getImageData _bufferedImage))
+            (set _imageData (JR/invoke _bufferedImage :jm_getImageData))
             (var _newWidth (JR/idiv (JR/i32 (* (_imageData :f_width) _percent)) 100))
             (var _newHeight (JR/idiv (JR/i32 (* (_imageData :f_height) _percent)) 100))
-            (set (_scaledBufferedImageArray _index) (:jm_createBufferedImage5 this _bufferedImage _newWidth _newHeight _scale)))
+            (set (_scaledBufferedImageArray _index) (JR/invoke this :jm_createBufferedImage5 _bufferedImage _newWidth _newHeight _scale)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _scaledBufferedImageArray))))
+        _scaledBufferedImageArray))
     
 (set jm_createBufferedImage2 (fn jm_createBufferedImage2 [this _bufferedImageArray _percent _scale]
-    (label jreturn
         (var _size (length _bufferedImageArray))
         (var _scaledBufferedImageArray (array/new-filled _size nil))
         (var _bufferedImage nil)
@@ -108,36 +101,32 @@
             (while (< _index _size)
                 (do
             (set _bufferedImage (_bufferedImageArray _index))
-            (set _imageData (:jm_getImageData _bufferedImage))
-            (var _newWidth (* (_imageData :f_width) _percent))
-            (var _newHeight (* (_imageData :f_height) _percent))
-            (set (_scaledBufferedImageArray _index) (:jm_createBufferedImage5 this _bufferedImage _newWidth _newHeight _scale)))
+            (set _imageData (JR/invoke _bufferedImage :jm_getImageData))
+            (var _newWidth (JR/d2i (* (_imageData :f_width) _percent)))
+            (var _newHeight (JR/d2i (* (_imageData :f_height) _percent)))
+            (set (_scaledBufferedImageArray _index) (JR/invoke this :jm_createBufferedImage5 _bufferedImage _newWidth _newHeight _scale)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _scaledBufferedImageArray))))
+        _scaledBufferedImageArray))
     
 (set jm_createBufferedImage3 (fn jm_createBufferedImage3 [this _bufferedImageArray _width _height _scale]
-    (label jreturn
         (var _size (length _bufferedImageArray))
         (var _scaledBufferedImageArray (array/new-filled _size nil))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set (_scaledBufferedImageArray _index) (:jm_createBufferedImage5 this (_bufferedImageArray _index) _width _height _scale)))
+            (set (_scaledBufferedImageArray _index) (JR/invoke this :jm_createBufferedImage5 (_bufferedImageArray _index) _width _height _scale)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _scaledBufferedImageArray))))
+        _scaledBufferedImageArray))
     
 (set jm_createBufferedImage4 (fn jm_createBufferedImage4 [this _bufferedImage _newWidth _newHeight]
-    (label jreturn
-        (return jreturn (:jm_createBufferedImage5 this _bufferedImage _newWidth _newHeight true)))))
+        (JR/invoke this :jm_createBufferedImage5 _bufferedImage _newWidth _newHeight true)))
     
 (set jm_createBufferedImage5 (fn jm_createBufferedImage5 [this _bufferedImage _newWidth _newHeight _scale]
-    (label jreturn
-        (return jreturn (:jm_createBufferedImage6 this _bufferedImage _newWidth _newHeight _scale false)))))
+        (JR/invoke this :jm_createBufferedImage6 _bufferedImage _newWidth _newHeight _scale false)))
     
 (set jm_createBufferedImage6 (fn jm_createBufferedImage6 [this _bufferedImage _newWidth _newHeight _scale _allowTranslate]
-    (label jreturn
-        (var _imageData (:jm_getImageData _bufferedImage))
+        (var _imageData (JR/invoke _bufferedImage :jm_getImageData))
         (var _width (_imageData :f_width))
         (var _height (_imageData :f_height))
         (var _d_newWidth _newWidth)
@@ -150,46 +139,50 @@
             (do
             (set _ratioX _widthRatio)
             (set _ratioY _heightRatio)))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendfloat (:jm_append (:jm_appendfloat (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_appendfloat (:jm_append (:jm_appendfloat (StringMaker/jnew_0) _width) ((this :f_commonSeps) :f_FORWARD_SLASH)) _height) ((this :f_commonSeps) :f_COLON)) _newWidth) ((this :f_commonSeps) :f_FORWARD_SLASH)) _newHeight) ((this :f_commonSeps) :f_COLON)) _widthRatio) ((this :f_commonSeps) :f_FORWARD_SLASH)) _heightRatio)) this (this :f_CREATE_BUFFERED_IMAGE))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_appendfloat _width) :jm_append ((this :f_commonSeps) :f_FORWARD_SLASH)) :jm_appendfloat _height) :jm_append ((this :f_commonSeps) :f_COLON)) :jm_appendint _newWidth) :jm_append ((this :f_commonSeps) :f_FORWARD_SLASH)) :jm_appendint _newHeight) :jm_append ((this :f_commonSeps) :f_COLON)) :jm_appendfloat _widthRatio) :jm_append ((this :f_commonSeps) :f_FORWARD_SLASH)) :jm_appendfloat _heightRatio) :jm_toString) this (this :f_CREATE_BUFFERED_IMAGE))
         (var _dx 0)
         (var _dy 0)
         (if (and (not _scale) _allowTranslate)
             (do
             (set _dx (/ (- _newWidth _width) 2))
             (set _dy (/ (- _newHeight _height) 2))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendfloat (:jm_append (:jm_appendfloat (:jm_append (StringMaker/jnew_0) "Translate dx: ") _dx) " dy: ") _dy)) this (this :f_CREATE_BUFFERED_IMAGE))))
-        (var _newBufferedImage (Image/jnew_3 (JR/className (BareMain/jstatic_shell)) _newWidth _newHeight))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Translate dx: ") :jm_appendfloat _dx) :jm_append " dy: ") :jm_appendfloat _dy) :jm_toString) this (this :f_CREATE_BUFFERED_IMAGE))))
+        (var _newBufferedImage (Image/jnew_3 (JR/invoke (BareMain/jstatic_shell) :jm_getDisplay) _newWidth _newHeight))
         (var _gc (GC/jnew_1 _newBufferedImage))
-        (var _affineTransform (Transform/jnew_1 (:jm_getDevice _gc)))
-        (:jm_scale _affineTransform _ratioX _ratioY)
-        (:jm_translate _affineTransform _dx _dy)
-        (:jm_setTransform _gc _affineTransform)
-        (:jm_setAntialias _gc (SWT/jstatic_ON))
-        (:jm_setInterpolation _gc (SWT/jstatic_HIGH))
-        (:jm_drawImage _gc _bufferedImage 0 0 ((:jm_getBounds _bufferedImage) :f_width) ((:jm_getBounds _bufferedImage) :f_height) 0 0 _newWidth _newHeight)
-        (:jm_dispose _gc)
-        (return jreturn _newBufferedImage))))
+        (var _affineTransform (Transform/jnew_1 (JR/invoke _gc :jm_getDevice)))
+        (JR/invoke _affineTransform :jm_scale _ratioX _ratioY)
+        (JR/invoke _affineTransform :jm_translate _dx _dy)
+        (JR/invoke _gc :jm_setTransform _affineTransform)
+        (JR/invoke _gc :jm_setAntialias (SWT/jstatic_ON))
+        (JR/invoke _gc :jm_setInterpolation (SWT/jstatic_HIGH))
+        (JR/invoke _gc :jm_drawImage _bufferedImage 0 0 ((JR/invoke _bufferedImage :jm_getBounds) :f_width) ((JR/invoke _bufferedImage :jm_getBounds) :f_height) 0 0 _newWidth _newHeight)
+        (JR/invoke _gc :jm_dispose)
+        _newBufferedImage))
     
 (set jm_drawTransformedImage (fn jm_drawTransformedImage [this _image _parent _dx _dy _width _height]
-    (label jreturn
         (var _imageCanvas (Canvas/jnew_2 _parent (SWT/jstatic_NONE)))
-        (:jm_addPaintListener _imageCanvas (PaintListener/jnew_0))
-        (return jreturn _imageCanvas))))
+        (JR/invoke _imageCanvas :jm_addPaintListener (let [janonymousThis (PaintListener/jnew_0)] (put janonymousThis :jm_paintControl_1 (fn [janonymousThis _event]
+                (var _gc (_event :f_gc))
+                (var _affineTransform (Transform/jnew_1 (JR/invoke _gc :jm_getDevice)))
+                (JR/invoke _affineTransform :jm_translate _dx _dy)
+                (JR/invoke _gc :jm_setAntialias (SWT/jstatic_ON))
+                (JR/invoke _gc :jm_setInterpolation (SWT/jstatic_HIGH))
+                (JR/invoke _gc :jm_drawImage _image 0 0 ((JR/invoke _image :jm_getBounds) :f_width) ((JR/invoke _image :jm_getBounds) :f_height) 0 0 _width _height))) (put janonymousThis :jm_paintControl (get janonymousThis :jm_paintControl_1)) janonymousThis))
+        _imageCanvas))
     
 (set jm_toString_1 (fn jm_toString_1 [this _bufferedImage]
-    (label jreturn
         (var _commonLabels (CommonLabels/jm_getInstance))
         (var _stringBuffer (StringMaker/jnew_0))
-        (var _imageData (:jm_getImageData _bufferedImage))
-        (:jm_append _stringBuffer " org.eclipse.swt.graphics.Image: ")
-        (:jm_append _stringBuffer (_commonLabels :f_WIDTH_LABEL))
-        (:jm_appendint _stringBuffer (_imageData :f_width))
-        (:jm_append _stringBuffer (_commonLabels :f_HEIGHT_LABEL))
-        (:jm_appendint _stringBuffer (_imageData :f_height))
-        (:jm_append _stringBuffer " Type: ")
-        (:jm_appendint _stringBuffer (_imageData :f_type))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (var _imageData (JR/invoke _bufferedImage :jm_getImageData))
+        (JR/invoke _stringBuffer :jm_append " org.eclipse.swt.graphics.Image: ")
+        (JR/invoke _stringBuffer :jm_append (_commonLabels :f_WIDTH_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (_imageData :f_width))
+        (JR/invoke _stringBuffer :jm_append (_commonLabels :f_HEIGHT_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (_imageData :f_height))
+        (JR/invoke _stringBuffer :jm_append " Type: ")
+        (JR/invoke _stringBuffer :jm_appendint (_imageData :f_type))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_create jm_create :jm_createBufferedImage jm_createBufferedImage :jm_createBufferedImage2 jm_createBufferedImage2 :jm_createBufferedImage3 jm_createBufferedImage3 :jm_createBufferedImage4 jm_createBufferedImage4 :jm_createBufferedImage5 jm_createBufferedImage5 :jm_createBufferedImage6 jm_createBufferedImage6 :jm_drawTransformedImage jm_drawTransformedImage :jm_toString_1 jm_toString_1})
+(set jproto @{:java-type "ImageUtil" :java-interfaces [] :jm_create jm_create :jm_create_2 jm_create :jm_createBufferedImage jm_createBufferedImage :jm_createBufferedImage_3 jm_createBufferedImage :jm_createBufferedImage2 jm_createBufferedImage2 :jm_createBufferedImage2_3 jm_createBufferedImage2 :jm_createBufferedImage3 jm_createBufferedImage3 :jm_createBufferedImage3_4 jm_createBufferedImage3 :jm_createBufferedImage4 jm_createBufferedImage4 :types_jm_createBufferedImage4_3 ["Any" "Image" "INT" "INT" ]  :jm_createBufferedImage4_3 jm_createBufferedImage4 :jm_createBufferedImage5 jm_createBufferedImage5 :types_jm_createBufferedImage5_4 ["Any" "Image" "INT" "INT" "BOOLEAN" ]  :jm_createBufferedImage5_4 jm_createBufferedImage5 :jm_createBufferedImage6 jm_createBufferedImage6 :types_jm_createBufferedImage6_5 ["Any" "Image" "INT" "INT" "BOOLEAN" "BOOLEAN" ]  :jm_createBufferedImage6_5 jm_createBufferedImage6 :jm_drawTransformedImage jm_drawTransformedImage :types_jm_drawTransformedImage_6 ["Any" "Image" "Composite" "INT" "INT" "INT" "INT" ]  :jm_drawTransformedImage_6 jm_drawTransformedImage :jm_toString_1 jm_toString_1 :types_jm_toString_1 ["Any" "Image" ] })
 
 

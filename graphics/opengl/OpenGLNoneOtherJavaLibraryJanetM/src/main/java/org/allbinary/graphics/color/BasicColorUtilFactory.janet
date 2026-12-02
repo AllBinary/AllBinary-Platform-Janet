@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicColorUtilFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicColorUtilFactory" :jname "org.allbinary.graphics.color.BasicColorUtilFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (BasicColorUtil/jm_getInstance)))))
+        (BasicColorUtil/jm_getInstance)))
 
-(set jproto @{})
+(set jproto @{:java-type "BasicColorUtilFactory" :java-interfaces [] })
 
 

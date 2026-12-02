@@ -24,7 +24,7 @@
 (var jm_getDisplayable nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MidletCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "MidletCompositeInterface" :jname "org.allbinary.midlet.MidletCompositeInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_getDisplayable (fn jm_getDisplayable [this]
     (error (JR/newException "AbstractMethodError" "getDisplayable"))))
 
-(set jproto @{:jm_setMidlet jm_setMidlet :jm_getMidlet jm_getMidlet :jm_getDisplayable jm_getDisplayable})
+(set jproto @{:java-type "MidletCompositeInterface" :java-interfaces [] :jm_setMidlet jm_setMidlet :types_jm_setMidlet_1 ["Any" "MIDlet" ]  :jm_setMidlet_1 jm_setMidlet :jm_getMidlet jm_getMidlet :jm_getMidlet_0 jm_getMidlet :jm_getDisplayable jm_getDisplayable :jm_getDisplayable_0 jm_getDisplayable})
 
 

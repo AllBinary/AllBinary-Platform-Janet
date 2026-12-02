@@ -16,16 +16,18 @@
 (import ../../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
 (import ./DownGameKeyEventListenerInterface :as DownGameKeyEventListenerInterface)
+(import ./UpGameKeyEventListenerInterface :as UpGameKeyEventListenerInterface)
+(import ./PressGameKeyEventListenerInterface :as PressGameKeyEventListenerInterface)
 
 # Java class GameKeyEventListenerInterface
 (var jproto nil)
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameKeyEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyEventListenerInterface" :jname "org.allbinary.game.input.event.GameKeyEventListenerInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "GameKeyEventListenerInterface" :java-interfaces ["DownGameKeyEventListenerInterface" "UpGameKeyEventListenerInterface" "PressGameKeyEventListenerInterface" ] })
 
 

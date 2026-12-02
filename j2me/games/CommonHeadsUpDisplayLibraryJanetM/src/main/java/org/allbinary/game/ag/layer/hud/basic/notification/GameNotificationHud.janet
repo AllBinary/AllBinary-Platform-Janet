@@ -44,10 +44,10 @@
 
     
 (set jnew_4 (fn jnew_4 [_location _direction _bufferZone _basicColor]
-    (var this (table/setproto @{:jclass "GameNotificationHud" :f_METHOD_NAME nil :f_lastGameNotificationEvent nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameNotificationHud" :jname "org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud" :f_METHOD_NAME nil :f_lastGameNotificationEvent nil} jproto))
+        (JR/initReceiver this BasicHud/jproto BasicHud/jnew_4 _location _direction _bufferZone _basicColor)
     (put this :f_METHOD_NAME "onGameNotificationEvent")
     (put this :f_lastGameNotificationEvent (GameNotification/jstatic_NULL_GAME_NOTIFICATION_EVENT))
-        (JR/superInit this (BasicHud/jnew_4 _location _direction _bufferZone _basicColor))
     this))
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
@@ -57,8 +57,8 @@
         (if (not= (this :f_lastGameNotificationEvent) _gameNotificationEvent)
             (do
             (set (this :f_lastGameNotificationEvent) _gameNotificationEvent)
-            (JR/className (this :f_logUtil))))
-        (:jm_add this (:jm_getString _gameNotificationEvent) (:jm_getSeconds _gameNotificationEvent) (:jm_getBasicColorP _gameNotificationEvent) (:jm_getPermanent _gameNotificationEvent))))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _gameNotificationEvent :jm_getString) this (this :f_METHOD_NAME))))
+        (JR/invoke this :jm_add (JR/invoke _gameNotificationEvent :jm_getString) (JR/invoke _gameNotificationEvent :jm_getSeconds) (JR/invoke _gameNotificationEvent :jm_getBasicColorP) (JR/invoke _gameNotificationEvent :jm_getPermanent))))
     
 (set jm_add (fn jm_add [this _string _seconds _basicColor _permanent]
     nil))
@@ -72,6 +72,6 @@
 (set jm_clear (fn jm_clear [this]
     nil))
 
-(set jproto (table/setproto @{:jm_onEvent jm_onEvent :jm_onGameNotificationEvent jm_onGameNotificationEvent :jm_add jm_add :jm_processTick jm_processTick :jm_paint jm_paint :jm_clear jm_clear} BasicHud/jproto))
+(set jproto (table/setproto @{:java-type "GameNotificationHud" :java-interfaces ["GameNotificationListenerInterface" ] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onGameNotificationEvent jm_onGameNotificationEvent :types_jm_onGameNotificationEvent_1 ["Any" "GameNotificationEvent" ]  :jm_onGameNotificationEvent_1 jm_onGameNotificationEvent :jm_add jm_add :types_jm_add_4 ["Any" "String" "Integer" "BasicColor" "Boolean" ]  :jm_add_4 jm_add :jm_processTick jm_processTick :jm_processTick_0 jm_processTick :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_clear jm_clear :jm_clear_0 jm_clear} BasicHud/jproto))
 
 

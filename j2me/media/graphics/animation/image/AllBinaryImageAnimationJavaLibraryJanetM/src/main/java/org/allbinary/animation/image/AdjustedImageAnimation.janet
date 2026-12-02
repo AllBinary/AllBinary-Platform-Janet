@@ -29,34 +29,32 @@
 
     
 (set jnew_4 (fn jnew_4 [_image _dx _dy _animationBehavior]
-    (var this (table/setproto @{:jclass "AdjustedImageAnimation" :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AdjustedImageAnimation" :jname "org.allbinary.animation.image.AdjustedImageAnimation" :f_dx 0 :f_dy 0} jproto))
+        (JR/initReceiver this ImageAnimation/jproto ImageAnimation/jnew_2 _image _animationBehavior)
     
     
-        (JR/superInit this (ImageAnimation/jnew_2 _image _animationBehavior))
-        (:jm_init this _dx _dy)
+        (JR/invoke this :jm_init _dx _dy)
     this))
     
 (set jm_init (fn jm_init [this _dx _dy]
-        (:jm_setDx this _dx)
-        (:jm_setDy this _dy)))
+        (JR/invoke this :jm_setDx _dx)
+        (JR/invoke this :jm_setDy _dy)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        ((get ImageAnimation/jproto :jm_paintXY) this _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
+        (JR/invokeFrom ImageAnimation/jproto this :jm_paintXY _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
     
 (set jm_setDx (fn jm_setDx [this _dx]
         (set (this :f_dx) _dx)))
     
 (set jm_getDx (fn jm_getDx [this]
-    (label jreturn
-        (return jreturn (this :f_dx)))))
+        (this :f_dx)))
     
 (set jm_setDy (fn jm_setDy [this _dy]
         (set (this :f_dy) _dy)))
     
 (set jm_getDy (fn jm_getDy [this]
-    (label jreturn
-        (return jreturn (this :f_dy)))))
+        (this :f_dy)))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_paintXY jm_paintXY :jm_setDx jm_setDx :jm_getDx jm_getDx :jm_setDy jm_setDy :jm_getDy jm_getDy} ImageAnimation/jproto))
+(set jproto (table/setproto @{:java-type "AdjustedImageAnimation" :java-interfaces [] :jm_init jm_init :jm_init_2 jm_init :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_setDx jm_setDx :jm_setDx_1 jm_setDx :jm_getDx jm_getDx :jm_getDx_0 jm_getDx :jm_setDy jm_setDy :jm_setDy_1 jm_setDy :jm_getDy jm_getDy :jm_getDy_0 jm_getDy} ImageAnimation/jproto))
 
 

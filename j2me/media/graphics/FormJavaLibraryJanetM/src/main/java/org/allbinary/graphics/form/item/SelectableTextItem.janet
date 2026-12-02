@@ -25,22 +25,21 @@
 
     
 (set jnew_5 (fn jnew_5 [_label _layout _altText _backgroundBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "SelectableTextItem"} jproto))
-        (JR/superInit this (ABTextItem/jnew_5 _label _layout _altText _backgroundBasicColor _foregroundBasicColor))
+    (var this (JR/constructorTable @{:jclass "SelectableTextItem" :jname "org.allbinary.graphics.form.item.SelectableTextItem"} jproto))
+        (JR/initReceiver this ABTextItem/jproto ABTextItem/jnew_5 _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
     this))
     
 (set jm_isFocusable (fn jm_isFocusable [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (JR/className (this :f_myFontProcessor))
-        (var _stringComponent (:jm_getLabelStringComponent this))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (var _stringComponent (JR/invoke this :jm_getLabelStringComponent))
         (if (not (nil? _stringComponent))
             (do
-            (:jm_setColor _graphics (JR/className (:jm_getForegroundBasicColor _stringComponent)))))
-        (:jm_drawString _graphics (:jm_getLabel this) (JR/i32 (+ _x 2)) _y 0)))
+            (JR/invoke _graphics :jm_setColor (JR/invoke (JR/invoke _stringComponent :jm_getForegroundBasicColor) :jm_intValue))))
+        (JR/invoke _graphics :jm_drawString (JR/invoke this :jm_getLabel) (JR/i32 (+ _x 2)) _y 0)))
 
-(set jproto (table/setproto @{:jm_isFocusable jm_isFocusable :jm_paintXY jm_paintXY} ABTextItem/jproto))
+(set jproto (table/setproto @{:java-type "SelectableTextItem" :java-interfaces [] :jm_isFocusable jm_isFocusable :jm_isFocusable_0 jm_isFocusable :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} ABTextItem/jproto))
 
 

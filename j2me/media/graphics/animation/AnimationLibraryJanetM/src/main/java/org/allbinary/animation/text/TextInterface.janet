@@ -26,7 +26,7 @@
 (var jm_getWidth nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TextInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "TextInterface" :jname "org.allbinary.animation.text.TextInterface"} jproto))
     this))
 
     
@@ -45,6 +45,6 @@
 (set jm_getWidth (fn jm_getWidth [this]
     (error (JR/newException "AbstractMethodError" "getWidth"))))
 
-(set jproto @{:jm_setTextWithOnMeasure jm_setTextWithOnMeasure :jm_getText jm_getText :jm_setText jm_setText :jm_getFontHeight jm_getFontHeight :jm_getWidth jm_getWidth})
+(set jproto @{:java-type "TextInterface" :java-interfaces [] :jm_setTextWithOnMeasure jm_setTextWithOnMeasure :types_jm_setTextWithOnMeasure_2 ["Any" "String" "TextChangeListener" ]  :jm_setTextWithOnMeasure_2 jm_setTextWithOnMeasure :jm_getText jm_getText :jm_getText_0 jm_getText :jm_setText jm_setText :types_jm_setText_1 ["Any" "String" ]  :jm_setText_1 jm_setText :jm_getFontHeight jm_getFontHeight :jm_getFontHeight_0 jm_getFontHeight :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth})
 
 

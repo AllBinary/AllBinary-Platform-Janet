@@ -182,7 +182,7 @@
                             (do
                             (return jcontinue)))
                         (set _neighborInfo (_neighbor :f_pathFindingNodeCostInfoP))
-                        (set _calculatedCost (JR/i32 (+ (JR/i32 (+ (_neighborInfo :f_costToEndP) (_neighborInfo :f_costFromStartP))) ((_current :f_pathFindingNodeCostInfoP) :f_totalCostP))))
+                        (set _calculatedCost (+ (+ (_neighborInfo :f_costToEndP) (_neighborInfo :f_costFromStartP)) ((_current :f_pathFindingNodeCostInfoP) :f_totalCostP)))
                         (if (or (< _calculatedCost (_neighborInfo :f_totalCostP)) (not (:jm_contains (this :f_openPriorityQueue) _neighbor)))
                             (do
                             (set (_neighborInfo :f_totalCostP) _calculatedCost)
@@ -259,7 +259,7 @@
                             (do
                             (return jcontinue)))
                         (set _neighborInfo (_neighbor :f_pathFindingNodeCostInfoP))
-                        (set _calculatedCost (JR/i32 (+ (JR/i32 (+ (_neighborInfo :f_costToEndP) (_neighborInfo :f_costFromStartP))) ((_current :f_pathFindingNodeCostInfoP) :f_totalCostP))))
+                        (set _calculatedCost (+ (+ (_neighborInfo :f_costToEndP) (_neighborInfo :f_costFromStartP)) ((_current :f_pathFindingNodeCostInfoP) :f_totalCostP)))
                         (if (or (< _calculatedCost (_neighborInfo :f_totalCostP)) (not (:jm_contains (this :f_openPriorityQueue) _neighbor)))
                             (do
                             (set (_neighborInfo :f_totalCostP) _calculatedCost)

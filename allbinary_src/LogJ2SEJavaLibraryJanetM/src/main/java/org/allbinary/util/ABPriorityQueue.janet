@@ -22,11 +22,11 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ABPriorityQueue"} jproto))
-    (JR/superInit this (PriorityQueue/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ABPriorityQueue" :jname "org.allbinary.util.ABPriorityQueue"} jproto))
+    (JR/initReceiver this PriorityQueue/jproto PriorityQueue/jnew_0)
     this))
 
 
-(set jproto (table/setproto @{} PriorityQueue/jproto))
+(set jproto (table/setproto @{:java-type "ABPriorityQueue" :java-interfaces [] } PriorityQueue/jproto))
 
 

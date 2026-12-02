@@ -34,17 +34,16 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SWTProcessor" :f_runnable nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SWTProcessor" :jname "org.allbinary.emulator.swt.SWTProcessor" :f_runnable nil} jproto))
     (put this :f_runnable (NullRunnable/jm_getInstance))
     this))
     
 (set jm_process (fn jm_process [this _display]
-        (:jm_sleep _display)))
+        (JR/invoke _display :jm_sleep)))
 
-(set jproto @{:jm_process jm_process})
+(set jproto @{:java-type "SWTProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "Display" ]  :jm_process_1 jm_process})
 
 

@@ -31,17 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationBehavior"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationBehavior" :jname "org.allbinary.animation.AnimationBehavior"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_reset (fn jm_reset [this]
     nil))
 
-(set jproto @{:jm_reset jm_reset})
+(set jproto @{:java-type "AnimationBehavior" :java-interfaces [] :jm_reset jm_reset :jm_reset_0 jm_reset})
 
 

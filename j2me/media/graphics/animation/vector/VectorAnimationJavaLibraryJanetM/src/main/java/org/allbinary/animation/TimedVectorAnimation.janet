@@ -26,16 +26,16 @@
 
     
 (set jnew_3 (fn jnew_3 [_currentPoints _basicColor _animationBehavior]
-    (var this (table/setproto @{:jclass "TimedVectorAnimation" :f_timeElapsedHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TimedVectorAnimation" :jname "org.allbinary.animation.TimedVectorAnimation" :f_timeElapsedHelper nil} jproto))
+        (JR/initReceiver this VectorAnimation/jproto VectorAnimation/jnew_3 _currentPoints _basicColor _animationBehavior)
     (put this :f_timeElapsedHelper (TimeDelayHelper/jnew_1 200))
-        (JR/superInit this (VectorAnimation/jnew_3 _currentPoints _basicColor _animationBehavior))
     this))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
-        (if (:jm_isTime (this :f_timeElapsedHelper) ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
+        (if (JR/invoke (this :f_timeElapsedHelper) :jm_isTime ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
             (do
-            ((get VectorAnimation/jproto :jm_nextFrame) this)))))
+            (JR/invokeFrom VectorAnimation/jproto this :jm_nextFrame)))))
 
-(set jproto (table/setproto @{:jm_nextFrame jm_nextFrame} VectorAnimation/jproto))
+(set jproto (table/setproto @{:java-type "TimedVectorAnimation" :java-interfaces [] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame} VectorAnimation/jproto))
 
 

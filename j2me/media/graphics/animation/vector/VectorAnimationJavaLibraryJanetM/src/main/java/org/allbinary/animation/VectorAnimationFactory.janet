@@ -24,14 +24,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VectorAnimationFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorAnimationFactory" :jname "org.allbinary.animation.VectorAnimationFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _points _basicColor]
-    (label jreturn
-        (return jreturn (VectorAnimation/jnew_3 _points _basicColor (AnimationBehavior/jm_getInstance))))))
+        (VectorAnimation/jnew_3 _points _basicColor (AnimationBehavior/jm_getInstance))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "VectorAnimationFactory" :java-interfaces ["VectorAnimationFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_2 ["Any" "[" "BasicColor" ]  :jm_getInstance_2 jm_getInstance})
 
 

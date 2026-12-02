@@ -22,13 +22,13 @@
 (var jm_getGroupInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GroupInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GroupInterfaceCompositeInterface" :jname "org.allbinary.game.identification.GroupInterfaceCompositeInterface"} jproto))
     this))
 
     
 (set jm_getGroupInterface (fn jm_getGroupInterface [this]
     (error (JR/newException "AbstractMethodError" "getGroupInterface"))))
 
-(set jproto @{:jm_getGroupInterface jm_getGroupInterface})
+(set jproto @{:java-type "GroupInterfaceCompositeInterface" :java-interfaces [] :jm_getGroupInterface jm_getGroupInterface :jm_getGroupInterface_0 jm_getGroupInterface})
 
 

@@ -30,14 +30,14 @@
 
     
 (set jnew_3 (fn jnew_3 [_mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface]
-    (var this (table/setproto @{:jclass "BasicGameDemoPaintable" :f_mainDemoStatePaintable nil :f_ownershipPaintable nil :f_helpPaintableInterface nil :f_currentStatePaintable nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicGameDemoPaintable" :jname "org.allbinary.game.paint.BasicGameDemoPaintable" :f_mainDemoStatePaintable nil :f_ownershipPaintable nil :f_helpPaintableInterface nil :f_currentStatePaintable nil} jproto))
+    (JR/initReceiver this StatePaintable/jproto StatePaintable/jnew_0)
     
     
     
     (put this :f_currentStatePaintable (NullPaintable/jm_getInstance))
-    (JR/superInit this (StatePaintable/jnew_0))
         (set (this :f_mainDemoStatePaintable) _mainDemoStatePaintable)
-        (:jm_setCurrentStatePaintable this (NullPaintable/jm_getInstance))
+        (JR/invoke this :jm_setCurrentStatePaintable (NullPaintable/jm_getInstance))
         (set (this :f_ownershipPaintable) _ownershipPaintable)
         (set (this :f_helpPaintableInterface) _helpPaintableInterface)
     this))
@@ -45,31 +45,28 @@
 (set jm_setState (fn jm_setState [this _state]
         (if (= _state 0)
             (do
-            (:jm_setCurrentStatePaintable this (:jm_getMainDemoStatePaintable this)))
+            (JR/invoke this :jm_setCurrentStatePaintable (JR/invoke this :jm_getMainDemoStatePaintable)))
             (if (= _state 1)
             (do
-            (:jm_setCurrentStatePaintable this (this :f_helpPaintableInterface)))
+            (JR/invoke this :jm_setCurrentStatePaintable (this :f_helpPaintableInterface)))
             (do
-            (:jm_setCurrentStatePaintable this (this :f_ownershipPaintable)))))))
+            (JR/invoke this :jm_setCurrentStatePaintable (this :f_ownershipPaintable)))))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint (:jm_getCurrentStatePaintable this) _graphics)))
+        (JR/invoke (JR/invoke this :jm_getCurrentStatePaintable) :jm_paint _graphics)))
     
 (set jm_getHelpPaintableInterface (fn jm_getHelpPaintableInterface [this]
-    (label jreturn
-        (return jreturn (this :f_helpPaintableInterface)))))
+        (this :f_helpPaintableInterface)))
     
 (set jm_setCurrentStatePaintable (fn jm_setCurrentStatePaintable [this _currentStatePaintable]
         (set (this :f_currentStatePaintable) _currentStatePaintable)))
     
 (set jm_getCurrentStatePaintable (fn jm_getCurrentStatePaintable [this]
-    (label jreturn
-        (return jreturn (this :f_currentStatePaintable)))))
+        (this :f_currentStatePaintable)))
     
 (set jm_getMainDemoStatePaintable (fn jm_getMainDemoStatePaintable [this]
-    (label jreturn
-        (return jreturn (this :f_mainDemoStatePaintable)))))
+        (this :f_mainDemoStatePaintable)))
 
-(set jproto (table/setproto @{:jm_setState jm_setState :jm_paint jm_paint :jm_getHelpPaintableInterface jm_getHelpPaintableInterface :jm_setCurrentStatePaintable jm_setCurrentStatePaintable :jm_getCurrentStatePaintable jm_getCurrentStatePaintable :jm_getMainDemoStatePaintable jm_getMainDemoStatePaintable} StatePaintable/jproto))
+(set jproto (table/setproto @{:java-type "BasicGameDemoPaintable" :java-interfaces [] :jm_setState jm_setState :jm_setState_1 jm_setState :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_getHelpPaintableInterface jm_getHelpPaintableInterface :jm_getHelpPaintableInterface_0 jm_getHelpPaintableInterface :jm_setCurrentStatePaintable jm_setCurrentStatePaintable :types_jm_setCurrentStatePaintable_1 ["Any" "Paintable" ]  :jm_setCurrentStatePaintable_1 jm_setCurrentStatePaintable :jm_getCurrentStatePaintable jm_getCurrentStatePaintable :jm_getCurrentStatePaintable_0 jm_getCurrentStatePaintable :jm_getMainDemoStatePaintable jm_getMainDemoStatePaintable :jm_getMainDemoStatePaintable_0 jm_getMainDemoStatePaintable} StatePaintable/jproto))
 
 

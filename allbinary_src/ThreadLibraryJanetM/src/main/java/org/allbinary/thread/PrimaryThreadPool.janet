@@ -39,24 +39,23 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_THREAD_POOL)))))
+        (jstatic_THREAD_POOL)))
     
 (set jnew_3 (fn jnew_3 [_poolName _numThreads _priority]
-    (var this (table/setproto @{:jclass "PrimaryThreadPool"} jproto))
-        (JR/superInit this (ThreadPool/jnew_3 _poolName _numThreads _priority))
+    (var this (JR/constructorTable @{:jclass "PrimaryThreadPool" :jname "org.allbinary.thread.PrimaryThreadPool"} jproto))
+        (JR/initReceiver this ThreadPool/jproto ThreadPool/jnew_3 _poolName _numThreads _priority)
     this))
     
 (set jm_runTask (fn jm_runTask [this _task]
-        (JR/className (this :f_logUtil))
-        ((get ThreadPool/jproto :jm_runTask) this _task)))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _task)) :jm_appendlong (JR/currentTimeMillis)) :jm_toString) this ((this :f_threadPoolStrings) :f_ADD_TASK))
+        (JR/invokeFrom ThreadPool/jproto this :jm_runTask _task)))
     
 (set jm_startTask (fn jm_startTask [this _task]
-        (JR/className (this :f_logUtil))))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_threadPoolStrings) :f_START_TASK)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _task)) :jm_toString) this ((this :f_commonStrings) :f_RUN))))
     
 (set jm_completedTask (fn jm_completedTask [this _task]
-        (JR/className (this :f_logUtil))))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_threadPoolStrings) :f_COMPLETE_TASK)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _task)) :jm_toString) this ((this :f_commonStrings) :f_RUN))))
 
-(set jproto (table/setproto @{:jm_runTask jm_runTask :jm_startTask jm_startTask :jm_completedTask jm_completedTask} ThreadPool/jproto))
+(set jproto (table/setproto @{:java-type "PrimaryThreadPool" :java-interfaces [] :jm_runTask jm_runTask :types_jm_runTask_1 ["Any" "Runnable" ]  :jm_runTask_1 jm_runTask :jm_startTask jm_startTask :types_jm_startTask_1 ["Any" "Runnable" ]  :jm_startTask_1 jm_startTask :jm_completedTask jm_completedTask :types_jm_completedTask_1 ["Any" "Runnable" ]  :jm_completedTask_1 jm_completedTask} ThreadPool/jproto))
 
 

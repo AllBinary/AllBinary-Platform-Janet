@@ -28,26 +28,25 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LastKeyAIVisitor" :f_logUtil nil :f_TRUE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LastKeyAIVisitor" :jname "org.allbinary.game.ag.ai.LastKeyAIVisitor" :f_logUtil nil :f_TRUE nil} jproto))
+    (JR/initReceiver this Visitor/jproto Visitor/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_TRUE ((BooleanFactory/jm_getInstance) :f_TRUE))
-    (JR/superInit this (Visitor/jnew_0))
     this))
     
 (set jm_visit (fn jm_visit [this _anyType]
-    (label jreturn
         (try
             (do
             (var _basicAI _anyType)
-            (var _key (:jm_getLastKey _basicAI))
+            (var _key (JR/invoke _basicAI :jm_getLastKey))
             (if (not= _key (JR/i32 (- 1)))
                 (do
-                (:jm_processKeyAI _basicAI _key))))
-            ([_e] (do
+                (JR/invoke _basicAI :jm_processKeyAI _key))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_VISIT) _e))))
-        (return jreturn (this :f_TRUE)))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_VISIT) _e))))
+        (this :f_TRUE)))
 
-(set jproto (table/setproto @{:jm_visit jm_visit} Visitor/jproto))
+(set jproto (table/setproto @{:java-type "LastKeyAIVisitor" :java-interfaces [] :jm_visit jm_visit :types_jm_visit_1 ["Any" "Any" ]  :jm_visit_1 jm_visit} Visitor/jproto))
 
 

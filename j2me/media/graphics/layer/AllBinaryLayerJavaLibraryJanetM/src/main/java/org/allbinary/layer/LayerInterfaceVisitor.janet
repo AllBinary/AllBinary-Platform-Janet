@@ -22,13 +22,13 @@
 (var jm_visit nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerInterfaceVisitor"} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerInterfaceVisitor" :jname "org.allbinary.layer.LayerInterfaceVisitor"} jproto))
     this))
 
     
 (set jm_visit (fn jm_visit [this _layerInterface]
     (error (JR/newException "AbstractMethodError" "visit"))))
 
-(set jproto @{:jm_visit jm_visit})
+(set jproto @{:java-type "LayerInterfaceVisitor" :java-interfaces [] :jm_visit jm_visit :types_jm_visit_1 ["Any" "AllBinaryLayer" ]  :jm_visit_1 jm_visit})
 
 

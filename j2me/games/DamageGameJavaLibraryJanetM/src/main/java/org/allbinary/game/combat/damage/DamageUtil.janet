@@ -35,32 +35,31 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DamageUtil" :f_logUtil nil :f_COLLIDE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DamageUtil" :jname "org.allbinary.game.combat.damage.DamageUtil" :f_logUtil nil :f_COLLIDE nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_COLLIDE "collide")
     this))
     
 (set jm_process (fn jm_process [this _damageableInterface _damageableInterface2]
-        (:jm_damage _damageableInterface (:jm_getDamage _damageableInterface2 0) 0)))
+        (JR/invoke _damageableInterface :jm_damage (JR/invoke _damageableInterface2 :jm_getDamage 0) 0)))
     
 (set jm_debugDamage (fn jm_debugDamage [this _collidableInterfaceCompositeInterface1 _collidableInterfaceCompositeInterface]
         (var _collidableDestroyableDamageableLayer _collidableInterfaceCompositeInterface)
-        (var _damage (:jm_getDamage _collidableDestroyableDamageableLayer 0))
+        (var _damage (JR/invoke _collidableDestroyableDamageableLayer :jm_getDamage 0))
         (if (> _damage 20000)
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer "Collision ")
-            (:jm_append _stringBuffer (:jm_toString _collidableInterfaceCompositeInterface1))
-            (:jm_append _stringBuffer " with: ")
-            (:jm_append _stringBuffer (:jm_toString _collidableInterfaceCompositeInterface))
-            (:jm_append _stringBuffer " damage: ")
-            (:jm_appendint _stringBuffer _damage)
-            (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) _collidableInterfaceCompositeInterface1 (this :f_COLLIDE))))))
+            (JR/invoke _stringBuffer :jm_append "Collision ")
+            (JR/invoke _stringBuffer :jm_append (JR/invoke _collidableInterfaceCompositeInterface1 :jm_toString))
+            (JR/invoke _stringBuffer :jm_append " with: ")
+            (JR/invoke _stringBuffer :jm_append (JR/invoke _collidableInterfaceCompositeInterface :jm_toString))
+            (JR/invoke _stringBuffer :jm_append " damage: ")
+            (JR/invoke _stringBuffer :jm_appendint _damage)
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _stringBuffer :jm_toString) _collidableInterfaceCompositeInterface1 (this :f_COLLIDE))))))
 
-(set jproto @{:jm_process jm_process :jm_debugDamage jm_debugDamage})
+(set jproto @{:java-type "DamageUtil" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "DamageableInterface" "DamageableInterface" ]  :jm_process_2 jm_process :jm_debugDamage jm_debugDamage :types_jm_debugDamage_2 ["Any" "CollidableCompositeLayer" "CollidableCompositeLayer" ]  :jm_debugDamage_2 jm_debugDamage})
 
 

@@ -25,7 +25,7 @@
 (var jm_getSelectedHighScores nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoresHelperBaseInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresHelperBaseInterface" :jname "org.allbinary.game.score.HighScoresHelperBaseInterface"} jproto))
     this))
 
     
@@ -38,6 +38,6 @@
 (set jm_getSelectedHighScores (fn jm_getSelectedHighScores [this]
     (error (JR/newException "AbstractMethodError" "getSelectedHighScores"))))
 
-(set jproto @{:jm_setSelectedHighScores jm_setSelectedHighScores :jm_getHighScoresArray jm_getHighScoresArray :jm_getSelectedHighScores jm_getSelectedHighScores})
+(set jproto @{:java-type "HighScoresHelperBaseInterface" :java-interfaces ["HighScoresResultsListener" ] :jm_setSelectedHighScores jm_setSelectedHighScores :types_jm_setSelectedHighScores_1 ["Any" "HighScores" ]  :jm_setSelectedHighScores_1 jm_setSelectedHighScores :jm_getHighScoresArray jm_getHighScoresArray :jm_getHighScoresArray_0 jm_getHighScoresArray :jm_getSelectedHighScores jm_getSelectedHighScores :jm_getSelectedHighScores_0 jm_getSelectedHighScores})
 
 

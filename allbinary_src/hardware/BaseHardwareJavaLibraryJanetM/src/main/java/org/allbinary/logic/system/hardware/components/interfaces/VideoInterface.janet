@@ -21,10 +21,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VideoInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "VideoInterface" :jname "org.allbinary.logic.system.hardware.components.interfaces.VideoInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "VideoInterface" :java-interfaces [] })
 
 

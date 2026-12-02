@@ -34,7 +34,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_fontSize _maxLength]
-    (var this (table/setproto @{:jclass "CustomTextBoxIndexedAnimationFactory" :f_logUtil nil :f_scaleProperties nil :f_maxLength 0} jproto))
+    (var this (JR/constructorTable @{:jclass "CustomTextBoxIndexedAnimationFactory" :jname "org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory" :f_logUtil nil :f_scaleProperties nil :f_maxLength 0} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     
@@ -44,12 +44,11 @@
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
         (var _abToGBUtil (ABToGBUtil/jm_getInstance))
         (var _abCanvas (_abToGBUtil :f_abCanvas))
         (var _font (Font/jm_getFont (Font/jstatic_FACE_SYSTEM) (Font/jstatic_STYLE_PLAIN) ((this :f_scaleProperties) :f_scaleHeight)))
-        (var _customTextBox (CustomTextBox2/jnew_8 (:jm_getCustomCommandListener _abCanvas) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (this :f_maxLength) (TextField/jstatic_ANY) _font (JR/className (:jm_getLayerManager _abCanvas)) (JR/className (:jm_getLayerManager _abCanvas))))
-        (return jreturn (CustomTextBoxIndexedAnimation/jnew_1 _customTextBox)))))
+        (var _customTextBox (CustomTextBox2/jnew_8 (JR/invoke _abCanvas :jm_getCustomCommandListener) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (this :f_maxLength) (TextField/jstatic_ANY) _font (JR/invoke (JR/invoke _abCanvas :jm_getLayerManager) :jm_getBackgroundBasicColor) (JR/invoke (JR/invoke _abCanvas :jm_getLayerManager) :jm_getForegroundBasicColor)))
+        (CustomTextBoxIndexedAnimation/jnew_1 _customTextBox)))
     
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
         (var _fontSize ((this :f_scaleProperties) :f_scaleHeight))
@@ -58,6 +57,6 @@
             (do
             (set ((this :f_scaleProperties) :f_scaleHeight) _fontSize)))))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_setInitialScale jm_setInitialScale})
+(set jproto @{:java-type "CustomTextBoxIndexedAnimationFactory" :java-interfaces ["AnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale})
 
 

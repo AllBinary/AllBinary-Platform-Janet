@@ -38,29 +38,29 @@
 
     
 (set jnew_3 (fn jnew_3 [_gameKeyEventList _removalGameKeyEventList _playerInputId]
-    (var this (table/setproto @{:jclass "PlayerGameInput" :f_gameInputStrings nil :f_playerInputId 0} jproto))
+    (var this (JR/constructorTable @{:jclass "PlayerGameInput" :jname "org.allbinary.game.input.PlayerGameInput" :f_gameInputStrings nil :f_playerInputId 0} jproto))
+        (JR/initReceiver this GameInput/jproto GameInput/jnew_2 _gameKeyEventList _removalGameKeyEventList)
     (put this :f_gameInputStrings (GameInputStrings/jm_getInstance))
     
-        (JR/superInit this (GameInput/jnew_2 _gameKeyEventList _removalGameKeyEventList))
         (set (this :f_playerInputId) _playerInputId)
     this))
     
 (set jm_onPressGameKeyEvent (fn jm_onPressGameKeyEvent [this _gameKeyEvent]
-        (:jm_add this _gameKeyEvent)
-        (:jm_addForRemoval this _gameKeyEvent)))
+        (JR/invoke this :jm_add _gameKeyEvent)
+        (JR/invoke this :jm_addForRemoval _gameKeyEvent)))
     
 (set jm_onDownGameKeyEvent (fn jm_onDownGameKeyEvent [this _gameKeyEvent]
-        (:jm_add this _gameKeyEvent)))
+        (JR/invoke this :jm_add _gameKeyEvent)))
     
 (set jm_onDownKeyEvent (fn jm_onDownKeyEvent [this _gameKeyEvent]
-        (:jm_add this _gameKeyEvent)
-        (:jm_addForRemoval this _gameKeyEvent)))
+        (JR/invoke this :jm_add _gameKeyEvent)
+        (JR/invoke this :jm_addForRemoval _gameKeyEvent)))
     
 (set jm_onDownKey (fn jm_onDownKey [this _gameKeyEvent]
-        (PreLogUtil/jm_put (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_START_LABEL)) (:jm_toString _gameKeyEvent))) this ((this :f_gameInputStrings) :f_ON_DOWN_GAME_KEY))))
+        (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_append (JR/invoke _gameKeyEvent :jm_toString)) :jm_toString) this ((this :f_gameInputStrings) :f_ON_DOWN_GAME_KEY))))
     
 (set jm_onUpGameKeyEvent (fn jm_onUpGameKeyEvent [this _gameKeyEvent]
-        (:jm_addForRemoval this _gameKeyEvent)))
+        (JR/invoke this :jm_addForRemoval _gameKeyEvent)))
     
 (set jm_onUpKeyEvent (fn jm_onUpKeyEvent [this _gameKeyEvent]
     nil))
@@ -69,9 +69,8 @@
         (ForcedLogUtil/jm_log ((EventStrings/jm_getInstance) :f_PERFORMANCE_MESSAGE) this)))
     
 (set jm_getPlayerInputId (fn jm_getPlayerInputId [this]
-    (label jreturn
-        (return jreturn (this :f_playerInputId)))))
+        (this :f_playerInputId)))
 
-(set jproto (table/setproto @{:jm_onPressGameKeyEvent jm_onPressGameKeyEvent :jm_onDownGameKeyEvent jm_onDownGameKeyEvent :jm_onDownKeyEvent jm_onDownKeyEvent :jm_onDownKey jm_onDownKey :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :jm_onUpKeyEvent jm_onUpKeyEvent :jm_onEvent jm_onEvent :jm_getPlayerInputId jm_getPlayerInputId} GameInput/jproto))
+(set jproto (table/setproto @{:java-type "PlayerGameInput" :java-interfaces ["GameKeyEventListenerInterface" ] :jm_onPressGameKeyEvent jm_onPressGameKeyEvent :types_jm_onPressGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onPressGameKeyEvent_1 jm_onPressGameKeyEvent :jm_onDownGameKeyEvent jm_onDownGameKeyEvent :types_jm_onDownGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onDownGameKeyEvent_1 jm_onDownGameKeyEvent :jm_onDownKeyEvent jm_onDownKeyEvent :types_jm_onDownKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onDownKeyEvent_1 jm_onDownKeyEvent :jm_onDownKey jm_onDownKey :types_jm_onDownKey_1 ["Any" "Integer" ]  :jm_onDownKey_1 jm_onDownKey :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :types_jm_onUpGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onUpGameKeyEvent_1 jm_onUpGameKeyEvent :jm_onUpKeyEvent jm_onUpKeyEvent :types_jm_onUpKeyEvent_1 ["Any" "Integer" ]  :jm_onUpKeyEvent_1 jm_onUpKeyEvent :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_getPlayerInputId jm_getPlayerInputId :jm_getPlayerInputId_0 jm_getPlayerInputId} GameInput/jproto))
 
 

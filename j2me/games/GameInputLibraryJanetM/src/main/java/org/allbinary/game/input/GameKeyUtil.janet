@@ -35,22 +35,20 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameKeyUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyUtil" :jname "org.allbinary.game.input.GameKeyUtil"} jproto))
     this))
 
     
 (set jm_isDirectionKey (fn jm_isDirectionKey [this _key]
-    (label jreturn
         (if (or (or (or (= _key (Canvas/jstatic_UP)) (= _key (Canvas/jstatic_DOWN))) (= _key (Canvas/jstatic_LEFT))) (= _key (Canvas/jstatic_RIGHT)))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{:jm_isDirectionKey jm_isDirectionKey})
+(set jproto @{:java-type "GameKeyUtil" :java-interfaces [] :jm_isDirectionKey jm_isDirectionKey :jm_isDirectionKey_1 jm_isDirectionKey})
 
 

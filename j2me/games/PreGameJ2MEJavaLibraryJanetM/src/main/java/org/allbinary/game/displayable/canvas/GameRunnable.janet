@@ -27,18 +27,18 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameRunnable" :f_WAIT 0 :f_FAST 0 :f_waitInMillis 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GameRunnable" :jname "org.allbinary.game.displayable.canvas.GameRunnable" :f_WAIT 0 :f_FAST 0 :f_waitInMillis 0} jproto))
     (put this :f_WAIT 240)
     (put this :f_FAST 60)
     (put this :f_waitInMillis (this :f_WAIT))
     this))
     
 (set jm_run (fn jm_run [this]
-        (:jm_process (DisplayInfoSingleton/jm_getInstance))))
+        (JR/invoke (DisplayInfoSingleton/jm_getInstance) :jm_process)))
     
 (set jm_processLoopSleep (fn jm_processLoopSleep [this]
         (Thread/jm_sleep (this :f_waitInMillis))))
 
-(set jproto @{:jm_run jm_run :jm_processLoopSleep jm_processLoopSleep})
+(set jproto @{:java-type "GameRunnable" :java-interfaces ["Runnable" ] :jm_run jm_run :jm_run_0 jm_run :jm_processLoopSleep jm_processLoopSleep :jm_processLoopSleep_0 jm_processLoopSleep})
 
 

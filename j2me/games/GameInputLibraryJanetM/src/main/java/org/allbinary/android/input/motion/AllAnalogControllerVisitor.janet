@@ -24,22 +24,22 @@
 (var jm_process nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllAnalogControllerVisitor"} jproto))
-    (JR/superInit this (AnalogControllerVisitor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "AllAnalogControllerVisitor" :jname "org.allbinary.android.input.motion.AllAnalogControllerVisitor"} jproto))
+    (JR/initReceiver this AnalogControllerVisitor/jproto AnalogControllerVisitor/jnew_0)
     this))
 
     
 (set jm_process (fn jm_process [this _allbinaryLayerManager _analogLocationInputProcessor]
-        (var _analogLocationInputList (:jm_getList (AnalogLocationInputFactory/jm_getInstance)))
+        (var _analogLocationInputList (JR/invoke (AnalogLocationInputFactory/jm_getInstance) :jm_getList))
         (var _analogLocationInput nil)
         (do
-            (var _index (JR/i32 (- (:jm_size _analogLocationInputList) 1)))
+            (var _index (JR/i32 (- (JR/invoke _analogLocationInputList :jm_size) 1)))
             (while (>= _index 0)
                 (do
-            (set _analogLocationInput (:jm_get _analogLocationInputList _index))
-            (:jm_process _analogLocationInputProcessor _allbinaryLayerManager _analogLocationInput))
+            (set _analogLocationInput (JR/invoke _analogLocationInputList :jm_get _index))
+            (JR/invoke _analogLocationInputProcessor :jm_process _allbinaryLayerManager _analogLocationInput))
                 (do (set _index (JR/i32 (- _index 1))))))))
 
-(set jproto (table/setproto @{:jm_process jm_process} AnalogControllerVisitor/jproto))
+(set jproto (table/setproto @{:java-type "AllAnalogControllerVisitor" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryLayerManager" "AnalogLocationInputProcessor" ]  :jm_process_2 jm_process} AnalogControllerVisitor/jproto))
 
 

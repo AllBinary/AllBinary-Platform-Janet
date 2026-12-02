@@ -31,14 +31,13 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoButtonsTouchInputFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "NoButtonsTouchInputFactory" :jname "org.allbinary.input.motion.button.NoButtonsTouchInputFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "NoButtonsTouchInputFactory" :java-interfaces [] })
 
 

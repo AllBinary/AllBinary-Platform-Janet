@@ -28,34 +28,32 @@
 
     
 (set jm_getNullPaintableForm (fn jm_getNullPaintableForm []
-    (label jreturn
         (if (= (jstatic_NULL_PAINTABLE_FORM) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_NULL_PAINTABLE_FORM (jnew_4 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (array/new-filled 0 nil) ((BasicColorFactory/jm_getInstance) :f_BLACK) ((BasicColorFactory/jm_getInstance) :f_WHITE)))))
-        (return jreturn (jstatic_NULL_PAINTABLE_FORM)))))
+        (jstatic_NULL_PAINTABLE_FORM)))
     
 (set jnew_4 (fn jnew_4 [_title _items _backgroundBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "PaintableForm" :f_canvasStrings nil :f_rectangle nil :f_x 0 :f_y 0 :f_formType nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PaintableForm" :jname "org.allbinary.graphics.form.PaintableForm" :f_canvasStrings nil :f_rectangle nil :f_x 0 :f_y 0 :f_formType nil} jproto))
+        (JR/initReceiver this ABCustomForm/jproto ABCustomForm/jnew_4 _title _items _backgroundBasicColor _foregroundBasicColor)
     (put this :f_canvasStrings (CanvasStrings/jm_getInstance))
     (put this :f_rectangle (RectangleFactory/jstatic_SINGLETON))
     
     
     (put this :f_formType ((FormTypeFactory/jm_getInstance) :f_NULL_FORM_TYPE))
-        (JR/superInit this (ABCustomForm/jnew_4 _title _items _backgroundBasicColor _foregroundBasicColor))
-        (:jm_setSelectedIndex this 0)
+        (JR/invoke this :jm_setSelectedIndex 0)
     this))
     
 (set jm_init (fn jm_init [this _rectangle _formType]
         (set (this :f_rectangle) _rectangle)
-        (var _point (:jm_getPoint (this :f_rectangle)))
-        (set (this :f_x) (:jm_getX _point))
-        (set (this :f_y) (:jm_getY _point))
+        (var _point (JR/invoke (this :f_rectangle) :jm_getPoint))
+        (set (this :f_x) (JR/invoke _point :jm_getX))
+        (set (this :f_y) (JR/invoke _point :jm_getY))
         (set (this :f_formType) _formType)))
     
 (set jm_getWidth (fn jm_getWidth [this]
-    (label jreturn
-        (return jreturn (:jm_getWidth (this :f_rectangle))))))
+        (JR/invoke (this :f_rectangle) :jm_getWidth)))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_getWidth jm_getWidth} ABCustomForm/jproto))
+(set jproto (table/setproto @{:java-type "PaintableForm" :java-interfaces [] :jm_init jm_init :types_jm_init_2 ["Any" "Rectangle" "FormType" ]  :jm_init_2 jm_init :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth} ABCustomForm/jproto))
 
 

@@ -38,11 +38,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLCapabilities" :f_CUSTOM_GL_SURFACE_VIEW false :f_VERSION_1_0 nil :f_VERSION_1_1 nil :f_VERSION_2_0 nil :f_VERSION_3_0 nil :f_VERSION_3_1 nil :f_VERSION_3_2 nil :f_VERSION_HIGHER_THAN_EXISTS nil :f_glVersion nil :f_shaderVersion 0 :f_glInstanceVersion nil :f_maxTextureSize 0} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLCapabilities" :jname "org.allbinary.graphics.opengles.OpenGLCapabilities" :f_CUSTOM_GL_SURFACE_VIEW false :f_VERSION_1_0 nil :f_VERSION_1_1 nil :f_VERSION_2_0 nil :f_VERSION_3_0 nil :f_VERSION_3_1 nil :f_VERSION_3_2 nil :f_VERSION_HIGHER_THAN_EXISTS nil :f_glVersion nil :f_shaderVersion 0 :f_glInstanceVersion nil :f_maxTextureSize 0} jproto))
     (put this :f_CUSTOM_GL_SURFACE_VIEW true)
     (put this :f_VERSION_1_0 "1.0")
     (put this :f_VERSION_1_1 "1.1")
@@ -58,28 +57,23 @@
     this))
     
 (set jm_isInitialized (fn jm_isInitialized [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_initCapabilities (fn jm_initCapabilities [this _gl]
     nil))
     
 (set jm_isGlExtensionDrawTexture (fn jm_isGlExtensionDrawTexture [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getGlVersion (fn jm_getGlVersion [this]
-    (label jreturn
-        (return jreturn (this :f_glVersion)))))
+        (this :f_glVersion)))
     
 (set jm_isVertexBufferObjectSupport (fn jm_isVertexBufferObjectSupport [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_isTextureSizeValid (fn jm_isTextureSizeValid [this _widthAndHeight]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto @{:jm_isInitialized jm_isInitialized :jm_initCapabilities jm_initCapabilities :jm_isGlExtensionDrawTexture jm_isGlExtensionDrawTexture :jm_getGlVersion jm_getGlVersion :jm_isVertexBufferObjectSupport jm_isVertexBufferObjectSupport :jm_isTextureSizeValid jm_isTextureSizeValid})
+(set jproto @{:java-type "OpenGLCapabilities" :java-interfaces [] :jm_isInitialized jm_isInitialized :jm_isInitialized_0 jm_isInitialized :jm_initCapabilities jm_initCapabilities :types_jm_initCapabilities_1 ["Any" "Any" ]  :jm_initCapabilities_1 jm_initCapabilities :jm_isGlExtensionDrawTexture jm_isGlExtensionDrawTexture :jm_isGlExtensionDrawTexture_0 jm_isGlExtensionDrawTexture :jm_getGlVersion jm_getGlVersion :jm_getGlVersion_0 jm_getGlVersion :jm_isVertexBufferObjectSupport jm_isVertexBufferObjectSupport :jm_isVertexBufferObjectSupport_0 jm_isVertexBufferObjectSupport :jm_isTextureSizeValid jm_isTextureSizeValid :jm_isTextureSizeValid_1 jm_isTextureSizeValid})
 
 

@@ -24,17 +24,17 @@
 
     
 (set jnew_2 (fn jnew_2 [_allbinaryLayerFactoryInterface _total]
-    (var this (table/setproto @{:jclass "LifeLayerCircularStaticPool"} jproto))
-    (JR/superInit this (AllBinaryLayerCircularPool/jnew_0))
-        ((get AllBinaryLayerCircularPool/jproto :jm_initAllBinaryLayerCircularPool) this _allbinaryLayerFactoryInterface _total)
+    (var this (JR/constructorTable @{:jclass "LifeLayerCircularStaticPool" :jname "org.allbinary.game.ag.layer.pickup.life.LifeLayerCircularStaticPool"} jproto))
+    (JR/initReceiver this AllBinaryLayerCircularPool/jproto AllBinaryLayerCircularPool/jnew_0)
+        (JR/invokeFrom AllBinaryLayerCircularPool/jproto this :jm_initAllBinaryLayerCircularPool _allbinaryLayerFactoryInterface _total)
     this))
     
 (set jm_visit (fn jm_visit [this _sourceLayerInterface]
-        (var _lifeLayer (:jm_getNextInstance this))
+        (var _lifeLayer (JR/invoke this :jm_getNextInstance))
         (var _lifeInterfaceCompositeInterface _sourceLayerInterface)
-        (var _lifeInterface (:jm_getLifeInterface _lifeInterfaceCompositeInterface))
-        (:jm_visit _lifeLayer _lifeInterface)))
+        (var _lifeInterface (JR/invoke _lifeInterfaceCompositeInterface :jm_getLifeInterface))
+        (JR/invoke _lifeLayer :jm_visit _lifeInterface)))
 
-(set jproto (table/setproto @{:jm_visit jm_visit} AllBinaryLayerCircularPool/jproto))
+(set jproto (table/setproto @{:java-type "LifeLayerCircularStaticPool" :java-interfaces [] :jm_visit jm_visit :types_jm_visit_1 ["Any" "AllBinaryLayer" ]  :jm_visit_1 jm_visit} AllBinaryLayerCircularPool/jproto))
 
 

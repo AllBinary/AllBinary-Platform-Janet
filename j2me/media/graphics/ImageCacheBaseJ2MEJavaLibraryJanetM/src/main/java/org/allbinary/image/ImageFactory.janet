@@ -38,31 +38,26 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageFactory" :jname "org.allbinary.image.ImageFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_createImageUrl (fn jm_createImageUrl [this _url]
-    (label jreturn
-        (return jreturn (Image/jm_createImage _url)))))
+        (Image/jm_createImage _url)))
     
 (set jm_createImage (fn jm_createImage [this _caller _width _height]
-    (label jreturn
-        (return jreturn (:jm_createImageWH (MIDPUtil/jm_getInstance) _width _height)))))
+        (JR/invoke (MIDPUtil/jm_getInstance) :jm_createImageWH _width _height)))
     
 (set jm_createImageFromInputStream_2 (fn jm_createImageFromInputStream_2 [this _key _inputStream]
-    (label jreturn
-        (var _image (:jm_createImageFromInputStream_1 (MIDPUtil/jm_getInstance) _inputStream))
-        (return jreturn _image))))
+        (var _image (JR/invoke (MIDPUtil/jm_getInstance) :jm_createImageFromInputStream _inputStream))
+        _image))
     
 (set jm_createImageFromInputStream_1 (fn jm_createImageFromInputStream_1 [this _inputStream]
-    (label jreturn
-        (return jreturn (:jm_createImageFromInputStream_1 (MIDPUtil/jm_getInstance) _inputStream)))))
+        (JR/invoke (MIDPUtil/jm_getInstance) :jm_createImageFromInputStream _inputStream)))
 
-(set jproto @{:jm_createImageUrl jm_createImageUrl :jm_createImage jm_createImage :jm_createImageFromInputStream_2 jm_createImageFromInputStream_2 :jm_createImageFromInputStream_1 jm_createImageFromInputStream_1})
+(set jproto @{:java-type "ImageFactory" :java-interfaces [] :jm_createImageUrl jm_createImageUrl :types_jm_createImageUrl_1 ["Any" "String" ]  :jm_createImageUrl_1 jm_createImageUrl :jm_createImage jm_createImage :types_jm_createImage_3 ["Any" "String" "INT" "INT" ]  :jm_createImage_3 jm_createImage :jm_createImageFromInputStream_2 jm_createImageFromInputStream_2 :types_jm_createImageFromInputStream_2 ["Any" "Any" "InputStream" ]  :jm_createImageFromInputStream_1 jm_createImageFromInputStream_1 :types_jm_createImageFromInputStream_1 ["Any" "InputStream" ] })
 
 

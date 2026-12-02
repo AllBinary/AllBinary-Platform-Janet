@@ -22,13 +22,13 @@
 (var jm_onMotionGestureCompleted nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CompleteMotionGestureListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CompleteMotionGestureListenerInterface" :jname "org.allbinary.input.motion.gesture.observer.CompleteMotionGestureListenerInterface"} jproto))
     this))
 
     
 (set jm_onMotionGestureCompleted (fn jm_onMotionGestureCompleted [this _list]
     (error (JR/newException "AbstractMethodError" "onMotionGestureCompleted"))))
 
-(set jproto @{:jm_onMotionGestureCompleted jm_onMotionGestureCompleted})
+(set jproto @{:java-type "CompleteMotionGestureListenerInterface" :java-interfaces [] :jm_onMotionGestureCompleted jm_onMotionGestureCompleted :types_jm_onMotionGestureCompleted_1 ["Any" "BasicArrayList" ]  :jm_onMotionGestureCompleted_1 jm_onMotionGestureCompleted})
 
 

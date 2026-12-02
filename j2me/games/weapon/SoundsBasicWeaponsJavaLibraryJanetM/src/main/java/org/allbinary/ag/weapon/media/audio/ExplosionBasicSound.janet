@@ -32,14 +32,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ExplosionBasicSound"} jproto))
-        (JR/superInit this (CompositeSound/jnew_1 "resource:/wav/explosion.wav"))
+    (var this (JR/constructorTable @{:jclass "ExplosionBasicSound" :jname "org.allbinary.ag.weapon.media.audio.ExplosionBasicSound"} jproto))
+        (JR/initReceiver this CompositeSound/jproto CompositeSound/jnew_1 "resource:/wav/explosion.wav")
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_soundInterface)))))
+        (jstatic_soundInterface)))
 
-(set jproto (table/setproto @{} CompositeSound/jproto))
+(set jproto (table/setproto @{:java-type "ExplosionBasicSound" :java-interfaces [] } CompositeSound/jproto))
 
 

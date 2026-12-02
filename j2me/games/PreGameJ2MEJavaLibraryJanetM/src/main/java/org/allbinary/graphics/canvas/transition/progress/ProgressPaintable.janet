@@ -24,15 +24,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_progressCanvas]
-    (var this (table/setproto @{:jclass "ProgressPaintable" :f_progressCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ProgressPaintable" :jname "org.allbinary.graphics.canvas.transition.progress.ProgressPaintable" :f_progressCanvas nil} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_progressCanvas) _progressCanvas)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint2 (this :f_progressCanvas) _graphics)))
+        (JR/invoke (this :f_progressCanvas) :jm_paint2 _graphics)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "ProgressPaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} Paintable/jproto))
 
 

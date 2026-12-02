@@ -28,31 +28,29 @@
 
     
 (set jnew_5 (fn jnew_5 [_text _fontSize _dx _dy _animationBehavior]
-    (var this (table/setproto @{:jclass "AdjustCustomTextAnimation" :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AdjustCustomTextAnimation" :jname "org.allbinary.animation.text.AdjustCustomTextAnimation" :f_dx 0 :f_dy 0} jproto))
+        (JR/initReceiver this CustomTextAnimation/jproto CustomTextAnimation/jnew_3 _text _fontSize _animationBehavior)
     
     
-        (JR/superInit this (CustomTextAnimation/jnew_3 _text _fontSize _animationBehavior))
         (set (this :f_dx) _dx)
         (set (this :f_dy) _dy)
     this))
     
 (set jm_getDx (fn jm_getDx [this]
-    (label jreturn
-        (return jreturn (this :f_dx)))))
+        (this :f_dx)))
     
 (set jm_setDx (fn jm_setDx [this _dx]
         (set (this :f_dx) _dx)))
     
 (set jm_getDy (fn jm_getDy [this]
-    (label jreturn
-        (return jreturn (this :f_dy)))))
+        (this :f_dy)))
     
 (set jm_setDy (fn jm_setDy [this _dy]
         (set (this :f_dy) _dy)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        ((get CustomTextAnimation/jproto :jm_paintXY) this _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
+        (JR/invokeFrom CustomTextAnimation/jproto this :jm_paintXY _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
 
-(set jproto (table/setproto @{:jm_getDx jm_getDx :jm_setDx jm_setDx :jm_getDy jm_getDy :jm_setDy jm_setDy :jm_paintXY jm_paintXY} CustomTextAnimation/jproto))
+(set jproto (table/setproto @{:java-type "AdjustCustomTextAnimation" :java-interfaces [] :jm_getDx jm_getDx :jm_getDx_0 jm_getDx :jm_setDx jm_setDx :jm_setDx_1 jm_setDx :jm_getDy jm_getDy :jm_getDy_0 jm_getDy :jm_setDy jm_setDy :jm_setDy_1 jm_setDy :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} CustomTextAnimation/jproto))
 
 

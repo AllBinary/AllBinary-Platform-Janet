@@ -36,11 +36,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InApplicationPurchaseFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "InApplicationPurchaseFactory" :jname "org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory"} jproto))
     this))
     
 (set jm_init (fn jm_init [this _anyType _stateObject]
@@ -68,20 +67,17 @@
     nil))
     
 (set jm_isPurchased (fn jm_isPurchased [this _lockableFeature]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_add (fn jm_add [this _lockableFeature]
     nil))
     
 (set jm_getUserName (fn jm_getUserName [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_isEnabled (fn jm_isEnabled [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{:jm_init jm_init :jm_onCreate jm_onCreate :jm_onStart jm_onStart :jm_onResult jm_onResult :jm_onSaveState jm_onSaveState :jm_onStop jm_onStop :jm_onDestroy jm_onDestroy :jm_purchase jm_purchase :jm_isPurchased jm_isPurchased :jm_add jm_add :jm_getUserName jm_getUserName :jm_isEnabled jm_isEnabled})
+(set jproto @{:java-type "InApplicationPurchaseFactory" :java-interfaces [] :jm_init jm_init :types_jm_init_2 ["Any" "Any" "Any" ]  :jm_init_2 jm_init :jm_onCreate jm_onCreate :types_jm_onCreate_2 ["Any" "Any" "Any" ]  :jm_onCreate_2 jm_onCreate :jm_onStart jm_onStart :jm_onStart_0 jm_onStart :jm_onResult jm_onResult :types_jm_onResult_3 ["Any" "INT" "INT" "Any" ]  :jm_onResult_3 jm_onResult :jm_onSaveState jm_onSaveState :types_jm_onSaveState_1 ["Any" "Any" ]  :jm_onSaveState_1 jm_onSaveState :jm_onStop jm_onStop :jm_onStop_0 jm_onStop :jm_onDestroy jm_onDestroy :jm_onDestroy_0 jm_onDestroy :jm_purchase jm_purchase :types_jm_purchase_1 ["Any" "LockableFeature" ]  :jm_purchase_1 jm_purchase :jm_isPurchased jm_isPurchased :types_jm_isPurchased_1 ["Any" "LockableFeature" ]  :jm_isPurchased_1 jm_isPurchased :jm_add jm_add :types_jm_add_1 ["Any" "LockableFeature" ]  :jm_add_1 jm_add :jm_getUserName jm_getUserName :jm_getUserName_0 jm_getUserName :jm_isEnabled jm_isEnabled :jm_isEnabled_0 jm_isEnabled})
 
 

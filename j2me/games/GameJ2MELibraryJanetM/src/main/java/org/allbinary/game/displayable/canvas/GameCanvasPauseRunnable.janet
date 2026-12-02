@@ -29,10 +29,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_allBinaryGameCanvas]
-    (var this (table/setproto @{:jclass "GameCanvasPauseRunnable" :f_logUtil nil :f_allBinaryGameCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameCanvasPauseRunnable" :jname "org.allbinary.game.displayable.canvas.GameCanvasPauseRunnable" :f_logUtil nil :f_allBinaryGameCanvas nil} jproto))
+    (JR/initReceiver this GameRunnable/jproto GameRunnable/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
-    (JR/superInit this (GameRunnable/jnew_0))
         (set (this :f_allBinaryGameCanvas) _allBinaryGameCanvas)
     this))
     
@@ -43,14 +43,14 @@
         (try
             (do
             (var _features (Features/jm_getInstance))
-            (var _isOpenGL (:jm_isDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL)))
+            (var _isOpenGL (JR/invoke _features :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL)))
             (if _isOpenGL
                 (do
-                (:jm_processSleep (this :f_allBinaryGameCanvas)))))
-            ([_e] (do
+                (JR/invoke (this :f_allBinaryGameCanvas) :jm_processSleep))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
 
-(set jproto (table/setproto @{:jm_run jm_run :jm_processLoopSleep jm_processLoopSleep} GameRunnable/jproto))
+(set jproto (table/setproto @{:java-type "GameCanvasPauseRunnable" :java-interfaces [] :jm_run jm_run :jm_run_0 jm_run :jm_processLoopSleep jm_processLoopSleep :jm_processLoopSleep_0 jm_processLoopSleep} GameRunnable/jproto))
 
 

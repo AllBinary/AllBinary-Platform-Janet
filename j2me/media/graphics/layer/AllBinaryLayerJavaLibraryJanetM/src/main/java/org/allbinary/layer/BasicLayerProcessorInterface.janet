@@ -22,13 +22,13 @@
 (var jm_process nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicLayerProcessorInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicLayerProcessorInterface" :jname "org.allbinary.layer.BasicLayerProcessorInterface"} jproto))
     this))
 
     
 (set jm_process (fn jm_process [this _allBinaryLayerManager]
     (error (JR/newException "AbstractMethodError" "process"))))
 
-(set jproto @{:jm_process jm_process})
+(set jproto @{:java-type "BasicLayerProcessorInterface" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryLayerManager" ]  :jm_process_1 jm_process})
 
 

@@ -22,13 +22,13 @@
 (var jm_process nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PickupProcessorInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PickupProcessorInterface" :jname "org.allbinary.game.layer.pickup.PickupProcessorInterface"} jproto))
     this))
 
     
 (set jm_process (fn jm_process [this _sourceLayerInterface]
     (error (JR/newException "AbstractMethodError" "process"))))
 
-(set jproto @{:jm_process jm_process})
+(set jproto @{:java-type "PickupProcessorInterface" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryLayer" ]  :jm_process_1 jm_process})
 
 

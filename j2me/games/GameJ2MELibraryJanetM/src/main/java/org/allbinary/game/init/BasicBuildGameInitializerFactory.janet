@@ -31,14 +31,13 @@
 (set jsetstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY (fn jsetstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY [value] (set jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicBuildGameInitializerFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicBuildGameInitializerFactory" :jname "org.allbinary.game.init.BasicBuildGameInitializerFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (BaseGameInitialization/jstatic_NULL_BASE_GAME_INITIALIZATION)))))
+        (BaseGameInitialization/jstatic_NULL_BASE_GAME_INITIALIZATION)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "BasicBuildGameInitializerFactory" :java-interfaces ["GameInitializationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

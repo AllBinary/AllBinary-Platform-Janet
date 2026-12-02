@@ -33,24 +33,21 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameSpeed"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameSpeed" :jname "org.allbinary.game.configuration.GameSpeed"} jproto))
     this))
 
     
 (set jm_getSpeed (fn jm_getSpeed [this]
-    (label jreturn
         (var _speedGameConfiguration ((GameConfigurationCentral/jm_getInstance) :f_SPEED))
-        (return jreturn (JR/i32 (+ (JR/i32 (- (JR/className (:jm_getMaxValue _speedGameConfiguration)) (JR/className (:jm_getValue _speedGameConfiguration)))) 1))))))
+        (JR/add (JR/i32 (- (JR/invoke (JR/invoke _speedGameConfiguration :jm_getMaxValue) :jm_intValue) (JR/invoke (JR/invoke _speedGameConfiguration :jm_getValue) :jm_intValue))) 1 true)))
     
 (set jm_getDelay (fn jm_getDelay [this]
-    (label jreturn
         (var _speedGameConfiguration ((GameConfigurationCentral/jm_getInstance) :f_SPEED))
-        (return jreturn (JR/i32 (* 19 (JR/i32 (- (JR/className (:jm_getMaxValue _speedGameConfiguration)) (JR/className (:jm_getValue _speedGameConfiguration))))))))))
+        (JR/i32 (* 19 (JR/i32 (- (JR/invoke (JR/invoke _speedGameConfiguration :jm_getMaxValue) :jm_intValue) (JR/invoke (JR/invoke _speedGameConfiguration :jm_getValue) :jm_intValue)))))))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{:jm_getSpeed jm_getSpeed :jm_getDelay jm_getDelay})
+(set jproto @{:java-type "GameSpeed" :java-interfaces [] :jm_getSpeed jm_getSpeed :jm_getSpeed_0 jm_getSpeed :jm_getDelay jm_getDelay :jm_getDelay_0 jm_getDelay})
 
 

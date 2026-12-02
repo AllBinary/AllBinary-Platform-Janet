@@ -24,10 +24,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_out]
-    (var this (table/setproto @{:jclass "AbDataInputStream"} jproto))
-        (JR/superInit this (DataInputStream/jnew_1 _out))
+    (var this (JR/constructorTable @{:jclass "AbDataInputStream" :jname "org.allbinary.logic.io.AbDataInputStream"} jproto))
+        (JR/initReceiver this DataInputStream/jproto DataInputStream/jnew_1 _out)
     this))
 
-(set jproto (table/setproto @{} DataInputStream/jproto))
+(set jproto (table/setproto @{:java-type "AbDataInputStream" :java-interfaces [] } DataInputStream/jproto))
 
 

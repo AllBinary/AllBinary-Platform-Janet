@@ -26,7 +26,7 @@
 (var jm_getCurrentAnimation nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CompoundAnimationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CompoundAnimationInterface" :jname "org.allbinary.animation.compound.CompoundAnimationInterface"} jproto))
     this))
 
     
@@ -42,6 +42,6 @@
 (set jm_getCurrentAnimation (fn jm_getCurrentAnimation [this]
     (error (JR/newException "AbstractMethodError" "getCurrentAnimation"))))
 
-(set jproto @{:jm_nextAnimation jm_nextAnimation :jm_previousAnimation jm_previousAnimation :jm_setAnimation jm_setAnimation :jm_getCurrentAnimation jm_getCurrentAnimation})
+(set jproto @{:java-type "CompoundAnimationInterface" :java-interfaces ["AnimationInterface" ] :jm_nextAnimation jm_nextAnimation :jm_nextAnimation_0 jm_nextAnimation :jm_previousAnimation jm_previousAnimation :jm_previousAnimation_0 jm_previousAnimation :jm_setAnimation jm_setAnimation :jm_setAnimation_1 jm_setAnimation :jm_getCurrentAnimation jm_getCurrentAnimation :jm_getCurrentAnimation_0 jm_getCurrentAnimation})
 
 

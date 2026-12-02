@@ -35,12 +35,11 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoPlayerGameInput"} jproto))
-        (JR/superInit this (PlayerGameInput/jnew_3 (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32 (- 1))))
+    (var this (JR/constructorTable @{:jclass "NoPlayerGameInput" :jname "org.allbinary.game.input.NoPlayerGameInput"} jproto))
+        (JR/initReceiver this PlayerGameInput/jproto PlayerGameInput/jnew_3 (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32 (- 1)))
     this))
     
 (set jm_onDownGameKeyEvent (fn jm_onDownGameKeyEvent [this _gameKeyEvent]
@@ -49,6 +48,6 @@
 (set jm_onUpGameKeyEvent (fn jm_onUpGameKeyEvent [this _gameKeyEvent]
     nil))
 
-(set jproto (table/setproto @{:jm_onDownGameKeyEvent jm_onDownGameKeyEvent :jm_onUpGameKeyEvent jm_onUpGameKeyEvent} PlayerGameInput/jproto))
+(set jproto (table/setproto @{:java-type "NoPlayerGameInput" :java-interfaces [] :jm_onDownGameKeyEvent jm_onDownGameKeyEvent :types_jm_onDownGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onDownGameKeyEvent_1 jm_onDownGameKeyEvent :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :types_jm_onUpGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onUpGameKeyEvent_1 jm_onUpGameKeyEvent} PlayerGameInput/jproto))
 
 

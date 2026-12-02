@@ -33,29 +33,26 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RectangleCollisionUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "RectangleCollisionUtil" :jname "org.allbinary.math.RectangleCollisionUtil"} jproto))
     this))
     
 (set jm_isCollision (fn jm_isCollision [this _rectX1 _rectY1 _rectX2 _rectY2 _rect2X1 _rect2Y1 _rect2X2 _rect2Y2]
-    (label jreturn
         (if (or (or (or (>= _rect2X1 _rectX2) (>= _rect2Y1 _rectY2)) (<= _rect2X2 _rectX1)) (<= _rect2Y2 _rectY1))
             (do
-            (return jreturn false))
+            (break false))
             (do
-            (return jreturn true))))))
+            (break true)))))
     
 (set jm_isInside (fn jm_isInside [this _rectX1 _rectY1 _rectX2 _rectY2 _x _y]
-    (label jreturn
         (if (or (or (or (>= _x _rectX2) (>= _y _rectY2)) (<= _x _rectX1)) (<= _y _rectY1))
             (do
-            (return jreturn false))
+            (break false))
             (do
-            (return jreturn true))))))
+            (break true)))))
 
-(set jproto @{:jm_isCollision jm_isCollision :jm_isInside jm_isInside})
+(set jproto @{:java-type "RectangleCollisionUtil" :java-interfaces [] :jm_isCollision jm_isCollision :jm_isCollision_8 jm_isCollision :jm_isInside jm_isInside :jm_isInside_6 jm_isInside})
 
 

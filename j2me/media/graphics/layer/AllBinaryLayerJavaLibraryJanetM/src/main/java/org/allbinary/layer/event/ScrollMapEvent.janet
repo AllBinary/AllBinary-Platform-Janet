@@ -28,30 +28,28 @@
 
     
 (set jnew_1 (fn jnew_1 [_anyType]
-    (var this (table/setproto @{:jclass "ScrollMapEvent" :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ScrollMapEvent" :jname "org.allbinary.layer.event.ScrollMapEvent" :f_dx 0 :f_dy 0} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _anyType)
     
     
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
     this))
     
 (set jm_setDx (fn jm_setDx [this _dx]
         (set (this :f_dx) _dx)))
     
 (set jm_getDx (fn jm_getDx [this]
-    (label jreturn
-        (return jreturn (this :f_dx)))))
+        (this :f_dx)))
     
 (set jm_setDy (fn jm_setDy [this _dy]
         (set (this :f_dy) _dy)))
     
 (set jm_getDy (fn jm_getDy [this]
-    (label jreturn
-        (return jreturn (this :f_dy)))))
+        (this :f_dy)))
     
 (set jm_setDxDy (fn jm_setDxDy [this _dx _dy]
         (set (this :f_dx) _dx)
         (set (this :f_dy) _dy)))
 
-(set jproto (table/setproto @{:jm_setDx jm_setDx :jm_getDx jm_getDx :jm_setDy jm_setDy :jm_getDy jm_getDy :jm_setDxDy jm_setDxDy} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "ScrollMapEvent" :java-interfaces [] :jm_setDx jm_setDx :jm_setDx_1 jm_setDx :jm_getDx jm_getDx :jm_getDx_0 jm_getDx :jm_setDy jm_setDy :jm_setDy_1 jm_setDy :jm_getDy jm_getDy :jm_getDy_0 jm_getDy :jm_setDxDy jm_setDxDy :jm_setDxDy_2 jm_setDxDy} AllBinaryEventObject/jproto))
 
 

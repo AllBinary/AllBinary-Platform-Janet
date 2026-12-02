@@ -16,8 +16,8 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShaderOpenGLProcessor"} jproto))
-    (JR/superInit this (OpenGLProcessor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ShaderOpenGLProcessor" :jname "org.allbinary.graphics.opengles.shader.ShaderOpenGLProcessor"} jproto))
+    (JR/initReceiver this OpenGLProcessor/jproto OpenGLProcessor/jnew_0)
     this))
     
 (set jm_process0 (fn jm_process0 [this _gl]
@@ -35,6 +35,6 @@
 (set jm_process3 (fn jm_process3 [this _gl]
     nil))
 
-(set jproto (table/setproto @{:jm_process0 jm_process0 :jm_process1 jm_process1 :jm_process jm_process :jm_process2 jm_process2 :jm_process3 jm_process3} OpenGLProcessor/jproto))
+(set jproto (table/setproto @{:java-type "ShaderOpenGLProcessor" :java-interfaces [] :jm_process0 jm_process0 :types_jm_process0_1 ["Any" "GL10" ]  :jm_process0_1 jm_process0 :jm_process1 jm_process1 :types_jm_process1_1 ["Any" "GL10" ]  :jm_process1_1 jm_process1 :jm_process jm_process :types_jm_process_1 ["Any" "GL10" ]  :jm_process_1 jm_process :jm_process2 jm_process2 :types_jm_process2_1 ["Any" "GL10" ]  :jm_process2_1 jm_process2 :jm_process3 jm_process3 :types_jm_process3_1 ["Any" "GL10" ]  :jm_process3_1 jm_process3} OpenGLProcessor/jproto))
 
 

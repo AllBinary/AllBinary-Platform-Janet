@@ -23,13 +23,13 @@
 (var jm_processAI nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligenceInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligenceInterface" :jname "org.allbinary.ai.ArtificialIntelligenceInterface"} jproto))
     this))
 
     
 (set jm_processAI (fn jm_processAI [this _layerManager]
     (error (JR/newException "AbstractMethodError" "processAI"))))
 
-(set jproto @{:jm_processAI jm_processAI})
+(set jproto @{:java-type "ArtificialIntelligenceInterface" :java-interfaces ["IdentifierInterface" ] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI})
 
 

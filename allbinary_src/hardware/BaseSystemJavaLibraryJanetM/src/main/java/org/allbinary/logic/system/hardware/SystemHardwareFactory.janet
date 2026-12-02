@@ -39,40 +39,37 @@
 
     
 (set jm_getInstance_0 (fn jm_getInstance_0 []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SystemHardwareFactory" :f_logUtil nil :f_commonStrings nil :f_hardwareInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SystemHardwareFactory" :jname "org.allbinary.logic.system.hardware.SystemHardwareFactory" :f_logUtil nil :f_commonStrings nil :f_hardwareInterface nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance_0))
     (put this :f_commonStrings (CommonStrings/jm_getInstance_0))
     (put this :f_hardwareInterface (NoHardware/jm_getInstance_0))
     this))
     
 (set jm_getInstance_1 (fn jm_getInstance_1 [this _operatingSystemInterface]
-    (label jreturn
         (try
             (do
             (if (= (this :f_hardwareInterface) (NoHardware/jm_getInstance_0))
                 (do
-                (set (this :f_hardwareInterface) (:jm_getInstance_1 (HardwareFactory/jm_getInstance_0) _operatingSystemInterface))))
-            (:jm_putF (this :f_logUtil) "Found Hardware" this ((this :f_commonStrings) :f_CONSTRUCTOR)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
-        (return jreturn (this :f_hardwareInterface)))))
+                (set (this :f_hardwareInterface) (JR/invoke (HardwareFactory/jm_getInstance_0) :jm_getInstance _operatingSystemInterface))))
+            (JR/invoke (this :f_logUtil) :jm_putF "Found Hardware" this ((this :f_commonStrings) :f_CONSTRUCTOR)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
+        (this :f_hardwareInterface)))
     
 (set jm_static_toString (fn jm_static_toString []
-    (label jreturn
         (var _systemHardwareFactory (jm_getInstance_0))
         (var _osBuffer (StringMaker/jnew_0))
-        (:jm_append _osBuffer "Hardware Info: \n")
+        (JR/invoke _osBuffer :jm_append "Hardware Info: \n")
         (if (not (nil? (_systemHardwareFactory :f_hardwareInterface)))
             (do
-            (:jm_append _osBuffer (JR/toString (_systemHardwareFactory :f_hardwareInterface))))
+            (JR/invoke _osBuffer :jm_append (JR/toString (_systemHardwareFactory :f_hardwareInterface))))
             (do
-            (:jm_append _osBuffer ((StringUtil/jm_getInstance_0) :f_NULL_STRING))))
-        (return jreturn (:jm_toString _osBuffer)))))
+            (JR/invoke _osBuffer :jm_append ((StringUtil/jm_getInstance_0) :f_NULL_STRING))))
+        (JR/invoke _osBuffer :jm_toString)))
 
-(set jproto @{:jm_getInstance_1 jm_getInstance_1})
+(set jproto @{:java-type "SystemHardwareFactory" :java-interfaces [] :jm_getInstance_1 jm_getInstance_1 :types_jm_getInstance_1 ["Any" "GenericOperatingSystem" ] })
 
 

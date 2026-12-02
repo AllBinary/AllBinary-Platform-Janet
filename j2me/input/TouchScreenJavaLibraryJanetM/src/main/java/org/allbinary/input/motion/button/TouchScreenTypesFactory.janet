@@ -31,7 +31,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchScreenTypesFactory" :f_FINGER nil :f_NOTOUCH nil :f_STYLUS nil :f_UNDEFINED nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchScreenTypesFactory" :jname "org.allbinary.input.motion.button.TouchScreenTypesFactory" :f_FINGER nil :f_NOTOUCH nil :f_STYLUS nil :f_UNDEFINED nil} jproto))
     (put this :f_FINGER (TouchScreenType/jnew_1 "Finger"))
     (put this :f_NOTOUCH (TouchScreenType/jnew_1 "No Touch"))
     (put this :f_STYLUS (TouchScreenType/jnew_1 "Stylus"))
@@ -40,9 +40,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "TouchScreenTypesFactory" :java-interfaces [] })
 
 

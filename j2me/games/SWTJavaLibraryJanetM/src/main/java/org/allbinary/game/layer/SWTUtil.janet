@@ -37,10 +37,10 @@
 (set jsetstatic_SWT (fn jsetstatic_SWT [value] (set jcell_SWT value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SWTUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "SWTUtil" :jname "org.allbinary.game.layer.SWTUtil"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "SWTUtil" :java-interfaces [] })
 
 

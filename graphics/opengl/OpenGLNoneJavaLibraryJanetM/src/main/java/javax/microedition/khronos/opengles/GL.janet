@@ -9,10 +9,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GL"} jproto))
+    (var this (JR/constructorTable @{:jclass "GL" :jname "javax.microedition.khronos.opengles.GL"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "GL" :java-interfaces [] })
 
 

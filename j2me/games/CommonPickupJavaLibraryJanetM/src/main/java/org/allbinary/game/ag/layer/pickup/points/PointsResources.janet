@@ -31,7 +31,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PointsResources" :f_RESOURCE nil :f_RESOURCE_2 nil :f_RESOURCE_3 nil :f_RESOURCE_4 nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PointsResources" :jname "org.allbinary.game.ag.layer.pickup.points.PointsResources" :f_RESOURCE nil :f_RESOURCE_2 nil :f_RESOURCE_3 nil :f_RESOURCE_4 nil} jproto))
     (put this :f_RESOURCE "points_drop_20_by_20.png")
     (put this :f_RESOURCE_2 "points_2_drop_20_by_20.png")
     (put this :f_RESOURCE_3 "points_3_drop_20_by_20.png")
@@ -39,9 +39,8 @@
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "PointsResources" :java-interfaces [] })
 
 

@@ -25,19 +25,18 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "KeyPressesAIFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "KeyPressesAIFactory" :jname "org.allbinary.game.ag.ai.KeyPressesAIFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _hashtable _ownerLayerInterface _gameInput]
-    (label jreturn
-        (var _isSingleKeyProcessing (:jm_isSingleKeyProcessing (InputFeatureFactory/jm_getInstance)))
+        (var _isSingleKeyProcessing (JR/invoke (InputFeatureFactory/jm_getInstance) :jm_isSingleKeyProcessing))
         (if _isSingleKeyProcessing
             (do
-            (return jreturn (KeyPressesAI/jnew_3 _hashtable _ownerLayerInterface _gameInput)))
+            (break (KeyPressesAI/jnew_3 _hashtable _ownerLayerInterface _gameInput)))
             (do
-            (return jreturn (MultiKeyPressesAI/jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))
+            (break (MultiKeyPressesAI/jnew_3 _hashtable _ownerLayerInterface _gameInput))))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "KeyPressesAIFactory" :java-interfaces ["ArtificialIntelligenceInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_3 ["Any" "ABHashtable" "AllBinaryLayer" "GameInput" ]  :jm_getInstance_3 jm_getInstance})
 
 

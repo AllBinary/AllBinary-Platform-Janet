@@ -47,49 +47,44 @@
 
     
 (set jm_getNullInstance (fn jm_getNullInstance []
-    (label jreturn
         (if (= (jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_NULL_COLLIDABLE_COMPOSITE_LAYER (jnew_4 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (RectangleFactory/jstatic_SINGLETON) (ViewPositionBase/jstatic_NULL_VIEW_POSITION) (CollidableNeverCollideBehaviorFactory/jm_getInstance)))))
-        (return jreturn (jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER)))))
+        (jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER)))
     
 (set jnew_4 (fn jnew_4 [_name _layerInfo _viewPosition _collidableBaseBehaviorFactory]
-    (var this (table/setproto @{:jclass "CollidableCompositeLayer" :f_collidableInferface nil} jproto))
-    (put this :f_collidableInferface (:jm_createBehavior (CollidableNeverCollideBehaviorFactory/jm_getInstance)))
-        (JR/superInit this (AllBinaryGameLayer/jnew_3 _name _layerInfo _viewPosition))
+    (var this (JR/constructorTable @{:jclass "CollidableCompositeLayer" :jname "org.allbinary.game.layer.CollidableCompositeLayer" :f_collidableInferface nil} jproto))
+        (JR/initReceiver this AllBinaryGameLayer/jproto AllBinaryGameLayer/jnew_3 _name _layerInfo _viewPosition)
+    (put this :f_collidableInferface (JR/invoke (CollidableNeverCollideBehaviorFactory/jm_getInstance) :jm_createBehavior))
         (if (not= _collidableBaseBehaviorFactory (CollidableNeverCollideBehaviorFactory/jm_getInstance))
             (do
-            (:jm_setCollidableInferface this (:jm_createBehavior _collidableBaseBehaviorFactory))))
+            (JR/invoke this :jm_setCollidableInferface (JR/invoke _collidableBaseBehaviorFactory :jm_createBehavior))))
     this))
     
 (set jm_getArtificialIntelligenceInterface (fn jm_getArtificialIntelligenceInterface [this]
-    (label jreturn
         (ForcedLogUtil/jm_log ((this :f_commonStrings) :f_NOT_IMPLEMENTED) this)
-        (return jreturn (ArtificialIntelligence/jm_getInstance)))))
+        (ArtificialIntelligence/jm_getInstance)))
     
 (set jm_getCollidableInferface (fn jm_getCollidableInferface [this]
-    (label jreturn
-        (return jreturn (this :f_collidableInferface)))))
+        (this :f_collidableInferface)))
     
 (set jm_setCollidableInferface (fn jm_setCollidableInferface [this _collidableInferface]
         (set (this :f_collidableInferface) _collidableInferface)))
     
 (set jm_implmentsCollidableInterface (fn jm_implmentsCollidableInterface [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_toStringAppend (fn jm_toStringAppend [this _stringBuffer]
         (var _commonSeps (CommonSeps/jm_getInstance))
-        ((get AllBinaryGameLayer/jproto :jm_toStringAppend) this _stringBuffer)
-        (:jm_append _stringBuffer (_commonSeps :f_NEW_LINE))
-        (:jm_append _stringBuffer (:jm_toString (:jm_getCollidableInferface this)))))
+        (JR/invokeFrom AllBinaryGameLayer/jproto this :jm_toStringAppend _stringBuffer)
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_NEW_LINE))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (JR/invoke this :jm_getCollidableInferface) :jm_toString))))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_toStringAppend this _stringBuffer)
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke this :jm_toStringAppend _stringBuffer)
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_getArtificialIntelligenceInterface jm_getArtificialIntelligenceInterface :jm_getCollidableInferface jm_getCollidableInferface :jm_setCollidableInferface jm_setCollidableInferface :jm_implmentsCollidableInterface jm_implmentsCollidableInterface :jm_toStringAppend jm_toStringAppend :jm_toString jm_toString} AllBinaryGameLayer/jproto))
+(set jproto (table/setproto @{:java-type "CollidableCompositeLayer" :java-interfaces ["CollidableInterfaceCompositeInterface" ] :jm_getArtificialIntelligenceInterface jm_getArtificialIntelligenceInterface :jm_getArtificialIntelligenceInterface_0 jm_getArtificialIntelligenceInterface :jm_getCollidableInferface jm_getCollidableInferface :jm_getCollidableInferface_0 jm_getCollidableInferface :jm_setCollidableInferface jm_setCollidableInferface :types_jm_setCollidableInferface_1 ["Any" "CollidableBaseBehavior" ]  :jm_setCollidableInferface_1 jm_setCollidableInferface :jm_implmentsCollidableInterface jm_implmentsCollidableInterface :jm_implmentsCollidableInterface_0 jm_implmentsCollidableInterface :jm_toStringAppend jm_toStringAppend :types_jm_toStringAppend_1 ["Any" "StringMaker" ]  :jm_toStringAppend_1 jm_toStringAppend :jm_toString jm_toString :jm_toString_0 jm_toString} AllBinaryGameLayer/jproto))
 
 

@@ -37,7 +37,7 @@
 
     
 (set jnew_4 (fn jnew_4 [_name _otherName _value _frameFactor]
-    (var this (table/setproto @{:jclass "Direction" :f_name nil :f_otherName nil :f_value 0 :f_frameFactor 0} jproto))
+    (var this (JR/constructorTable @{:jclass "Direction" :jname "org.allbinary.direction.Direction" :f_name nil :f_otherName nil :f_value 0 :f_frameFactor 0} jproto))
     
     
     
@@ -50,36 +50,30 @@
     this))
     
 (set jm_getInstance (fn jm_getInstance [_direction]
-    (label jreturn
-        (return jreturn ((jstatic_directionArray) _direction)))))
+        ((jstatic_directionArray) _direction)))
     
 (set jm_getValue (fn jm_getValue [this]
-    (label jreturn
-        (return jreturn (this :f_value)))))
+        (this :f_value)))
     
 (set jm_getFrameFactor (fn jm_getFrameFactor [this]
-    (label jreturn
-        (return jreturn (this :f_frameFactor)))))
+        (this :f_frameFactor)))
     
 (set jm_getOtherName (fn jm_getOtherName [this]
-    (label jreturn
-        (return jreturn (this :f_otherName)))))
+        (this :f_otherName)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "Direction: ")
-        (:jm_append _stringBuffer (:jm_getName this))
-        (:jm_append _stringBuffer " Or: ")
-        (:jm_append _stringBuffer (:jm_getOtherName this))
-        (:jm_append _stringBuffer " Value: ")
-        (:jm_appendint _stringBuffer (this :f_value))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "Direction: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke this :jm_getName))
+        (JR/invoke _stringBuffer :jm_append " Or: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke this :jm_getOtherName))
+        (JR/invoke _stringBuffer :jm_append " Value: ")
+        (JR/invoke _stringBuffer :jm_appendint (this :f_value))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_getValue jm_getValue :jm_getFrameFactor jm_getFrameFactor :jm_getOtherName jm_getOtherName :jm_getName jm_getName :jm_toString jm_toString})
+(set jproto @{:java-type "Direction" :java-interfaces [] :jm_getValue jm_getValue :jm_getValue_0 jm_getValue :jm_getFrameFactor jm_getFrameFactor :jm_getFrameFactor_0 jm_getFrameFactor :jm_getOtherName jm_getOtherName :jm_getOtherName_0 jm_getOtherName :jm_getName jm_getName :jm_getName_0 jm_getName :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

@@ -34,24 +34,23 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScreenListenerHandler" :f_screenListenerInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ScreenListenerHandler" :jname "org.allbinary.graphics.ScreenListenerHandler" :f_screenListenerInterface nil} jproto))
     (put this :f_screenListenerInterface (ScreenEmptyListener/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setListener (fn jm_setListener [this _screenListenerInterface]
         (set (this :f_screenListenerInterface) _screenListenerInterface)))
     
 (set jm_fireWithState (fn jm_fireWithState [this _isFullScreen]
-        (:jm_onFullScreen (this :f_screenListenerInterface) _isFullScreen)))
+        (JR/invoke (this :f_screenListenerInterface) :jm_onFullScreen _isFullScreen)))
     
 (set jm_fire (fn jm_fire [this]
-        (:jm_onFullScreenDisplay (this :f_screenListenerInterface))))
+        (JR/invoke (this :f_screenListenerInterface) :jm_onFullScreenDisplay)))
 
-(set jproto @{:jm_setListener jm_setListener :jm_fireWithState jm_fireWithState :jm_fire jm_fire})
+(set jproto @{:java-type "ScreenListenerHandler" :java-interfaces [] :jm_setListener jm_setListener :types_jm_setListener_1 ["Any" "ScreenListenerInterface" ]  :jm_setListener_1 jm_setListener :jm_fireWithState jm_fireWithState :jm_fireWithState_1 jm_fireWithState :jm_fire jm_fire :jm_fire_0 jm_fire})
 
 

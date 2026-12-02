@@ -32,18 +32,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShaderManagerFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ShaderManagerFactory" :jname "org.allbinary.graphics.opengles.shader.ShaderManagerFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_create (fn jm_create [this]
-    (label jreturn
-        (return jreturn (ShaderManager/jm_getInstance)))))
+        (ShaderManager/jm_getInstance)))
 
-(set jproto @{:jm_create jm_create})
+(set jproto @{:java-type "ShaderManagerFactory" :java-interfaces [] :jm_create jm_create :jm_create_0 jm_create})
 
 

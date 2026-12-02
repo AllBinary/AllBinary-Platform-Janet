@@ -36,53 +36,49 @@
 
     
 (set jnew_4 (fn jnew_4 [_sprite _image _angleInfo _animationBehavior]
-    (var this (table/setproto @{:jclass "HackRotationSpriteIndexedAnimation" :f_sprite nil :f_image nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HackRotationSpriteIndexedAnimation" :jname "org.allbinary.animation.image.sprite.HackRotationSpriteIndexedAnimation" :f_sprite nil :f_image nil} jproto))
+        (JR/initReceiver this RotationAnimation/jproto RotationAnimation/jnew_3 _angleInfo (CircularIndexUtil/jm_createInstance (JR/idiv 360 (JR/invoke (JR/invoke _angleInfo :jm_getAngleIncrementInfo) :jm_getAngleIncrement))) _animationBehavior)
     
     
-        (JR/superInit this (RotationAnimation/jnew_3 _angleInfo (CircularIndexUtil/jm_createInstance (JR/idiv 360 (JR/className (:jm_getAngleIncrementInfo _angleInfo)))) _animationBehavior))
         (set (this :f_sprite) _sprite)
         (set (this :f_image) _image)
     this))
     
 (set jm_getAnimationSize (fn jm_getAnimationSize [this]
-    (label jreturn
-        (return jreturn (:jm_getSize this)))))
+        (JR/invoke this :jm_getSize)))
     
 (set jm_paintFrame (fn jm_paintFrame [this _g _frame _x _y]
-        (:jm_setFrame this _frame)
-        (:jm_paintXY this _g _x _y)))
+        (JR/invoke this :jm_setFrame _frame)
+        (JR/invoke this :jm_paintXY _g _x _y)))
     
 (set jm_paintXY (fn jm_paintXY [this _g _x _y]
-        (:jm_setPosition (this :f_sprite) _x _y)
-        (:jm_paint this _g)))
+        (JR/invoke (this :f_sprite) :jm_setPosition _x _y)
+        (JR/invoke this :jm_paint _g)))
     
 (set jm_paint (fn jm_paint [this _g]
-        (:jm_paint (this :f_sprite) _g)))
+        (JR/invoke (this :f_sprite) :jm_paint _g)))
     
 (set jm_nextRotation (fn jm_nextRotation [this]
-        (:jm_nextFrame (this :f_sprite))))
+        (JR/invoke (this :f_sprite) :jm_nextFrame)))
     
 (set jm_previousRotation (fn jm_previousRotation [this]
-        (:jm_prevFrame (this :f_sprite))))
+        (JR/invoke (this :f_sprite) :jm_prevFrame)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn (:jm_getRawFrameCount (this :f_sprite))))))
+        (JR/invoke (this :f_sprite) :jm_getRawFrameCount)))
     
 (set jm_setFrame (fn jm_setFrame [this _frame]
-        (:jm_setFrame (this :f_sprite) _frame)))
+        (JR/invoke (this :f_sprite) :jm_setFrame _frame)))
     
 (set jm_getFrame (fn jm_getFrame [this]
-    (label jreturn
-        (return jreturn (:jm_getFrame (this :f_sprite))))))
+        (JR/invoke (this :f_sprite) :jm_getFrame)))
     
 (set jm_setSequence (fn jm_setSequence [this _sequence]
     nil))
     
 (set jm_getSequence (fn jm_getSequence [this]
-    (label jreturn
-        (return jreturn (PrimitiveIntUtil/jm_getArrayInstance)))))
+        (PrimitiveIntUtil/jm_getArrayInstance)))
 
-(set jproto (table/setproto @{:jm_getAnimationSize jm_getAnimationSize :jm_paintFrame jm_paintFrame :jm_paintXY jm_paintXY :jm_paint jm_paint :jm_nextRotation jm_nextRotation :jm_previousRotation jm_previousRotation :jm_getSize jm_getSize :jm_setFrame jm_setFrame :jm_getFrame jm_getFrame :jm_setSequence jm_setSequence :jm_getSequence jm_getSequence} RotationAnimation/jproto))
+(set jproto (table/setproto @{:java-type "HackRotationSpriteIndexedAnimation" :java-interfaces [] :jm_getAnimationSize jm_getAnimationSize :jm_getAnimationSize_0 jm_getAnimationSize :jm_paintFrame jm_paintFrame :types_jm_paintFrame_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paintFrame_4 jm_paintFrame :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_nextRotation jm_nextRotation :jm_nextRotation_0 jm_nextRotation :jm_previousRotation jm_previousRotation :jm_previousRotation_0 jm_previousRotation :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_getFrame jm_getFrame :jm_getFrame_0 jm_getFrame :jm_setSequence jm_setSequence :jm_setSequence_1 jm_setSequence :jm_getSequence jm_getSequence :jm_getSequence_0 jm_getSequence} RotationAnimation/jproto))
 
 

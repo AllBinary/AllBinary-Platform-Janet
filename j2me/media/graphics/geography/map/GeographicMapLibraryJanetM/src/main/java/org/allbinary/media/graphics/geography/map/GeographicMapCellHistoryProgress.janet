@@ -36,7 +36,7 @@
     this))
     
 (set jm_init (fn jm_init [this]
-        (set (this :f_totalVisitedArray) (array/new-filled (length (this :f_geographicMapCellHistoryArray)) 0))))
+        (set (this :f_totalVisitedArray) (JR/tagArray "I" (array/new-filled (length (this :f_geographicMapCellHistoryArray)) 0)))))
     
 (set jm_isAnyProgress (fn jm_isAnyProgress [this]
     (label jreturn

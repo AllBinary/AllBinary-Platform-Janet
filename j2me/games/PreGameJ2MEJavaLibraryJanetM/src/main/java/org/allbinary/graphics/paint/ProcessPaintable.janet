@@ -23,14 +23,14 @@
 (var jm_process nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ProcessPaintable"} jproto))
-    (JR/superInit this (Paintable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ProcessPaintable" :jname "org.allbinary.graphics.paint.ProcessPaintable"} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     this))
 
     
 (set jm_process (fn jm_process [this]
     nil))
 
-(set jproto (table/setproto @{:jm_process jm_process} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "ProcessPaintable" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Paintable/jproto))
 
 

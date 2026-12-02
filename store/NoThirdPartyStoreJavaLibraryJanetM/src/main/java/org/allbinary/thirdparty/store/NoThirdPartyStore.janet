@@ -25,13 +25,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoThirdPartyStore"} jproto))
-        (JR/superInit this (ThirdPartyStore/jnew_1 ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
+    (var this (JR/constructorTable @{:jclass "NoThirdPartyStore" :jname "org.allbinary.thirdparty.store.NoThirdPartyStore"} jproto))
+        (JR/initReceiver this ThirdPartyStore/jproto ThirdPartyStore/jnew_1 ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
     this))
     
 (set jm_authorize (fn jm_authorize [this _clientInformationInterface]
-        (:jm_setAuthorized this true)))
+        (JR/invoke this :jm_setAuthorized true)))
 
-(set jproto (table/setproto @{:jm_authorize jm_authorize} ThirdPartyStore/jproto))
+(set jproto (table/setproto @{:java-type "NoThirdPartyStore" :java-interfaces [] :jm_authorize jm_authorize :types_jm_authorize_1 ["Any" "AbeClientInformationInterface" ]  :jm_authorize_1 jm_authorize} ThirdPartyStore/jproto))
 
 

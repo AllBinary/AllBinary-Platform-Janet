@@ -30,16 +30,16 @@
 
     
 (set jnew_2 (fn jnew_2 [_gameInputMappingArray _basicColor]
-    (var this (table/setproto @{:jclass "BasicInputMappingHelpPaintable" :f_gameInputMappingArray nil :f_NONE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicInputMappingHelpPaintable" :jname "org.allbinary.game.paint.help.BasicInputMappingHelpPaintable" :f_gameInputMappingArray nil :f_NONE nil} jproto))
+        (JR/initReceiver this HelpPaintable/jproto HelpPaintable/jnew_3 "Help Screen" ((BasicColorFactory/jm_getInstance) :f_BLACK) _basicColor)
     
     (put this :f_NONE ((GameKeyFactory/jm_getInstance) :f_NONE))
-        (JR/superInit this (HelpPaintable/jnew_3 "Help Screen" ((BasicColorFactory/jm_getInstance) :f_BLACK) _basicColor))
         (set (this :f_gameInputMappingArray) _gameInputMappingArray)
-        (:jm_update this (this :f_NONE) (this :f_NONE))
+        (JR/invoke this :jm_update (this :f_NONE) (this :f_NONE))
     this))
     
 (set jm_update (fn jm_update [this _selectedGameKey _selectedInput]
-        (var _gameKeyMapping (:jm_getPersistentInputMappingInstance (PlatformInputMappingFactory/jm_getInstance)))
+        (var _gameKeyMapping (JR/invoke (PlatformInputMappingFactory/jm_getInstance) :jm_getPersistentInputMappingInstance))
         (var _EQUAL " = ")
         (var _stringMaker (StringMaker/jnew_0))
         (var _size (length (this :f_gameInputMappingArray)))
@@ -52,41 +52,40 @@
             (while (< _index _size)
                 (do
             (set _gameInputMapping ((this :f_gameInputMappingArray) _index))
-            (set _gameKey (:jm_getGameKey _gameInputMapping))
-            (set _list (JR/className (:jm_getInputMapping _gameKeyMapping)))
-            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-            (set (_keyInfo _index) (:jm_toString (:jm_append (:jm_append (:jm_append _stringMaker (:jm_getName _gameInputMapping)) _EQUAL) (:jm_get this _list)))))
+            (set _gameKey (JR/invoke _gameInputMapping :jm_getGameKey))
+            (set _list (JR/invoke (JR/invoke _gameKeyMapping :jm_getInputMapping) :jm_getMappedInput _gameKey))
+            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+            (set (_keyInfo _index) (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (JR/invoke _gameInputMapping :jm_getName)) :jm_append _EQUAL) :jm_append (JR/invoke this :jm_get _list)) :jm_toString)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        ((get HelpPaintable/jproto :jm_setInputInfoP) this _keyInfo)))
+        (JR/invokeFrom HelpPaintable/jproto this :jm_setInputInfoP _keyInfo)))
     
 (set jm_get (fn jm_get [this _keyList]
-    (label jreturn
         (var _commonSeps (CommonSeps/jm_getInstance))
         (var _stringBuffer (StringMaker/jnew_0))
         (var _AND "and ")
         (var _key nil)
-        (var _size (:jm_size _keyList))
+        (var _size (JR/invoke _keyList :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (set _key ((_keyList :f_objectArray) _index))
-            (:jm_append _stringBuffer (:jm_getName _key))
-            (if (< (JR/i32 (+ _index 1)) (:jm_size _keyList))
+            (JR/invoke _stringBuffer :jm_append (JR/invoke _key :jm_getName))
+            (if (< (JR/i32 (+ _index 1)) (JR/invoke _keyList :jm_size))
                 (do
-                (if (= (:jm_size _keyList) 2)
+                (if (= (JR/invoke _keyList :jm_size) 2)
                     (do
-                    (:jm_append (:jm_append _stringBuffer (_commonSeps :f_SPACE)) _AND))
+                    (JR/invoke (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE)) :jm_append _AND))
                     (do
-                    (if (= (JR/i32 (+ _index 2)) (:jm_size _keyList))
+                    (if (= (JR/i32 (+ _index 2)) (JR/invoke _keyList :jm_size))
                         (do
-                        (:jm_append _stringBuffer (_commonSeps :f_COMMA_SEP))
-                        (:jm_append _stringBuffer _AND))
+                        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COMMA_SEP))
+                        (JR/invoke _stringBuffer :jm_append _AND))
                         (do
-                        (:jm_append _stringBuffer (_commonSeps :f_COMMA_SEP)))))))))
+                        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COMMA_SEP)))))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_update jm_update :jm_get jm_get} HelpPaintable/jproto))
+(set jproto (table/setproto @{:java-type "BasicInputMappingHelpPaintable" :java-interfaces [] :jm_update jm_update :types_jm_update_2 ["Any" "GameKey" "Input" ]  :jm_update_2 jm_update :jm_get jm_get :types_jm_get_1 ["Any" "BasicArrayList" ]  :jm_get_1 jm_get} HelpPaintable/jproto))
 
 

@@ -24,26 +24,23 @@
 (var jsetstatic_instance nil)
 (var jnew_0 nil)
 (var jm_getInstance nil)
-(var jm_TouchScreenTypeFactory nil)
 
 (set jstatic_instance (fn jstatic_instance []
   (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
   jcell_instance))
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
-(set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchScreenTypeFactory"} jproto))
-    this))
-
     
 (set jm_getInstance (fn jm_getInstance []
     (label jreturn
         (return jreturn (jstatic_instance)))))
     
-(set jm_TouchScreenTypeFactory (fn jm_TouchScreenTypeFactory [this]
+(set jnew_0 (fn jnew_0 []
+    (var this (table/setproto @{:jclass "TouchScreenTypeFactory"} jproto))
         (var _touchScreenFactory (TouchScreenFactory/jm_getInstance))
-        (:jm_setTouch _touchScreenFactory false)))
+        (:jm_setTouch _touchScreenFactory false)
+    this))
 
-(set jproto @{:jm_TouchScreenTypeFactory jm_TouchScreenTypeFactory})
+(set jproto @{})
 
 

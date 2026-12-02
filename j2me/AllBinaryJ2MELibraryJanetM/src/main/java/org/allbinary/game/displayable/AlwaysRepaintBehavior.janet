@@ -38,29 +38,28 @@
 (set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AlwaysRepaintBehavior" :f_NAME nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AlwaysRepaintBehavior" :jname "org.allbinary.game.displayable.AlwaysRepaintBehavior" :f_NAME nil} jproto))
+    (JR/initReceiver this RepaintBehavior/jproto RepaintBehavior/jnew_0)
     (put this :f_NAME "AlwaysRepaintBehavior")
-    (JR/superInit this (RepaintBehavior/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instanceC)))))
+        (jstatic_instanceC)))
     
 (set jm_repaint (fn jm_repaint [this _canvas]
         (var _features (Features/jm_getInstance))
         (var _openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
-        (if (:jm_isFeature _features (_openGLFeatureFactory :f_OPENGL))
+        (if (JR/invoke _features :jm_isFeature (_openGLFeatureFactory :f_OPENGL))
             (do
-            (:jm_process (DisplayInfoSingleton/jm_getInstance)))
+            (JR/invoke (DisplayInfoSingleton/jm_getInstance) :jm_process))
             (do
             (var _thread (Thread/jnew_2 (RepaintRunnable/jnew_1 _canvas) (this :f_NAME)))
-            (:jm_start _thread)))))
+            (JR/invoke _thread :jm_start)))))
     
 (set jm_onChangeRepaint (fn jm_onChangeRepaint [this _canvas]
     nil))
 
-(set jproto (table/setproto @{:jm_repaint jm_repaint :jm_onChangeRepaint jm_onChangeRepaint} RepaintBehavior/jproto))
+(set jproto (table/setproto @{:java-type "AlwaysRepaintBehavior" :java-interfaces [] :jm_repaint jm_repaint :types_jm_repaint_1 ["Any" "Canvas" ]  :jm_repaint_1 jm_repaint :jm_onChangeRepaint jm_onChangeRepaint :types_jm_onChangeRepaint_1 ["Any" "Canvas" ]  :jm_onChangeRepaint_1 jm_onChangeRepaint} RepaintBehavior/jproto))
 
 

@@ -32,18 +32,16 @@
 (set jsetstatic_NULL_SECRET_COMPOSITE (fn jsetstatic_NULL_SECRET_COMPOSITE [value] (set jcell_NULL_SECRET_COMPOSITE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BaseSecretComposite"} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseSecretComposite" :jname "org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite"} jproto))
     this))
 
     
 (set jm_encrypt (fn jm_encrypt [this _array]
-    (label jreturn
-        (return jreturn ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY)))))
+        ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY)))
     
 (set jm_decrypt (fn jm_decrypt [this _array]
-    (label jreturn
-        (return jreturn ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY)))))
+        ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY)))
 
-(set jproto @{:jm_encrypt jm_encrypt :jm_decrypt jm_decrypt})
+(set jproto @{:java-type "BaseSecretComposite" :java-interfaces [] :jm_encrypt jm_encrypt :jm_encrypt_1 jm_encrypt :jm_decrypt jm_decrypt :jm_decrypt_1 jm_decrypt})
 
 

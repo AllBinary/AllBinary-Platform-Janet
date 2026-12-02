@@ -31,14 +31,13 @@
 (set jsetstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY (fn jsetstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY [value] (set jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchButtonsBuilderFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchButtonsBuilderFactory" :jname "org.allbinary.input.motion.button.TouchButtonsBuilderFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (NoButtonsTouchInputFactory/jm_getInstance)))))
+        (NoButtonsTouchInputFactory/jm_getInstance)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "TouchButtonsBuilderFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

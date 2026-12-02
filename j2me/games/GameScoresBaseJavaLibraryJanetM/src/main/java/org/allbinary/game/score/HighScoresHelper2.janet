@@ -28,10 +28,10 @@
 (var jm_selectHighScores nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoresHelper2" :f_circularIndexUtil nil :f_selectedHighScores nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresHelper2" :jname "org.allbinary.game.score.HighScoresHelper2" :f_circularIndexUtil nil :f_selectedHighScores nil} jproto))
+    (JR/initReceiver this HighScoresHelperBase/jproto HighScoresHelperBase/jnew_0)
     (put this :f_circularIndexUtil (CircularIndexUtil/jm_createInstanceAt 0 0))
     (put this :f_selectedHighScores (NullHighScoresSingletonFactory/jm_getInstance))
-    (JR/superInit this (HighScoresHelperBase/jnew_0))
     this))
 
     
@@ -39,30 +39,29 @@
         (set (this :f_selectedHighScores) _selectedHighScores)))
     
 (set jm_getSelectedHighScores (fn jm_getSelectedHighScores [this]
-    (label jreturn
-        (return jreturn (this :f_selectedHighScores)))))
+        (this :f_selectedHighScores)))
     
 (set jm_setHighScoresArray (fn jm_setHighScoresArray [this _highScoresArrayP]
-        ((get HighScoresHelperBase/jproto :jm_setHighScoresArray) this _highScoresArrayP)
-        (:jm_setSize (this :f_circularIndexUtil) (length (this :f_highScoresArrayP)))
-        (:jm_selectHighScores this)))
+        (JR/invokeFrom HighScoresHelperBase/jproto this :jm_setHighScoresArray _highScoresArrayP)
+        (JR/invoke (this :f_circularIndexUtil) :jm_setSize (length (this :f_highScoresArrayP)))
+        (JR/invoke this :jm_selectHighScores)))
     
 (set jm_selectHighScores (fn jm_selectHighScores [this]
     (label jreturn
         (if (= (length (this :f_highScoresArrayP)) 0)
             (do
-            (:jm_setSelectedHighScores this (NullHighScoresSingletonFactory/jm_getInstance))
+            (JR/invoke this :jm_setSelectedHighScores (NullHighScoresSingletonFactory/jm_getInstance))
             (return jreturn)))
-        (:jm_next (this :f_circularIndexUtil))
-        (var _highScores ((this :f_highScoresArrayP) (:jm_getIndex (this :f_circularIndexUtil))))
+        (JR/invoke (this :f_circularIndexUtil) :jm_next)
+        (var _highScores ((this :f_highScoresArrayP) (JR/invoke (this :f_circularIndexUtil) :jm_getIndex)))
         (var _index 0)
         (do
-            (while (and (< (:jm_getTotal _highScores) 1) (< _index (length (this :f_highScoresArrayP))))
+            (while (and (< (JR/invoke _highScores :jm_getTotal) 1) (< _index (length (this :f_highScoresArrayP))))
                 (do
-            (set _highScores ((this :f_highScoresArrayP) (:jm_next (this :f_circularIndexUtil))))
+            (set _highScores ((this :f_highScoresArrayP) (JR/invoke (this :f_circularIndexUtil) :jm_next)))
             (set _index (JR/i32 (+ _index 1))))))
-        (:jm_setSelectedHighScores this _highScores))))
+        (JR/invoke this :jm_setSelectedHighScores _highScores))))
 
-(set jproto (table/setproto @{:jm_setSelectedHighScores jm_setSelectedHighScores :jm_getSelectedHighScores jm_getSelectedHighScores :jm_setHighScoresArray jm_setHighScoresArray :jm_selectHighScores jm_selectHighScores} HighScoresHelperBase/jproto))
+(set jproto (table/setproto @{:java-type "HighScoresHelper2" :java-interfaces [] :jm_setSelectedHighScores jm_setSelectedHighScores :types_jm_setSelectedHighScores_1 ["Any" "HighScores" ]  :jm_setSelectedHighScores_1 jm_setSelectedHighScores :jm_getSelectedHighScores jm_getSelectedHighScores :jm_getSelectedHighScores_0 jm_getSelectedHighScores :jm_setHighScoresArray jm_setHighScoresArray :jm_setHighScoresArray_1 jm_setHighScoresArray :jm_selectHighScores jm_selectHighScores :jm_selectHighScores_0 jm_selectHighScores} HighScoresHelperBase/jproto))
 
 

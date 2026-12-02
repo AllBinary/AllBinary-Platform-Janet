@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ThreadPoolStrings" :f_ADD_TASK nil :f_START_TASK nil :f_COMPLETE_TASK nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ThreadPoolStrings" :jname "org.allbinary.thread.ThreadPoolStrings" :f_ADD_TASK nil :f_START_TASK nil :f_COMPLETE_TASK nil} jproto))
     (put this :f_ADD_TASK "addTask")
     (put this :f_START_TASK "Started Task: ")
     (put this :f_COMPLETE_TASK "Completed Task: ")
@@ -38,9 +38,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "ThreadPoolStrings" :java-interfaces [] })
 
 

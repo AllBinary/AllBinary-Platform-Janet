@@ -24,11 +24,11 @@
 
     
 (set jnew_11 (fn jnew_11 [_name _remoteInfo _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition _username _actorSessionId _id _multiPlayerType]
-    (var this (table/setproto @{:jclass "DamageWeaponLayer"} jproto))
-        (JR/superInit this (WeaponLayer/jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition))
-        (:jm_setCollidableInferface this (CollidableDamageWeaponBehavior/jnew_1 true))
+    (var this (JR/constructorTable @{:jclass "DamageWeaponLayer" :jname "org.allbinary.game.layer.weapon.DamageWeaponLayer"} jproto))
+        (JR/initReceiver this WeaponLayer/jproto WeaponLayer/jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+        (JR/invoke this :jm_setCollidableInferface (CollidableDamageWeaponBehavior/jnew_1 true))
     this))
 
-(set jproto (table/setproto @{} WeaponLayer/jproto))
+(set jproto (table/setproto @{:java-type "DamageWeaponLayer" :java-interfaces [] } WeaponLayer/jproto))
 
 

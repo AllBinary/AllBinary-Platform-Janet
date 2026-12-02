@@ -30,28 +30,28 @@
 
     
 (set jnew_3 (fn jnew_3 [_currentPoints _basicColor _animationBehavior]
-    (var this (table/setproto @{:jclass "VectorRotationAnimation"} jproto))
-        (JR/superInit this (VectorBaseRotationAnimation/jnew_4 (AngleInfo/jm_getInstance (JR/i16 (JR/idiv ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) (length _currentPoints)))) _currentPoints _basicColor _animationBehavior))
-        (JR/className (this :f_angleInfo))
+    (var this (JR/constructorTable @{:jclass "VectorRotationAnimation" :jname "org.allbinary.animation.VectorRotationAnimation"} jproto))
+        (JR/initReceiver this VectorBaseRotationAnimation/jproto VectorBaseRotationAnimation/jnew_4 (AngleInfo/jm_getInstance (JR/i16 (JR/idiv ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) (length _currentPoints)))) _currentPoints _basicColor _animationBehavior)
+        (JR/invoke (this :f_angleInfo) :jm_adjustAngle (JR/invoke this :jm_getFrame))
     this))
     
 (set jm_setFrameByDirection (fn jm_setFrameByDirection [this _direction]
-        (var _angle (JR/className (this :f_directionUtil)))
-        (:jm_adjustFrameToAngle this _angle)))
+        (var _angle (JR/invoke (this :f_directionUtil) :jm_getFrameAngle _direction))
+        (JR/invoke this :jm_adjustFrameToAngle _angle)))
     
 (set jm_setFrameToAngle (fn jm_setFrameToAngle [this _angle]
-        (:jm_adjustFrameToAngle this _angle)))
+        (JR/invoke this :jm_adjustFrameToAngle _angle)))
     
 (set jm_setFrame (fn jm_setFrame [this _index]
-        ((get VectorBaseRotationAnimation/jproto :jm_setFrame) this _index)
-        (JR/className (this :f_angleInfo))))
+        (JR/invokeFrom VectorBaseRotationAnimation/jproto this :jm_setFrame _index)
+        (JR/invoke (this :f_angleInfo) :jm_adjustAngle (JR/invoke this :jm_getFrame))))
     
 (set jm_adjustFrame (fn jm_adjustFrame [this _newAngle]
-        (:jm_setFrame this (JR/className (this :f_frameUtil)))))
+        (JR/invoke this :jm_setFrame (JR/invoke (this :f_frameUtil) :jm_getFrameForAngle _newAngle (JR/invoke (JR/invoke (this :f_angleInfo) :jm_getAngleIncrementInfo) :jm_getAngleIncrement)))))
     
 (set jm_adjustFrameToAngle (fn jm_adjustFrameToAngle [this _newAngle]
-        (:jm_adjustFrame this (:jm_getValue _newAngle))))
+        (JR/invoke this :jm_adjustFrame (JR/invoke _newAngle :jm_getValue))))
 
-(set jproto (table/setproto @{:jm_setFrameByDirection jm_setFrameByDirection :jm_setFrameToAngle jm_setFrameToAngle :jm_setFrame jm_setFrame :jm_adjustFrame jm_adjustFrame :jm_adjustFrameToAngle jm_adjustFrameToAngle} VectorBaseRotationAnimation/jproto))
+(set jproto (table/setproto @{:java-type "VectorRotationAnimation" :java-interfaces [] :jm_setFrameByDirection jm_setFrameByDirection :types_jm_setFrameByDirection_1 ["Any" "Direction" ]  :jm_setFrameByDirection_1 jm_setFrameByDirection :jm_setFrameToAngle jm_setFrameToAngle :types_jm_setFrameToAngle_1 ["Any" "Angle" ]  :jm_setFrameToAngle_1 jm_setFrameToAngle :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_adjustFrame jm_adjustFrame :jm_adjustFrame_1 jm_adjustFrame :jm_adjustFrameToAngle jm_adjustFrameToAngle :types_jm_adjustFrameToAngle_1 ["Any" "Angle" ]  :jm_adjustFrameToAngle_1 jm_adjustFrameToAngle} VectorBaseRotationAnimation/jproto))
 
 

@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CommonStateStrings" :f_CONTEXT nil :f_FINISH nil :f_CREATE nil :f_START nil :f_RESTART nil :f_RESUME nil :f_PAUSE nil :f_STOP nil :f_DESTROY nil :f_BIND nil :f_ON_SAVE_INSTANCE_STATE nil :f_ON_START_COMMAND nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommonStateStrings" :jname "org.allbinary.string.CommonStateStrings" :f_CONTEXT nil :f_FINISH nil :f_CREATE nil :f_START nil :f_RESTART nil :f_RESUME nil :f_PAUSE nil :f_STOP nil :f_DESTROY nil :f_BIND nil :f_ON_SAVE_INSTANCE_STATE nil :f_ON_START_COMMAND nil} jproto))
     (put this :f_CONTEXT "Context: ")
     (put this :f_FINISH "finish")
     (put this :f_CREATE "onCreate")
@@ -47,9 +47,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "CommonStateStrings" :java-interfaces [] })
 
 

@@ -26,7 +26,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_commandFormInputProcessor _command]
-    (var this (table/setproto @{:jclass "CommandRunnable" :f_logUtil nil :f_commonStrings nil :f_commandFormInputProcessor nil :f_command nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommandRunnable" :jname "org.allbinary.game.displayable.canvas.CommandRunnable" :f_logUtil nil :f_commonStrings nil :f_commandFormInputProcessor nil :f_command nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -38,14 +38,14 @@
 (set jm_run (fn jm_run [this]
         (try
             (do
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START_RUNNABLE) this ((this :f_commonStrings) :f_RUN))
-            (var _canvas (:jm_getCanvas (this :f_commandFormInputProcessor)))
-            (var _commandListener (:jm_getCustomCommandListener _canvas))
-            (:jm_commandAction _commandListener (this :f_command) _canvas)
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_END_RUNNABLE) this ((this :f_commonStrings) :f_RUN)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START_RUNNABLE) this ((this :f_commonStrings) :f_RUN))
+            (var _canvas (JR/invoke (this :f_commandFormInputProcessor) :jm_getCanvas))
+            (var _commandListener (JR/invoke _canvas :jm_getCustomCommandListener))
+            (JR/invoke _commandListener :jm_commandAction (this :f_command) _canvas)
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_END_RUNNABLE) this ((this :f_commonStrings) :f_RUN)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e))))))
 
-(set jproto @{:jm_run jm_run})
+(set jproto @{:java-type "CommandRunnable" :java-interfaces ["Runnable" ] :jm_run jm_run :jm_run_0 jm_run})
 
 

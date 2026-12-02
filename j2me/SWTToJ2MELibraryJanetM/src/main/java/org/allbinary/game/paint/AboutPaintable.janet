@@ -51,9 +51,9 @@
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
     (JR/superInit this (Paintable/jnew_0))
         (set (this :f_info) _info)
-        (set (this :f_infoBeginWidth) (array/new-filled (length (this :f_info)) 0))
+        (set (this :f_infoBeginWidth) (JR/tagArray "I" (array/new-filled (length (this :f_info)) 0)))
         (set (this :f_developers) _developers)
-        (set (this :f_developersBeginWidth) (array/new-filled (length (this :f_developers)) 0))
+        (set (this :f_developersBeginWidth) (JR/tagArray "I" (array/new-filled (length (this :f_developers)) 0)))
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]

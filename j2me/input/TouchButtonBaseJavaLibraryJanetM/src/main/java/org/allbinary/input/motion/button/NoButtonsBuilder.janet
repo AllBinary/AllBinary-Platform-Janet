@@ -25,9 +25,9 @@
 (var jm_getList nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoButtonsBuilder" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NoButtonsBuilder" :jname "org.allbinary.input.motion.button.NoButtonsBuilder" :f_logUtil nil} jproto))
+    (JR/initReceiver this BaseTouchInput/jproto BaseTouchInput/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
-    (JR/superInit this (BaseTouchInput/jnew_0))
     this))
 
     
@@ -35,13 +35,13 @@
     (label jreturn
         (try
             (do
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
-            (var _list (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+            (var _list (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))
             (return jreturn _list))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_GET_LIST) _e)
-            (return jreturn (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_GET_LIST) _e)
+            (return jreturn (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))))))))
 
-(set jproto (table/setproto @{:jm_getList jm_getList} BaseTouchInput/jproto))
+(set jproto (table/setproto @{:java-type "NoButtonsBuilder" :java-interfaces [] :jm_getList jm_getList :jm_getList_0 jm_getList} BaseTouchInput/jproto))
 
 

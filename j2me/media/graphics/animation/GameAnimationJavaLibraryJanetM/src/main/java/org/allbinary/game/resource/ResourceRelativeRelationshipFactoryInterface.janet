@@ -24,7 +24,7 @@
 (var jm_addResourceRelativeRelationship nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResourceRelativeRelationshipFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ResourceRelativeRelationshipFactoryInterface" :jname "org.allbinary.game.resource.ResourceRelativeRelationshipFactoryInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_addResourceRelativeRelationship (fn jm_addResourceRelativeRelationship [this _resource _relativeRelationship]
     (error (JR/newException "AbstractMethodError" "addResourceRelativeRelationship"))))
 
-(set jproto @{:jm_getResourceRelativeRelationshipList jm_getResourceRelativeRelationshipList :jm_addResourceRelativeRelationship jm_addResourceRelativeRelationship})
+(set jproto @{:java-type "ResourceRelativeRelationshipFactoryInterface" :java-interfaces ["GameFeatureControlledInterface" ] :jm_getResourceRelativeRelationshipList jm_getResourceRelativeRelationshipList :types_jm_getResourceRelativeRelationshipList_1 ["Any" "String" ]  :jm_getResourceRelativeRelationshipList_1 jm_getResourceRelativeRelationshipList :jm_addResourceRelativeRelationship jm_addResourceRelativeRelationship :types_jm_addResourceRelativeRelationship_2 ["Any" "String" "RelativeRelationship" ]  :jm_addResourceRelativeRelationship_2 jm_addResourceRelativeRelationship})
 
 

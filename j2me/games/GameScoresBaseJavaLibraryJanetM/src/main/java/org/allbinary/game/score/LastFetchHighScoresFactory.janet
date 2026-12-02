@@ -32,18 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LastFetchHighScoresFactory" :f_highScoresArray nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LastFetchHighScoresFactory" :jname "org.allbinary.game.score.LastFetchHighScoresFactory" :f_highScoresArray nil} jproto))
     (put this :f_highScoresArray ((NoHighScoresFactory/jm_getInstance) :f_NO_HIGH_SCORES))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "LastFetchHighScoresFactory" :java-interfaces [] })
 
 

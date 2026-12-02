@@ -33,17 +33,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AngleIncrementInfoFactory" :f_angleIncrementInfo nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AngleIncrementInfoFactory" :jname "org.allbinary.math.AngleIncrementInfoFactory" :f_angleIncrementInfo nil} jproto))
     (put this :f_angleIncrementInfo (array/new-filled ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) nil))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getAt (fn jm_getAt [this _angleIncrement]
-    (label jreturn
         (var _halfAngleIncrement (brshift _angleIncrement 1))
         (var _angleIncrementInfo nil)
         (var _angleIncrementInfoCanBeNull ((this :f_angleIncrementInfo) _halfAngleIncrement))
@@ -51,11 +49,11 @@
             (do
             (set _angleIncrementInfo (AngleIncrementInfo/jnew_1 _angleIncrement))
             (set ((this :f_angleIncrementInfo) _halfAngleIncrement) _angleIncrementInfo)
-            (return jreturn _angleIncrementInfo))
+            (break _angleIncrementInfo))
             (do
             (set _angleIncrementInfo _angleIncrementInfoCanBeNull)))
-        (return jreturn _angleIncrementInfo))))
+        (break _angleIncrementInfo)))
 
-(set jproto @{:jm_getAt jm_getAt})
+(set jproto @{:java-type "AngleIncrementInfoFactory" :java-interfaces [] :jm_getAt jm_getAt :jm_getAt_1 jm_getAt})
 
 

@@ -18,26 +18,23 @@
 
     
 (set jnew_1 (fn jnew_1 [_url]
-    (var this (table/setproto @{:jclass "XmlRpcClient" :f_url nil} jproto))
+    (var this (JR/constructorTable @{:jclass "XmlRpcClient" :jname "org.apache.xmlrpc.XmlRpcClient" :f_url nil} jproto))
     
         (set (this :f_url) (URL/jnew_1 _url))
     this))
     
 (set jm_getURL (fn jm_getURL [this]
-    (label jreturn
-        (return jreturn (this :f_url)))))
+        (this :f_url)))
     
 (set jm_setBasicAuthentication (fn jm_setBasicAuthentication [this _user _password]
     nil))
     
 (set jm_execute (fn jm_execute [this _method _params]
-    (label jreturn
-        (return jreturn ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))))
+        ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))
     
 (set jm_executeWithCrypt (fn jm_executeWithCrypt [this _method _params _cryptInterface]
-    (label jreturn
-        (return jreturn ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))))
+        ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))
 
-(set jproto @{:jm_getURL jm_getURL :jm_setBasicAuthentication jm_setBasicAuthentication :jm_execute jm_execute :jm_executeWithCrypt jm_executeWithCrypt})
+(set jproto @{:java-type "XmlRpcClient" :java-interfaces ["XmlRpcHandler" ] :jm_getURL jm_getURL :jm_getURL_0 jm_getURL :jm_setBasicAuthentication jm_setBasicAuthentication :types_jm_setBasicAuthentication_2 ["Any" "String" "String" ]  :jm_setBasicAuthentication_2 jm_setBasicAuthentication :jm_execute jm_execute :types_jm_execute_2 ["Any" "String" "BasicArrayList" ]  :jm_execute_2 jm_execute :jm_executeWithCrypt jm_executeWithCrypt :types_jm_executeWithCrypt_3 ["Any" "String" "BasicArrayList" "CryptInterface" ]  :jm_executeWithCrypt_3 jm_executeWithCrypt})
 
 

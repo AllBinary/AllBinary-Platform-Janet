@@ -37,11 +37,10 @@
 
     
 (set jm_createFactoryBase (fn jm_createFactoryBase [_image _sequenceArray _width _height _animationBehaviorFactory]
-    (label jreturn
-        (return jreturn (jnew_7 _image _sequenceArray _width _height 0 0 _animationBehaviorFactory)))))
+        (jnew_7 _image _sequenceArray _width _height 0 0 _animationBehaviorFactory)))
     
 (set jnew_7 (fn jnew_7 [_image _sequenceArray _width _height _dx _dy _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "BaseImageAnimationFactory" :f_animationFactoryImageScaleUtil nil :f_image nil :f_animationBehaviorFactory nil :f_sequenceArray nil :f_animationFactoryInitializationVisitor nil :f_scaleProperties nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseImageAnimationFactory" :jname "org.allbinary.animation.image.BaseImageAnimationFactory" :f_animationFactoryImageScaleUtil nil :f_image nil :f_animationBehaviorFactory nil :f_sequenceArray nil :f_animationFactoryInitializationVisitor nil :f_scaleProperties nil} jproto))
     (put this :f_animationFactoryImageScaleUtil (AnimationFactoryImageScaleUtil/jm_getInstance))
     
     
@@ -59,46 +58,40 @@
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (return jreturn (JR/className (NullAnimationFactory/jm_getFactoryInstance))))))
+        (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance _instanceId)))
     
 (set jm_getImage (fn jm_getImage [this]
-    (label jreturn
-        (return jreturn (this :f_image)))))
+        (this :f_image)))
     
 (set jm_getSequenceArray (fn jm_getSequenceArray [this]
-    (label jreturn
-        (return jreturn (this :f_sequenceArray)))))
+        (this :f_sequenceArray)))
     
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
         (set (this :f_scaleProperties) _scaleProperties)
         (if ((this :f_scaleProperties) :f_shouldScale)
             (do
-            (set ((this :f_scaleProperties) :f_scaleWidth) (JR/i32 (* ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_scaleProperties) :f_scaleX))))
-            (set ((this :f_scaleProperties) :f_scaleHeight) (JR/i32 (* ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleY)))))
+            (set ((this :f_scaleProperties) :f_scaleWidth) (JR/d2i (* ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_scaleProperties) :f_scaleX))))
+            (set ((this :f_scaleProperties) :f_scaleHeight) (JR/d2i (* ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleY)))))
             (do
             nil))))
     
 (set jm_getAnimationFactoryInitializationVisitorP (fn jm_getAnimationFactoryInitializationVisitorP [this]
-    (label jreturn
-        (return jreturn (this :f_animationFactoryInitializationVisitor)))))
+        (this :f_animationFactoryInitializationVisitor)))
     
 (set jm_getScalePropertiesP (fn jm_getScalePropertiesP [this]
-    (label jreturn
-        (return jreturn (this :f_scaleProperties)))))
+        (this :f_scaleProperties)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _commonSeps (CommonSeps/jm_getInstance))
         (var _commonLabels (CommonLabels/jm_getInstance))
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer (JR/objectToString this))
-        (:jm_append _stringBuffer (_commonLabels :f_HEIGHT_LABEL))
-        (:jm_appendint _stringBuffer (:jm_getHeight (this :f_image)))
-        (:jm_append _stringBuffer (_commonSeps :f_SPACE))
-        (:jm_append _stringBuffer (:jm_toString (this :f_animationFactoryInitializationVisitor)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append (JR/objectToString this))
+        (JR/invoke _stringBuffer :jm_append (_commonLabels :f_HEIGHT_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke (this :f_image) :jm_getHeight))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_animationFactoryInitializationVisitor) :jm_toString))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_getImage jm_getImage :jm_getSequenceArray jm_getSequenceArray :jm_setInitialScale jm_setInitialScale :jm_getAnimationFactoryInitializationVisitorP jm_getAnimationFactoryInitializationVisitorP :jm_getScalePropertiesP jm_getScalePropertiesP :jm_toString jm_toString})
+(set jproto @{:java-type "BaseImageAnimationFactory" :java-interfaces ["AnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_getImage jm_getImage :jm_getImage_0 jm_getImage :jm_getSequenceArray jm_getSequenceArray :jm_getSequenceArray_0 jm_getSequenceArray :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale :jm_getAnimationFactoryInitializationVisitorP jm_getAnimationFactoryInitializationVisitorP :jm_getAnimationFactoryInitializationVisitorP_0 jm_getAnimationFactoryInitializationVisitorP :jm_getScalePropertiesP jm_getScalePropertiesP :jm_getScalePropertiesP_0 jm_getScalePropertiesP :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

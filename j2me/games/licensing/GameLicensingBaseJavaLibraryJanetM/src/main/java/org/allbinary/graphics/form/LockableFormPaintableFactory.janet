@@ -25,16 +25,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_lockedIndex]
-    (var this (table/setproto @{:jclass "LockableFormPaintableFactory" :f_lockedIndex 0} jproto))
+    (var this (JR/constructorTable @{:jclass "LockableFormPaintableFactory" :jname "org.allbinary.graphics.form.LockableFormPaintableFactory" :f_lockedIndex 0} jproto))
+    (JR/initReceiver this ItemPaintableFactory/jproto ItemPaintableFactory/jnew_0)
     
-    (JR/superInit this (ItemPaintableFactory/jnew_0))
         (set (this :f_lockedIndex) _lockedIndex)
     this))
     
 (set jm_getInstanceItemPaintable (fn jm_getInstanceItemPaintable [this _paintableForm]
-    (label jreturn
-        (return jreturn (LockablePaintable/jnew_1 (this :f_lockedIndex))))))
+        (LockablePaintable/jnew_1 (this :f_lockedIndex))))
 
-(set jproto (table/setproto @{:jm_getInstanceItemPaintable jm_getInstanceItemPaintable} ItemPaintableFactory/jproto))
+(set jproto (table/setproto @{:java-type "LockableFormPaintableFactory" :java-interfaces [] :jm_getInstanceItemPaintable jm_getInstanceItemPaintable :types_jm_getInstanceItemPaintable_1 ["Any" "PaintableForm" ]  :jm_getInstanceItemPaintable_1 jm_getInstanceItemPaintable} ItemPaintableFactory/jproto))
 
 

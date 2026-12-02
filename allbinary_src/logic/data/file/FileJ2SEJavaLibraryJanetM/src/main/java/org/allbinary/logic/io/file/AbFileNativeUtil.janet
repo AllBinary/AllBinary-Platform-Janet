@@ -23,14 +23,13 @@
 (var jm_get nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AbFileNativeUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "AbFileNativeUtil" :jname "org.allbinary.logic.io.file.AbFileNativeUtil"} jproto))
     this))
 
     
 (set jm_get (fn jm_get [_file]
-    (label jreturn
-        (return jreturn (:jm_getFile _file)))))
+        (JR/invoke _file :jm_getFile)))
 
-(set jproto @{})
+(set jproto @{:java-type "AbFileNativeUtil" :java-interfaces [] })
 
 

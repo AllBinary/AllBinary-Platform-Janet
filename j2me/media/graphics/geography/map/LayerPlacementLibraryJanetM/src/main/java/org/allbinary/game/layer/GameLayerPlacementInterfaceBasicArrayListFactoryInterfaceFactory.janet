@@ -23,7 +23,7 @@
 (var jm_size nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory" :jname "org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_size (fn jm_size [this]
     (error (JR/newException "AbstractMethodError" "size"))))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_size jm_size})
+(set jproto @{:java-type "GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_size jm_size :jm_size_0 jm_size})
 
 

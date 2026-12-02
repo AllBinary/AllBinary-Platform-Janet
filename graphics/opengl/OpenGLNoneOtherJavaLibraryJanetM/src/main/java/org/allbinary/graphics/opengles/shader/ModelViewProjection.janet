@@ -32,18 +32,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ModelViewProjection"} jproto))
+    (var this (JR/constructorTable @{:jclass "ModelViewProjection" :jname "org.allbinary.graphics.opengles.shader.ModelViewProjection"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_get (fn jm_get [this]
-    (label jreturn
-        (return jreturn ((NullUtil/jm_getInstance) :f_NULL_FLOAT_ARRAY)))))
+        ((NullUtil/jm_getInstance) :f_NULL_FLOAT_ARRAY)))
 
-(set jproto @{:jm_get jm_get})
+(set jproto @{:java-type "ModelViewProjection" :java-interfaces [] :jm_get jm_get :jm_get_0 jm_get})
 
 

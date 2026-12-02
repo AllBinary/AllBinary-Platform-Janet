@@ -24,7 +24,7 @@
 (var jm_log nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ForcedLogUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "ForcedLogUtil" :jname "org.allbinary.logic.communication.log.ForcedLogUtil"} jproto))
     this))
 
     
@@ -32,9 +32,9 @@
         (try
             (do
             (error (JR/newException "Exception" _message)))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE ((CommonStrings/jm_getInstance) :f_EXCEPTION) _anyType "log" _e))))))
 
-(set jproto @{})
+(set jproto @{:java-type "ForcedLogUtil" :java-interfaces [] })
 
 

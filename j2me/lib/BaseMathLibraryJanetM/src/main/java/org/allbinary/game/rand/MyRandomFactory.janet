@@ -47,11 +47,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MyRandomFactory" :f_mathUtil nil :f_rand nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MyRandomFactory" :jname "org.allbinary.game.rand.MyRandomFactory" :f_mathUtil nil :f_rand nil} jproto))
     (put this :f_mathUtil (MathUtil/jm_getInstance))
     
         (set (this :f_rand) (Random/jnew_1 (JR/currentTimeMillis)))
@@ -61,24 +60,21 @@
         (set (this :f_rand) (Random/jnew_1 _seed))))
     
 (set jm_getNextInt (fn jm_getNextInt [this _range]
-    (label jreturn
         (var _div (JR/i32 (+ (JR/idiv (Integer/jstatic_MAX_VALUE) _range) 1)))
-        (return jreturn (JR/idiv (:jm_nextInt (this :f_rand)) _div)))))
+        (JR/idiv (JR/invoke (this :f_rand) :jm_nextInt) _div)))
     
 (set jm_getAbsoluteNextInt (fn jm_getAbsoluteNextInt [this _range]
-    (label jreturn
-        (return jreturn (:jm_abs (this :f_mathUtil) (:jm_getNextInt this _range))))))
+        (JR/invoke (this :f_mathUtil) :jm_abs (JR/invoke this :jm_getNextInt _range))))
     
 (set jm_getAbsoluteNextIntAllowZero (fn jm_getAbsoluteNextIntAllowZero [this _range]
-    (label jreturn
         (if (= _range 0)
             (do
-            (return jreturn 0))
+            (break 0))
             (do
-            (return jreturn (:jm_abs (this :f_mathUtil) (:jm_getNextInt this _range))))))))
+            (break (JR/invoke (this :f_mathUtil) :jm_abs (JR/invoke this :jm_getNextInt _range)))))))
     
 (set jm_shuffle (fn jm_shuffle [this _intArray]
-        (:jm_shuffleTotal this _intArray (JR/i32 (* (length _intArray) 7)))))
+        (JR/invoke this :jm_shuffleTotal _intArray (JR/i32 (* (length _intArray) 7)))))
     
 (set jm_shuffleTotal (fn jm_shuffleTotal [this _intArray _shuffleTotal]
         (var _size (length _intArray))
@@ -89,15 +85,15 @@
             (var _index 0)
             (while (< _index _shuffleTotal)
                 (do
-            (set _randomIndex (:jm_getAbsoluteNextIntAllowZero this _size))
-            (set _randomIndex2 (:jm_getAbsoluteNextIntAllowZero this _size))
+            (set _randomIndex (JR/invoke this :jm_getAbsoluteNextIntAllowZero _size))
+            (set _randomIndex2 (JR/invoke this :jm_getAbsoluteNextIntAllowZero _size))
             (set _value (_intArray _randomIndex))
             (set (_intArray _randomIndex) (_intArray _randomIndex2))
             (set (_intArray _randomIndex2) _value))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_shuffle2 (fn jm_shuffle2 [this _intArray _intArray2]
-        (:jm_shuffle2Total this _intArray _intArray2 (JR/i32 (* (length _intArray) 7)))))
+        (JR/invoke this :jm_shuffle2Total _intArray _intArray2 (JR/i32 (* (length _intArray) 7)))))
     
 (set jm_shuffle2Total (fn jm_shuffle2Total [this _intArray _intArray2 _shuffleTotal]
         (var _size (length _intArray))
@@ -109,8 +105,8 @@
             (var _index 0)
             (while (< _index _shuffleTotal)
                 (do
-            (set _randomIndex (:jm_getAbsoluteNextIntAllowZero this _size))
-            (set _randomIndex2 (:jm_getAbsoluteNextIntAllowZero this _size))
+            (set _randomIndex (JR/invoke this :jm_getAbsoluteNextIntAllowZero _size))
+            (set _randomIndex2 (JR/invoke this :jm_getAbsoluteNextIntAllowZero _size))
             (set _value (_intArray _randomIndex))
             (set _value2 (_intArray2 _randomIndex))
             (set (_intArray _randomIndex) (_intArray _randomIndex2))
@@ -128,12 +124,12 @@
             (var _index 0)
             (while (< _index _size2)
                 (do
-            (:jm_append (:jm_appendint _stringBuilder (:jm_getAbsoluteNextInt _randomFactory 3)) (_commonSeps :f_COMMA)))
+            (JR/invoke (JR/invoke _stringBuilder :jm_appendint (JR/invoke _randomFactory :jm_getAbsoluteNextInt 3)) :jm_append (_commonSeps :f_COMMA)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (print (:jm_toString _stringBuilder))
-        (:jm_delete _stringBuilder 0 (:jm_length _stringBuilder))
-        (var _intArray (array/new-filled 52 0))
-        (var _intArray2 (array/new-filled 52 0))
+        (print (JR/invoke _stringBuilder :jm_toString))
+        (JR/invoke _stringBuilder :jm_delete 0 (JR/invoke _stringBuilder :jm_length))
+        (var _intArray (JR/tagArray "I" (array/new-filled 52 0)))
+        (var _intArray2 (JR/tagArray "I" (array/new-filled 52 0)))
         (var _size (length _intArray))
         (do
             (var _index 0)
@@ -142,22 +138,22 @@
             (set (_intArray _index) _index)
             (set (_intArray2 _index) _index))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_shuffle2 _randomFactory _intArray _intArray2)
+        (JR/invoke _randomFactory :jm_shuffle2 _intArray _intArray2)
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (:jm_append (:jm_appendint _stringBuilder (_intArray _index)) (_commonSeps :f_COMMA)))
+            (JR/invoke (JR/invoke _stringBuilder :jm_appendint (_intArray _index)) :jm_append (_commonSeps :f_COMMA)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (print (:jm_toString _stringBuilder))
-        (:jm_delete _stringBuilder 0 (:jm_length _stringBuilder))
+        (print (JR/invoke _stringBuilder :jm_toString))
+        (JR/invoke _stringBuilder :jm_delete 0 (JR/invoke _stringBuilder :jm_length))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (:jm_append (:jm_appendint _stringBuilder (_intArray2 _index)) (_commonSeps :f_COMMA)))
+            (JR/invoke (JR/invoke _stringBuilder :jm_appendint (_intArray2 _index)) :jm_append (_commonSeps :f_COMMA)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (print (:jm_toString _stringBuilder))
+        (print (JR/invoke _stringBuilder :jm_toString))
         (var _found false)
         (do
             (var _index 0)
@@ -177,6 +173,6 @@
                 (error (JR/newException "RuntimeException")))))
                 (do (set _index (JR/i32 (+ _index 1))))))))
 
-(set jproto @{:jm_setSeed jm_setSeed :jm_getNextInt jm_getNextInt :jm_getAbsoluteNextInt jm_getAbsoluteNextInt :jm_getAbsoluteNextIntAllowZero jm_getAbsoluteNextIntAllowZero :jm_shuffle jm_shuffle :jm_shuffleTotal jm_shuffleTotal :jm_shuffle2 jm_shuffle2 :jm_shuffle2Total jm_shuffle2Total})
+(set jproto @{:java-type "MyRandomFactory" :java-interfaces [] :jm_setSeed jm_setSeed :jm_setSeed_1 jm_setSeed :jm_getNextInt jm_getNextInt :jm_getNextInt_1 jm_getNextInt :jm_getAbsoluteNextInt jm_getAbsoluteNextInt :jm_getAbsoluteNextInt_1 jm_getAbsoluteNextInt :jm_getAbsoluteNextIntAllowZero jm_getAbsoluteNextIntAllowZero :jm_getAbsoluteNextIntAllowZero_1 jm_getAbsoluteNextIntAllowZero :jm_shuffle jm_shuffle :jm_shuffle_1 jm_shuffle :jm_shuffleTotal jm_shuffleTotal :jm_shuffleTotal_2 jm_shuffleTotal :jm_shuffle2 jm_shuffle2 :jm_shuffle2_2 jm_shuffle2 :jm_shuffle2Total jm_shuffle2Total :jm_shuffle2Total_3 jm_shuffle2Total})
 
 

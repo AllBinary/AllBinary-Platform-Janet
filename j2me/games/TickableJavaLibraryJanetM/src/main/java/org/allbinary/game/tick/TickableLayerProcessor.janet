@@ -26,22 +26,21 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TickableLayerProcessor"} jproto))
-        (JR/superInit this (LayerProcessor/jnew_1 (TickableLayerManager/jnew_0)))
+    (var this (JR/constructorTable @{:jclass "TickableLayerProcessor" :jname "org.allbinary.game.tick.TickableLayerProcessor"} jproto))
+        (JR/initReceiver this LayerProcessor/jproto LayerProcessor/jnew_1 (TickableLayerManager/jnew_0))
     this))
     
 (set jm_processAt (fn jm_processAt [this _allBinaryLayerManager _layerInterface _index]
         (var _tickableInterface _layerInterface)
-        (:jm_processTick _tickableInterface _allBinaryLayerManager)))
+        (JR/invoke _tickableInterface :jm_processTick _allBinaryLayerManager)))
     
 (set jm_isProcessorLayer (fn jm_isProcessorLayer [this _layerInterface]
-    (label jreturn
-        (if (:jm_implmentsTickableInterface _layerInterface)
+        (if (JR/invoke _layerInterface :jm_implmentsTickableInterface)
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
 
-(set jproto (table/setproto @{:jm_processAt jm_processAt :jm_isProcessorLayer jm_isProcessorLayer} LayerProcessor/jproto))
+(set jproto (table/setproto @{:java-type "TickableLayerProcessor" :java-interfaces [] :jm_processAt jm_processAt :types_jm_processAt_3 ["Any" "AllBinaryLayerManager" "AllBinaryLayer" "INT" ]  :jm_processAt_3 jm_processAt :jm_isProcessorLayer jm_isProcessorLayer :types_jm_isProcessorLayer_1 ["Any" "AllBinaryLayer" ]  :jm_isProcessorLayer_1 jm_isProcessorLayer} LayerProcessor/jproto))
 
 

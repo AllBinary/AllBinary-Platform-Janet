@@ -22,10 +22,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ColorChangeListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "ColorChangeListener" :jname "org.allbinary.graphics.color.ColorChangeListener"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "ColorChangeListener" :java-interfaces ["EventListenerInterface" ] })
 
 

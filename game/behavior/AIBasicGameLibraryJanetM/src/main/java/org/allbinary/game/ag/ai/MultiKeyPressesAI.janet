@@ -31,60 +31,60 @@
 
     
 (set jnew_3 (fn jnew_3 [_hashtable _ownerLayerInterface _gameInput]
-    (var this (table/setproto @{:jclass "MultiKeyPressesAI" :f_toggleTimeHelper nil :f_gameTickTimeDelayHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MultiKeyPressesAI" :jname "org.allbinary.game.ag.ai.MultiKeyPressesAI" :f_toggleTimeHelper nil :f_gameTickTimeDelayHelper nil} jproto))
+        (JR/initReceiver this KeyPressesAI/jproto KeyPressesAI/jnew_3 _hashtable _ownerLayerInterface _gameInput)
     (put this :f_toggleTimeHelper (TimeDelayHelper/jnew_1 600))
     (put this :f_gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory/jm_getInstance))
-        (JR/superInit this (KeyPressesAI/jnew_3 _hashtable _ownerLayerInterface _gameInput))
-        (:jm_update this)
+        (JR/invoke this :jm_update)
     this))
     
 (set jm_processAI (fn jm_processAI [this _allBinaryLayerManager]
     nil))
     
 (set jm_update (fn jm_update [this]
-        (var _gameInput (:jm_getGameInput this))
+        (var _gameInput (JR/invoke this :jm_getGameInput))
         (var _keys (this :f_keys))
         (var _size (length _keys))
-        (if (:jm_isOn this)
+        (if (JR/invoke this :jm_isOn)
             (do
             (do
                 (var _index 0)
                 (while (< _index _size)
                     (do
-                (var _key (JR/className (_keys _index)))
+                (var _key (JR/invoke (_keys _index) :jm_intValue))
                 (if (not= _key (JR/i32 (- 1)))
                     (do
-                    (:jm_add _gameInput (JR/className (this :f_gameKeyEventFactory))))))
+                    (JR/invoke _gameInput :jm_add (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForKey this _key)))))
                     (do (set _index (JR/i32 (+ _index 1)))))))
             (do
             (do
                 (var _index 0)
                 (while (< _index _size)
                     (do
-                (var _key (JR/className (_keys _index)))
+                (var _key (JR/invoke (_keys _index) :jm_intValue))
                 (if (not= _key (JR/i32 (- 1)))
                     (do
-                    (:jm_addForRemoval _gameInput (JR/className (this :f_gameKeyEventFactory))))))
+                    (JR/invoke _gameInput :jm_addForRemoval (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForKey this _key)))))
                     (do (set _index (JR/i32 (+ _index 1))))))))))
     
 (set jm_toggle (fn jm_toggle [this]
-        (if (:jm_isTime (this :f_toggleTimeHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime))
+        (if (JR/invoke (this :f_toggleTimeHelper) :jm_isTime ((this :f_gameTickTimeDelayHelper) :f_startTime))
             (do
-            ((get KeyPressesAI/jproto :jm_toggle) this)
-            (:jm_update this)))))
+            (JR/invokeFrom KeyPressesAI/jproto this :jm_toggle)
+            (JR/invoke this :jm_update)))))
     
 (set jm_disable (fn jm_disable [this]
-        (if (:jm_isTime (this :f_toggleTimeHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime))
+        (if (JR/invoke (this :f_toggleTimeHelper) :jm_isTime ((this :f_gameTickTimeDelayHelper) :f_startTime))
             (do
-            ((get KeyPressesAI/jproto :jm_disable) this)
-            (:jm_update this)))))
+            (JR/invokeFrom KeyPressesAI/jproto this :jm_disable)
+            (JR/invoke this :jm_update)))))
     
 (set jm_enable (fn jm_enable [this]
-        (if (:jm_isTime (this :f_toggleTimeHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime))
+        (if (JR/invoke (this :f_toggleTimeHelper) :jm_isTime ((this :f_gameTickTimeDelayHelper) :f_startTime))
             (do
-            ((get KeyPressesAI/jproto :jm_enable) this)
-            (:jm_update this)))))
+            (JR/invokeFrom KeyPressesAI/jproto this :jm_enable)
+            (JR/invoke this :jm_update)))))
 
-(set jproto (table/setproto @{:jm_processAI jm_processAI :jm_update jm_update :jm_toggle jm_toggle :jm_disable jm_disable :jm_enable jm_enable} KeyPressesAI/jproto))
+(set jproto (table/setproto @{:java-type "MultiKeyPressesAI" :java-interfaces [] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI :jm_update jm_update :jm_update_0 jm_update :jm_toggle jm_toggle :jm_toggle_0 jm_toggle :jm_disable jm_disable :jm_disable_0 jm_disable :jm_enable jm_enable :jm_enable_0 jm_enable} KeyPressesAI/jproto))
 
 

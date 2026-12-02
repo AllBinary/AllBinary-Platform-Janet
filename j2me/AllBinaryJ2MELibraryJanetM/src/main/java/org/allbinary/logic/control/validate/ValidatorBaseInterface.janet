@@ -26,7 +26,7 @@
 (var jm_toList nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ValidatorBaseInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ValidatorBaseInterface" :jname "org.allbinary.logic.control.validate.ValidatorBaseInterface"} jproto))
     this))
 
     
@@ -42,6 +42,6 @@
 (set jm_toList (fn jm_toList [this]
     (error (JR/newException "AbstractMethodError" "toList"))))
 
-(set jproto @{:jm_isValid jm_isValid :jm_validationInfo jm_validationInfo :jm_toHashtable jm_toHashtable :jm_toList jm_toList})
+(set jproto @{:java-type "ValidatorBaseInterface" :java-interfaces [] :jm_isValid jm_isValid :jm_isValid_0 jm_isValid :jm_validationInfo jm_validationInfo :jm_validationInfo_0 jm_validationInfo :jm_toHashtable jm_toHashtable :jm_toHashtable_0 jm_toHashtable :jm_toList jm_toList :jm_toList_0 jm_toList})
 
 

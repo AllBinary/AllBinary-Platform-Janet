@@ -25,14 +25,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CenterStaticViewPositionFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "CenterStaticViewPositionFactory" :jname "org.allbinary.view.CenterStaticViewPositionFactory"} jproto))
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _z]
-    (label jreturn
         (var _displayInfoSingleton (DisplayInfoSingleton/jm_getInstance))
-        (return jreturn (StaticViewPosition/jnew_3 (brshift (:jm_getLastWidth _displayInfoSingleton) 1) (brshift (:jm_getLastHeight _displayInfoSingleton) 1) _z)))))
+        (StaticViewPosition/jnew_3 (brshift (JR/invoke _displayInfoSingleton :jm_getLastWidth) 1) (brshift (JR/invoke _displayInfoSingleton :jm_getLastHeight) 1) _z)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "CenterStaticViewPositionFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance})
 
 

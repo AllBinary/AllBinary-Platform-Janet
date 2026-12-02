@@ -29,10 +29,10 @@
 (set jsetstatic_RESOURCE (fn jsetstatic_RESOURCE [value] (set jcell_RESOURCE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CaptionResources"} jproto))
+    (var this (JR/constructorTable @{:jclass "CaptionResources" :jname "org.allbinary.animation.caption.CaptionResources"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "CaptionResources" :java-interfaces [] })
 
 

@@ -32,16 +32,15 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullIntermissionEnableListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullIntermissionEnableListener" :jname "org.allbinary.game.NullIntermissionEnableListener"} jproto))
     this))
     
 (set jm_notifyIntermission (fn jm_notifyIntermission [this _enable]
     nil))
 
-(set jproto @{:jm_notifyIntermission jm_notifyIntermission})
+(set jproto @{:java-type "NullIntermissionEnableListener" :java-interfaces ["IntermissionEnableListenerInterface" ] :jm_notifyIntermission jm_notifyIntermission :jm_notifyIntermission_1 jm_notifyIntermission})
 
 

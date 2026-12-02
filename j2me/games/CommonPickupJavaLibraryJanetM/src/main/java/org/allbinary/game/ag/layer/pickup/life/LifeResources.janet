@@ -31,14 +31,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LifeResources" :f_RESOURCE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LifeResources" :jname "org.allbinary.game.ag.layer.pickup.life.LifeResources" :f_RESOURCE nil} jproto))
     (put this :f_RESOURCE "life_drop_20_by_20.png")
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "LifeResources" :java-interfaces [] })
 
 

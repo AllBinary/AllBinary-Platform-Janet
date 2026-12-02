@@ -33,19 +33,18 @@
 (set jsetstatic_IMAGE_CACHE (fn jsetstatic_IMAGE_CACHE [value] (set jcell_IMAGE_CACHE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLImageCacheFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLImageCacheFactory" :jname "org.allbinary.image.opengles.OpenGLImageCacheFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_IMAGE_CACHE)))))
+        (jstatic_IMAGE_CACHE)))
     
 (set jm_init (fn jm_init []
         (if (nil? (jstatic_IMAGE_CACHE))
             (do
             nil))))
 
-(set jproto @{})
+(set jproto @{:java-type "OpenGLImageCacheFactory" :java-interfaces [] })
 
 

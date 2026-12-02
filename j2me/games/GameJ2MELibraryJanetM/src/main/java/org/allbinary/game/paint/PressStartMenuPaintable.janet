@@ -36,7 +36,8 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PressStartMenuPaintable" :f_displayInfo nil :f_PRESS_START nil :f_KEY_START nil :f_MENU_START nil :f_myFontProcessor nil :f_startString nil :f_timeDelayHelper nil :f_flash false :f_anchor 0 :f_beginWidth 0 :f_line 0} jproto))
+    (var this (JR/constructorTable @{:jclass "PressStartMenuPaintable" :jname "org.allbinary.game.paint.PressStartMenuPaintable" :f_displayInfo nil :f_PRESS_START nil :f_KEY_START nil :f_MENU_START nil :f_myFontProcessor nil :f_startString nil :f_timeDelayHelper nil :f_flash false :f_anchor 0 :f_beginWidth 0 :f_line 0} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     (put this :f_displayInfo (DisplayInfoSingleton/jm_getInstance))
     (put this :f_PRESS_START "Press Screen To Start")
     (put this :f_KEY_START "Press or Click F2 To Begin")
@@ -48,8 +49,7 @@
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
     
     
-    (JR/superInit this (Paintable/jnew_0))
-        (if (:jm_isTouch (TouchScreenFactory/jm_getInstance))
+        (if (JR/invoke (TouchScreenFactory/jm_getInstance) :jm_isTouch)
             (do
             (set (this :f_startString) (this :f_PRESS_START)))
             (if (AppletUtil/jm_isAppletLoader this)
@@ -60,31 +60,30 @@
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
-        (set (this :f_beginWidth) (brshift (JR/className (:jm_getFont _graphics)) 1))
-        (set (this :f_line) (JR/i32 (+ (JR/i32 (* 4 (MyFontProcessor/jm_defaultCharWidth _font))) (brshift (:jm_getHeight _font) 1))))
+        (var _font (JR/invoke _graphics :jm_getFont))
+        (set (this :f_beginWidth) (brshift (JR/invoke (JR/invoke _graphics :jm_getFont) :jm_stringWidth (this :f_startString)) 1))
+        (set (this :f_line) (JR/i32 (+ (JR/i32 (* 4 (MyFontProcessor/jm_defaultCharWidth _font))) (brshift (JR/invoke _font :jm_getHeight) 1))))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (if (:jm_isTimeTNT (this :f_timeDelayHelper))
+        (if (JR/invoke (this :f_timeDelayHelper) :jm_isTimeTNT)
             (do
-            (if (:jm_isFlash this)
+            (if (JR/invoke this :jm_isFlash)
                 (do
-                (:jm_setFlash this false))
+                (JR/invoke this :jm_setFlash false))
                 (do
-                (:jm_setFlash this true)))))
-        (if (:jm_isFlash this)
+                (JR/invoke this :jm_setFlash true)))))
+        (if (JR/invoke this :jm_isFlash)
             (do
-            (:jm_process (this :f_myFontProcessor) _graphics)
-            (:jm_drawString _graphics (this :f_startString) (JR/i32 (- (:jm_getLastHalfWidth (this :f_displayInfo)) (this :f_beginWidth))) (JR/i32 (- (:jm_getLastHeight (this :f_displayInfo)) (this :f_line))) (this :f_anchor))))))
+            (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+            (JR/invoke _graphics :jm_drawString (this :f_startString) (JR/i32 (- (JR/invoke (this :f_displayInfo) :jm_getLastHalfWidth) (this :f_beginWidth))) (JR/i32 (- (JR/invoke (this :f_displayInfo) :jm_getLastHeight) (this :f_line))) (this :f_anchor))))))
     
 (set jm_setFlash (fn jm_setFlash [this _flash]
         (set (this :f_flash) _flash)))
     
 (set jm_isFlash (fn jm_isFlash [this]
-    (label jreturn
-        (return jreturn (this :f_flash)))))
+        (this :f_flash)))
 
-(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_paint jm_paint :jm_setFlash jm_setFlash :jm_isFlash jm_isFlash} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "PressStartMenuPaintable" :java-interfaces ["UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_setFlash jm_setFlash :jm_setFlash_1 jm_setFlash :jm_isFlash jm_isFlash :jm_isFlash_0 jm_isFlash} Paintable/jproto))
 
 

@@ -24,16 +24,15 @@
 
     
 (set jnew_5 (fn jnew_5 [_name _version _specialName _shortName _longArrayIdentifier]
-    (var this (table/setproto @{:jclass "StoreAppClientInformation" :f_longArrayIdentifier nil} jproto))
+    (var this (JR/constructorTable @{:jclass "StoreAppClientInformation" :jname "org.allbinary.logic.system.security.licensing.StoreAppClientInformation" :f_longArrayIdentifier nil} jproto))
+        (JR/initReceiver this AbeClientInformation/jproto AbeClientInformation/jnew_4 _name _version _specialName _shortName)
     
-        (JR/superInit this (AbeClientInformation/jnew_4 _name _version _specialName _shortName))
         (set (this :f_longArrayIdentifier) _longArrayIdentifier)
     this))
     
 (set jm_getLongArrayIdentifier (fn jm_getLongArrayIdentifier [this]
-    (label jreturn
-        (return jreturn (this :f_longArrayIdentifier)))))
+        (this :f_longArrayIdentifier)))
 
-(set jproto (table/setproto @{:jm_getLongArrayIdentifier jm_getLongArrayIdentifier} AbeClientInformation/jproto))
+(set jproto (table/setproto @{:java-type "StoreAppClientInformation" :java-interfaces ["LongArrayIdentifierInterface" ] :jm_getLongArrayIdentifier jm_getLongArrayIdentifier :jm_getLongArrayIdentifier_0 jm_getLongArrayIdentifier} AbeClientInformation/jproto))
 
 

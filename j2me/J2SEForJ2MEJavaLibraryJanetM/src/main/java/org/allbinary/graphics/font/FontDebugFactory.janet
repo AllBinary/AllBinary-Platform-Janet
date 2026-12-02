@@ -31,17 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FontDebugFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "FontDebugFactory" :jname "org.allbinary.graphics.font.FontDebugFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setFont (fn jm_setFont [this _font _graphics]
-        (:jm_setFont _graphics _font)))
+        (JR/invoke _graphics :jm_setFont _font)))
 
-(set jproto @{:jm_setFont jm_setFont})
+(set jproto @{:java-type "FontDebugFactory" :java-interfaces [] :jm_setFont jm_setFont :types_jm_setFont_2 ["Any" "Font" "Graphics" ]  :jm_setFont_2 jm_setFont})
 
 

@@ -44,13 +44,13 @@
 (var jm_toStringAppend nil)
 
 (set jstatic_ID (fn jstatic_ID []
-  (when (= jcell_ID :jnone) (set jcell_ID (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0)))
+  (when (= jcell_ID :jnone) (set jcell_ID (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_getAt 0)))
   jcell_ID))
 (set jsetstatic_ID (fn jsetstatic_ID [value] (set jcell_ID value)))
 
     
 (set jnew_2 (fn jnew_2 [_width _height]
-    (var this (table/setproto @{:jclass "Layer" :f_logUtil nil :f_x 0 :f_y 0 :f_z 0 :f_width 0 :f_height 0 :f_visible false} jproto))
+    (var this (JR/constructorTable @{:jclass "Layer" :jname "org.allbinary.layer.Layer" :f_logUtil nil :f_x 0 :f_y 0 :f_z 0 :f_width 0 :f_height 0 :f_visible false} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     
@@ -58,8 +58,8 @@
     
     
     (put this :f_visible true)
-        (:jm_setLayerWidth this _width)
-        (:jm_setLayerHeight this _height)
+        (JR/invoke this :jm_setLayerWidth _width)
+        (JR/invoke this :jm_setLayerHeight _height)
     this))
     
 (set jm_setPosition (fn jm_setPosition [this _x _y _z]
@@ -77,40 +77,33 @@
         (set (this :f_z) (JR/i32 (+ (this :f_z) _dz)))))
     
 (set jm_getXP (fn jm_getXP [this]
-    (label jreturn
-        (return jreturn (this :f_x)))))
+        (this :f_x)))
     
 (set jm_getYP (fn jm_getYP [this]
-    (label jreturn
-        (return jreturn (this :f_y)))))
+        (this :f_y)))
     
 (set jm_getZP (fn jm_getZP [this]
-    (label jreturn
-        (return jreturn (this :f_z)))))
+        (this :f_z)))
     
 (set jm_getWidth (fn jm_getWidth [this]
-    (label jreturn
-        (return jreturn (this :f_width)))))
+        (this :f_width)))
     
 (set jm_getHeight (fn jm_getHeight [this]
-    (label jreturn
-        (return jreturn (this :f_height)))))
+        (this :f_height)))
     
 (set jm_getDepth (fn jm_getDepth [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_setVisible (fn jm_setVisible [this _visible]
         (set (this :f_visible) _visible)))
     
 (set jm_isVisible (fn jm_isVisible [this]
-    (label jreturn
-        (return jreturn (this :f_visible)))))
+        (this :f_visible)))
     
 (set jm_paint (fn jm_paint [this _graphics]
         (var _commonStrings (CommonStrings/jm_getInstance))
         (var _canvasStrings (CanvasStrings/jm_getInstance))
-        (:jm_putF (this :f_logUtil) (_commonStrings :f_NOT_IMPLEMENTED) this (_canvasStrings :f_PAINT))))
+        (JR/invoke (this :f_logUtil) :jm_putF (_commonStrings :f_NOT_IMPLEMENTED) this (_canvasStrings :f_PAINT))))
     
 (set jm_setLayerWidth (fn jm_setLayerWidth [this _width]
         (if (< _width 0)
@@ -127,6 +120,6 @@
 (set jm_toStringAppend (fn jm_toStringAppend [this _stringBuffer]
     nil))
 
-(set jproto @{:jm_setPosition jm_setPosition :jm_moveDXY jm_moveDXY :jm_moveDXYZ jm_moveDXYZ :jm_getXP jm_getXP :jm_getYP jm_getYP :jm_getZP jm_getZP :jm_getWidth jm_getWidth :jm_getHeight jm_getHeight :jm_getDepth jm_getDepth :jm_setVisible jm_setVisible :jm_isVisible jm_isVisible :jm_paint jm_paint :jm_setLayerWidth jm_setLayerWidth :jm_setLayerHeight jm_setLayerHeight :jm_toStringAppend jm_toStringAppend})
+(set jproto @{:java-type "Layer" :java-interfaces [] :jm_setPosition jm_setPosition :jm_setPosition_3 jm_setPosition :jm_moveDXY jm_moveDXY :jm_moveDXY_2 jm_moveDXY :jm_moveDXYZ jm_moveDXYZ :jm_moveDXYZ_3 jm_moveDXYZ :jm_getXP jm_getXP :jm_getXP_0 jm_getXP :jm_getYP jm_getYP :jm_getYP_0 jm_getYP :jm_getZP jm_getZP :jm_getZP_0 jm_getZP :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth :jm_getHeight jm_getHeight :jm_getHeight_0 jm_getHeight :jm_getDepth jm_getDepth :jm_getDepth_0 jm_getDepth :jm_setVisible jm_setVisible :jm_setVisible_1 jm_setVisible :jm_isVisible jm_isVisible :jm_isVisible_0 jm_isVisible :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_setLayerWidth jm_setLayerWidth :jm_setLayerWidth_1 jm_setLayerWidth :jm_setLayerHeight jm_setLayerHeight :jm_setLayerHeight_1 jm_setLayerHeight :jm_toStringAppend jm_toStringAppend :types_jm_toStringAppend_1 ["Any" "StringMaker" ]  :jm_toStringAppend_1 jm_toStringAppend})
 
 

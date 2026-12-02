@@ -25,14 +25,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollidableAlwaysPickupNeverCollideBehavior"} jproto))
-        (JR/superInit this (CollidableNeverCollideBehavior/jnew_1 true))
+    (var this (JR/constructorTable @{:jclass "CollidableAlwaysPickupNeverCollideBehavior" :jname "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior"} jproto))
+        (JR/initReceiver this CollidableNeverCollideBehavior/jproto CollidableNeverCollideBehavior/jnew_1 true)
     this))
     
 (set jm_getCollisionTypeWith (fn jm_getCollisionTypeWith [this _layerInterface]
-    (label jreturn
-        (return jreturn ((CollisionTypeFactory/jm_getInstance) :f_PICKUP)))))
+        ((CollisionTypeFactory/jm_getInstance) :f_PICKUP)))
 
-(set jproto (table/setproto @{:jm_getCollisionTypeWith jm_getCollisionTypeWith} CollidableNeverCollideBehavior/jproto))
+(set jproto (table/setproto @{:java-type "CollidableAlwaysPickupNeverCollideBehavior" :java-interfaces [] :jm_getCollisionTypeWith jm_getCollisionTypeWith :types_jm_getCollisionTypeWith_1 ["Any" "AllBinaryLayer" ]  :jm_getCollisionTypeWith_1 jm_getCollisionTypeWith} CollidableNeverCollideBehavior/jproto))
 
 

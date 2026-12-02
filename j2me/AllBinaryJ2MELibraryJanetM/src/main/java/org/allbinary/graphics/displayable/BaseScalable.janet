@@ -25,25 +25,22 @@
 (var jm_scale nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BaseScalable"} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseScalable" :jname "org.allbinary.graphics.displayable.BaseScalable"} jproto))
     this))
 
     
 (set jm_getRatio (fn jm_getRatio [this _ratio]
-    (label jreturn
-        (return jreturn 1))))
+        1))
     
 (set jm_getLeft (fn jm_getLeft [this _xOffset]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
     
 (set jm_getTop (fn jm_getTop [this _yOffset]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
     
 (set jm_scale (fn jm_scale [this _ratio]
     nil))
 
-(set jproto @{:jm_getRatio jm_getRatio :jm_getLeft jm_getLeft :jm_getTop jm_getTop :jm_scale jm_scale})
+(set jproto @{:java-type "BaseScalable" :java-interfaces ["ScalableListener" ] :jm_getRatio jm_getRatio :jm_getRatio_1 jm_getRatio :jm_getLeft jm_getLeft :jm_getLeft_1 jm_getLeft :jm_getTop jm_getTop :jm_getTop_1 jm_getTop :jm_scale jm_scale :jm_scale_1 jm_scale})
 
 

@@ -22,13 +22,13 @@
 (var jm_getInstanceForApp nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameAdStateFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameAdStateFactoryInterface" :jname "org.allbinary.business.advertisement.GameAdStateFactoryInterface"} jproto))
     this))
 
     
 (set jm_getInstanceForApp (fn jm_getInstanceForApp [this _softwareInformation]
     (error (JR/newException "AbstractMethodError" "getInstanceForApp"))))
 
-(set jproto @{:jm_getInstanceForApp jm_getInstanceForApp})
+(set jproto @{:java-type "GameAdStateFactoryInterface" :java-interfaces [] :jm_getInstanceForApp jm_getInstanceForApp :types_jm_getInstanceForApp_1 ["Any" "SoftwareInformation" ]  :jm_getInstanceForApp_1 jm_getInstanceForApp})
 
 

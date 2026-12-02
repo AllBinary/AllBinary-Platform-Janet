@@ -36,7 +36,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicCryptUtil" :f_logUtil nil :f_tsUtil nil :f_XML_START nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicCryptUtil" :jname "org.allbinary.init.crypt.jcehelper.BasicCryptUtil" :f_logUtil nil :f_tsUtil nil :f_XML_START nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_tsUtil (TsUtil/jm_getInstance))
     (put this :f_XML_START "<?xml")
@@ -44,30 +44,28 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getDecryptedInputStream (fn jm_getDecryptedInputStream [this _inputStream _cryptInterface]
-    (label jreturn
         (var _buffer (ByteArrayOutputStream/jnew_0))
         (var _ch 0)
         (do
             (var jbreak false)
             (while (and (not jbreak) true)
                 (label jcontinue
-            (set _ch (:jm_read _inputStream))
+            (set _ch (JR/invoke _inputStream :jm_read))
             (if (= _ch (JR/i32 (- 1)))
                 (do
                 (do (set jbreak true) (return jcontinue))))
-            (:jm_write _buffer _ch))))
-        (var _decrypted (:jm_decrypt _cryptInterface (:jm_toByteArray _buffer)))
+            (JR/invoke _buffer :jm_write _ch))))
+        (var _decrypted (JR/invoke _cryptInterface :jm_decrypt (JR/invoke _buffer :jm_toByteArray)))
         (var _decryptedString _decrypted)
         (var _index (JR/indexOf _decryptedString (this :f_XML_START)))
         (if (> _index 0)
             (do
             (set _decryptedString (JR/substring _decryptedString _index))))
-        (return jreturn (ByteArrayInputStream/jnew_1 (:jm_getByteArray (this :f_tsUtil) _decryptedString))))))
+        (ByteArrayInputStream/jnew_1 (JR/invoke (this :f_tsUtil) :jm_getByteArray _decryptedString))))
 
-(set jproto @{:jm_getDecryptedInputStream jm_getDecryptedInputStream})
+(set jproto @{:java-type "BasicCryptUtil" :java-interfaces [] :jm_getDecryptedInputStream jm_getDecryptedInputStream :types_jm_getDecryptedInputStream_2 ["Any" "InputStream" "CryptInterface" ]  :jm_getDecryptedInputStream_2 jm_getDecryptedInputStream})
 
 

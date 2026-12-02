@@ -24,13 +24,12 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CharacterSet"} jproto))
+    (var this (JR/constructorTable @{:jclass "CharacterSet" :jname "org.allbinary.logic.java.character.CharacterSet"} jproto))
     this))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn "Default Character Set: Empty Implementation"))))
+        "Default Character Set: Empty Implementation"))
 
-(set jproto @{:jm_toString jm_toString})
+(set jproto @{:java-type "CharacterSet" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

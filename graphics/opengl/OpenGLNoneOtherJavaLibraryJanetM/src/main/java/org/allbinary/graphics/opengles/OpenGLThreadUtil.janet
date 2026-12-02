@@ -21,13 +21,12 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLThreadUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLThreadUtil" :jname "org.allbinary.graphics.opengles.OpenGLThreadUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_set (fn jm_set [this _glSurfaceView]
     nil))
@@ -38,6 +37,6 @@
 (set jm_onResume (fn jm_onResume [this]
     nil))
 
-(set jproto @{:jm_set jm_set :jm_onPause jm_onPause :jm_onResume jm_onResume})
+(set jproto @{:java-type "OpenGLThreadUtil" :java-interfaces [] :jm_set jm_set :types_jm_set_1 ["Any" "Any" ]  :jm_set_1 jm_set :jm_onPause jm_onPause :jm_onPause_0 jm_onPause :jm_onResume jm_onResume :jm_onResume_0 jm_onResume})
 
 

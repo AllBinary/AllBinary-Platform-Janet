@@ -38,7 +38,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_algorithm]
-    (var this (table/setproto @{:jclass "AbCrypt" :f_tsUtil nil :f_secretComposite nil :f_algorithm nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AbCrypt" :jname "org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt" :f_tsUtil nil :f_secretComposite nil :f_algorithm nil} jproto))
     (put this :f_tsUtil (TsUtil/jm_getInstance))
     (put this :f_secretComposite (BaseSecretComposite/jstatic_NULL_SECRET_COMPOSITE))
     
@@ -52,23 +52,23 @@
             (try
                 (do
                 (Security/jm_addProvider (BouncyCastleProvider/jnew_0)))
-                ([_e] (do
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
                 (PreLogUtil/jm_putOE (_commonStrings :f_EXCEPTION) this (_commonStrings :f_INIT) _e))))
-            (var _key (:jm_getByteArray (this :f_tsUtil) _keyAsString))
-            (var _keySpec (:jm_getInstance (KeySpecFactory/jm_getInstance) (this :f_algorithm) _key))
+            (var _key (JR/invoke (this :f_tsUtil) :jm_getByteArray _keyAsString))
+            (var _keySpec (JR/invoke (KeySpecFactory/jm_getInstance) :jm_getInstance (this :f_algorithm) _key))
             (var _keyFactory (SecretKeyFactory/jm_getInstance (this :f_algorithm)))
-            (var _secretKey (:jm_generateSecret _keyFactory _keySpec))
+            (var _secretKey (JR/invoke _keyFactory :jm_generateSecret _keySpec))
             (var _cipher (Cipher/jm_getInstance (this :f_algorithm)))
             (set (this :f_secretComposite) (SecretComposite/jnew_3 _secretKey _cipher _key)))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE "init Failed" this (_commonStrings :f_INIT) _e))))))
     
 (set jm_encrypt (fn jm_encrypt [this _array]
     (label jreturn
         (try
             (do
-            (return jreturn (:jm_encrypt (this :f_secretComposite) _array)))
-            ([_e] (do
+            (return jreturn (JR/invoke (this :f_secretComposite) :jm_encrypt _array)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE "Encrypt Failed" this "encrypt" _e)
             (return jreturn ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY))))))))
     
@@ -76,11 +76,11 @@
     (label jreturn
         (try
             (do
-            (return jreturn (:jm_decrypt (this :f_secretComposite) _array)))
-            ([_e] (do
+            (return jreturn (JR/invoke (this :f_secretComposite) :jm_decrypt _array)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE "decrypt Failed" this "decrypt" _e)
             (return jreturn ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY))))))))
 
-(set jproto @{:jm_init jm_init :jm_encrypt jm_encrypt :jm_decrypt jm_decrypt})
+(set jproto @{:java-type "AbCrypt" :java-interfaces ["CryptInterface" ] :jm_init jm_init :types_jm_init_1 ["Any" "String" ]  :jm_init_1 jm_init :jm_encrypt jm_encrypt :jm_encrypt_1 jm_encrypt :jm_decrypt jm_decrypt :jm_decrypt_1 jm_decrypt})
 
 

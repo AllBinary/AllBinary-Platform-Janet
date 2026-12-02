@@ -25,21 +25,20 @@
 (var jm_getInfo nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Memory"} jproto))
+    (var this (JR/constructorTable @{:jclass "Memory" :jname "org.allbinary.system.Memory"} jproto))
     this))
 
     
 (set jm_getInfo (fn jm_getInfo []
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "Memory: Free: ")
-        (:jm_appendlong _stringBuffer (JR/className (Runtime/jm_getRuntime)))
-        (:jm_append _stringBuffer " Max: ")
-        (:jm_appendlong _stringBuffer (JR/className (Runtime/jm_getRuntime)))
-        (:jm_append _stringBuffer " Total: ")
-        (:jm_appendlong _stringBuffer (JR/className (Runtime/jm_getRuntime)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "Memory: Free: ")
+        (JR/invoke _stringBuffer :jm_appendlong (JR/invoke (Runtime/jm_getRuntime) :jm_freeMemory))
+        (JR/invoke _stringBuffer :jm_append " Max: ")
+        (JR/invoke _stringBuffer :jm_appendlong (JR/invoke (Runtime/jm_getRuntime) :jm_maxMemory))
+        (JR/invoke _stringBuffer :jm_append " Total: ")
+        (JR/invoke _stringBuffer :jm_appendlong (JR/invoke (Runtime/jm_getRuntime) :jm_totalMemory))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{})
+(set jproto @{:java-type "Memory" :java-interfaces [] })
 
 

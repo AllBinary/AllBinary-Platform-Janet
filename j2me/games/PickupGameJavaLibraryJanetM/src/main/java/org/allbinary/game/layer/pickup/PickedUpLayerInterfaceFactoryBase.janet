@@ -32,7 +32,7 @@
 (set jsetstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE (fn jsetstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE [value] (set jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PickedUpLayerInterfaceFactoryBase"} jproto))
+    (var this (JR/constructorTable @{:jclass "PickedUpLayerInterfaceFactoryBase" :jname "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryBase"} jproto))
     this))
 
     
@@ -45,6 +45,6 @@
 (set jm_getPickedUpLayerType (fn jm_getPickedUpLayerType [this]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto @{:jm_getIconLayer jm_getIconLayer :jm_getAnimationInterface jm_getAnimationInterface :jm_getPickedUpLayerType jm_getPickedUpLayerType})
+(set jproto @{:java-type "PickedUpLayerInterfaceFactoryBase" :java-interfaces ["PickedUpLayerInterfaceFactoryInterface" ] :jm_getIconLayer jm_getIconLayer :jm_getIconLayer_0 jm_getIconLayer :jm_getAnimationInterface jm_getAnimationInterface :jm_getAnimationInterface_0 jm_getAnimationInterface :jm_getPickedUpLayerType jm_getPickedUpLayerType :jm_getPickedUpLayerType_0 jm_getPickedUpLayerType})
 
 

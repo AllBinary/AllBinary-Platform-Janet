@@ -26,16 +26,16 @@
 
     
 (set jnew_4 (fn jnew_4 [_clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory]
-    (var this (table/setproto @{:jclass "SpecialDemoGameMidlet"} jproto))
-        (JR/superInit this (DemoGameMidlet/jnew_1 _clientInformationFactory))
+    (var this (JR/constructorTable @{:jclass "SpecialDemoGameMidlet" :jname "org.allbinary.game.midlet.SpecialDemoGameMidlet"} jproto))
+        (JR/initReceiver this DemoGameMidlet/jproto DemoGameMidlet/jnew_1 _clientInformationFactory)
     this))
     
 (set jm_initView (fn jm_initView [this]
     nil))
     
 (set jm_preInit (fn jm_preInit [this]
-        (:jm_init (LicenseServerInitFileUtil/jnew_0))))
+        (JR/invoke (LicenseServerInitFileUtil/jnew_0) :jm_init)))
 
-(set jproto (table/setproto @{:jm_initView jm_initView :jm_preInit jm_preInit} DemoGameMidlet/jproto))
+(set jproto (table/setproto @{:java-type "SpecialDemoGameMidlet" :java-interfaces [] :jm_initView jm_initView :jm_initView_0 jm_initView :jm_preInit jm_preInit :jm_preInit_0 jm_preInit} DemoGameMidlet/jproto))
 
 

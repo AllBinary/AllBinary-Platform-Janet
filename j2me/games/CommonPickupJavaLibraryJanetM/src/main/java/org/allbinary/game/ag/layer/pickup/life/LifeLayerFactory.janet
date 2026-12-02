@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LifeLayerFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "LifeLayerFactory" :jname "org.allbinary.game.ag.layer.pickup.life.LifeLayerFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (LifeLayer/jnew_0)))))
+        (LifeLayer/jnew_0)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "LifeLayerFactory" :java-interfaces ["AllBinaryLayerFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

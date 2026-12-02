@@ -30,13 +30,13 @@
 (set jsetstatic_NULL_DEMO_PAINTABLE (fn jsetstatic_NULL_DEMO_PAINTABLE [value] (set jcell_NULL_DEMO_PAINTABLE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullDemoPaintable"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullDemoPaintable" :jname "org.allbinary.game.displayable.canvas.NullDemoPaintable"} jproto))
     this))
 
     
 (set jm_showGamePaintable (fn jm_showGamePaintable [this]
     nil))
 
-(set jproto @{:jm_showGamePaintable jm_showGamePaintable})
+(set jproto @{:java-type "NullDemoPaintable" :java-interfaces ["DemoPaintableInterface" ] :jm_showGamePaintable jm_showGamePaintable :jm_showGamePaintable_0 jm_showGamePaintable})
 
 

@@ -31,7 +31,7 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlayerTypesFactory" :f_PLAYER_TYPE_ONE nil :f_PLAYER_TYPE_TWO nil :f_PLAYER_TYPE_THREE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlayerTypesFactory" :jname "org.allbinary.game.PlayerTypesFactory" :f_PLAYER_TYPE_ONE nil :f_PLAYER_TYPE_TWO nil :f_PLAYER_TYPE_THREE nil} jproto))
     (put this :f_PLAYER_TYPE_ONE (PlayerType/jnew_2 "Player Type One" 0))
     (put this :f_PLAYER_TYPE_TWO (PlayerType/jnew_2 "Player Type Two" 1))
     (put this :f_PLAYER_TYPE_THREE (PlayerType/jnew_2 "Player Type Three" 2))
@@ -39,9 +39,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "PlayerTypesFactory" :java-interfaces [] })
 
 

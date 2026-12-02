@@ -24,7 +24,7 @@
 (var jm_clear nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CacheInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CacheInterface" :jname "org.allbinary.logic.util.cache.CacheInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_clear (fn jm_clear [this]
     (error (JR/newException "AbstractMethodError" "clear"))))
 
-(set jproto @{:jm_add jm_add :jm_addArray jm_addArray :jm_clear jm_clear})
+(set jproto @{:java-type "CacheInterface" :java-interfaces [] :jm_add jm_add :types_jm_add_1 ["Any" "CacheableInterface" ]  :jm_add_1 jm_add :jm_addArray jm_addArray :jm_addArray_1 jm_addArray :jm_clear jm_clear :jm_clear_0 jm_clear})
 
 

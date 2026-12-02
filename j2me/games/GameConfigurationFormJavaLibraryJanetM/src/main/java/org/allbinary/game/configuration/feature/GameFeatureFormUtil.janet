@@ -44,71 +44,69 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameFeatureFormUtil" :f_logUtil nil :f_meUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFeatureFormUtil" :jname "org.allbinary.game.configuration.feature.GameFeatureFormUtil" :f_logUtil nil :f_meUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_meUtil (MIDPUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getChoiceGroup (fn jm_getChoiceGroup [this _hashtable _name _option]
-    (label jreturn
         (var _stringMaker (StringMaker/jnew_0))
-        (var _choiceGroup (ChoiceGroup/jnew_4 _name _option (:jm_getArrayInstance (StringUtil/jm_getInstance)) (NullImage/jstatic_NULL_IMAGE_ARRAY)))
-        (var _list (:jm_get _hashtable _name))
+        (var _choiceGroup (ChoiceGroup/jnew_4 _name _option (JR/invoke (StringUtil/jm_getInstance) :jm_getArrayInstance) (NullImage/jstatic_NULL_IMAGE_ARRAY)))
+        (var _list (JR/invoke _hashtable :jm_get _name))
         (var _features (Features/jm_getInstance))
         (var _ADD_CHOICE ": Adding Choice: ")
         (var _GET_CHOICE_GROUP "getChoiceGroup")
-        (var _size (:jm_size _list))
+        (var _size (JR/invoke _list :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (var _gameFeature ((_list :f_objectArray) _index))
-            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_append _stringMaker _name) _ADD_CHOICE) (:jm_toString _gameFeature))) this _GET_CHOICE_GROUP)
-            (:jm_append _choiceGroup (:jm_toString _gameFeature) (NullImage/jstatic_NULL_IMAGE))
-            (if (:jm_isFeature _features _gameFeature)
+            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append _name) :jm_append _ADD_CHOICE) :jm_append (JR/invoke _gameFeature :jm_toString)) :jm_toString) this _GET_CHOICE_GROUP)
+            (JR/invoke _choiceGroup :jm_append (JR/invoke _gameFeature :jm_toString) (NullImage/jstatic_NULL_IMAGE))
+            (if (JR/invoke _features :jm_isFeature _gameFeature)
                 (do
-                (:jm_setSelectedIndex _choiceGroup _index true))))
+                (JR/invoke _choiceGroup :jm_setSelectedIndex _index true))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _choiceGroup))))
+        _choiceGroup))
     
 (set jm_addChoiceGroup (fn jm_addChoiceGroup [this _form _hashtable _option]
         (var _stringMaker (StringMaker/jnew_0))
         (var _ADDING_CHOICE_GROUP "Adding Choice Group: ")
         (var _ADD_CHOICE_GROUP "addChoiceGroup")
-        (var _size (:jm_size _hashtable))
-        (var _objectArray (:jm_getKeysAsArray (HashtableUtil/jm_getInstance) _hashtable))
+        (var _size (JR/invoke _hashtable :jm_size))
+        (var _objectArray (JR/invoke (HashtableUtil/jm_getInstance) :jm_getKeysAsArray _hashtable))
         (var _name nil)
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (set _name (_objectArray _index))
-            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append _stringMaker _ADDING_CHOICE_GROUP) _name)) this _ADD_CHOICE_GROUP)
-            (:jm_appendItem (this :f_meUtil) _form (:jm_getChoiceGroup this _hashtable _name _option)))
+            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append _ADDING_CHOICE_GROUP) :jm_append _name) :jm_toString) this _ADD_CHOICE_GROUP)
+            (JR/invoke (this :f_meUtil) :jm_appendItem _form (JR/invoke this :jm_getChoiceGroup _hashtable _name _option)))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_setDefault (fn jm_setDefault [this _form]
-        (var _size (:jm_size _form))
+        (var _size (JR/invoke _form :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (var _item (:jm_get _form _index))
-            (if (= (JR/className _item) "GameConfigurationGauge")
+            (var _item (JR/invoke _form :jm_get _index))
+            (if (JR/instanceOf _item "GameConfigurationGauge")
                 (do
-                (:jm_setDefault (GameConfigurationUtil/jm_getInstance) _item))
-                (if (= (JR/className _item) "ChoiceGroup")
+                (JR/invoke (GameConfigurationUtil/jm_getInstance) :jm_setDefault _item))
+                (if (JR/instanceOf _item "ChoiceGroup")
                 (do
-                (:jm_setDefault (GameFeatureUtil/jm_getInstance) _item)))))
+                (JR/invoke (GameFeatureUtil/jm_getInstance) :jm_setDefault _item)))))
                 (do (set _index (JR/i32 (+ _index 1))))))))
 
-(set jproto @{:jm_getChoiceGroup jm_getChoiceGroup :jm_addChoiceGroup jm_addChoiceGroup :jm_setDefault jm_setDefault})
+(set jproto @{:java-type "GameFeatureFormUtil" :java-interfaces [] :jm_getChoiceGroup jm_getChoiceGroup :types_jm_getChoiceGroup_3 ["Any" "ABHashtable" "String" "INT" ]  :jm_getChoiceGroup_3 jm_getChoiceGroup :jm_addChoiceGroup jm_addChoiceGroup :types_jm_addChoiceGroup_3 ["Any" "CommandForm" "ABHashtable" "INT" ]  :jm_addChoiceGroup_3 jm_addChoiceGroup :jm_setDefault jm_setDefault :types_jm_setDefault_1 ["Any" "CommandForm" ]  :jm_setDefault_1 jm_setDefault})
 
 

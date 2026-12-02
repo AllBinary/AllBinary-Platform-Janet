@@ -35,9 +35,9 @@
 
     
 (set jnew_2 (fn jnew_2 [_animationInterfaceArray _animationBehavior]
-    (var this (table/setproto @{:jclass "SimultaneousCompoundIndexedAnimation" :f_animationInterfaceArray nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SimultaneousCompoundIndexedAnimation" :jname "org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation" :f_animationInterfaceArray nil} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
         (set (this :f_animationInterfaceArray) _animationInterfaceArray)
     this))
     
@@ -48,17 +48,15 @@
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
             (set _indexedAnimation ((this :f_animationInterfaceArray) _index))
-            (:jm_setFrame _indexedAnimation _frameIndex))))))
+            (JR/invoke _indexedAnimation :jm_setFrame _frameIndex))))))
     
 (set jm_getFrame (fn jm_getFrame [this]
-    (label jreturn
         (var _indexedAnimation ((this :f_animationInterfaceArray) 0))
-        (return jreturn (:jm_getFrame _indexedAnimation)))))
+        (JR/invoke _indexedAnimation :jm_getFrame)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
         (var _indexedAnimation ((this :f_animationInterfaceArray) 0))
-        (return jreturn (:jm_getSize _indexedAnimation)))))
+        (JR/invoke _indexedAnimation :jm_getSize)))
     
 (set jm_previousFrame (fn jm_previousFrame [this]
         (var _indexedAnimation nil)
@@ -67,21 +65,20 @@
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
             (set _indexedAnimation ((this :f_animationInterfaceArray) _index))
-            (:jm_previousFrame _indexedAnimation))))))
+            (JR/invoke _indexedAnimation :jm_previousFrame))))))
     
 (set jm_setSequence (fn jm_setSequence [this _sequence]
     nil))
     
 (set jm_getSequence (fn jm_getSequence [this]
-    (label jreturn
-        (return jreturn (PrimitiveIntUtil/jm_getArrayInstance)))))
+        (PrimitiveIntUtil/jm_getArrayInstance)))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
         (do
             (var _index (length (this :f_animationInterfaceArray)))
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
-            (JR/className ((this :f_animationInterfaceArray) _index)))))))
+            (JR/invoke ((this :f_animationInterfaceArray) _index) :jm_nextFrame))))))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
         (var _size (length (this :f_animationInterfaceArray)))
@@ -89,7 +86,7 @@
             (var _index 0)
             (while (< _index _size)
                 (do
-            (JR/className ((this :f_animationInterfaceArray) _index)))
+            (JR/invoke ((this :f_animationInterfaceArray) _index) :jm_paintXY _graphics _x _y))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_paintThreedXYZ (fn jm_paintThreedXYZ [this _graphics _x _y _z]
@@ -98,16 +95,15 @@
             (var _index 0)
             (while (< _index _size)
                 (do
-            (JR/className ((this :f_animationInterfaceArray) _index)))
+            (JR/invoke ((this :f_animationInterfaceArray) _index) :jm_paintThreedXYZ _graphics _x _y _z))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_getAnimationInterfaceArray (fn jm_getAnimationInterfaceArray [this]
-    (label jreturn
-        (return jreturn (this :f_animationInterfaceArray)))))
+        (this :f_animationInterfaceArray)))
     
 (set jm_setAnimationInterfaceArray (fn jm_setAnimationInterfaceArray [this _animationInterfaceArray]
         (set (this :f_animationInterfaceArray) _animationInterfaceArray)))
 
-(set jproto (table/setproto @{:jm_setFrame jm_setFrame :jm_getFrame jm_getFrame :jm_getSize jm_getSize :jm_previousFrame jm_previousFrame :jm_setSequence jm_setSequence :jm_getSequence jm_getSequence :jm_nextFrame jm_nextFrame :jm_paintXY jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ :jm_getAnimationInterfaceArray jm_getAnimationInterfaceArray :jm_setAnimationInterfaceArray jm_setAnimationInterfaceArray} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "SimultaneousCompoundIndexedAnimation" :java-interfaces [] :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_getFrame jm_getFrame :jm_getFrame_0 jm_getFrame :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_previousFrame jm_previousFrame :jm_previousFrame_0 jm_previousFrame :jm_setSequence jm_setSequence :jm_setSequence_1 jm_setSequence :jm_getSequence jm_getSequence :jm_getSequence_0 jm_getSequence :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ :types_jm_paintThreedXYZ_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paintThreedXYZ_4 jm_paintThreedXYZ :jm_getAnimationInterfaceArray jm_getAnimationInterfaceArray :jm_getAnimationInterfaceArray_0 jm_getAnimationInterfaceArray :jm_setAnimationInterfaceArray jm_setAnimationInterfaceArray :jm_setAnimationInterfaceArray_1 jm_setAnimationInterfaceArray} IndexedAnimation/jproto))
 
 

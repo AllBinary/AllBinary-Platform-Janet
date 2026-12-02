@@ -30,7 +30,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_file]
-    (var this (table/setproto @{:jclass "BufferedLineReader" :f_tmpIn nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BufferedLineReader" :jname "org.allbinary.logic.io.BufferedLineReader" :f_tmpIn nil} jproto))
     
         (set (this :f_tmpIn) (BufferedReader/jnew_1 (FileReader/jnew_1 (AbFileNativeUtil/jm_get _file))))
     this))
@@ -39,21 +39,17 @@
     nil))
     
 (set jm_readLine (fn jm_readLine [this]
-    (label jreturn
-        (return jreturn (:jm_readLine (this :f_tmpIn))))))
+        (JR/invoke (this :f_tmpIn) :jm_readLine)))
     
 (set jm_ready (fn jm_ready [this]
-    (label jreturn
-        (return jreturn (:jm_ready (this :f_tmpIn))))))
+        (JR/invoke (this :f_tmpIn) :jm_ready)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getCurrent (fn jm_getCurrent [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_readUpToLines jm_readUpToLines :jm_readLine jm_readLine :jm_ready jm_ready :jm_getSize jm_getSize :jm_getCurrent jm_getCurrent})
+(set jproto @{:java-type "BufferedLineReader" :java-interfaces [] :jm_readUpToLines jm_readUpToLines :jm_readUpToLines_1 jm_readUpToLines :jm_readLine jm_readLine :jm_readLine_0 jm_readLine :jm_ready jm_ready :jm_ready_0 jm_ready :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_getCurrent jm_getCurrent :jm_getCurrent_0 jm_getCurrent})
 
 

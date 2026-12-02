@@ -24,7 +24,7 @@
 (var jm_getDamage nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DamageableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DamageableInterface" :jname "org.allbinary.game.combat.damage.DamageableInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_getDamage (fn jm_getDamage [this _damageType]
     (error (JR/newException "AbstractMethodError" "getDamage"))))
 
-(set jproto @{:jm_damage jm_damage :jm_getDamage jm_getDamage})
+(set jproto @{:java-type "DamageableInterface" :java-interfaces ["NamedInterface" ] :jm_damage jm_damage :jm_damage_2 jm_damage :jm_getDamage jm_getDamage :jm_getDamage_1 jm_getDamage})
 
 

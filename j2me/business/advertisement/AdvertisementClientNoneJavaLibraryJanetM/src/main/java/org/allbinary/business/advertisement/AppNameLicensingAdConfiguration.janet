@@ -12,10 +12,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AppNameLicensingAdConfiguration"} jproto))
-        (JR/superInit this (AdConfiguration/jnew_1 @[((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING)]))
+    (var this (JR/constructorTable @{:jclass "AppNameLicensingAdConfiguration" :jname "org.allbinary.business.advertisement.AppNameLicensingAdConfiguration"} jproto))
+        (JR/initReceiver this AdConfiguration/jproto AdConfiguration/jnew_1 @[((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((StringUtil/jm_getInstance) :f_EMPTY_STRING)])
     this))
 
-(set jproto (table/setproto @{} AdConfiguration/jproto))
+(set jproto (table/setproto @{:java-type "AppNameLicensingAdConfiguration" :java-interfaces [] } AdConfiguration/jproto))
 
 

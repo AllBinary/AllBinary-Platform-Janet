@@ -39,7 +39,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_angleIncrement]
-    (var this (table/setproto @{:jclass "AngleIncrementInfo" :f_angleIncrement 0 :f_DOWN_FRAME nil :f_UP_FRAME nil :f_LEFT_FRAME nil :f_RIGHT_FRAME nil :f_frameUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AngleIncrementInfo" :jname "org.allbinary.math.AngleIncrementInfo" :f_angleIncrement 0 :f_DOWN_FRAME nil :f_UP_FRAME nil :f_LEFT_FRAME nil :f_RIGHT_FRAME nil :f_frameUtil nil} jproto))
     
     
     
@@ -49,41 +49,37 @@
         (set (this :f_angleIncrement) _angleIncrement)
         (var _angleFactory (AngleFactory/jm_getInstance))
         (var _smallIntegerSingletonFactory (SmallIntegerSingletonFactory/jm_getInstance))
-        (set (this :f_DOWN_FRAME) (:jm_getAt _smallIntegerSingletonFactory (JR/idiv (JR/className (_angleFactory :f_DOWN)) (this :f_angleIncrement))))
-        (set (this :f_UP_FRAME) (:jm_getAt _smallIntegerSingletonFactory (JR/className (_angleFactory :f_UP))))
-        (set (this :f_LEFT_FRAME) (:jm_getAt _smallIntegerSingletonFactory (JR/idiv (JR/className (_angleFactory :f_LEFT)) (this :f_angleIncrement))))
-        (set (this :f_RIGHT_FRAME) (:jm_getAt _smallIntegerSingletonFactory (JR/idiv (JR/className (_angleFactory :f_RIGHT)) (this :f_angleIncrement))))
+        (set (this :f_DOWN_FRAME) (JR/invoke _smallIntegerSingletonFactory :jm_getAt (JR/idiv (JR/invoke (_angleFactory :f_DOWN) :jm_getValue) (this :f_angleIncrement))))
+        (set (this :f_UP_FRAME) (JR/invoke _smallIntegerSingletonFactory :jm_getAt (JR/invoke (_angleFactory :f_UP) :jm_getValue)))
+        (set (this :f_LEFT_FRAME) (JR/invoke _smallIntegerSingletonFactory :jm_getAt (JR/idiv (JR/invoke (_angleFactory :f_LEFT) :jm_getValue) (this :f_angleIncrement))))
+        (set (this :f_RIGHT_FRAME) (JR/invoke _smallIntegerSingletonFactory :jm_getAt (JR/idiv (JR/invoke (_angleFactory :f_RIGHT) :jm_getValue) (this :f_angleIncrement))))
     this))
     
 (set jm_getFrameAngle (fn jm_getFrameAngle [this _frame]
-    (label jreturn
-        (return jreturn (:jm_getFrameAngle (this :f_frameUtil) _frame (this :f_angleIncrement))))))
+        (JR/invoke (this :f_frameUtil) :jm_getFrameAngle _frame (this :f_angleIncrement))))
     
 (set jm_getAngleIncrement (fn jm_getAngleIncrement [this]
-    (label jreturn
-        (return jreturn (this :f_angleIncrement)))))
+        (this :f_angleIncrement)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_appendshort (:jm_append (StringMaker/jnew_0) (jstatic_INCREMENT)) (this :f_angleIncrement)))))))
+        (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (jstatic_INCREMENT)) :jm_appendshort (this :f_angleIncrement)) :jm_toString)))
     
 (set jm_getClosestGeneralDirection (fn jm_getClosestGeneralDirection [this _angle]
-    (label jreturn
-        (var _closestDirection (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 360))
-        (if (< (JR/i32 (- (:jm_intValue (this :f_UP_FRAME)) _angle)) (JR/i32 (- (:jm_intValue _closestDirection) _angle)))
+        (var _closestDirection (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_getAt 360))
+        (if (< (JR/i32 (- (JR/invoke (this :f_UP_FRAME) :jm_intValue) _angle)) (JR/i32 (- (JR/invoke _closestDirection :jm_intValue) _angle)))
             (do
             (set _closestDirection (this :f_UP_FRAME))))
-        (if (< (JR/i32 (- (:jm_intValue (this :f_DOWN_FRAME)) _angle)) (JR/i32 (- (:jm_intValue _closestDirection) _angle)))
+        (if (< (JR/i32 (- (JR/invoke (this :f_DOWN_FRAME) :jm_intValue) _angle)) (JR/i32 (- (JR/invoke _closestDirection :jm_intValue) _angle)))
             (do
             (set _closestDirection (this :f_DOWN_FRAME))))
-        (if (< (JR/i32 (- (:jm_intValue (this :f_LEFT_FRAME)) _angle)) (JR/i32 (- (:jm_intValue _closestDirection) _angle)))
+        (if (< (JR/i32 (- (JR/invoke (this :f_LEFT_FRAME) :jm_intValue) _angle)) (JR/i32 (- (JR/invoke _closestDirection :jm_intValue) _angle)))
             (do
             (set _closestDirection (this :f_LEFT_FRAME))))
-        (if (< (JR/i32 (- (:jm_intValue (this :f_RIGHT_FRAME)) _angle)) (JR/i32 (- (:jm_intValue _closestDirection) _angle)))
+        (if (< (JR/i32 (- (JR/invoke (this :f_RIGHT_FRAME) :jm_intValue) _angle)) (JR/i32 (- (JR/invoke _closestDirection :jm_intValue) _angle)))
             (do
             (set _closestDirection (this :f_RIGHT_FRAME))))
-        (return jreturn (:jm_intValue _closestDirection)))))
+        (JR/invoke _closestDirection :jm_intValue)))
 
-(set jproto @{:jm_getFrameAngle jm_getFrameAngle :jm_getAngleIncrement jm_getAngleIncrement :jm_toString jm_toString :jm_getClosestGeneralDirection jm_getClosestGeneralDirection})
+(set jproto @{:java-type "AngleIncrementInfo" :java-interfaces [] :jm_getFrameAngle jm_getFrameAngle :jm_getFrameAngle_1 jm_getFrameAngle :jm_getAngleIncrement jm_getAngleIncrement :jm_getAngleIncrement_0 jm_getAngleIncrement :jm_toString jm_toString :jm_toString_0 jm_toString :jm_getClosestGeneralDirection jm_getClosestGeneralDirection :jm_getClosestGeneralDirection_1 jm_getClosestGeneralDirection})
 
 

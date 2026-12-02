@@ -25,15 +25,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_displayable]
-    (var this (table/setproto @{:jclass "ScreenRepaintProcessor" :f_displayable nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ScreenRepaintProcessor" :jname "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessor" :f_displayable nil} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     
-    (JR/superInit this (Processor/jnew_0))
         (set (this :f_displayable) _displayable)
     this))
     
 (set jm_process (fn jm_process [this]
         (ScreenRepaintUtil/jm_repaint (this :f_displayable))))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "ScreenRepaintProcessor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

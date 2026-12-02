@@ -31,9 +31,9 @@
 
     
 (set jnew_4 (fn jnew_4 [_username _actorSessionId _playerInputId _id]
-    (var this (table/setproto @{:jclass "RemoteInfo"} jproto))
+    (var this (JR/constructorTable @{:jclass "RemoteInfo" :jname "org.allbinary.game.multiplayer.layer.RemoteInfo"} jproto))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "RemoteInfo" :java-interfaces [] })
 
 

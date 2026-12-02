@@ -38,7 +38,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GroupFactory" :f_logUtil nil :f_NULL_GROUP_ARRAY nil :f_list nil :f_index 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GroupFactory" :jname "org.allbinary.game.identification.GroupFactory" :f_logUtil nil :f_NULL_GROUP_ARRAY nil :f_list nil :f_index 0} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_NULL_GROUP_ARRAY (array/new-filled 0 nil))
     (put this :f_list (BasicArrayListD/jnew_0))
@@ -47,28 +47,25 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getNextGroup (fn jm_getNextGroup [this]
-    (label jreturn
         (var _group (((this :f_list) :f_objectArray) (this :f_index)))
         (set (this :f_index) (JR/i32 (+ (this :f_index) 1)))
-        (return jreturn _group))))
+        _group))
     
 (set jm_getNextGroupByName (fn jm_getNextGroupByName [this _name]
-    (label jreturn
-        (var _group (:jm_getNextGroup this))
-        (:jm_setName _group _name)
-        (return jreturn _group))))
+        (var _group (JR/invoke this :jm_getNextGroup))
+        (JR/invoke _group :jm_setName _name)
+        _group))
     
 (set jm_init (fn jm_init [this _groups _nameArray]
         (var _stringMaker (StringMaker/jnew_0))
         (var _stringUtil (StringUtil/jm_getInstance))
         (var _TEAM "Team ")
-        (:jm_clear (this :f_list))
+        (JR/invoke (this :f_list) :jm_clear)
         (set (this :f_index) 0)
-        (var _size (:jm_size (this :f_list)))
+        (var _size (JR/invoke (this :f_list) :jm_size))
         (var _name nil)
         (do
             (while (< _size _groups)
@@ -78,11 +75,11 @@
                 (do
                 (set _name (_nameArray _size)))
                 (do
-                (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                (set _name (:jm_toString (:jm_appendint (:jm_append _stringMaker _TEAM) _size)))))
-            (:jm_add (this :f_list) (Group/jnew_2 _name (JR/i16 (JR/i32 (+ _size 3)))))
+                (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                (set _name (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append _TEAM) :jm_appendint _size) :jm_toString))))
+            (JR/invoke (this :f_list) :jm_add (Group/jnew_2 _name (JR/i16 (JR/i32 (+ _size 3)))))
             (set _size (JR/i32 (+ _size 1))))))))
 
-(set jproto @{:jm_getNextGroup jm_getNextGroup :jm_getNextGroupByName jm_getNextGroupByName :jm_init jm_init})
+(set jproto @{:java-type "GroupFactory" :java-interfaces [] :jm_getNextGroup jm_getNextGroup :jm_getNextGroup_0 jm_getNextGroup :jm_getNextGroupByName jm_getNextGroupByName :types_jm_getNextGroupByName_1 ["Any" "String" ]  :jm_getNextGroupByName_1 jm_getNextGroupByName :jm_init jm_init :jm_init_2 jm_init})
 
 

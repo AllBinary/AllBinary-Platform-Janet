@@ -21,10 +21,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameLayerBehavior"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameLayerBehavior" :jname "org.allbinary.game.layer.behavior.GameLayerBehavior"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "GameLayerBehavior" :java-interfaces [] })
 
 

@@ -31,7 +31,7 @@
 (set jsetstatic_NULL_INPUT_MAPPING_EVENT_LISTENER (fn jsetstatic_NULL_INPUT_MAPPING_EVENT_LISTENER [value] (set jcell_NULL_INPUT_MAPPING_EVENT_LISTENER value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullInputMappingEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullInputMappingEventListener" :jname "org.allbinary.game.input.mapping.event.NullInputMappingEventListener"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
     nil))
 
-(set jproto @{:jm_onInputMappingEvent jm_onInputMappingEvent :jm_onEvent jm_onEvent})
+(set jproto @{:java-type "NullInputMappingEventListener" :java-interfaces ["InputMappingEventListenerInterface" ] :jm_onInputMappingEvent jm_onInputMappingEvent :types_jm_onInputMappingEvent_1 ["Any" "InputMappingEvent" ]  :jm_onInputMappingEvent_1 jm_onInputMappingEvent :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent})
 
 

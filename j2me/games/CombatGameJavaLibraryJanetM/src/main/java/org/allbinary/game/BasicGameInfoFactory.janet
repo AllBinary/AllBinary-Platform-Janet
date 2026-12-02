@@ -22,11 +22,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicGameInfoFactory" :f_currentReleaseIndex 0 :f_currentDestroyIndex 0 :f_total 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicGameInfoFactory" :jname "org.allbinary.game.BasicGameInfoFactory" :f_currentReleaseIndex 0 :f_currentDestroyIndex 0 :f_total 0} jproto))
     
     
     
@@ -38,17 +37,15 @@
         (set (this :f_total) _total)))
     
 (set jm_isPeaked (fn jm_isPeaked [this]
-    (label jreturn
         (if (>= (this :f_currentDestroyIndex) (this :f_total))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_howManyLeft (fn jm_howManyLeft [this]
-    (label jreturn
-        (return jreturn (JR/i32 (- (this :f_total) (this :f_currentDestroyIndex)))))))
+        (JR/i32 (- (this :f_total) (this :f_currentDestroyIndex)))))
 
-(set jproto @{:jm_init jm_init :jm_isPeaked jm_isPeaked :jm_howManyLeft jm_howManyLeft})
+(set jproto @{:java-type "BasicGameInfoFactory" :java-interfaces [] :jm_init jm_init :jm_init_1 jm_init :jm_isPeaked jm_isPeaked :jm_isPeaked_0 jm_isPeaked :jm_howManyLeft jm_howManyLeft :jm_howManyLeft_0 jm_howManyLeft})
 
 

@@ -25,16 +25,16 @@
 (var jm_init nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "KeyFactoryInitializer" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "KeyFactoryInitializer" :jname "org.allbinary.game.input.KeyFactoryInitializer" :f_logUtil nil} jproto))
+    (JR/initReceiver this Init/jproto Init/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
-    (JR/superInit this (Init/jnew_0))
     this))
 
     
 (set jm_init (fn jm_init [this]
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_INIT))
-        (:jm_initWithRange (SmallIntegerSingletonFactory/jm_getInstance) 0x2D0 6)))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_INIT))
+        (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_initWithRange 0x2D0 6)))
 
-(set jproto (table/setproto @{:jm_init jm_init} Init/jproto))
+(set jproto (table/setproto @{:java-type "KeyFactoryInitializer" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init} Init/jproto))
 
 

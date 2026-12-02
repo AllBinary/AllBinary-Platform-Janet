@@ -26,20 +26,19 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CommandCurrentSelectionFormFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "CommandCurrentSelectionFormFactory" :jname "org.allbinary.graphics.form.CommandCurrentSelectionFormFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [_title _items _rectangle _formType _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor]
-    (label jreturn
-        (if (:jm_isFeature (Features/jm_getInstance) ((TouchFeatureFactory/jm_getInstance) :f_TOUCH_ENABLED))
+        (if (JR/invoke (Features/jm_getInstance) :jm_isFeature ((TouchFeatureFactory/jm_getInstance) :f_TOUCH_ENABLED))
             (do
             (var _scrollSelectionForm (CommandCurrentSelectionForm/jnew_6 _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor))
-            (:jm_init _scrollSelectionForm _rectangle _formType)
-            (return jreturn _scrollSelectionForm))
+            (JR/invoke _scrollSelectionForm :jm_init _rectangle _formType)
+            (break _scrollSelectionForm))
             (do
-            (return jreturn (ScrollSelectionFormNoneFactory/jm_getInstance)))))))
+            (break (ScrollSelectionFormNoneFactory/jm_getInstance))))))
 
-(set jproto @{})
+(set jproto @{:java-type "CommandCurrentSelectionFormFactory" :java-interfaces [] })
 
 

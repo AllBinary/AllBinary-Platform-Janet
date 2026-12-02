@@ -35,23 +35,21 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DestroyEventCircularStaticPool" :f_EVENT_POOL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DestroyEventCircularStaticPool" :jname "org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPool" :f_EVENT_POOL nil} jproto))
     (put this :f_EVENT_POOL (AllBinaryEventCircularPool/jnew_1 20))
     this))
     
 (set jm_init (fn jm_init [this _combatGameCanvas]
-        (:jm_initAllBinaryEventCircularPool (this :f_EVENT_POOL) (DestroyEventFactory/jnew_1 _combatGameCanvas))))
+        (JR/invoke (this :f_EVENT_POOL) :jm_initAllBinaryEventCircularPool (DestroyEventFactory/jnew_1 _combatGameCanvas))))
     
 (set jm_getInstanceForLayer (fn jm_getInstanceForLayer [this _layerInterface]
-    (label jreturn
-        (var _destroyedEvent (:jm_getNextInstance (this :f_EVENT_POOL)))
-        (:jm_setLayerInterfaceForCircularStaticPool _destroyedEvent _layerInterface)
-        (return jreturn _destroyedEvent))))
+        (var _destroyedEvent (JR/invoke (this :f_EVENT_POOL) :jm_getNextInstance))
+        (JR/invoke _destroyedEvent :jm_setLayerInterfaceForCircularStaticPool _layerInterface)
+        _destroyedEvent))
 
-(set jproto @{:jm_init jm_init :jm_getInstanceForLayer jm_getInstanceForLayer})
+(set jproto @{:java-type "DestroyEventCircularStaticPool" :java-interfaces [] :jm_init jm_init :types_jm_init_1 ["Any" "AllBinaryGameCanvas" ]  :jm_init_1 jm_init :jm_getInstanceForLayer jm_getInstanceForLayer :types_jm_getInstanceForLayer_1 ["Any" "AllBinaryLayer" ]  :jm_getInstanceForLayer_1 jm_getInstanceForLayer})
 
 

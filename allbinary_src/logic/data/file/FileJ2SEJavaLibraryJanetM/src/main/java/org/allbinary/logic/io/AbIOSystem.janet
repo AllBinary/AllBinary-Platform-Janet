@@ -32,27 +32,24 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AbIOSystem" :f_type nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AbIOSystem" :jname "org.allbinary.logic.io.AbIOSystem" :f_type nil} jproto))
     (put this :f_type "java.io")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn (this :f_type)))))
+        (this :f_type)))
     
 (set jm_isType (fn jm_isType [this _type]
-    (label jreturn
         (if (= (JR/compareTo (this :f_type) _type) 0)
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
 
-(set jproto @{:jm_getType jm_getType :jm_isType jm_isType})
+(set jproto @{:java-type "AbIOSystem" :java-interfaces [] :jm_getType jm_getType :jm_getType_0 jm_getType :jm_isType jm_isType :types_jm_isType_1 ["Any" "String" ]  :jm_isType_1 jm_isType})
 
 

@@ -32,7 +32,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameGlobalsFactory" :f_newCanvas false :f_newDisplaybleTime 0 :f_point nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameGlobalsFactory" :jname "org.allbinary.canvas.GameGlobalsFactory" :f_newCanvas false :f_newDisplaybleTime 0 :f_point nil} jproto))
     (put this :f_newCanvas true)
     (put this :f_newDisplaybleTime (Integer/jstatic_MIN_VALUE))
     (put this :f_point ((PointFactory/jm_getInstance) :f_ZERO_ZERO))
@@ -40,9 +40,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GameGlobalsFactory" :java-interfaces [] })
 
 

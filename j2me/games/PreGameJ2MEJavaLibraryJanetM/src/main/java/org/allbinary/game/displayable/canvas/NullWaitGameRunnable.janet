@@ -31,15 +31,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullWaitGameRunnable"} jproto))
-    (JR/superInit this (GameRunnable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NullWaitGameRunnable" :jname "org.allbinary.game.displayable.canvas.NullWaitGameRunnable"} jproto))
+    (JR/initReceiver this GameRunnable/jproto GameRunnable/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto (table/setproto @{} GameRunnable/jproto))
+(set jproto (table/setproto @{:java-type "NullWaitGameRunnable" :java-interfaces [] } GameRunnable/jproto))
 
 

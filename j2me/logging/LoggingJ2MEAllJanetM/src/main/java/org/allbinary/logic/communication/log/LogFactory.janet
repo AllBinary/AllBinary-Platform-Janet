@@ -29,29 +29,25 @@
 (var jm_getInstanceF nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LogFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "LogFactory" :jname "org.allbinary.logic.communication.log.LogFactory"} jproto))
     this))
 
     
 (set jm_getInstanceD (fn jm_getInstanceD []
-    (label jreturn
         (var _stringUtil (StringUtil/jm_getInstance))
         (var _nullUtil (NullUtil/jm_getInstance))
-        (return jreturn (Log/jnew_4 (_stringUtil :f_EMPTY_STRING) (_nullUtil :f_NULL_OBJECT) (_stringUtil :f_EMPTY_STRING) (_nullUtil :f_NULL_OBJECT))))))
+        (Log/jnew_4 (_stringUtil :f_EMPTY_STRING) (_nullUtil :f_NULL_OBJECT) (_stringUtil :f_EMPTY_STRING) (_nullUtil :f_NULL_OBJECT))))
     
 (set jm_getInstanceNoF (fn jm_getInstanceNoF [_specialMessage _anyType _exception]
-    (label jreturn
-        (return jreturn (Log/jnew_4 _specialMessage _anyType ((StringUtil/jm_getInstance) :f_EMPTY_STRING) _exception)))))
+        (Log/jnew_4 _specialMessage _anyType ((StringUtil/jm_getInstance) :f_EMPTY_STRING) _exception)))
     
 (set jm_getInstance (fn jm_getInstance [_specialMessage _anyType _functionName _exception]
-    (label jreturn
-        (return jreturn (Log/jnew_4 _specialMessage _anyType _functionName _exception)))))
+        (Log/jnew_4 _specialMessage _anyType _functionName _exception)))
     
 (set jm_getInstanceF (fn jm_getInstanceF [_specialMessage _anyType _functionName]
-    (label jreturn
         (var _nullUtil (NullUtil/jm_getInstance))
-        (return jreturn (Log/jnew_4 _specialMessage _anyType _functionName (_nullUtil :f_NULL_OBJECT))))))
+        (Log/jnew_4 _specialMessage _anyType _functionName (_nullUtil :f_NULL_OBJECT))))
 
-(set jproto @{})
+(set jproto @{:java-type "LogFactory" :java-interfaces [] })
 
 

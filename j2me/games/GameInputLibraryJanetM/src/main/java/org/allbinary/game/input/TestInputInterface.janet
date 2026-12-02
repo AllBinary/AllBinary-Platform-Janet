@@ -28,7 +28,7 @@
 (var jm_strafeRight nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TestInputInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "TestInputInterface" :jname "org.allbinary.game.input.TestInputInterface"} jproto))
     this))
 
     
@@ -50,6 +50,6 @@
 (set jm_strafeRight (fn jm_strafeRight [this]
     (error (JR/newException "AbstractMethodError" "strafeRight"))))
 
-(set jproto @{:jm_up jm_up :jm_down jm_down :jm_left jm_left :jm_right jm_right :jm_strafeLeft jm_strafeLeft :jm_strafeRight jm_strafeRight})
+(set jproto @{:java-type "TestInputInterface" :java-interfaces ["PaintableInterface" ] :jm_up jm_up :jm_up_0 jm_up :jm_down jm_down :jm_down_0 jm_down :jm_left jm_left :jm_left_0 jm_left :jm_right jm_right :jm_right_0 jm_right :jm_strafeLeft jm_strafeLeft :jm_strafeLeft_0 jm_strafeLeft :jm_strafeRight jm_strafeRight :jm_strafeRight_0 jm_strafeRight})
 
 

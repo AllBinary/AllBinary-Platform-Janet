@@ -41,20 +41,18 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligence"} jproto))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligence" :jname "org.allbinary.ai.ArtificialIntelligence"} jproto))
     this))
     
 (set jm_processAI (fn jm_processAI [this _layerManager]
     nil))
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn 1))))
+        1))
 
-(set jproto @{:jm_processAI jm_processAI :jm_getId jm_getId})
+(set jproto @{:java-type "ArtificialIntelligence" :java-interfaces ["ArtificialIntelligenceInterface" ] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI :jm_getId jm_getId :jm_getId_0 jm_getId})
 
 

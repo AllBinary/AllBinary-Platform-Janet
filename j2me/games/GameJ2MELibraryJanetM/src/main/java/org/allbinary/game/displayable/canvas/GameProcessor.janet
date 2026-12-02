@@ -24,15 +24,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameCanvas]
-    (var this (table/setproto @{:jclass "GameProcessor" :f_gameCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameProcessor" :jname "org.allbinary.game.displayable.canvas.GameProcessor" :f_gameCanvas nil} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     
-    (JR/superInit this (Processor/jnew_0))
         (set (this :f_gameCanvas) _gameCanvas)
     this))
     
 (set jm_process (fn jm_process [this]
-        (:jm_processPlayingGame (this :f_gameCanvas))))
+        (JR/invoke (this :f_gameCanvas) :jm_processPlayingGame)))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "GameProcessor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

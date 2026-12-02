@@ -32,7 +32,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_groupInterface]
-    (var this (table/setproto @{:jclass "CompositeGroup" :f_logUtil nil :f_groupInterface nil :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CompositeGroup" :jname "org.allbinary.game.identification.CompositeGroup" :f_logUtil nil :f_groupInterface nil :f_list nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     (put this :f_list (BasicArrayListD/jnew_0))
@@ -40,31 +40,29 @@
     this))
     
 (set jm_clear (fn jm_clear [this]
-        (:jm_clear (this :f_list))))
+        (JR/invoke (this :f_list) :jm_clear)))
     
 (set jm_add (fn jm_add [this _groupInterface]
         (var _commonStrings (CommonStrings/jm_getInstance))
         (var _groupCommonFactory (GroupCommonFactory/jm_getInstance))
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer (_groupCommonFactory :f_ADDING_LABEL))
-        (:jm_append _stringBuffer (:jm_toString _groupInterface))
-        (:jm_append _stringBuffer (_groupCommonFactory :f_TO_LABEL))
-        (:jm_append _stringBuffer (:jm_toString_1 (StringUtil/jm_getInstance) (this :f_groupInterface)))
-        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this (_commonStrings :f_ADD))
-        (:jm_add (this :f_list) _groupInterface)))
+        (JR/invoke _stringBuffer :jm_append (_groupCommonFactory :f_ADDING_LABEL))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _groupInterface :jm_toString))
+        (JR/invoke _stringBuffer :jm_append (_groupCommonFactory :f_TO_LABEL))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (this :f_groupInterface)))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _stringBuffer :jm_toString) this (_commonStrings :f_ADD))
+        (JR/invoke (this :f_list) :jm_add _groupInterface)))
     
 (set jm_isInGroup (fn jm_isInGroup [this _groupInterface]
-    (label jreturn
-        (if (:jm_contains (this :f_list) _groupInterface)
+        (if (JR/invoke (this :f_list) :jm_contains _groupInterface)
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_getGroup (fn jm_getGroup [this]
-    (label jreturn
-        (return jreturn (this :f_groupInterface)))))
+        (this :f_groupInterface)))
 
-(set jproto @{:jm_clear jm_clear :jm_add jm_add :jm_isInGroup jm_isInGroup :jm_getGroup jm_getGroup})
+(set jproto @{:java-type "CompositeGroup" :java-interfaces [] :jm_clear jm_clear :jm_clear_0 jm_clear :jm_add jm_add :types_jm_add_1 ["Any" "Group" ]  :jm_add_1 jm_add :jm_isInGroup jm_isInGroup :types_jm_isInGroup_1 ["Any" "Group" ]  :jm_isInGroup_1 jm_isInGroup :jm_getGroup jm_getGroup :jm_getGroup_0 jm_getGroup})
 
 

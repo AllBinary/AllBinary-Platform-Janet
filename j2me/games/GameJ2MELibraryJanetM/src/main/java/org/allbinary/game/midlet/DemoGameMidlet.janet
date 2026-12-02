@@ -39,34 +39,30 @@
 
     
 (set jnew_1 (fn jnew_1 [_clientInformationFactory]
-    (var this (table/setproto @{:jclass "DemoGameMidlet"} jproto))
-        (JR/superInit this (GameMidlet/jnew_1 _clientInformationFactory))
+    (var this (JR/constructorTable @{:jclass "DemoGameMidlet" :jname "org.allbinary.game.midlet.DemoGameMidlet"} jproto))
+        (JR/initReceiver this GameMidlet/jproto GameMidlet/jnew_1 _clientInformationFactory)
     this))
     
 (set jm_isContinue (fn jm_isContinue [this]
-    (label jreturn
-        (var _hashtable (:jm_getStartStateHashtable this))
-        (if (and (not (nil? _hashtable)) (> (:jm_size _hashtable) 0))
+        (var _hashtable (JR/invoke this :jm_getStartStateHashtable))
+        (if (and (not (nil? _hashtable)) (> (JR/invoke _hashtable :jm_size) 0))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_getHighestLevel (fn jm_getHighestLevel [this]
-    (label jreturn
-        (return jreturn 1))))
+        1))
     
 (set jm_createDemoGameCanvasRunnableInterface (fn jm_createDemoGameCanvasRunnableInterface [this]
-    (label jreturn
-        (JR/className (this :f_logUtil))
-        (return jreturn (NullGameCanvasRunnable/jstatic_NULL_GAME_CANVAS_RUNNABLE)))))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_NOT_IMPLEMENTED) this ((this :f_commonStrings) :f_CREATE))
+        (NullGameCanvasRunnable/jstatic_NULL_GAME_CANVAS_RUNNABLE)))
     
 (set jm_createGameCanvasRunnable (fn jm_createGameCanvasRunnable [this _allBinaryGameLayerManager]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
     
 (set jm_createGameCanvasRunnableInterface (fn jm_createGameCanvasRunnableInterface [this]
-    (label jreturn
-        (return jreturn (:jm_createGameCanvasRunnable this (:jm_createGameLayerManager this))))))
+        (JR/invoke this :jm_createGameCanvasRunnable (JR/invoke this :jm_createGameLayerManager))))
     
 (set jm_demoSetup (fn jm_demoSetup [this]
     nil))
@@ -75,25 +71,24 @@
     nil))
     
 (set jm_setDemo (fn jm_setDemo [this]
-        (JR/className (this :f_logUtil))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this "setDemo")
         (var _progressCanvas (ProgressCanvasFactory/jm_getInstance))
-        (:jm_start _progressCanvas)
-        (:jm_runTask (PrimaryThreadPool/jm_getInstance) (DemoRunnable/jnew_1 this))))
+        (JR/invoke _progressCanvas :jm_start)
+        (JR/invoke (PrimaryThreadPool/jm_getInstance) :jm_runTask (DemoRunnable/jnew_1 this))))
     
 (set jm_createGame (fn jm_createGame [this]
         (var _CREATE_GAME "createGame")
-        (JR/className (this :f_logUtil))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this _CREATE_GAME)
         (var _progressCanvas (ProgressCanvasFactory/jm_getInstance))
-        (:jm_start _progressCanvas)
-        (var _hashtable (:jm_getStartStateHashtable this))
-        (:jm_setStartStateHashtable this ((StdUtil/jm_getInstance) :f_NULL_TABLE))
-        (:jm_runTask (PrimaryThreadPool/jm_getInstance) (CreateGameRunnable/jnew_2 this _hashtable))
-        (JR/className (this :f_logUtil))))
+        (JR/invoke _progressCanvas :jm_start)
+        (var _hashtable (JR/invoke this :jm_getStartStateHashtable))
+        (JR/invoke this :jm_setStartStateHashtable ((StdUtil/jm_getInstance) :f_NULL_TABLE))
+        (JR/invoke (PrimaryThreadPool/jm_getInstance) :jm_runTask (CreateGameRunnable/jnew_2 this _hashtable))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_END) this _CREATE_GAME)))
     
 (set jm_isReady (fn jm_isReady [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto (table/setproto @{:jm_isContinue jm_isContinue :jm_getHighestLevel jm_getHighestLevel :jm_createDemoGameCanvasRunnableInterface jm_createDemoGameCanvasRunnableInterface :jm_createGameCanvasRunnable jm_createGameCanvasRunnable :jm_createGameCanvasRunnableInterface jm_createGameCanvasRunnableInterface :jm_demoSetup jm_demoSetup :jm_postDemoSetup jm_postDemoSetup :jm_setDemo jm_setDemo :jm_createGame jm_createGame :jm_isReady jm_isReady} GameMidlet/jproto))
+(set jproto (table/setproto @{:java-type "DemoGameMidlet" :java-interfaces [] :jm_isContinue jm_isContinue :jm_isContinue_0 jm_isContinue :jm_getHighestLevel jm_getHighestLevel :jm_getHighestLevel_0 jm_getHighestLevel :jm_createDemoGameCanvasRunnableInterface jm_createDemoGameCanvasRunnableInterface :jm_createDemoGameCanvasRunnableInterface_0 jm_createDemoGameCanvasRunnableInterface :jm_createGameCanvasRunnable jm_createGameCanvasRunnable :types_jm_createGameCanvasRunnable_1 ["Any" "AllBinaryGameLayerManager" ]  :jm_createGameCanvasRunnable_1 jm_createGameCanvasRunnable :jm_createGameCanvasRunnableInterface jm_createGameCanvasRunnableInterface :jm_createGameCanvasRunnableInterface_0 jm_createGameCanvasRunnableInterface :jm_demoSetup jm_demoSetup :jm_demoSetup_0 jm_demoSetup :jm_postDemoSetup jm_postDemoSetup :jm_postDemoSetup_0 jm_postDemoSetup :jm_setDemo jm_setDemo :jm_setDemo_0 jm_setDemo :jm_createGame jm_createGame :jm_createGame_0 jm_createGame :jm_isReady jm_isReady :jm_isReady_0 jm_isReady} GameMidlet/jproto))
 
 

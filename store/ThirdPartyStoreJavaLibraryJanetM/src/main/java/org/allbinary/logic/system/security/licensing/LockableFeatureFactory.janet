@@ -32,19 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LockableFeatureFactory" :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LockableFeatureFactory" :jname "org.allbinary.logic.system.security.licensing.LockableFeatureFactory" :f_list nil} jproto))
     (put this :f_list (BasicArrayListD/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
 
-(set jproto @{:jm_getList jm_getList})
+(set jproto @{:java-type "LockableFeatureFactory" :java-interfaces [] :jm_getList jm_getList :jm_getList_0 jm_getList})
 
 

@@ -25,17 +25,15 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PrimitiveIntUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "PrimitiveIntUtil" :jname "org.allbinary.logic.math.PrimitiveIntUtil"} jproto))
     this))
     
 (set jm_getArrayInstance (fn jm_getArrayInstance []
-    (label jreturn
-        (return jreturn ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY)))))
+        ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY)))
     
 (set jm_getTwoDimensionalArrayInstance (fn jm_getTwoDimensionalArrayInstance []
-    (label jreturn
-        (return jreturn ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY_ARRAY)))))
+        ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY_ARRAY)))
 
-(set jproto @{})
+(set jproto @{:java-type "PrimitiveIntUtil" :java-interfaces [] })
 
 

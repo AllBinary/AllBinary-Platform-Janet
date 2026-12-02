@@ -35,25 +35,22 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this]
     nil))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PointFactory" :f_ZERO_ZERO nil} jproto))
-    (put this :f_ZERO_ZERO (:jm_createXYZ this 0 0 0))
+    (var this (JR/constructorTable @{:jclass "PointFactory" :jname "org.allbinary.graphics.PointFactory" :f_ZERO_ZERO nil} jproto))
+    (put this :f_ZERO_ZERO (JR/invoke this :jm_createXYZ 0 0 0))
     this))
     
 (set jm_createXY (fn jm_createXY [this _x _y]
-    (label jreturn
-        (return jreturn (GPoint/jnew_3 _x _y 0)))))
+        (GPoint/jnew_3 _x _y 0)))
     
 (set jm_createXYZ (fn jm_createXYZ [this _x _y _z]
-    (label jreturn
-        (return jreturn (GPoint/jnew_3 _x _y _z)))))
+        (GPoint/jnew_3 _x _y _z)))
 
-(set jproto @{:jm_init jm_init :jm_createXY jm_createXY :jm_createXYZ jm_createXYZ})
+(set jproto @{:java-type "PointFactory" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_createXY jm_createXY :jm_createXY_2 jm_createXY :jm_createXYZ jm_createXYZ :jm_createXYZ_3 jm_createXYZ})
 
 

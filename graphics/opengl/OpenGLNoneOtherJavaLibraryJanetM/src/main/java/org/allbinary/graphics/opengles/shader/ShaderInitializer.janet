@@ -32,19 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShaderInitializer" :f_commonStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ShaderInitializer" :jname "org.allbinary.graphics.opengles.shader.ShaderInitializer" :f_commonStrings nil} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this _gl _shader _attributeArray]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "ShaderInitializer" :java-interfaces [] :jm_init jm_init :types_jm_init_3 ["Any" "GL10" "[Shader" "[String" ]  :jm_init_3 jm_init})
 
 

@@ -23,13 +23,13 @@
 (var jm_getLayerManager nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryGameCanvasInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryGameCanvasInterface" :jname "org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface"} jproto))
     this))
 
     
 (set jm_getLayerManager (fn jm_getLayerManager [this]
     (error (JR/newException "AbstractMethodError" "getLayerManager"))))
 
-(set jproto @{:jm_getLayerManager jm_getLayerManager})
+(set jproto @{:java-type "AllBinaryGameCanvasInterface" :java-interfaces ["DisplayableInterface" ] :jm_getLayerManager jm_getLayerManager :jm_getLayerManager_0 jm_getLayerManager})
 
 

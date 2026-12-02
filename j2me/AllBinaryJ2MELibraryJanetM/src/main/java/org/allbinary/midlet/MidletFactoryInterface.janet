@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MidletFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "MidletFactoryInterface" :jname "org.allbinary.midlet.MidletFactoryInterface"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (AllBinaryMidlet/jm_getNullInstance)))))
+        (AllBinaryMidlet/jm_getNullInstance)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "MidletFactoryInterface" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

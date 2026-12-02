@@ -46,7 +46,7 @@
     
 (set jm_processAI (fn jm_processAI [this _allBinaryLayerManager]
         (var _timeFiredInterface (:jm_getOwnerLayerInterface this))
-        (if (and (:jm_isTime (this :f_maxFireDelayTimeHelper) ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime)) (< (JR/i32 (+ (:jm_getLastFireTime _timeFiredInterface) ((this :f_maxFireDelayTimeHelper) :f_delay))) (:jm_getStartTime (this :f_maxFireDelayTimeHelper))))
+        (if (and (:jm_isTime (this :f_maxFireDelayTimeHelper) ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime)) (< (+ (:jm_getLastFireTime _timeFiredInterface) ((this :f_maxFireDelayTimeHelper) :f_delay)) (:jm_getStartTime (this :f_maxFireDelayTimeHelper))))
             (do
             ((get BasicAI/jproto :jm_processKeyAI) this (Canvas/jstatic_KEY_NUM1))
             (set ((this :f_maxFireDelayTimeHelper) :f_delay) (this :f_delay))))))

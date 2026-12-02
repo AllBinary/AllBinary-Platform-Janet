@@ -37,29 +37,25 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "J2SEUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "J2SEUtil" :jname "org.allbinary.J2SEUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getHashMapAsArray (fn jm_getHashMapAsArray [this _hashMap]
-    (label jreturn
-        (var _objectArray (JR/className (:jm_keySet _hashMap)))
-        (return jreturn _objectArray))))
+        (var _objectArray (JR/invoke (JR/invoke _hashMap :jm_keySet) :jm_toArray))
+        _objectArray))
     
 (set jm_getMapAsArray (fn jm_getMapAsArray [this _map]
-    (label jreturn
-        (var _objectArray (JR/className (:jm_keySet _map)))
-        (return jreturn _objectArray))))
+        (var _objectArray (JR/invoke (JR/invoke _map :jm_keySet) :jm_toArray))
+        _objectArray))
     
 (set jm_getSetAsArray (fn jm_getSetAsArray [this _set]
-    (label jreturn
-        (var _objectArray (:jm_toArray _set))
-        (return jreturn _objectArray))))
+        (var _objectArray (JR/invoke _set :jm_toArray))
+        _objectArray))
 
-(set jproto @{:jm_getHashMapAsArray jm_getHashMapAsArray :jm_getMapAsArray jm_getMapAsArray :jm_getSetAsArray jm_getSetAsArray})
+(set jproto @{:java-type "J2SEUtil" :java-interfaces [] :jm_getHashMapAsArray jm_getHashMapAsArray :types_jm_getHashMapAsArray_1 ["Any" "HashMap" ]  :jm_getHashMapAsArray_1 jm_getHashMapAsArray :jm_getMapAsArray jm_getMapAsArray :types_jm_getMapAsArray_1 ["Any" "Map" ]  :jm_getMapAsArray_1 jm_getMapAsArray :jm_getSetAsArray jm_getSetAsArray :types_jm_getSetAsArray_1 ["Any" "Set" ]  :jm_getSetAsArray_1 jm_getSetAsArray})
 
 

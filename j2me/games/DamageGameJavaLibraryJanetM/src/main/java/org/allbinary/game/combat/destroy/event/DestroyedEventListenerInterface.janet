@@ -23,13 +23,13 @@
 (var jm_onDestroyed nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DestroyedEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DestroyedEventListenerInterface" :jname "org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onDestroyed (fn jm_onDestroyed [this _destroyedEvent]
     (error (JR/newException "AbstractMethodError" "onDestroyed"))))
 
-(set jproto @{:jm_onDestroyed jm_onDestroyed})
+(set jproto @{:java-type "DestroyedEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onDestroyed jm_onDestroyed :types_jm_onDestroyed_1 ["Any" "DestroyedEvent" ]  :jm_onDestroyed_1 jm_onDestroyed})
 
 

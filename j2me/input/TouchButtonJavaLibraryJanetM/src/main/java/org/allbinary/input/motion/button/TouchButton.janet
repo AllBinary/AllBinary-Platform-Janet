@@ -39,11 +39,11 @@
 
     
 (set jm_createButton (fn jm_createButton [_touchButtonInput _touchButtonResource _rawRectangle _cellPosition _xBorder _yBorder]
-    (label jreturn
-        (return jreturn (jnew_7 _touchButtonInput (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) (_touchButtonResource :f_RESOURCE))) (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) (_touchButtonResource :f_HINT))) _rawRectangle _cellPosition _xBorder _yBorder)))))
+        (jnew_7 _touchButtonInput (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get (_touchButtonResource :f_RESOURCE)) :jm_getInstance 0) (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get (_touchButtonResource :f_HINT)) :jm_getInstance 0) _rawRectangle _cellPosition _xBorder _yBorder)))
     
 (set jnew_7 (fn jnew_7 [_touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder]
-    (var this (table/setproto @{:jclass "TouchButton" :f_logUtil nil :f_commonStrings nil :f_touchButtonInput nil :f_animationInterface nil :f_hintAnimationInterface nil :f_rawRectangle nil :f_xBorder 0 :f_yBorder 0 :f_rectangleP nil :f_cellPositionP nil :f_animationX 0 :f_animationY 0 :f_hintAnimationY 0} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchButton" :jname "org.allbinary.input.motion.button.TouchButton" :f_logUtil nil :f_commonStrings nil :f_touchButtonInput nil :f_animationInterface nil :f_hintAnimationInterface nil :f_rawRectangle nil :f_xBorder 0 :f_yBorder 0 :f_rectangleP nil :f_cellPositionP nil :f_animationX 0 :f_animationY 0 :f_hintAnimationY 0} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -57,7 +57,6 @@
     
     
     
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_touchButtonInput) _touchButtonInput)
         (set (this :f_animationInterface) _animationInterface)
         (set (this :f_hintAnimationInterface) _hintAnimationInterface)
@@ -65,56 +64,52 @@
         (set (this :f_cellPositionP) _cellPosition)
         (set (this :f_xBorder) _xBorder)
         (set (this :f_yBorder) _yBorder)
-        (:jm_updateRectangle this)
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Created: ") (:jm_toString this))) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+        (JR/invoke this :jm_updateRectangle)
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Created: ") :jm_append (JR/invoke this :jm_toString)) :jm_toString) this ((this :f_commonStrings) :f_CONSTRUCTOR))
     this))
     
 (set jm_paintHint (fn jm_paintHint [this _graphics]
-        (:jm_paintXY (this :f_hintAnimationInterface) _graphics (this :f_animationX) (this :f_hintAnimationY))))
+        (JR/invoke (this :f_hintAnimationInterface) :jm_paintXY _graphics (this :f_animationX) (this :f_hintAnimationY))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paintXY (this :f_animationInterface) _graphics (this :f_animationX) (this :f_animationY))))
+        (JR/invoke (this :f_animationInterface) :jm_paintXY _graphics (this :f_animationX) (this :f_animationY))))
     
 (set jm_updateRectangle (fn jm_updateRectangle [this]
         (try
             (do
             (var _pointFactory (PointFactory/jm_getInstance))
-            (var _x (JR/i32 (* (:jm_getWidth (this :f_rawRectangle)) (:jm_getColumn (this :f_cellPositionP)))))
-            (var _y (JR/i32 (* (:jm_getHeight (this :f_rawRectangle)) (:jm_getRow (this :f_cellPositionP)))))
-            (set (this :f_rectangleP) (Rectangle/jnew_3 (:jm_createXY _pointFactory (JR/i32 (+ _x (this :f_xBorder))) (JR/i32 (+ _y (this :f_yBorder)))) (:jm_getWidth (this :f_rawRectangle)) (:jm_getHeight (this :f_rawRectangle))))
-            (var _point (:jm_getPoint (this :f_rectangleP)))
-            (set (this :f_animationX) (:jm_getX _point))
-            (set (this :f_animationY) (:jm_getY _point))
+            (var _x (JR/i32 (* (JR/invoke (this :f_rawRectangle) :jm_getWidth) (JR/invoke (this :f_cellPositionP) :jm_getColumn))))
+            (var _y (JR/i32 (* (JR/invoke (this :f_rawRectangle) :jm_getHeight) (JR/invoke (this :f_cellPositionP) :jm_getRow))))
+            (set (this :f_rectangleP) (Rectangle/jnew_3 (JR/invoke _pointFactory :jm_createXY (JR/i32 (+ _x (this :f_xBorder))) (JR/i32 (+ _y (this :f_yBorder)))) (JR/invoke (this :f_rawRectangle) :jm_getWidth) (JR/invoke (this :f_rawRectangle) :jm_getHeight)))
+            (var _point (JR/invoke (this :f_rectangleP) :jm_getPoint))
+            (set (this :f_animationX) (JR/invoke _point :jm_getX))
+            (set (this :f_animationY) (JR/invoke _point :jm_getY))
             (set (this :f_hintAnimationY) (JR/i32 (- (this :f_animationY) 32))))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this "updateRectangle" _e))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "updateRectangle" _e))))))
     
 (set jm_getCellPosition (fn jm_getCellPosition [this]
-    (label jreturn
-        (return jreturn (this :f_cellPositionP)))))
+        (this :f_cellPositionP)))
     
 (set jm_getRectangle (fn jm_getRectangle [this]
-    (label jreturn
-        (return jreturn (this :f_rectangleP)))))
+        (this :f_rectangleP)))
     
 (set jm_getTouchButtonInput (fn jm_getTouchButtonInput [this]
-    (label jreturn
-        (return jreturn (this :f_touchButtonInput)))))
+        (this :f_touchButtonInput)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (var _stringUtil (StringUtil/jm_getInstance))
-        (:jm_append _stringBuffer "TouchButton: ")
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (:jm_getRectangle this)))
-        (:jm_append _stringBuffer " CellPosition: ")
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (this :f_cellPositionP)))
-        (:jm_append _stringBuffer " xBorder: ")
-        (:jm_appendint _stringBuffer (this :f_xBorder))
-        (:jm_append _stringBuffer " yBorder: ")
-        (:jm_appendint _stringBuffer (this :f_yBorder))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "TouchButton: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (JR/invoke this :jm_getRectangle)))
+        (JR/invoke _stringBuffer :jm_append " CellPosition: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (this :f_cellPositionP)))
+        (JR/invoke _stringBuffer :jm_append " xBorder: ")
+        (JR/invoke _stringBuffer :jm_appendint (this :f_xBorder))
+        (JR/invoke _stringBuffer :jm_append " yBorder: ")
+        (JR/invoke _stringBuffer :jm_appendint (this :f_yBorder))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_paintHint jm_paintHint :jm_paint jm_paint :jm_updateRectangle jm_updateRectangle :jm_getCellPosition jm_getCellPosition :jm_getRectangle jm_getRectangle :jm_getTouchButtonInput jm_getTouchButtonInput :jm_toString jm_toString} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "TouchButton" :java-interfaces [] :jm_paintHint jm_paintHint :types_jm_paintHint_1 ["Any" "Graphics" ]  :jm_paintHint_1 jm_paintHint :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_updateRectangle jm_updateRectangle :jm_updateRectangle_0 jm_updateRectangle :jm_getCellPosition jm_getCellPosition :jm_getCellPosition_0 jm_getCellPosition :jm_getRectangle jm_getRectangle :jm_getRectangle_0 jm_getRectangle :jm_getTouchButtonInput jm_getTouchButtonInput :jm_getTouchButtonInput_0 jm_getTouchButtonInput :jm_toString jm_toString :jm_toString_0 jm_toString} Paintable/jproto))
 
 

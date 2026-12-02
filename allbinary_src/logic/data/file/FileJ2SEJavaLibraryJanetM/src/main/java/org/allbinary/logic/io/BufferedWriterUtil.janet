@@ -42,7 +42,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BufferedWriterUtil" :f_logUtil nil :f_commonStrings nil :f_commonLabels nil :f_REMOVING_OLD nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BufferedWriterUtil" :jname "org.allbinary.logic.io.BufferedWriterUtil" :f_logUtil nil :f_commonStrings nil :f_commonLabels nil :f_REMOVING_OLD nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_commonLabels (CommonLabels/jm_getInstance))
@@ -51,54 +51,53 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
-(set jm_overwrite_2 (fn jm_overwrite_2 [this _path _data]
+(set jm_overwrite_2 (JR/overload jm_overwrite_2 ["Any" "String" "String" ] (fn  [this _path _data]
         (var _abFile (AbFile/jm_createAbFile _path))
-        (if (:jm_exists _abFile)
+        (if (JR/invoke _abFile :jm_exists)
             (do
-            (:jm_putF (this :f_logUtil) (string (this :f_REMOVING_OLD) _path) this ((this :f_commonStrings) :f_CREATE))
-            (:jm_delete _abFile))
+            (JR/invoke (this :f_logUtil) :jm_putF (string (this :f_REMOVING_OLD) _path) this ((this :f_commonStrings) :f_CREATE))
+            (JR/invoke _abFile :jm_delete))
             (do
-            (var _name (:jm_removeNameFromPath (AbPathData/jm_getInstance) _path))
+            (var _name (JR/invoke (AbPathData/jm_getInstance) :jm_removeNameFromPath _path))
             (var _abFileDirectory (AbFile/jm_createAbFile _name))
-            (if (:jm_exists _abFileDirectory)
+            (if (JR/invoke _abFileDirectory :jm_exists)
                 (do
                 nil)
                 (do
                 (var _stringBuilder (StringMaker/jnew_0))
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_append _stringBuilder ((this :f_commonStrings) :f_CREATE)) ((this :f_commonLabels) :f_COLON_SEP)) _name)) this ((this :f_commonStrings) :f_CREATE))
-                (var _result (:jm_mkdirs _abFileDirectory))
-                (:jm_delete _stringBuilder 0 (:jm_length _stringBuilder))
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendboolean (:jm_append _stringBuilder ((this :f_commonLabels) :f_RESULT_)) _result)) this ((this :f_commonStrings) :f_CREATE))))))
-        (:jm_write this _abFile _data)))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringBuilder :jm_append ((this :f_commonStrings) :f_CREATE)) :jm_append ((this :f_commonLabels) :f_COLON_SEP)) :jm_append _name) :jm_toString) this ((this :f_commonStrings) :f_CREATE))
+                (var _result (JR/invoke _abFileDirectory :jm_mkdirs))
+                (JR/invoke _stringBuilder :jm_delete 0 (JR/invoke _stringBuilder :jm_length))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringBuilder :jm_append ((this :f_commonLabels) :f_RESULT_)) :jm_appendboolean _result) :jm_toString) this ((this :f_commonStrings) :f_CREATE))))))
+        (JR/invoke this :jm_write _abFile _data))))
     
-(set jm_overwrite_2 (fn jm_overwrite_2 [this _abFile _data]
-        (if (:jm_exists _abFile)
+(set jm_overwrite_2 (JR/overload jm_overwrite_2 ["Any" "AbFile" "String" ] (fn  [this _abFile _data]
+        (if (JR/invoke _abFile :jm_exists)
             (do
-            (:jm_putF (this :f_logUtil) (string (this :f_REMOVING_OLD) (JR/str (:jm_getPath _abFile))) this ((this :f_commonStrings) :f_CREATE))
-            (:jm_delete _abFile))
+            (JR/invoke (this :f_logUtil) :jm_putF (string (this :f_REMOVING_OLD) (JR/invoke _abFile :jm_getPath)) this ((this :f_commonStrings) :f_CREATE))
+            (JR/invoke _abFile :jm_delete))
             (do
-            (var _name (:jm_removeNameFromPath (AbPathData/jm_getInstance) (:jm_getAbsolutePath _abFile)))
+            (var _name (JR/invoke (AbPathData/jm_getInstance) :jm_removeNameFromPath (JR/invoke _abFile :jm_getAbsolutePath)))
             (var _abFileDirectory (AbFile/jm_createAbFile _name))
-            (if (:jm_exists _abFileDirectory)
+            (if (JR/invoke _abFileDirectory :jm_exists)
                 (do
                 nil)
                 (do
                 (var _stringBuilder (StringMaker/jnew_0))
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_append _stringBuilder ((this :f_commonStrings) :f_CREATE)) ((this :f_commonLabels) :f_COLON_SEP)) _name)) this ((this :f_commonStrings) :f_CREATE))
-                (var _result (:jm_mkdirs _abFileDirectory))
-                (:jm_delete _stringBuilder 0 (:jm_length _stringBuilder))
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendboolean (:jm_append _stringBuilder ((this :f_commonLabels) :f_RESULT_)) _result)) this ((this :f_commonStrings) :f_CREATE))))))
-        (:jm_write this _abFile _data)))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringBuilder :jm_append ((this :f_commonStrings) :f_CREATE)) :jm_append ((this :f_commonLabels) :f_COLON_SEP)) :jm_append _name) :jm_toString) this ((this :f_commonStrings) :f_CREATE))
+                (var _result (JR/invoke _abFileDirectory :jm_mkdirs))
+                (JR/invoke _stringBuilder :jm_delete 0 (JR/invoke _stringBuilder :jm_length))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringBuilder :jm_append ((this :f_commonLabels) :f_RESULT_)) :jm_appendboolean _result) :jm_toString) this ((this :f_commonStrings) :f_CREATE))))))
+        (JR/invoke this :jm_write _abFile _data))))
     
 (set jm_write (fn jm_write [this _abFile _data]
         (var _fileOut (BufferedWriter/jnew_1 (FileWriter/jnew_1 (AbFileNativeUtil/jm_get _abFile))))
-        (:jm_write _fileOut _data 0 (length _data))
-        (:jm_newLine _fileOut)
-        (:jm_flush _fileOut)))
+        (JR/invoke _fileOut :jm_write _data 0 (length _data))
+        (JR/invoke _fileOut :jm_newLine)
+        (JR/invoke _fileOut :jm_flush)))
 
-(set jproto @{:jm_overwrite_2 jm_overwrite_2 :jm_overwrite_2 jm_overwrite_2 :jm_write jm_write})
+(set jproto @{:java-type "BufferedWriterUtil" :java-interfaces [] :jm_overwrite_2 jm_overwrite_2 :jm_overwrite_2 jm_overwrite_2 :jm_write jm_write :types_jm_write_2 ["Any" "AbFile" "String" ]  :jm_write_2 jm_write})
 
 

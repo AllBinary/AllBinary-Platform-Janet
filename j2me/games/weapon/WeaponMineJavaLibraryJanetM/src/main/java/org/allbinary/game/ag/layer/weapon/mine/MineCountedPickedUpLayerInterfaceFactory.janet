@@ -46,28 +46,25 @@
         (set jcell_pickedUpLayerInterfaceFactoryInterface (jnew_0))))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MineCountedPickedUpLayerInterfaceFactory" :f_weaponLayerCircularStaticPool nil :f_weaponProperties nil :f_smallIntegerSingletonFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MineCountedPickedUpLayerInterfaceFactory" :jname "org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfaceFactory" :f_weaponLayerCircularStaticPool nil :f_weaponProperties nil :f_smallIntegerSingletonFactory nil} jproto))
+        (JR/initReceiver this CountedPickedUpLayerInterfaceFactory/jproto CountedPickedUpLayerInterfaceFactory/jnew_3 ((PickedUpLayerTypeFactory/jm_getInstance) :f_MINE) (IconLayerFactory/jm_getInstance (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get ((MineWeaponResources/jm_getInstance) :f_DROP_ICON_RESOURCE)) :jm_getInstance 0) 10 10) (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get ((MineWeaponResources/jm_getInstance) :f_DROP_RESOURCE)) :jm_getInstance 0))
     (put this :f_weaponLayerCircularStaticPool (MineLayerCircularStaticPool/jm_getInstance))
     (put this :f_weaponProperties (WeaponProperties/jnew_5 (- 1) (- 1) 0 8000 (JR/i16 10)))
     (put this :f_smallIntegerSingletonFactory (SmallIntegerSingletonFactory/jm_getInstance))
-        (JR/superInit this (CountedPickedUpLayerInterfaceFactory/jnew_3 ((PickedUpLayerTypeFactory/jm_getInstance) :f_MINE) (IconLayerFactory/jm_getInstance (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) ((MineWeaponResources/jm_getInstance) :f_DROP_ICON_RESOURCE))) 10 10) (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) ((MineWeaponResources/jm_getInstance) :f_DROP_RESOURCE)))))
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_pickedUpLayerInterfaceFactoryInterface)))))
+        (jstatic_pickedUpLayerInterfaceFactoryInterface)))
     
 (set jm_getTotal (fn jm_getTotal [this]
-    (label jreturn
-        (return jreturn 3))))
+        3))
     
 (set jm_getNextInstance (fn jm_getNextInstance [this _hashtable _x _y _z]
-    (label jreturn
-        (var _sourceLayerInterface (:jm_get _hashtable (:jm_getAt (this :f_smallIntegerSingletonFactory) 0)))
-        (var _angle (:jm_get _hashtable (:jm_getAt (this :f_smallIntegerSingletonFactory) 1)))
+        (var _sourceLayerInterface (JR/invoke _hashtable :jm_get (JR/invoke (this :f_smallIntegerSingletonFactory) :jm_getAt 0)))
+        (var _angle (JR/invoke _hashtable :jm_get (JR/invoke (this :f_smallIntegerSingletonFactory) :jm_getAt 1)))
         (var _scoreableInterface _sourceLayerInterface)
-        (return jreturn (:jm_getInstanceWeaponLayer (this :f_weaponLayerCircularStaticPool) _sourceLayerInterface _x _y _z (:jm_intValue _angle) 0 (this :f_weaponProperties) _scoreableInterface)))))
+        (JR/invoke (this :f_weaponLayerCircularStaticPool) :jm_getInstanceWeaponLayer _sourceLayerInterface _x _y _z (JR/invoke _angle :jm_intValue) 0 (this :f_weaponProperties) _scoreableInterface)))
 
-(set jproto (table/setproto @{:jm_getTotal jm_getTotal :jm_getNextInstance jm_getNextInstance} CountedPickedUpLayerInterfaceFactory/jproto))
+(set jproto (table/setproto @{:java-type "MineCountedPickedUpLayerInterfaceFactory" :java-interfaces [] :jm_getTotal jm_getTotal :jm_getTotal_0 jm_getTotal :jm_getNextInstance jm_getNextInstance :types_jm_getNextInstance_4 ["Any" "ABHashtable" "INT" "INT" "INT" ]  :jm_getNextInstance_4 jm_getNextInstance} CountedPickedUpLayerInterfaceFactory/jproto))
 
 

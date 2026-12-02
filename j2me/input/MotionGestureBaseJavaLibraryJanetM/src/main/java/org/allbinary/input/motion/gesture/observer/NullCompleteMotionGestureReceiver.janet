@@ -25,15 +25,15 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullCompleteMotionGestureReceiver" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NullCompleteMotionGestureReceiver" :jname "org.allbinary.input.motion.gesture.observer.NullCompleteMotionGestureReceiver" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF (this :f_logUtil) "Null Gesture Reciever" this (_commonStrings :f_CONSTRUCTOR))
+        (JR/invoke (this :f_logUtil) :jm_putF "Null Gesture Reciever" this (_commonStrings :f_CONSTRUCTOR))
     this))
     
 (set jm_onMotionGestureCompleted (fn jm_onMotionGestureCompleted [this _list]
     nil))
 
-(set jproto @{:jm_onMotionGestureCompleted jm_onMotionGestureCompleted})
+(set jproto @{:java-type "NullCompleteMotionGestureReceiver" :java-interfaces ["CompleteMotionGestureListenerInterface" ] :jm_onMotionGestureCompleted jm_onMotionGestureCompleted :types_jm_onMotionGestureCompleted_1 ["Any" "BasicArrayList" ]  :jm_onMotionGestureCompleted_1 jm_onMotionGestureCompleted})
 
 

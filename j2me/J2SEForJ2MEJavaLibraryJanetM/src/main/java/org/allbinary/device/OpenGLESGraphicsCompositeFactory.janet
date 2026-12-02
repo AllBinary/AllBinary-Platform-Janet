@@ -33,22 +33,20 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLESGraphicsCompositeFactory" :f_openGLESGraphicsFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESGraphicsCompositeFactory" :jname "org.allbinary.device.OpenGLESGraphicsCompositeFactory" :f_openGLESGraphicsFactory nil} jproto))
     (put this :f_openGLESGraphicsFactory (OpenGLESGraphicsFactory/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_set (fn jm_set [this _openGLESGraphicsFactory]
         (set (this :f_openGLESGraphicsFactory) _openGLESGraphicsFactory)))
     
 (set jm_get (fn jm_get [this]
-    (label jreturn
-        (return jreturn (this :f_openGLESGraphicsFactory)))))
+        (this :f_openGLESGraphicsFactory)))
 
-(set jproto @{:jm_set jm_set :jm_get jm_get})
+(set jproto @{:java-type "OpenGLESGraphicsCompositeFactory" :java-interfaces [] :jm_set jm_set :types_jm_set_1 ["Any" "OpenGLESGraphicsFactory" ]  :jm_set_1 jm_set :jm_get jm_get :jm_get_0 jm_get})
 
 

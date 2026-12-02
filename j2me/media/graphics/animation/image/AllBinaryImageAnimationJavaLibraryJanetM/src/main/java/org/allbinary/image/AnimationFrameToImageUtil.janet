@@ -33,32 +33,29 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationFrameToImageUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationFrameToImageUtil" :jname "org.allbinary.image.AnimationFrameToImageUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInstanceTranslate (fn jm_getInstanceTranslate [this _width _height _animationInterface]
-    (label jreturn
-        (var _image (:jm_get (GameFeatureImageCacheFactory/jm_getInstance) (JR/className (jstatic_instance)) (brshift (JR/i32 (* _width 3)) 1) (brshift (JR/i32 (* _height 3)) 1)))
-        (var _graphics (:jm_getGraphics _image))
+        (var _image (JR/invoke (GameFeatureImageCacheFactory/jm_getInstance) :jm_get (JR/invoke (JR/classOf (jstatic_instance)) :jm_getName) (brshift (JR/i32 (* _width 3)) 1) (brshift (JR/i32 (* _height 3)) 1)))
+        (var _graphics (JR/invoke _image :jm_getGraphics))
         (var _tranlateX (brshift _width 2))
         (var _tranlateY (brshift _height 2))
-        (:jm_translate _graphics _tranlateX _tranlateY)
-        (:jm_paintXY _animationInterface _graphics 0 0)
-        (:jm_translate _graphics (JR/i32 (- _tranlateX)) (JR/i32 (- _tranlateY)))
-        (return jreturn _image))))
+        (JR/invoke _graphics :jm_translate _tranlateX _tranlateY)
+        (JR/invoke _animationInterface :jm_paintXY _graphics 0 0)
+        (JR/invoke _graphics :jm_translate (JR/i32 (- _tranlateX)) (JR/i32 (- _tranlateY)))
+        _image))
     
 (set jm_getInstanceWH (fn jm_getInstanceWH [this _width _height _animationInterface]
-    (label jreturn
-        (var _image (:jm_get (GameFeatureImageCacheFactory/jm_getInstance) (JR/className (jstatic_instance)) _width _height))
-        (var _graphics (:jm_getGraphics _image))
-        (:jm_paintXY _animationInterface _graphics 0 0)
-        (return jreturn _image))))
+        (var _image (JR/invoke (GameFeatureImageCacheFactory/jm_getInstance) :jm_get (JR/invoke (JR/classOf (jstatic_instance)) :jm_getName) _width _height))
+        (var _graphics (JR/invoke _image :jm_getGraphics))
+        (JR/invoke _animationInterface :jm_paintXY _graphics 0 0)
+        _image))
 
-(set jproto @{:jm_getInstanceTranslate jm_getInstanceTranslate :jm_getInstanceWH jm_getInstanceWH})
+(set jproto @{:java-type "AnimationFrameToImageUtil" :java-interfaces [] :jm_getInstanceTranslate jm_getInstanceTranslate :types_jm_getInstanceTranslate_3 ["Any" "INT" "INT" "Animation" ]  :jm_getInstanceTranslate_3 jm_getInstanceTranslate :jm_getInstanceWH jm_getInstanceWH :types_jm_getInstanceWH_3 ["Any" "INT" "INT" "Animation" ]  :jm_getInstanceWH_3 jm_getInstanceWH})
 
 

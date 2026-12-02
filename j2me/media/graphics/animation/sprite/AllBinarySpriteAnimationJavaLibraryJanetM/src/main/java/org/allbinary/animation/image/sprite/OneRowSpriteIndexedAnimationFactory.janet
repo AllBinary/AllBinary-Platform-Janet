@@ -35,29 +35,25 @@
 
     
 (set jm_createFactoryDX (fn jm_createFactoryDX [_image _dx _animationBehaviorFactory]
-    (label jreturn
-        (var _oneRowSpriteIndexedAnimationFactory (jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) (:jm_getHeight _image) (:jm_getHeight _image) 0 0 _animationBehaviorFactory))
-        (:jm_initW _oneRowSpriteIndexedAnimationFactory _dx)
-        (return jreturn _oneRowSpriteIndexedAnimationFactory))))
+        (var _oneRowSpriteIndexedAnimationFactory (jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) (JR/invoke _image :jm_getHeight) (JR/invoke _image :jm_getHeight) 0 0 _animationBehaviorFactory))
+        (JR/invoke _oneRowSpriteIndexedAnimationFactory :jm_initW _dx)
+        _oneRowSpriteIndexedAnimationFactory))
     
 (set jm_createFactoryDXY (fn jm_createFactoryDXY [_image _dx _dy _animationBehaviorFactory]
-    (label jreturn
-        (var _oneRowSpriteIndexedAnimationFactory (jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) (:jm_getHeight _image) (:jm_getHeight _image) 0 0 _animationBehaviorFactory))
-        (:jm_init _oneRowSpriteIndexedAnimationFactory _dx _dy)
-        (return jreturn _oneRowSpriteIndexedAnimationFactory))))
+        (var _oneRowSpriteIndexedAnimationFactory (jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) (JR/invoke _image :jm_getHeight) (JR/invoke _image :jm_getHeight) 0 0 _animationBehaviorFactory))
+        (JR/invoke _oneRowSpriteIndexedAnimationFactory :jm_init _dx _dy)
+        _oneRowSpriteIndexedAnimationFactory))
     
 (set jm_createFactoryWH (fn jm_createFactoryWH [_image _width _height _animationBehaviorFactory]
-    (label jreturn
-        (return jreturn (jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) _width _height 0 0 _animationBehaviorFactory)))))
+        (jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) _width _height 0 0 _animationBehaviorFactory)))
     
 (set jm_createFactory (fn jm_createFactory [_image _animationBehaviorFactory]
-    (label jreturn
-        (return jreturn (jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) (:jm_getHeight _image) (:jm_getHeight _image) 0 0 _animationBehaviorFactory)))))
+        (jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) (JR/invoke _image :jm_getHeight) (JR/invoke _image :jm_getHeight) 0 0 _animationBehaviorFactory)))
     
 (set jnew_7 (fn jnew_7 [_image _sequenceArray _width _height _dx _dy _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "OneRowSpriteIndexedAnimationFactory" :f_animationFactorySpriteScaleUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OneRowSpriteIndexedAnimationFactory" :jname "org.allbinary.animation.image.sprite.OneRowSpriteIndexedAnimationFactory" :f_animationFactorySpriteScaleUtil nil} jproto))
+        (JR/initReceiver this BaseImageAnimationFactory/jproto BaseImageAnimationFactory/jnew_7 _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
     (put this :f_animationFactorySpriteScaleUtil (AnimationFactorySpriteScaleUtil/jm_getInstance))
-        (JR/superInit this (BaseImageAnimationFactory/jnew_7 _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory))
     this))
     
 (set jm_init (fn jm_init [this _dx _dy]
@@ -65,18 +61,17 @@
         (set ((this :f_animationFactoryInitializationVisitor) :f_dy) _dy)))
     
 (set jm_initW (fn jm_initW [this _dx]
-        (:jm_init this _dx 0)
+        (JR/invoke this :jm_init _dx 0)
         (set ((this :f_animationFactoryInitializationVisitor) :f_dx) (JR/i32 (+ ((this :f_animationFactoryInitializationVisitor) :f_dx) (JR/i32 (- (brshift ((this :f_animationFactoryInitializationVisitor) :f_width) 2))))))))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (var _sprite (:jm_createImage (this :f_animationFactorySpriteScaleUtil) (:jm_getImage this) ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleWidth) ((this :f_scaleProperties) :f_scaleHeight)))
+        (var _sprite (JR/invoke (this :f_animationFactorySpriteScaleUtil) :jm_createImage (JR/invoke this :jm_getImage) ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleWidth) ((this :f_scaleProperties) :f_scaleHeight)))
         (if (or (not= ((this :f_animationFactoryInitializationVisitor) :f_dx) 0) (not= ((this :f_animationFactoryInitializationVisitor) :f_dy) 0))
             (do
-            (return jreturn (AdjustedSpriteIndexedAnimation/jnew_6 _sprite (:jm_getImage this) ((BasicColorUtil/jm_getInstance) :f_ZERO_ARRAY) ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))
+            (break (AdjustedSpriteIndexedAnimation/jnew_6 _sprite (JR/invoke this :jm_getImage) ((BasicColorUtil/jm_getInstance) :f_ZERO_ARRAY) ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
             (do
-            (return jreturn (SpriteIndexedAnimation/jnew_4 _sprite (:jm_getImage this) ((BasicColorUtil/jm_getInstance) :f_ZERO_ARRAY) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))))
+            (break (SpriteIndexedAnimation/jnew_4 _sprite (JR/invoke this :jm_getImage) ((BasicColorUtil/jm_getInstance) :f_ZERO_ARRAY) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance)))))))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_initW jm_initW :jm_getInstance jm_getInstance} BaseImageAnimationFactory/jproto))
+(set jproto (table/setproto @{:java-type "OneRowSpriteIndexedAnimationFactory" :java-interfaces [] :jm_init jm_init :jm_init_2 jm_init :jm_initW jm_initW :jm_initW_1 jm_initW :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance} BaseImageAnimationFactory/jproto))
 
 

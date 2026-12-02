@@ -28,23 +28,22 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LimitCommandsVisitor" :f_isNotSmallDisplay false} jproto))
+    (var this (JR/constructorTable @{:jclass "LimitCommandsVisitor" :jname "org.allbinary.graphics.form.item.LimitCommandsVisitor" :f_isNotSmallDisplay false} jproto))
+    (JR/initReceiver this Visitor/jproto Visitor/jnew_0)
     
-    (JR/superInit this (Visitor/jnew_0))
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
-        (set (this :f_isNotSmallDisplay) (or (and (:jm_isPortrait _displayInfo) (> (:jm_getLastHeight _displayInfo) ((ScreenInfo/jm_getInstance) :f_SMALL_WIDTH))) (and (not (:jm_isPortrait _displayInfo)) (> (:jm_getLastHeight _displayInfo) ((ScreenInfo/jm_getInstance) :f_SMALL_HEIGHT)))))
+        (set (this :f_isNotSmallDisplay) (or (and (JR/invoke _displayInfo :jm_isPortrait) (> (JR/invoke _displayInfo :jm_getLastHeight) ((ScreenInfo/jm_getInstance) :f_SMALL_WIDTH))) (and (not (JR/invoke _displayInfo :jm_isPortrait)) (> (JR/invoke _displayInfo :jm_getLastHeight) ((ScreenInfo/jm_getInstance) :f_SMALL_HEIGHT)))))
     this))
     
 (set jm_visit (fn jm_visit [this _anyType]
-    (label jreturn
         (var _command _anyType)
         (var _booleanFactory (BooleanFactory/jm_getInstance))
-        (if (or (or (or (this :f_isNotSmallDisplay) (= (:jm_getPriority _command) 1)) (= _command ((GameCommandsFactory/jm_getInstance) :f_EXIT_COMMAND))) (= _command ((GameCommandsFactory/jm_getInstance) :f_EXIT_WITHOUT_PROGRESS_COMMAND)))
+        (if (or (or (or (this :f_isNotSmallDisplay) (= (JR/invoke _command :jm_getPriority) 1)) (= _command ((GameCommandsFactory/jm_getInstance) :f_EXIT_COMMAND))) (= _command ((GameCommandsFactory/jm_getInstance) :f_EXIT_WITHOUT_PROGRESS_COMMAND)))
             (do
-            (return jreturn (_booleanFactory :f_TRUE)))
+            (break (_booleanFactory :f_TRUE)))
             (do
-            (return jreturn (_booleanFactory :f_FALSE)))))))
+            (break (_booleanFactory :f_FALSE))))))
 
-(set jproto (table/setproto @{:jm_visit jm_visit} Visitor/jproto))
+(set jproto (table/setproto @{:java-type "LimitCommandsVisitor" :java-interfaces [] :jm_visit jm_visit :types_jm_visit_1 ["Any" "Any" ]  :jm_visit_1 jm_visit} Visitor/jproto))
 
 

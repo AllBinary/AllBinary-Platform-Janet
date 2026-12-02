@@ -24,17 +24,15 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AndroidUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "AndroidUtil" :jname "org.allbinary.AndroidUtil"} jproto))
     this))
     
 (set jm_isMemoryRestrictive (fn jm_isMemoryRestrictive []
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_isAndroid (fn jm_isAndroid []
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{})
+(set jproto @{:java-type "AndroidUtil" :java-interfaces [] })
 
 

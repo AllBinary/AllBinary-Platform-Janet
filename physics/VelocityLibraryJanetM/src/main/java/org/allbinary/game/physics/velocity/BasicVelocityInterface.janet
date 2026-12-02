@@ -33,7 +33,7 @@
 (var jm_addVelocityi nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicVelocityInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicVelocityInterface" :jname "org.allbinary.game.physics.velocity.BasicVelocityInterface"} jproto))
     this))
 
     
@@ -73,6 +73,6 @@
 (set jm_addVelocityi (fn jm_addVelocityi [this _magnitude _angle _otherAngle]
     (error (JR/newException "AbstractMethodError" "addVelocityi"))))
 
-(set jproto @{:jm_getVelocityXBasicDecimalP jm_getVelocityXBasicDecimalP :jm_getVelocityYBasicDecimalP jm_getVelocityYBasicDecimalP :jm_zero jm_zero :jm_setVelocityWithBigDecimalAndDirection jm_setVelocityWithBigDecimalAndDirection :jm_addVelocityWithBigDecimalAndDirection jm_addVelocityWithBigDecimalAndDirection :jm_setVelocityWithDirection jm_setVelocityWithDirection :jm_addVelocityWithDirection jm_addVelocityWithDirection :jm_setVelocityWithBigDecimal jm_setVelocityWithBigDecimal :jm_addVelocityWithBigDecimal jm_addVelocityWithBigDecimal :jm_setVelocity jm_setVelocity :jm_addVelocity jm_addVelocity :jm_addVelocityi jm_addVelocityi})
+(set jproto @{:java-type "BasicVelocityInterface" :java-interfaces [] :jm_getVelocityXBasicDecimalP jm_getVelocityXBasicDecimalP :jm_getVelocityXBasicDecimalP_0 jm_getVelocityXBasicDecimalP :jm_getVelocityYBasicDecimalP jm_getVelocityYBasicDecimalP :jm_getVelocityYBasicDecimalP_0 jm_getVelocityYBasicDecimalP :jm_zero jm_zero :jm_zero_0 jm_zero :jm_setVelocityWithBigDecimalAndDirection jm_setVelocityWithBigDecimalAndDirection :types_jm_setVelocityWithBigDecimalAndDirection_3 ["Any" "BasicDecimal" "Direction" "Direction" ]  :jm_setVelocityWithBigDecimalAndDirection_3 jm_setVelocityWithBigDecimalAndDirection :jm_addVelocityWithBigDecimalAndDirection jm_addVelocityWithBigDecimalAndDirection :types_jm_addVelocityWithBigDecimalAndDirection_3 ["Any" "BasicDecimal" "Direction" "Direction" ]  :jm_addVelocityWithBigDecimalAndDirection_3 jm_addVelocityWithBigDecimalAndDirection :jm_setVelocityWithDirection jm_setVelocityWithDirection :types_jm_setVelocityWithDirection_3 ["Any" "LONG" "Direction" "Direction" ]  :jm_setVelocityWithDirection_3 jm_setVelocityWithDirection :jm_addVelocityWithDirection jm_addVelocityWithDirection :types_jm_addVelocityWithDirection_3 ["Any" "LONG" "Direction" "Direction" ]  :jm_addVelocityWithDirection_3 jm_addVelocityWithDirection :jm_setVelocityWithBigDecimal jm_setVelocityWithBigDecimal :types_jm_setVelocityWithBigDecimal_3 ["Any" "BasicDecimal" "Angle" "Angle" ]  :jm_setVelocityWithBigDecimal_3 jm_setVelocityWithBigDecimal :jm_addVelocityWithBigDecimal jm_addVelocityWithBigDecimal :types_jm_addVelocityWithBigDecimal_3 ["Any" "BasicDecimal" "Angle" "Angle" ]  :jm_addVelocityWithBigDecimal_3 jm_addVelocityWithBigDecimal :jm_setVelocity jm_setVelocity :types_jm_setVelocity_3 ["Any" "LONG" "Angle" "Angle" ]  :jm_setVelocity_3 jm_setVelocity :jm_addVelocity jm_addVelocity :types_jm_addVelocity_3 ["Any" "LONG" "Angle" "Angle" ]  :jm_addVelocity_3 jm_addVelocity :jm_addVelocityi jm_addVelocityi :jm_addVelocityi_3 jm_addVelocityi})
 
 

@@ -31,19 +31,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AndroidInfoFactory" :f_version 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AndroidInfoFactory" :jname "org.allbinary.android.AndroidInfoFactory" :f_version 0} jproto))
     (put this :f_version 8)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getVersion (fn jm_getVersion [this]
-    (label jreturn
-        (return jreturn (this :f_version)))))
+        (this :f_version)))
 
-(set jproto @{:jm_getVersion jm_getVersion})
+(set jproto @{:java-type "AndroidInfoFactory" :java-interfaces [] :jm_getVersion jm_getVersion :jm_getVersion_0 jm_getVersion})
 
 

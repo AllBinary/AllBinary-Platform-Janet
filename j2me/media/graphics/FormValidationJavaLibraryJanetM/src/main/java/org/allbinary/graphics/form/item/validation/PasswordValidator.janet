@@ -23,10 +23,10 @@
 
     
 (set jnew_4 (fn jnew_4 [_textFieldItem _min _max _allowOnEmpty]
-    (var this (table/setproto @{:jclass "PasswordValidator"} jproto))
-        (JR/superInit this (TextFieldItemValidator/jnew_4 _textFieldItem _min _max _allowOnEmpty))
+    (var this (JR/constructorTable @{:jclass "PasswordValidator" :jname "org.allbinary.graphics.form.item.validation.PasswordValidator"} jproto))
+        (JR/initReceiver this TextFieldItemValidator/jproto TextFieldItemValidator/jnew_4 _textFieldItem _min _max _allowOnEmpty)
     this))
 
-(set jproto (table/setproto @{} TextFieldItemValidator/jproto))
+(set jproto (table/setproto @{:java-type "PasswordValidator" :java-interfaces [] } TextFieldItemValidator/jproto))
 
 

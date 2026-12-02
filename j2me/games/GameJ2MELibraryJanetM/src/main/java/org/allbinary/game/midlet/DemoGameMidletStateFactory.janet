@@ -32,7 +32,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoGameMidletStateFactory" :f_NONE nil :f_START_DEMO nil :f_START_GAME nil :f_START_INPUT_MAPPING nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoGameMidletStateFactory" :jname "org.allbinary.game.midlet.DemoGameMidletStateFactory" :f_NONE nil :f_START_DEMO nil :f_START_GAME nil :f_START_INPUT_MAPPING nil} jproto))
     (put this :f_NONE (DemoGameMidletState/jnew_0))
     (put this :f_START_DEMO (DemoGameMidletState/jnew_0))
     (put this :f_START_GAME (DemoGameMidletState/jnew_0))
@@ -40,9 +40,8 @@
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_STATE)))))
+        (jstatic_STATE)))
 
-(set jproto @{})
+(set jproto @{:java-type "DemoGameMidletStateFactory" :java-interfaces [] })
 
 

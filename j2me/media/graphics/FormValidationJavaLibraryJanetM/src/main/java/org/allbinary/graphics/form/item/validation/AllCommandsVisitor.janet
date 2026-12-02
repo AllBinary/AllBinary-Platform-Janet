@@ -25,14 +25,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllCommandsVisitor"} jproto))
-    (JR/superInit this (Visitor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "AllCommandsVisitor" :jname "org.allbinary.graphics.form.item.validation.AllCommandsVisitor"} jproto))
+    (JR/initReceiver this Visitor/jproto Visitor/jnew_0)
     this))
     
 (set jm_visit (fn jm_visit [this _anyType]
-    (label jreturn
-        (return jreturn ((BooleanFactory/jm_getInstance) :f_TRUE)))))
+        ((BooleanFactory/jm_getInstance) :f_TRUE)))
 
-(set jproto (table/setproto @{:jm_visit jm_visit} Visitor/jproto))
+(set jproto (table/setproto @{:java-type "AllCommandsVisitor" :java-interfaces [] :jm_visit jm_visit :types_jm_visit_1 ["Any" "Any" ]  :jm_visit_1 jm_visit} Visitor/jproto))
 
 

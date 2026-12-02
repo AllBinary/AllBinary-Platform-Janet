@@ -25,25 +25,23 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MathUtil" :f_ACCURACY 0} jproto))
+    (var this (JR/constructorTable @{:jclass "MathUtil" :jname "org.allbinary.logic.math.MathUtil" :f_ACCURACY 0} jproto))
     (put this :f_ACCURACY 100)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getTotalDigits (fn jm_getTotalDigits [this _digits]
     (var _digits _digits)
-    (label jreturn
         (var _total 0)
         (do
             (while (> _digits 0)
                 (do
             (set _digits (JR/idiv _digits 10))
             (set _total (JR/i32 (+ _total 1))))))
-        (return jreturn _total))))
+        _total))
     
 (set jm_sqrt (fn jm_sqrt [this _value]
     (label jreturn
@@ -79,21 +77,17 @@
         (return jreturn _result))))
     
 (set jm_abs (fn jm_abs [this _value]
-    (label jreturn
-        (return jreturn (if (< _value 0) (JR/i32 (- _value)) _value)))))
+        (if (< _value 0) (JR/i32 (- _value)) _value)))
     
 (set jm_abslong (fn jm_abslong [this _value]
-    (label jreturn
-        (return jreturn (if (< _value 0) (- _value) _value)))))
+        (if (< _value 0) (- _value) _value)))
     
 (set jm_min (fn jm_min [this _value _value2]
-    (label jreturn
-        (return jreturn (if (<= _value _value2) _value _value2)))))
+        (if (<= _value _value2) _value _value2)))
     
 (set jm_max (fn jm_max [this _value _value2]
-    (label jreturn
-        (return jreturn (if (>= _value _value2) _value _value2)))))
+        (if (>= _value _value2) _value _value2)))
 
-(set jproto @{:jm_getTotalDigits jm_getTotalDigits :jm_sqrt jm_sqrt :jm_sqrtd jm_sqrtd :jm_abs jm_abs :jm_abslong jm_abslong :jm_min jm_min :jm_max jm_max})
+(set jproto @{:java-type "MathUtil" :java-interfaces [] :jm_getTotalDigits jm_getTotalDigits :jm_getTotalDigits_1 jm_getTotalDigits :jm_sqrt jm_sqrt :jm_sqrt_1 jm_sqrt :jm_sqrtd jm_sqrtd :jm_sqrtd_1 jm_sqrtd :jm_abs jm_abs :jm_abs_1 jm_abs :jm_abslong jm_abslong :jm_abslong_1 jm_abslong :jm_min jm_min :jm_min_2 jm_min :jm_max jm_max :jm_max_2 jm_max})
 
 

@@ -33,19 +33,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoLimitedCommandTextItemArrayFactory" :f_commandTextItemArrayFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoLimitedCommandTextItemArrayFactory" :jname "org.allbinary.game.displayable.canvas.DemoLimitedCommandTextItemArrayFactory" :f_commandTextItemArrayFactory nil} jproto))
     (put this :f_commandTextItemArrayFactory (CommandTextItemArrayFactory/jnew_1 (LimitCommandsVisitor/jnew_0)))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getCommandTextItemArrayFactory (fn jm_getCommandTextItemArrayFactory [this]
-    (label jreturn
-        (return jreturn (this :f_commandTextItemArrayFactory)))))
+        (this :f_commandTextItemArrayFactory)))
 
-(set jproto @{:jm_getCommandTextItemArrayFactory jm_getCommandTextItemArrayFactory})
+(set jproto @{:java-type "DemoLimitedCommandTextItemArrayFactory" :java-interfaces [] :jm_getCommandTextItemArrayFactory jm_getCommandTextItemArrayFactory :jm_getCommandTextItemArrayFactory_0 jm_getCommandTextItemArrayFactory})
 
 

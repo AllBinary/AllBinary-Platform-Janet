@@ -33,16 +33,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PointsUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "PointsUtil" :jname "org.allbinary.vector.PointsUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_adjustXY (fn jm_adjustXY [this _points _x _y]
-    (label jreturn
         (var _size (length _points))
         (var _newPoints (seq [jindex1 :range [0 _size]] (seq [jindex2 :range [0 0]] (array/new-filled 0 0))))
         (do
@@ -57,21 +55,19 @@
                     (do
                 (if (not= (((_points _index) _index2) 0) 1000)
                     (do
-                    (set (((_newPoints _index) _index2) 0) (JR/i32 (+ (((_points _index) _index2) 0) _x)))
-                    (set (((_newPoints _index) _index2) 1) (JR/i32 (+ (((_points _index) _index2) 1) _y))))
+                    (set (((_newPoints _index) _index2) 0) (JR/add (((_points _index) _index2) 0) _x true))
+                    (set (((_newPoints _index) _index2) 1) (JR/add (((_points _index) _index2) 1) _y true)))
                     (do
                     (set (((_newPoints _index) _index2) 0) 1000)
                     (set (((_newPoints _index) _index2) 1) 1000))))
                     (do (set _index2 (JR/i32 (+ _index2 1)))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _newPoints))))
+        _newPoints))
     
 (set jm_adjust_2 (fn jm_adjust_2 [this _points _both]
-    (label jreturn
-        (return jreturn (:jm_adjust_3 this _points _both _both)))))
+        (JR/invoke this :jm_adjust _points _both _both)))
     
 (set jm_adjust_3 (fn jm_adjust_3 [this _points _x _y]
-    (label jreturn
         (var _newPoints (seq [jindex1 :range [0 (length _points)]] (array/new-filled 2 0)))
         (do
             (var _index2 0)
@@ -79,14 +75,14 @@
                 (do
             (if (not= ((_points _index2) 0) 1000)
                 (do
-                (set ((_newPoints _index2) 0) (JR/i32 (+ ((_points _index2) 0) _x)))
-                (set ((_newPoints _index2) 1) (JR/i32 (+ ((_points _index2) 1) _y))))
+                (set ((_newPoints _index2) 0) (JR/add ((_points _index2) 0) _x true))
+                (set ((_newPoints _index2) 1) (JR/add ((_points _index2) 1) _y true)))
                 (do
                 (set ((_newPoints _index2) 0) 1000)
                 (set ((_newPoints _index2) 1) 1000))))
                 (do (set _index2 (JR/i32 (+ _index2 1))))))
-        (return jreturn _newPoints))))
+        _newPoints))
 
-(set jproto @{:jm_adjustXY jm_adjustXY :jm_adjust_2 jm_adjust_2 :jm_adjust_3 jm_adjust_3})
+(set jproto @{:java-type "PointsUtil" :java-interfaces [] :jm_adjustXY jm_adjustXY :jm_adjustXY_3 jm_adjustXY :jm_adjust_2 jm_adjust_2 :jm_adjust_3 jm_adjust_3})
 
 

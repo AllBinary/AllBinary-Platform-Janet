@@ -25,10 +25,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_imageArray]
-    (var this (table/setproto @{:jclass "ImageArraySingletonAnimationInterfaceFactory"} jproto))
-        (JR/superInit this (SingletonAnimationInterfaceFactory/jnew_1 (ImageArrayAnimation/jnew_2 _imageArray (AnimationBehavior/jm_getInstance))))
+    (var this (JR/constructorTable @{:jclass "ImageArraySingletonAnimationInterfaceFactory" :jname "org.allbinary.animation.image.ImageArraySingletonAnimationInterfaceFactory"} jproto))
+        (JR/initReceiver this SingletonAnimationInterfaceFactory/jproto SingletonAnimationInterfaceFactory/jnew_1 (ImageArrayAnimation/jnew_2 _imageArray (AnimationBehavior/jm_getInstance)))
     this))
 
-(set jproto (table/setproto @{} SingletonAnimationInterfaceFactory/jproto))
+(set jproto (table/setproto @{:java-type "ImageArraySingletonAnimationInterfaceFactory" :java-interfaces [] } SingletonAnimationInterfaceFactory/jproto))
 
 

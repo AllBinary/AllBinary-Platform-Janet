@@ -52,108 +52,103 @@
 
     
 (set jnew_2 (fn jnew_2 [_maxForwardVelocity _maxReverseVelocity]
-    (var this (table/setproto @{:jclass "VelocityProperties" :f_maxForwardVelocity 0 :f_maxReverseVelocity 0} jproto))
+    (var this (JR/constructorTable @{:jclass "VelocityProperties" :jname "org.allbinary.game.physics.velocity.VelocityProperties" :f_maxForwardVelocity 0 :f_maxReverseVelocity 0} jproto))
+    (JR/initReceiver this BasicVelocityProperties/jproto BasicVelocityProperties/jnew_0)
     
     
-    (JR/superInit this (BasicVelocityProperties/jnew_0))
-        (:jm_setMaxForwardVelocity this _maxForwardVelocity)
-        (:jm_setMaxReverseVelocity this _maxReverseVelocity)
+        (JR/invoke this :jm_setMaxForwardVelocity _maxForwardVelocity)
+        (JR/invoke this :jm_setMaxReverseVelocity _maxReverseVelocity)
     this))
     
 (set jm_getMaxForwardVelocity (fn jm_getMaxForwardVelocity [this]
-    (label jreturn
-        (return jreturn (this :f_maxForwardVelocity)))))
+        (this :f_maxForwardVelocity)))
     
 (set jm_setMaxForwardVelocity (fn jm_setMaxForwardVelocity [this _maxForwardVelocity]
         (set (this :f_maxForwardVelocity) _maxForwardVelocity)))
     
 (set jm_getMaxReverseVelocity (fn jm_getMaxReverseVelocity [this]
-    (label jreturn
-        (return jreturn (this :f_maxReverseVelocity)))))
+        (this :f_maxReverseVelocity)))
     
 (set jm_setMaxReverseVelocity (fn jm_setMaxReverseVelocity [this _maxReverseVelocity]
         (set (this :f_maxReverseVelocity) _maxReverseVelocity)))
     
 (set jm_limitMaxXYForwardVelocity (fn jm_limitMaxXYForwardVelocity [this]
-        (:jm_limitMaxXYVelocity this (:jm_getMaxForwardVelocity this))))
+        (JR/invoke this :jm_limitMaxXYVelocity (JR/invoke this :jm_getMaxForwardVelocity))))
     
 (set jm_limitMaxXYReverseVelocity (fn jm_limitMaxXYReverseVelocity [this]
-        (:jm_limitMaxXYVelocity this (:jm_getMaxReverseVelocity this))))
+        (JR/invoke this :jm_limitMaxXYVelocity (JR/invoke this :jm_getMaxReverseVelocity))))
     
 (set jm_limitMaxYForwardVelocity (fn jm_limitMaxYForwardVelocity [this]
-        (:jm_limitMaxYVelocity this (:jm_getMaxForwardVelocity this))))
+        (JR/invoke this :jm_limitMaxYVelocity (JR/invoke this :jm_getMaxForwardVelocity))))
     
 (set jm_limitMaxYReverseVelocity (fn jm_limitMaxYReverseVelocity [this]
-        (:jm_limitMaxYVelocity this (:jm_getMaxReverseVelocity this))))
+        (JR/invoke this :jm_limitMaxYVelocity (JR/invoke this :jm_getMaxReverseVelocity))))
     
 (set jm_limitMaxXForwardVelocity (fn jm_limitMaxXForwardVelocity [this]
-        (:jm_limitMaxXVelocity this (:jm_getMaxForwardVelocity this))))
+        (JR/invoke this :jm_limitMaxXVelocity (JR/invoke this :jm_getMaxForwardVelocity))))
     
 (set jm_limitMaxXReverseVelocity (fn jm_limitMaxXReverseVelocity [this]
-        (:jm_limitMaxXVelocity this (:jm_getMaxReverseVelocity this))))
+        (JR/invoke this :jm_limitMaxXVelocity (JR/invoke this :jm_getMaxReverseVelocity))))
     
 (set jm_isOverXYMaxForwardVelocity (fn jm_isOverXYMaxForwardVelocity [this]
-    (label jreturn
-        (return jreturn (:jm_isOverXYMaxVelocity this (:jm_getMaxForwardVelocity this))))))
+        (JR/invoke this :jm_isOverXYMaxVelocity (JR/invoke this :jm_getMaxForwardVelocity))))
     
 (set jm_isOverXYMaxReverseVelocity (fn jm_isOverXYMaxReverseVelocity [this]
-    (label jreturn
-        (return jreturn (:jm_isOverXYMaxVelocity this (:jm_getMaxReverseVelocity this))))))
+        (JR/invoke this :jm_isOverXYMaxVelocity (JR/invoke this :jm_getMaxReverseVelocity))))
     
 (set jm_limitXYToForwardAndReverseMaxVelocity (fn jm_limitXYToForwardAndReverseMaxVelocity [this]
-        (:jm_limitMaxXYForwardVelocity this)
-        (:jm_limitMaxXYReverseVelocity this)))
+        (JR/invoke this :jm_limitMaxXYForwardVelocity)
+        (JR/invoke this :jm_limitMaxXYReverseVelocity)))
     
 (set jm_limitMaxXYVelocity (fn jm_limitMaxXYVelocity [this _maxVelocity]
-        (:jm_limitMaxXVelocity this _maxVelocity)
-        (:jm_limitMaxYVelocity this _maxVelocity)))
+        (JR/invoke this :jm_limitMaxXVelocity _maxVelocity)
+        (JR/invoke this :jm_limitMaxYVelocity _maxVelocity)))
     
 (set jm_limitMaxPositiveYVelocity (fn jm_limitMaxPositiveYVelocity [this _maxVelocity]
-        (if (> (JR/className (this :f_velocityYBasicDecimal)) _maxVelocity)
+        (if (> (JR/invoke (this :f_velocityYBasicDecimal) :jm_getUnscaled) _maxVelocity)
             (do
-            (JR/className (this :f_velocityYBasicDecimal))))))
+            (JR/invoke (this :f_velocityYBasicDecimal) :jm_setint _maxVelocity)))))
     
 (set jm_limitMaxNegativeYVelocity (fn jm_limitMaxNegativeYVelocity [this _maxVelocity]
-        (if (< (JR/className (this :f_velocityYBasicDecimal)) (JR/i32 (- _maxVelocity)))
+        (if (< (JR/invoke (this :f_velocityYBasicDecimal) :jm_getUnscaled) (JR/i32 (- _maxVelocity)))
             (do
-            (JR/className (this :f_velocityYBasicDecimal))))))
+            (JR/invoke (this :f_velocityYBasicDecimal) :jm_setint (JR/i32 (- _maxVelocity)))))))
     
 (set jm_limitMaxYVelocity (fn jm_limitMaxYVelocity [this _maxVelocity]
-        (:jm_limitMaxPositiveYVelocity this _maxVelocity)
-        (:jm_limitMaxNegativeYVelocity this _maxVelocity)))
+        (JR/invoke this :jm_limitMaxPositiveYVelocity _maxVelocity)
+        (JR/invoke this :jm_limitMaxNegativeYVelocity _maxVelocity)))
     
 (set jm_limitMaxXVelocity (fn jm_limitMaxXVelocity [this _maxVelocity]
-        (if (> (JR/className (this :f_velocityXBasicDecimal)) _maxVelocity)
+        (if (> (JR/invoke (this :f_velocityXBasicDecimal) :jm_getUnscaled) _maxVelocity)
             (do
-            (JR/className (this :f_velocityXBasicDecimal))))
-        (if (< (JR/className (this :f_velocityXBasicDecimal)) (JR/i32 (- _maxVelocity)))
+            (JR/invoke (this :f_velocityXBasicDecimal) :jm_setint _maxVelocity)))
+        (if (< (JR/invoke (this :f_velocityXBasicDecimal) :jm_getUnscaled) (JR/i32 (- _maxVelocity)))
             (do
-            (JR/className (this :f_velocityXBasicDecimal))))))
+            (JR/invoke (this :f_velocityXBasicDecimal) :jm_setint (JR/i32 (- _maxVelocity)))))))
     
 (set jm_isOverXYMaxVelocity (fn jm_isOverXYMaxVelocity [this _maxVelocity]
-    (label jreturn
-        (if (> (JR/className (this :f_velocityXBasicDecimal)) _maxVelocity)
+        (if (> (JR/invoke (this :f_velocityXBasicDecimal) :jm_getUnscaled) _maxVelocity)
             (do
-            (return jreturn true)))
-        (if (< (JR/className (this :f_velocityXBasicDecimal)) (JR/i32 (- _maxVelocity)))
+            (break true)))
+        (if (< (JR/invoke (this :f_velocityXBasicDecimal) :jm_getUnscaled) (JR/i32 (- _maxVelocity)))
             (do
-            (return jreturn true)))
-        (if (> (JR/className (this :f_velocityYBasicDecimal)) _maxVelocity)
+            (break true)))
+        (if (> (JR/invoke (this :f_velocityYBasicDecimal) :jm_getUnscaled) _maxVelocity)
             (do
-            (return jreturn true)))
-        (if (< (JR/className (this :f_velocityYBasicDecimal)) (JR/i32 (- _maxVelocity)))
+            (break true)))
+        (if (< (JR/invoke (this :f_velocityYBasicDecimal) :jm_getUnscaled) (JR/i32 (- _maxVelocity)))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_setVelocityi (fn jm_setVelocityi [this _magnitude _angle _otherAngle]
-        ((get BasicVelocityProperties/jproto :jm_setVelocityi) this _magnitude _angle _otherAngle)
-        (:jm_limitXYToForwardAndReverseMaxVelocity this)))
+        (JR/invokeFrom BasicVelocityProperties/jproto this :jm_setVelocityi _magnitude _angle _otherAngle)
+        (JR/invoke this :jm_limitXYToForwardAndReverseMaxVelocity)))
     
 (set jm_addVelocityi (fn jm_addVelocityi [this _magnitude _angle _otherAngle]
-        ((get BasicVelocityProperties/jproto :jm_addVelocityi) this _magnitude _angle _otherAngle)
-        (:jm_limitXYToForwardAndReverseMaxVelocity this)))
+        (JR/invokeFrom BasicVelocityProperties/jproto this :jm_addVelocityi _magnitude _angle _otherAngle)
+        (JR/invoke this :jm_limitXYToForwardAndReverseMaxVelocity)))
 
-(set jproto (table/setproto @{:jm_getMaxForwardVelocity jm_getMaxForwardVelocity :jm_setMaxForwardVelocity jm_setMaxForwardVelocity :jm_getMaxReverseVelocity jm_getMaxReverseVelocity :jm_setMaxReverseVelocity jm_setMaxReverseVelocity :jm_limitMaxXYForwardVelocity jm_limitMaxXYForwardVelocity :jm_limitMaxXYReverseVelocity jm_limitMaxXYReverseVelocity :jm_limitMaxYForwardVelocity jm_limitMaxYForwardVelocity :jm_limitMaxYReverseVelocity jm_limitMaxYReverseVelocity :jm_limitMaxXForwardVelocity jm_limitMaxXForwardVelocity :jm_limitMaxXReverseVelocity jm_limitMaxXReverseVelocity :jm_isOverXYMaxForwardVelocity jm_isOverXYMaxForwardVelocity :jm_isOverXYMaxReverseVelocity jm_isOverXYMaxReverseVelocity :jm_limitXYToForwardAndReverseMaxVelocity jm_limitXYToForwardAndReverseMaxVelocity :jm_limitMaxXYVelocity jm_limitMaxXYVelocity :jm_limitMaxPositiveYVelocity jm_limitMaxPositiveYVelocity :jm_limitMaxNegativeYVelocity jm_limitMaxNegativeYVelocity :jm_limitMaxYVelocity jm_limitMaxYVelocity :jm_limitMaxXVelocity jm_limitMaxXVelocity :jm_isOverXYMaxVelocity jm_isOverXYMaxVelocity :jm_setVelocityi jm_setVelocityi :jm_addVelocityi jm_addVelocityi} BasicVelocityProperties/jproto))
+(set jproto (table/setproto @{:java-type "VelocityProperties" :java-interfaces ["VelocityInterface" ] :jm_getMaxForwardVelocity jm_getMaxForwardVelocity :jm_getMaxForwardVelocity_0 jm_getMaxForwardVelocity :jm_setMaxForwardVelocity jm_setMaxForwardVelocity :jm_setMaxForwardVelocity_1 jm_setMaxForwardVelocity :jm_getMaxReverseVelocity jm_getMaxReverseVelocity :jm_getMaxReverseVelocity_0 jm_getMaxReverseVelocity :jm_setMaxReverseVelocity jm_setMaxReverseVelocity :jm_setMaxReverseVelocity_1 jm_setMaxReverseVelocity :jm_limitMaxXYForwardVelocity jm_limitMaxXYForwardVelocity :jm_limitMaxXYForwardVelocity_0 jm_limitMaxXYForwardVelocity :jm_limitMaxXYReverseVelocity jm_limitMaxXYReverseVelocity :jm_limitMaxXYReverseVelocity_0 jm_limitMaxXYReverseVelocity :jm_limitMaxYForwardVelocity jm_limitMaxYForwardVelocity :jm_limitMaxYForwardVelocity_0 jm_limitMaxYForwardVelocity :jm_limitMaxYReverseVelocity jm_limitMaxYReverseVelocity :jm_limitMaxYReverseVelocity_0 jm_limitMaxYReverseVelocity :jm_limitMaxXForwardVelocity jm_limitMaxXForwardVelocity :jm_limitMaxXForwardVelocity_0 jm_limitMaxXForwardVelocity :jm_limitMaxXReverseVelocity jm_limitMaxXReverseVelocity :jm_limitMaxXReverseVelocity_0 jm_limitMaxXReverseVelocity :jm_isOverXYMaxForwardVelocity jm_isOverXYMaxForwardVelocity :jm_isOverXYMaxForwardVelocity_0 jm_isOverXYMaxForwardVelocity :jm_isOverXYMaxReverseVelocity jm_isOverXYMaxReverseVelocity :jm_isOverXYMaxReverseVelocity_0 jm_isOverXYMaxReverseVelocity :jm_limitXYToForwardAndReverseMaxVelocity jm_limitXYToForwardAndReverseMaxVelocity :jm_limitXYToForwardAndReverseMaxVelocity_0 jm_limitXYToForwardAndReverseMaxVelocity :jm_limitMaxXYVelocity jm_limitMaxXYVelocity :jm_limitMaxXYVelocity_1 jm_limitMaxXYVelocity :jm_limitMaxPositiveYVelocity jm_limitMaxPositiveYVelocity :jm_limitMaxPositiveYVelocity_1 jm_limitMaxPositiveYVelocity :jm_limitMaxNegativeYVelocity jm_limitMaxNegativeYVelocity :jm_limitMaxNegativeYVelocity_1 jm_limitMaxNegativeYVelocity :jm_limitMaxYVelocity jm_limitMaxYVelocity :jm_limitMaxYVelocity_1 jm_limitMaxYVelocity :jm_limitMaxXVelocity jm_limitMaxXVelocity :jm_limitMaxXVelocity_1 jm_limitMaxXVelocity :jm_isOverXYMaxVelocity jm_isOverXYMaxVelocity :jm_isOverXYMaxVelocity_1 jm_isOverXYMaxVelocity :jm_setVelocityi jm_setVelocityi :jm_setVelocityi_3 jm_setVelocityi :jm_addVelocityi jm_addVelocityi :jm_addVelocityi_3 jm_addVelocityi} BasicVelocityProperties/jproto))
 
 

@@ -66,14 +66,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLConfiguration" :f_logUtil nil :f_FILE nil :f_commonStrings nil :f_tsUtil nil :f_opengl false :f_type nil :f_imageColor nil :f_color nil :f_versionSelector nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLConfiguration" :jname "org.allbinary.graphics.opengles.OpenGLConfiguration" :f_logUtil nil :f_FILE nil :f_commonStrings nil :f_tsUtil nil :f_opengl false :f_type nil :f_imageColor nil :f_color nil :f_versionSelector nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_FILE "OpenGLConfiguration.dat")
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
@@ -85,127 +84,127 @@
     (put this :f_versionSelector ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL_AUTO_SELECT))
         (try
             (do
-            (if (:jm_isFile (FileFactory/jm_getInstance) (this :f_FILE))
+            (if (JR/invoke (FileFactory/jm_getInstance) :jm_isFile (this :f_FILE))
                 (do
-                (:jm_read this))
+                (JR/invoke this :jm_read))
                 (do
-                (:jm_write this))))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
+                (JR/invoke this :jm_write))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
     this))
     
 (set jm_read (fn jm_read [this]
         (var _openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
         (var _fileInputStreamFactory (FileStreamFactory/jm_getInstance))
-        (var _fileInputStream (:jm_getFileInputStreamInstance _fileInputStreamFactory ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (this :f_FILE)))
+        (var _fileInputStream (JR/invoke _fileInputStreamFactory :jm_getFileInputStreamInstance ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (this :f_FILE)))
         (var _dataInputStream (DataInputStream/jnew_1 _fileInputStream))
-        (var _openGLValue (:jm_readInt _dataInputStream))
+        (var _openGLValue (JR/invoke _dataInputStream :jm_readInt))
         (if (= _openGLValue 0)
             (do
-            (:jm_setOpenGL this false))
+            (JR/invoke this :jm_setOpenGL false))
             (if (= _openGLValue 1)
             (do
-            (:jm_setOpenGL this true))
+            (JR/invoke this :jm_setOpenGL true))
             (do
             (error (JR/newException "Exception" "Invalid OpenGL Setting")))))
-        (var _version (:jm_readUTF _dataInputStream))
-        (if (= (:jm_compareTo (this :f_tsUtil) _version (JR/className (_openGLFeatureFactory :f_OPENGL_AUTO_SELECT))) 0)
+        (var _version (JR/invoke _dataInputStream :jm_readUTF))
+        (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _version (JR/invoke (_openGLFeatureFactory :f_OPENGL_AUTO_SELECT) :jm_getName)) 0)
             (do
-            (:jm_setVersionSelector this (_openGLFeatureFactory :f_OPENGL_AUTO_SELECT)))
-            (if (= (:jm_compareTo (this :f_tsUtil) _version (JR/className (_openGLFeatureFactory :f_OPENGL_MINIMUM))) 0)
+            (JR/invoke this :jm_setVersionSelector (_openGLFeatureFactory :f_OPENGL_AUTO_SELECT)))
+            (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _version (JR/invoke (_openGLFeatureFactory :f_OPENGL_MINIMUM) :jm_getName)) 0)
             (do
-            (:jm_setVersionSelector this (_openGLFeatureFactory :f_OPENGL_MINIMUM)))
+            (JR/invoke this :jm_setVersionSelector (_openGLFeatureFactory :f_OPENGL_MINIMUM)))
             (do
             (error (JR/newException "Exception" (string "OpenGLConfiguration: Error reading version selector: " _version))))))
-        (var _type (:jm_readUTF _dataInputStream))
-        (if (= (:jm_compareTo (this :f_tsUtil) _type (JR/className (_openGLFeatureFactory :f_OPENGL_AS_GAME_THREAD))) 0)
+        (var _type (JR/invoke _dataInputStream :jm_readUTF))
+        (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _type (JR/invoke (_openGLFeatureFactory :f_OPENGL_AS_GAME_THREAD) :jm_getName)) 0)
             (do
-            (:jm_setType this (_openGLFeatureFactory :f_OPENGL_AS_GAME_THREAD)))
-            (if (= (:jm_compareTo (this :f_tsUtil) _type (JR/className (_openGLFeatureFactory :f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS))) 0)
+            (JR/invoke this :jm_setType (_openGLFeatureFactory :f_OPENGL_AS_GAME_THREAD)))
+            (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _type (JR/invoke (_openGLFeatureFactory :f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS) :jm_getName)) 0)
             (do
-            (:jm_setType this (_openGLFeatureFactory :f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)))
+            (JR/invoke this :jm_setType (_openGLFeatureFactory :f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)))
             (do
             (error (JR/newException "Exception" "OpenGLConfiguration: Error reading image color")))))
-        (var _imageColor (:jm_readUTF _dataInputStream))
-        (if (= (:jm_compareTo (this :f_tsUtil) _imageColor (JR/className (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444))) 0)
+        (var _imageColor (JR/invoke _dataInputStream :jm_readUTF))
+        (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _imageColor (JR/invoke (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444) :jm_getName)) 0)
             (do
-            (:jm_setImageColor this (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444)))
-            (if (= (:jm_compareTo (this :f_tsUtil) _imageColor (JR/className (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444))) 0)
+            (JR/invoke this :jm_setImageColor (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444)))
+            (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _imageColor (JR/invoke (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444) :jm_getName)) 0)
             (do
-            (:jm_setImageColor this (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444)))
-            (if (= (:jm_compareTo (this :f_tsUtil) _imageColor (JR/className (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444))) 0)
+            (JR/invoke this :jm_setImageColor (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444)))
+            (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _imageColor (JR/invoke (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444) :jm_getName)) 0)
             (do
-            (:jm_setImageColor this (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444)))
+            (JR/invoke this :jm_setImageColor (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444)))
             (do
             (error (JR/newException "Exception" (string "OpenGLConfiguration: Error reading image color: " _imageColor)))))))
-        (var _color (:jm_readUTF _dataInputStream))
-        (if (= (:jm_compareTo (this :f_tsUtil) _color (JR/className (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_4444))) 0)
+        (var _color (JR/invoke _dataInputStream :jm_readUTF))
+        (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _color (JR/invoke (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_4444) :jm_getName)) 0)
             (do
-            (:jm_setColor this (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_4444)))
-            (if (= (:jm_compareTo (this :f_tsUtil) _color (JR/className (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_565))) 0)
+            (JR/invoke this :jm_setColor (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_4444)))
+            (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _color (JR/invoke (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_565) :jm_getName)) 0)
             (do
-            (:jm_setColor this (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_565)))
-            (if (= (:jm_compareTo (this :f_tsUtil) _color (JR/className (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_8888))) 0)
+            (JR/invoke this :jm_setColor (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_565)))
+            (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _color (JR/invoke (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_8888) :jm_getName)) 0)
             (do
-            (:jm_setColor this (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_8888)))
+            (JR/invoke this :jm_setColor (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_8888)))
             (do
             (error (JR/newException "Exception" (string "OpenGLConfiguration: Error reading color: " _color)))))))
-        (PreLogUtil/jm_put (string "Read Configuration: " (:jm_toString this)) this "read")))
+        (PreLogUtil/jm_put (string "Read Configuration: " (JR/invoke this :jm_toString)) this "read")))
     
 (set jm_write (fn jm_write [this]
         (var _closeable (NullCloseable/jstatic_NULL_CLOSEABLE))
         (defer (do
-            (:jm_close (StreamUtil/jm_getInstance) _closeable))
+            (JR/invoke (StreamUtil/jm_getInstance) :jm_close _closeable))
             (try
             (do
-            (PreLogUtil/jm_put (string "Write Configuration: " (:jm_toString this)) this "write")
+            (PreLogUtil/jm_put (string "Write Configuration: " (JR/invoke this :jm_toString)) this "write")
             (var _fileInputStreamFactory (FileStreamFactory/jm_getInstance))
-            (var _fileOutputStream (:jm_getFileOutputStreamInstance _fileInputStreamFactory ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (this :f_FILE)))
+            (var _fileOutputStream (JR/invoke _fileInputStreamFactory :jm_getFileOutputStreamInstance ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (this :f_FILE)))
             (var _dataOutputStream (AbDataOutputStream/jnew_1 _fileOutputStream))
             (set _closeable _dataOutputStream)
-            (if (:jm_isOpenGL this)
+            (if (JR/invoke this :jm_isOpenGL)
                 (do
-                (:jm_writeInt _dataOutputStream 1))
+                (JR/invoke _dataOutputStream :jm_writeInt 1))
                 (do
-                (:jm_writeInt _dataOutputStream 0)))
-            (:jm_writeUTF _dataOutputStream (:jm_getName (:jm_getVersionSelector this)))
-            (:jm_writeUTF _dataOutputStream (:jm_getName (:jm_getType this)))
-            (:jm_writeUTF _dataOutputStream (:jm_getName (:jm_getImageColor this)))
-            (:jm_writeUTF _dataOutputStream (:jm_getName (:jm_getColor this)))
-            (:jm_flush _dataOutputStream))
-            ([_e] (do
+                (JR/invoke _dataOutputStream :jm_writeInt 0)))
+            (JR/invoke _dataOutputStream :jm_writeUTF (JR/invoke (JR/invoke this :jm_getVersionSelector) :jm_getName))
+            (JR/invoke _dataOutputStream :jm_writeUTF (JR/invoke (JR/invoke this :jm_getType) :jm_getName))
+            (JR/invoke _dataOutputStream :jm_writeUTF (JR/invoke (JR/invoke this :jm_getImageColor) :jm_getName))
+            (JR/invoke _dataOutputStream :jm_writeUTF (JR/invoke (JR/invoke this :jm_getColor) :jm_getName))
+            (JR/invoke _dataOutputStream :jm_flush))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error _e)))))))
     
 (set jm_init (fn jm_init [this]
         (var _features (Features/jm_getInstance))
-        (if (:jm_isChangedFeature (ChangedGameFeatureListener/jm_getInstance) ((MainFeatureFactory/jm_getInstance) :f_STATIC))
+        (if (JR/invoke (ChangedGameFeatureListener/jm_getInstance) :jm_isChangedFeature ((MainFeatureFactory/jm_getInstance) :f_STATIC))
             (do
             (var _openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
-            (if (:jm_isOpenGL this)
+            (if (JR/invoke this :jm_isOpenGL)
                 (do
-                (if (or (or (:jm_isFeature _features (_openGLFeatureFactory :f_OPENGL_2D)) (:jm_isFeature _features (_openGLFeatureFactory :f_OPENGL_3D))) (:jm_isFeature _features (_openGLFeatureFactory :f_OPENGL_2D_AND_3D)))
+                (if (or (or (JR/invoke _features :jm_isFeature (_openGLFeatureFactory :f_OPENGL_2D)) (JR/invoke _features :jm_isFeature (_openGLFeatureFactory :f_OPENGL_3D))) (JR/invoke _features :jm_isFeature (_openGLFeatureFactory :f_OPENGL_2D_AND_3D)))
                     (do
-                    (if (not (:jm_isDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL)))
+                    (if (not (JR/invoke _features :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL)))
                         (do
-                        (:jm_putF (this :f_logUtil) "Turning on OpenGL as Default" this ((this :f_commonStrings) :f_INIT))
-                        (:jm_addDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
-                        (:jm_putF (this :f_logUtil) (string "Using OpenGL Type Feature: " (JR/str (:jm_getType this))) this ((this :f_commonStrings) :f_INIT))
-                        (:jm_addDefault _features (:jm_getType this))
-                        (:jm_putF (this :f_logUtil) (string "Using OpenGL ImageColor Feature: " (JR/str (:jm_getImageColor this))) this ((this :f_commonStrings) :f_INIT))
-                        (:jm_addDefault _features (:jm_getImageColor this))
-                        (:jm_putF (this :f_logUtil) (string "Using OpenGL Color Feature: " (JR/str (:jm_getColor this))) this ((this :f_commonStrings) :f_INIT))
-                        (:jm_addDefault _features (:jm_getColor this))
-                        (:jm_putF (this :f_logUtil) (string "Using OpenGL Version Selector Feature: " (JR/str (:jm_getVersionSelector this))) this ((this :f_commonStrings) :f_INIT))
-                        (:jm_addDefault _features (:jm_getVersionSelector this)))))
+                        (JR/invoke (this :f_logUtil) :jm_putF "Turning on OpenGL as Default" this ((this :f_commonStrings) :f_INIT))
+                        (JR/invoke _features :jm_addDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
+                        (JR/invoke (this :f_logUtil) :jm_putF (string "Using OpenGL Type Feature: " (JR/str (JR/invoke this :jm_getType))) this ((this :f_commonStrings) :f_INIT))
+                        (JR/invoke _features :jm_addDefault (JR/invoke this :jm_getType))
+                        (JR/invoke (this :f_logUtil) :jm_putF (string "Using OpenGL ImageColor Feature: " (JR/str (JR/invoke this :jm_getImageColor))) this ((this :f_commonStrings) :f_INIT))
+                        (JR/invoke _features :jm_addDefault (JR/invoke this :jm_getImageColor))
+                        (JR/invoke (this :f_logUtil) :jm_putF (string "Using OpenGL Color Feature: " (JR/str (JR/invoke this :jm_getColor))) this ((this :f_commonStrings) :f_INIT))
+                        (JR/invoke _features :jm_addDefault (JR/invoke this :jm_getColor))
+                        (JR/invoke (this :f_logUtil) :jm_putF (string "Using OpenGL Version Selector Feature: " (JR/str (JR/invoke this :jm_getVersionSelector))) this ((this :f_commonStrings) :f_INIT))
+                        (JR/invoke _features :jm_addDefault (JR/invoke this :jm_getVersionSelector)))))
                     (do
-                    (:jm_putF (this :f_logUtil) "OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)" this ((this :f_commonStrings) :f_INIT)))))
+                    (JR/invoke (this :f_logUtil) :jm_putF "OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)" this ((this :f_commonStrings) :f_INIT)))))
                 (do
-                (:jm_putF (this :f_logUtil) "OpenGL is Off" this ((this :f_commonStrings) :f_INIT)))))
+                (JR/invoke (this :f_logUtil) :jm_putF "OpenGL is Off" this ((this :f_commonStrings) :f_INIT)))))
             (do
-            (if (and (:jm_isOpenGL this) (not (:jm_isDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))))
+            (if (and (JR/invoke this :jm_isOpenGL) (not (JR/invoke _features :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))))
                 (do
                 (PreLogUtil/jm_put "OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)" this ((this :f_commonStrings) :f_INIT))))))
-        (PreLogUtil/jm_put (:jm_toString this) this ((this :f_commonStrings) :f_INIT))))
+        (PreLogUtil/jm_put (JR/invoke this :jm_toString) this ((this :f_commonStrings) :f_INIT))))
     
 (set jm_update (fn jm_update [this _gameFeature _colorLocked]
         (var _features (Features/jm_getInstance))
@@ -213,113 +212,107 @@
         (var _modified false)
         (if (= _gameFeature (_openGLFeatureFactory :f_OPENGL))
             (do
-            (if (:jm_isFeature _features _gameFeature)
+            (if (JR/invoke _features :jm_isFeature _gameFeature)
                 (do
-                (if (not (:jm_isOpenGL this))
+                (if (not (JR/invoke this :jm_isOpenGL))
                     (do
-                    (:jm_setOpenGL this true)
+                    (JR/invoke this :jm_setOpenGL true)
                     (set _modified true))))
                 (do
-                (if (:jm_isOpenGL this)
+                (if (JR/invoke this :jm_isOpenGL)
                     (do
-                    (:jm_setOpenGL this false)
+                    (JR/invoke this :jm_setOpenGL false)
                     (set _modified true)))))))
         (if (or (= _gameFeature (_openGLFeatureFactory :f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) (= _gameFeature (_openGLFeatureFactory :f_OPENGL_AS_GAME_THREAD)))
             (do
-            (if (:jm_isFeature _features _gameFeature)
+            (if (JR/invoke _features :jm_isFeature _gameFeature)
                 (do
-                (if (not= _gameFeature (:jm_getType this))
+                (if (not= _gameFeature (JR/invoke this :jm_getType))
                     (do
-                    (:jm_setType this _gameFeature)
+                    (JR/invoke this :jm_setType _gameFeature)
                     (set _modified true)))))))
         (if (or (or (= _gameFeature (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444)) (= _gameFeature (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_565))) (= _gameFeature (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_8888)))
             (do
-            (if (:jm_isFeature _features _gameFeature)
+            (if (JR/invoke _features :jm_isFeature _gameFeature)
                 (do
-                (if (not= (:jm_getImageColor this) _gameFeature)
+                (if (not= (JR/invoke this :jm_getImageColor) _gameFeature)
                     (do
-                    (:jm_setImageColor this _gameFeature)
+                    (JR/invoke this :jm_setImageColor _gameFeature)
                     (if _colorLocked
                         (do
                         (if (= _gameFeature (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444))
                             (do
-                            (:jm_setColor this (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_4444)))
+                            (JR/invoke this :jm_setColor (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_4444)))
                             (if (= _gameFeature (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_565))
                             (do
-                            (:jm_setColor this (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_565)))
+                            (JR/invoke this :jm_setColor (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_565)))
                             (if (= _gameFeature (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_8888))
                             (do
-                            (:jm_setColor this (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_8888))))))))
+                            (JR/invoke this :jm_setColor (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_8888))))))))
                     (set _modified true)))))))
         (if (or (or (= _gameFeature (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_4444)) (= _gameFeature (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_565))) (= _gameFeature (_openGLFeatureFactory :f_OPENGL_COLOR_DEPTH_8888)))
             (do
-            (if (:jm_isFeature _features _gameFeature)
+            (if (JR/invoke _features :jm_isFeature _gameFeature)
                 (do
-                (if (not= (:jm_getColor this) _gameFeature)
+                (if (not= (JR/invoke this :jm_getColor) _gameFeature)
                     (do
-                    (:jm_setColor this _gameFeature)
+                    (JR/invoke this :jm_setColor _gameFeature)
                     (set _modified true)))))))
         (if (or (= _gameFeature (_openGLFeatureFactory :f_OPENGL_AUTO_SELECT)) (= _gameFeature (_openGLFeatureFactory :f_OPENGL_MINIMUM)))
             (do
-            (if (:jm_isFeature _features _gameFeature)
+            (if (JR/invoke _features :jm_isFeature _gameFeature)
                 (do
-                (:jm_setVersionSelector this _gameFeature)))
+                (JR/invoke this :jm_setVersionSelector _gameFeature)))
             (set _modified true)))
         (if _modified
             (do
-            (:jm_write this)))))
+            (JR/invoke this :jm_write)))))
     
 (set jm_setOpenGL (fn jm_setOpenGL [this _opengl]
         (set (this :f_opengl) _opengl)))
     
 (set jm_isOpenGL (fn jm_isOpenGL [this]
-    (label jreturn
-        (return jreturn (this :f_opengl)))))
+        (this :f_opengl)))
     
 (set jm_setImageColor (fn jm_setImageColor [this _imageColor]
         (set (this :f_imageColor) _imageColor)))
     
 (set jm_getImageColor (fn jm_getImageColor [this]
-    (label jreturn
-        (return jreturn (this :f_imageColor)))))
+        (this :f_imageColor)))
     
 (set jm_setColor (fn jm_setColor [this _color]
         (set (this :f_color) _color)))
     
 (set jm_getColor (fn jm_getColor [this]
-    (label jreturn
-        (return jreturn (this :f_color)))))
+        (this :f_color)))
     
 (set jm_setVersionSelector (fn jm_setVersionSelector [this _versionSelector]
         (set (this :f_versionSelector) _versionSelector)))
     
 (set jm_getVersionSelector (fn jm_getVersionSelector [this]
-    (label jreturn
-        (return jreturn (this :f_versionSelector)))))
+        (this :f_versionSelector)))
     
 (set jm_setType (fn jm_setType [this _type]
         (set (this :f_type) _type)))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn (this :f_type)))))
+        (this :f_type)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (var _stringUtil (StringUtil/jm_getInstance))
-        (:jm_append _stringBuffer " isOpenGL: ")
-        (:jm_appendboolean _stringBuffer (:jm_isOpenGL this))
-        (:jm_append _stringBuffer " VersionSelector: ")
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (:jm_getVersionSelector this)))
-        (:jm_append _stringBuffer " Type: ")
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (:jm_getType this)))
-        (:jm_append _stringBuffer " Image Color: ")
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (:jm_getImageColor this)))
-        (:jm_append _stringBuffer " Color: ")
-        (:jm_append _stringBuffer (:jm_toString_1 _stringUtil (:jm_getColor this)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append " isOpenGL: ")
+        (JR/invoke _stringBuffer :jm_appendboolean (JR/invoke this :jm_isOpenGL))
+        (JR/invoke _stringBuffer :jm_append " VersionSelector: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (JR/invoke this :jm_getVersionSelector)))
+        (JR/invoke _stringBuffer :jm_append " Type: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (JR/invoke this :jm_getType)))
+        (JR/invoke _stringBuffer :jm_append " Image Color: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (JR/invoke this :jm_getImageColor)))
+        (JR/invoke _stringBuffer :jm_append " Color: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke _stringUtil :jm_toString (JR/invoke this :jm_getColor)))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_read jm_read :jm_write jm_write :jm_init jm_init :jm_update jm_update :jm_setOpenGL jm_setOpenGL :jm_isOpenGL jm_isOpenGL :jm_setImageColor jm_setImageColor :jm_getImageColor jm_getImageColor :jm_setColor jm_setColor :jm_getColor jm_getColor :jm_setVersionSelector jm_setVersionSelector :jm_getVersionSelector jm_getVersionSelector :jm_setType jm_setType :jm_getType jm_getType :jm_toString jm_toString})
+(set jproto @{:java-type "OpenGLConfiguration" :java-interfaces [] :jm_read jm_read :jm_read_0 jm_read :jm_write jm_write :jm_write_0 jm_write :jm_init jm_init :jm_init_0 jm_init :jm_update jm_update :types_jm_update_2 ["Any" "Feature" "BOOLEAN" ]  :jm_update_2 jm_update :jm_setOpenGL jm_setOpenGL :jm_setOpenGL_1 jm_setOpenGL :jm_isOpenGL jm_isOpenGL :jm_isOpenGL_0 jm_isOpenGL :jm_setImageColor jm_setImageColor :types_jm_setImageColor_1 ["Any" "OpenGLFeature" ]  :jm_setImageColor_1 jm_setImageColor :jm_getImageColor jm_getImageColor :jm_getImageColor_0 jm_getImageColor :jm_setColor jm_setColor :types_jm_setColor_1 ["Any" "OpenGLFeature" ]  :jm_setColor_1 jm_setColor :jm_getColor jm_getColor :jm_getColor_0 jm_getColor :jm_setVersionSelector jm_setVersionSelector :types_jm_setVersionSelector_1 ["Any" "OpenGLFeature" ]  :jm_setVersionSelector_1 jm_setVersionSelector :jm_getVersionSelector jm_getVersionSelector :jm_getVersionSelector_0 jm_getVersionSelector :jm_setType jm_setType :types_jm_setType_1 ["Any" "OpenGLFeature" ]  :jm_setType_1 jm_setType :jm_getType jm_getType :jm_getType_0 jm_getType :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

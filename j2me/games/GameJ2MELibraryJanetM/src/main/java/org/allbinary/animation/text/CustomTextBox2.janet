@@ -23,11 +23,11 @@
 
     
 (set jnew_8 (fn jnew_8 [_cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "CustomTextBox2"} jproto))
-        (JR/superInit this (CustomTextBox/jnew_8 _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor))
-        (JR/className (:jm_getTextFieldItem this))
+    (var this (JR/constructorTable @{:jclass "CustomTextBox2" :jname "org.allbinary.animation.text.CustomTextBox2"} jproto))
+        (JR/initReceiver this CustomTextBox/jproto CustomTextBox/jnew_8 _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
+        (JR/invoke (JR/invoke this :jm_getTextFieldItem) :jm_setFocus true)
     this))
 
-(set jproto (table/setproto @{} CustomTextBox/jproto))
+(set jproto (table/setproto @{:java-type "CustomTextBox2" :java-interfaces [] } CustomTextBox/jproto))
 
 

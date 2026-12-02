@@ -22,13 +22,13 @@
 (var jm_setCustom nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RatioProcessor"} jproto))
+    (var this (JR/constructorTable @{:jclass "RatioProcessor" :jname "org.allbinary.graphics.threed.RatioProcessor"} jproto))
     this))
 
     
 (set jm_setCustom (fn jm_setCustom [this _width _height _ratio]
     nil))
 
-(set jproto @{:jm_setCustom jm_setCustom})
+(set jproto @{:java-type "RatioProcessor" :java-interfaces [] :jm_setCustom jm_setCustom :jm_setCustom_3 jm_setCustom})
 
 

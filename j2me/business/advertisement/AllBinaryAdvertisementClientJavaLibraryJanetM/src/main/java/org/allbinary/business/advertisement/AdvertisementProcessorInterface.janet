@@ -24,7 +24,7 @@
 (var jm_stop nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AdvertisementProcessorInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AdvertisementProcessorInterface" :jname "org.allbinary.business.advertisement.AdvertisementProcessorInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_stop (fn jm_stop [this]
     nil))
 
-(set jproto @{:jm_process jm_process :jm_start jm_start :jm_stop jm_stop})
+(set jproto @{:java-type "AdvertisementProcessorInterface" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process :jm_start jm_start :jm_start_0 jm_start :jm_stop jm_stop :jm_stop_0 jm_stop})
 
 

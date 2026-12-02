@@ -38,52 +38,50 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MakeCountedPartsSingletonArrayFactory" :f_logUtil nil :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MakeCountedPartsSingletonArrayFactory" :jname "org.allbinary.game.part.MakeCountedPartsSingletonArrayFactory" :f_logUtil nil :f_list nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
-    (put this :f_list (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))
+    (put this :f_list (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getUpdated (fn jm_getUpdated [this _partInterfaceArray]
-    (label jreturn
         (set (this :f_list) (BasicArrayListD/jnew_0))
         (do
             (var _index 0)
             (while (< _index (length _partInterfaceArray))
                 (do
-            (:jm_add (this :f_list) (_partInterfaceArray _index)))
+            (JR/invoke (this :f_list) :jm_add (_partInterfaceArray _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (var _countedBasicArrayList (:jm_getList (CountedPickedUpLayerInterfaceFactoryPool/jm_getInstance)))
+        (var _countedBasicArrayList (JR/invoke (CountedPickedUpLayerInterfaceFactoryPool/jm_getInstance) :jm_getList))
         (var _layerInterfaceFactoryInterface nil)
-        (var _size (:jm_size _countedBasicArrayList))
+        (var _size (JR/invoke _countedBasicArrayList :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (set _layerInterfaceFactoryInterface ((_countedBasicArrayList :f_objectArray) _index))
-            (:jm_add (this :f_list) (CountedLayerInterfaceFactoryPart/jnew_2 0 _layerInterfaceFactoryInterface)))
+            (JR/invoke (this :f_list) :jm_add (CountedLayerInterfaceFactoryPart/jnew_2 0 _layerInterfaceFactoryInterface)))
                 (do (set _index (JR/i32 (+ _index 1))))))
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "Total Parts: ")
-        (:jm_appendint _stringBuffer (:jm_size (this :f_list)))
-        (:jm_append _stringBuffer " Counted: ")
-        (:jm_appendint _stringBuffer (:jm_size _countedBasicArrayList))
+        (JR/invoke _stringBuffer :jm_append "Total Parts: ")
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke (this :f_list) :jm_size))
+        (JR/invoke _stringBuffer :jm_append " Counted: ")
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke _countedBasicArrayList :jm_size))
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this (_commonStrings :f_GET_INSTANCE))
-        (var _newPartInterfaceArray (array/new-filled (:jm_size (this :f_list)) nil))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _stringBuffer :jm_toString) this (_commonStrings :f_GET_INSTANCE))
+        (var _newPartInterfaceArray (array/new-filled (JR/invoke (this :f_list) :jm_size) nil))
         (var _newSize (length _newPartInterfaceArray))
         (do
             (var _index 0)
             (while (< _index _newSize)
                 (do
-            (set (_newPartInterfaceArray _index) (:jm_get (this :f_list) _index)))
+            (set (_newPartInterfaceArray _index) (JR/invoke (this :f_list) :jm_get _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _newPartInterfaceArray))))
+        _newPartInterfaceArray))
 
-(set jproto @{:jm_getUpdated jm_getUpdated})
+(set jproto @{:java-type "MakeCountedPartsSingletonArrayFactory" :java-interfaces [] :jm_getUpdated jm_getUpdated :jm_getUpdated_1 jm_getUpdated})
 
 

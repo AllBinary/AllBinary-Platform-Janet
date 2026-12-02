@@ -25,27 +25,27 @@
 
     
 (set jnew_1 (fn jnew_1 [_touchButtonRecognizer]
-    (var this (table/setproto @{:jclass "MultitouchReleaseHelper"} jproto))
-        (JR/superInit this (ReleaseHelper/jnew_1 _touchButtonRecognizer))
+    (var this (JR/constructorTable @{:jclass "MultitouchReleaseHelper" :jname "org.allbinary.input.motion.button.MultitouchReleaseHelper"} jproto))
+        (JR/initReceiver this ReleaseHelper/jproto ReleaseHelper/jnew_1 _touchButtonRecognizer)
     this))
     
 (set jm_release (fn jm_release [this _touchButtonInput _deviceId]
-        (var _cancelTouchButtonInput (:jm_getCancel (CancelTouchButtonInputFactory/jm_getInstance) _touchButtonInput))
+        (var _cancelTouchButtonInput (JR/invoke (CancelTouchButtonInputFactory/jm_getInstance) :jm_getCancel _touchButtonInput))
         (var _nextTouchButtonInput nil)
         (var _gameKeyEvent nil)
         (do
-            (var _index (JR/i32 (- (JR/className ((this :f_touchButtonRecognizer) :f_currentlyPressedTouchButtonSingleton)) 1)))
+            (var _index (JR/i32 (- (JR/invoke ((this :f_touchButtonRecognizer) :f_currentlyPressedTouchButtonSingleton) :jm_size) 1)))
             (while (>= _index 0)
                 (do
-            (set _nextTouchButtonInput (JR/className ((this :f_touchButtonRecognizer) :f_currentlyPressedTouchButtonSingleton)))
+            (set _nextTouchButtonInput (JR/invoke ((this :f_touchButtonRecognizer) :f_currentlyPressedTouchButtonSingleton) :jm_get _index))
             (if (= _cancelTouchButtonInput _nextTouchButtonInput)
                 (do
-                (set _gameKeyEvent (:jm_getGameKeyEvent _nextTouchButtonInput))
-                (JR/className ((this :f_touchButtonRecognizer) :f_upGameKeyEventHandler))
-                (JR/className (JR/className ((this :f_touchButtonRecognizer) :f_upGameKeyEventHandler)))
-                (JR/className ((this :f_touchButtonRecognizer) :f_currentlyPressedTouchButtonSingleton)))))
+                (set _gameKeyEvent (JR/invoke _nextTouchButtonInput :jm_getGameKeyEvent))
+                (JR/invoke ((this :f_touchButtonRecognizer) :f_upGameKeyEventHandler) :jm_fireEvent _gameKeyEvent)
+                (JR/invoke (JR/invoke ((this :f_touchButtonRecognizer) :f_upGameKeyEventHandler) :jm_getInstanceForDevice _deviceId) :jm_fireEvent _gameKeyEvent)
+                (JR/invoke ((this :f_touchButtonRecognizer) :f_currentlyPressedTouchButtonSingleton) :jm_removeAt _index))))
                 (do (set _index (JR/i32 (- _index 1))))))))
 
-(set jproto (table/setproto @{:jm_release jm_release} ReleaseHelper/jproto))
+(set jproto (table/setproto @{:java-type "MultitouchReleaseHelper" :java-interfaces [] :jm_release jm_release :types_jm_release_2 ["Any" "TouchButtonInput" "INT" ]  :jm_release_2 jm_release} ReleaseHelper/jproto))
 
 

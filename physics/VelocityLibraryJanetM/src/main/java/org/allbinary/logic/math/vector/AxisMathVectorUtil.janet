@@ -34,27 +34,23 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AxisMathVectorUtil" :f_noDecimalTrigTable nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AxisMathVectorUtil" :jname "org.allbinary.logic.math.vector.AxisMathVectorUtil" :f_noDecimalTrigTable nil} jproto))
     (put this :f_noDecimalTrigTable (NoDecimalTrigTable/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_calculateX (fn jm_calculateX [this _magnitude _angle]
-    (label jreturn
-        (return jreturn (JR/idiv (* _magnitude (:jm_cos (this :f_noDecimalTrigTable) _angle)) 10)))))
+        (JR/ldiv (* _magnitude (JR/invoke (this :f_noDecimalTrigTable) :jm_cos _angle)) 10)))
     
 (set jm_calculateY (fn jm_calculateY [this _magnitude _angle]
-    (label jreturn
-        (return jreturn (JR/idiv (* _magnitude (:jm_sin (this :f_noDecimalTrigTable) _angle)) 10)))))
+        (JR/ldiv (* _magnitude (JR/invoke (this :f_noDecimalTrigTable) :jm_sin _angle)) 10)))
     
 (set jm_calculateZ (fn jm_calculateZ [this _magnitude _otherAngle]
-    (label jreturn
-        (return jreturn (JR/idiv (* _magnitude (:jm_sin (this :f_noDecimalTrigTable) _otherAngle)) 10)))))
+        (JR/ldiv (* _magnitude (JR/invoke (this :f_noDecimalTrigTable) :jm_sin _otherAngle)) 10)))
 
-(set jproto @{:jm_calculateX jm_calculateX :jm_calculateY jm_calculateY :jm_calculateZ jm_calculateZ})
+(set jproto @{:java-type "AxisMathVectorUtil" :java-interfaces [] :jm_calculateX jm_calculateX :jm_calculateX_2 jm_calculateX :jm_calculateY jm_calculateY :jm_calculateY_2 jm_calculateY :jm_calculateZ jm_calculateZ :jm_calculateZ_2 jm_calculateZ})
 
 

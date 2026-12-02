@@ -31,17 +31,12 @@
 
     
 (set jnew_4 (fn jnew_4 [_aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout]
-    (var this (table/setproto @{:jclass "BasicUserRole" :f_m_int_RoleId 0 :f_role nil :f_displayValue nil :f_sessionTimeout 0 :f_sessionInactivityTimeout 0} jproto))
-    
-    
-    
-    
-    
-        (set this (jnew_5 _aRole _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout))
+    (var this (JR/constructorTable @{:jclass "BasicUserRole" :jname "org.allbinary.business.user.role.BasicUserRole" :f_m_int_RoleId 0 :f_role nil :f_displayValue nil :f_sessionTimeout 0 :f_sessionInactivityTimeout 0} jproto))
+        (JR/initReceiver this jproto jnew_5 _aRole _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
     this))
     
 (set jnew_5 (fn jnew_5 [_aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout]
-    (var this (table/setproto @{:jclass "BasicUserRole" :f_m_int_RoleId 0 :f_role nil :f_displayValue nil :f_sessionTimeout 0 :f_sessionInactivityTimeout 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicUserRole" :jname "org.allbinary.business.user.role.BasicUserRole" :f_m_int_RoleId 0 :f_role nil :f_displayValue nil :f_sessionTimeout 0 :f_sessionInactivityTimeout 0} jproto))
     
     
     
@@ -52,36 +47,30 @@
         (set (this :f_displayValue) _aDisplayValue)
         (set (this :f_sessionTimeout) _aSessionTimeout)
         (set (this :f_sessionInactivityTimeout) _aSessionInactivityTimeout)
-        (JR/className ((BasicUserRoles/jm_getInstance) :f_roleVector))
+        (JR/invoke ((BasicUserRoles/jm_getInstance) :f_roleVector) :jm_add this)
     this))
     
 (set jm_getRoleId (fn jm_getRoleId [this]
-    (label jreturn
-        (return jreturn (this :f_m_int_RoleId)))))
+        (this :f_m_int_RoleId)))
     
 (set jm_getRole (fn jm_getRole [this]
-    (label jreturn
-        (return jreturn (this :f_role)))))
+        (this :f_role)))
     
 (set jm_getSessionTimeout (fn jm_getSessionTimeout [this]
-    (label jreturn
-        (return jreturn (this :f_sessionTimeout)))))
+        (this :f_sessionTimeout)))
     
 (set jm_getSessionInactivityTimeout (fn jm_getSessionInactivityTimeout [this]
-    (label jreturn
-        (return jreturn (this :f_sessionInactivityTimeout)))))
+        (this :f_sessionInactivityTimeout)))
     
 (set jm_equals (fn jm_equals [this _basicUserRole]
-    (label jreturn
-        (if (= (:jm_getRoleId this) (:jm_getRoleId _basicUserRole))
+        (if (= (JR/invoke this :jm_getRoleId) (JR/invoke _basicUserRole :jm_getRoleId))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_getRole this)))))
+        (JR/invoke this :jm_getRole)))
 
-(set jproto @{:jm_getRoleId jm_getRoleId :jm_getRole jm_getRole :jm_getSessionTimeout jm_getSessionTimeout :jm_getSessionInactivityTimeout jm_getSessionInactivityTimeout :jm_equals jm_equals :jm_toString jm_toString})
+(set jproto @{:java-type "BasicUserRole" :java-interfaces ["Serializable" ] :jm_getRoleId jm_getRoleId :jm_getRoleId_0 jm_getRoleId :jm_getRole jm_getRole :jm_getRole_0 jm_getRole :jm_getSessionTimeout jm_getSessionTimeout :jm_getSessionTimeout_0 jm_getSessionTimeout :jm_getSessionInactivityTimeout jm_getSessionInactivityTimeout :jm_getSessionInactivityTimeout_0 jm_getSessionInactivityTimeout :jm_equals jm_equals :types_jm_equals_1 ["Any" "BasicUserRole" ]  :jm_equals_1 jm_equals :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

@@ -25,7 +25,7 @@
 (var jm_onDemoGameMidletEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoGameMidletEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoGameMidletEventListener" :jname "org.allbinary.game.midlet.DemoGameMidletEventListener"} jproto))
     this))
 
     
@@ -38,6 +38,6 @@
 (set jm_onDemoGameMidletEvent (fn jm_onDemoGameMidletEvent [this _demoGameMidletEvent]
     (error (JR/newException "AbstractMethodError" "onDemoGameMidletEvent"))))
 
-(set jproto @{:jm_onDemoStart jm_onDemoStart :jm_onGameStart jm_onGameStart :jm_onDemoGameMidletEvent jm_onDemoGameMidletEvent})
+(set jproto @{:java-type "DemoGameMidletEventListener" :java-interfaces ["EventListenerInterface" ] :jm_onDemoStart jm_onDemoStart :jm_onDemoStart_0 jm_onDemoStart :jm_onGameStart jm_onGameStart :jm_onGameStart_0 jm_onGameStart :jm_onDemoGameMidletEvent jm_onDemoGameMidletEvent :types_jm_onDemoGameMidletEvent_1 ["Any" "DemoGameMidletEvent" ]  :jm_onDemoGameMidletEvent_1 jm_onDemoGameMidletEvent})
 
 

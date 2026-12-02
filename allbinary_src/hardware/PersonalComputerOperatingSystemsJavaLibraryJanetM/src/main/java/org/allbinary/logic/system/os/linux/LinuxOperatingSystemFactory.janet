@@ -40,11 +40,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LinuxOperatingSystemFactory" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LinuxOperatingSystemFactory" :jname "org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
     
@@ -53,25 +52,25 @@
         (try
             (do
             (var _operatingSystems (OperatingSystems/jm_getInstance))
-            (var _osName (:jm_getName (SystemProperties/jm_getInstance)))
+            (var _osName (JR/invoke (SystemProperties/jm_getInstance) :jm_getName))
             (var _operatingSystemInterface nil)
             (if (= (JR/compareTo _osName (_operatingSystems :f_LINUX)) 0)
                 (do
                 (set _operatingSystemInterface (LinuxOS/jnew_0)))
                 (do
-                (if (:jm_isUnknownSpecificOSAllowed _operatingSystems)
+                (if (JR/invoke _operatingSystems :jm_isUnknownSpecificOSAllowed)
                     (do
                     (set _operatingSystemInterface (LinuxOS/jnew_0)))
                     (do
                     (error (JR/newException "Exception" (string "Specific Linux OS Not Supported: " _osName)))))))
             (return jreturn _operatingSystemInterface))
-            ([_e] (do
-            (if (JR/className (LogConfigTypes/jstatic_LOGGING))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (if (JR/invoke (LogConfigTypes/jstatic_LOGGING) :jm_contains ((LogConfigTypeFactory/jm_getInstance) :f_FACTORYERROR))
                 (do
                 (var _commonStrings (CommonStrings/jm_getInstance))
-                (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e)))
+                (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e)))
             (return jreturn (NoOperatingSystem/jstatic_NO_OPERATING_SYSTEM))))))))
 
-(set jproto @{:jm_getOperatingSystemInstance jm_getOperatingSystemInstance})
+(set jproto @{:java-type "LinuxOperatingSystemFactory" :java-interfaces [] :jm_getOperatingSystemInstance jm_getOperatingSystemInstance :jm_getOperatingSystemInstance_0 jm_getOperatingSystemInstance})
 
 

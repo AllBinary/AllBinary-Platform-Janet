@@ -32,14 +32,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullRunnable"} jproto))
-    (JR/superInit this (ARunnable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NullRunnable" :jname "org.allbinary.thread.NullRunnable"} jproto))
+    (JR/initReceiver this ARunnable/jproto ARunnable/jnew_0)
     this))
 
-(set jproto (table/setproto @{} ARunnable/jproto))
+(set jproto (table/setproto @{:java-type "NullRunnable" :java-interfaces [] } ARunnable/jproto))
 
 

@@ -30,15 +30,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CustomItemUtil" :f_CUSTOM_ITEM_ARRAY nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CustomItemUtil" :jname "org.allbinary.graphics.form.item.CustomItemUtil" :f_CUSTOM_ITEM_ARRAY nil} jproto))
     (put this :f_CUSTOM_ITEM_ARRAY (array/new-filled 0 nil))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "CustomItemUtil" :java-interfaces [] })
 
 

@@ -23,13 +23,13 @@
 (var jm_onGameEnd nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameMidletEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameMidletEventListener" :jname "org.allbinary.game.midlet.GameMidletEventListener"} jproto))
     this))
 
     
 (set jm_onGameEnd (fn jm_onGameEnd [this _eventObject]
     (error (JR/newException "AbstractMethodError" "onGameEnd"))))
 
-(set jproto @{:jm_onGameEnd jm_onGameEnd})
+(set jproto @{:java-type "GameMidletEventListener" :java-interfaces ["EventListenerInterface" ] :jm_onGameEnd jm_onGameEnd :types_jm_onGameEnd_1 ["Any" "AllBinaryEventObject" ]  :jm_onGameEnd_1 jm_onGameEnd})
 
 

@@ -22,13 +22,13 @@
 (var jm_getLongArrayIdentifier nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LongArrayIdentifierInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LongArrayIdentifierInterface" :jname "org.allbinary.thirdparty.store.LongArrayIdentifierInterface"} jproto))
     this))
 
     
 (set jm_getLongArrayIdentifier (fn jm_getLongArrayIdentifier [this]
     (error (JR/newException "AbstractMethodError" "getLongArrayIdentifier"))))
 
-(set jproto @{:jm_getLongArrayIdentifier jm_getLongArrayIdentifier})
+(set jproto @{:java-type "LongArrayIdentifierInterface" :java-interfaces [] :jm_getLongArrayIdentifier jm_getLongArrayIdentifier :jm_getLongArrayIdentifier_0 jm_getLongArrayIdentifier})
 
 

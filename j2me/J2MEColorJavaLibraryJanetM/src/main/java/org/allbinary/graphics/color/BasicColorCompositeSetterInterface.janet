@@ -22,13 +22,13 @@
 (var jm_setBasicColorP nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicColorCompositeSetterInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicColorCompositeSetterInterface" :jname "org.allbinary.graphics.color.BasicColorCompositeSetterInterface"} jproto))
     this))
 
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
     (error (JR/newException "AbstractMethodError" "setBasicColorP"))))
 
-(set jproto @{:jm_setBasicColorP jm_setBasicColorP})
+(set jproto @{:java-type "BasicColorCompositeSetterInterface" :java-interfaces [] :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP})
 
 

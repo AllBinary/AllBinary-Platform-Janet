@@ -24,10 +24,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OptimizedGameInputLayerManager"} jproto))
-        (JR/superInit this (LayerManager/jnew_1 (LayerManagerNoDebug/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "OptimizedGameInputLayerManager" :jname "org.allbinary.game.input.OptimizedGameInputLayerManager"} jproto))
+        (JR/initReceiver this LayerManager/jproto LayerManager/jnew_1 (LayerManagerNoDebug/jm_getInstance))
     this))
 
-(set jproto (table/setproto @{} LayerManager/jproto))
+(set jproto (table/setproto @{:java-type "OptimizedGameInputLayerManager" :java-interfaces [] } LayerManager/jproto))
 
 

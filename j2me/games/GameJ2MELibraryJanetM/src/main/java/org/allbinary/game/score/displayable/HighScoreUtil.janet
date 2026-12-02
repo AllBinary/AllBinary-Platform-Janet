@@ -41,7 +41,7 @@
 
     
 (set jnew_7 (fn jnew_7 [_highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore]
-    (var this (table/setproto @{:jclass "HighScoreUtil" :f_logUtil nil :f_commonStrings nil :f_highScoresFactoryInterface nil :f_highScoresArray nil :f_highScore nil :f_abeClientInformation nil :f_gameInfo nil :f_highScoresHelper nil :f_firstTime false} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoreUtil" :jname "org.allbinary.game.score.displayable.HighScoreUtil" :f_logUtil nil :f_commonStrings nil :f_highScoresFactoryInterface nil :f_highScoresArray nil :f_highScore nil :f_abeClientInformation nil :f_gameInfo nil :f_highScoresHelper nil :f_firstTime false} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -53,7 +53,7 @@
     (put this :f_firstTime true)
         (set (this :f_highScoresFactoryInterface) _highScoresFactoryInterface)
         (set (this :f_highScoresHelper) _highScoresHelper)
-        (set (this :f_highScoresArray) (:jm_getHighScoresArray (this :f_highScoresHelper)))
+        (set (this :f_highScoresArray) (JR/invoke (this :f_highScoresHelper) :jm_getHighScoresArray))
         (set (this :f_highScore) _highScore)
         (set (this :f_abeClientInformation) _abeClientInformation)
         (set (this :f_gameInfo) _gameInfo)
@@ -62,20 +62,20 @@
 (set jm_setHighScoresArray (fn jm_setHighScoresArray [this _highScoresArray]
         (set (this :f_highScoresArray) _highScoresArray)
         (set (this :f_firstTime) false)
-        (:jm_saveHighScore this)))
+        (JR/invoke this :jm_saveHighScore)))
     
 (set jm_update (fn jm_update [this _name]
-        (:jm_save (HighScoreNamePersistanceSingleton/jm_getInstance) (this :f_abeClientInformation) (this :f_gameInfo) _name)
-        (:jm_setName (this :f_highScore) _name)))
+        (JR/invoke (HighScoreNamePersistanceSingleton/jm_getInstance) :jm_save (this :f_abeClientInformation) (this :f_gameInfo) _name)
+        (JR/invoke (this :f_highScore) :jm_setName _name)))
     
 (set jm_saveHighScore (fn jm_saveHighScore [this]
     (label jreturn
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((this :f_commonStrings) :f_START)) (:jm_toString_1 (StringUtil/jm_getInstance) (this :f_highScore)))) this "saveHighScore")
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_commonStrings) :f_START)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (this :f_highScore))) :jm_toString) this "saveHighScore")
         (var _size (length (this :f_highScoresArray)))
         (if (and (this :f_firstTime) (= _size 0))
             (do
-            (:jm_putF (this :f_logUtil) "Games canvas did not give us any HighScores" this "saveHighScore")
-            (:jm_fetchHighScores (this :f_highScoresFactoryInterface) (this :f_gameInfo) this)
+            (JR/invoke (this :f_logUtil) :jm_putF "Games canvas did not give us any HighScores" this "saveHighScore")
+            (JR/invoke (this :f_highScoresFactoryInterface) :jm_fetchHighScores (this :f_gameInfo) this)
             (return jreturn)))
         (var _highScores nil)
         (var _highScoresAsString nil)
@@ -84,16 +84,16 @@
             (while (< _index _size)
                 (do
             (set _highScores ((this :f_highScoresArray) _index))
-            (:jm_addHighScore _highScores (this :f_highScore))
-            (set _highScoresAsString (:jm_toString _highScores))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Added/Adding Score: ") _highScoresAsString)) this "saveHighScore"))
+            (JR/invoke _highScores :jm_addHighScore (this :f_highScore))
+            (set _highScoresAsString (JR/invoke _highScores :jm_toString))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Added/Adding Score: ") :jm_append _highScoresAsString) :jm_toString) this "saveHighScore"))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_setHighScoresArray (this :f_highScoresHelper) (this :f_highScoresArray)))))
+        (JR/invoke (this :f_highScoresHelper) :jm_setHighScoresArray (this :f_highScoresArray)))))
     
 (set jm_submit (fn jm_submit [this _myCanvas]
-        (var _commandListener (:jm_getCustomCommandListener _myCanvas))
-        (:jm_commandAction _commandListener (jstatic_SUBMIT_TEXTBOX_COMMAND) _myCanvas)))
+        (var _commandListener (JR/invoke _myCanvas :jm_getCustomCommandListener))
+        (JR/invoke _commandListener :jm_commandAction (jstatic_SUBMIT_TEXTBOX_COMMAND) _myCanvas)))
 
-(set jproto @{:jm_setHighScoresArray jm_setHighScoresArray :jm_update jm_update :jm_saveHighScore jm_saveHighScore :jm_submit jm_submit})
+(set jproto @{:java-type "HighScoreUtil" :java-interfaces ["HighScoresResultsListener" ] :jm_setHighScoresArray jm_setHighScoresArray :jm_setHighScoresArray_1 jm_setHighScoresArray :jm_update jm_update :types_jm_update_1 ["Any" "String" ]  :jm_update_1 jm_update :jm_saveHighScore jm_saveHighScore :jm_saveHighScore_0 jm_saveHighScore :jm_submit jm_submit :types_jm_submit_1 ["Any" "MyCanvas" ]  :jm_submit_1 jm_submit})
 
 

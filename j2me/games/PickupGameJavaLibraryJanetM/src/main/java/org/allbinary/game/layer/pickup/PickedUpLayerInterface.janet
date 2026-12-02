@@ -24,7 +24,7 @@
 (var jm_setPickedUp nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PickedUpLayerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PickedUpLayerInterface" :jname "org.allbinary.game.layer.pickup.PickedUpLayerInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_setPickedUp (fn jm_setPickedUp [this]
     (error (JR/newException "AbstractMethodError" "setPickedUp"))))
 
-(set jproto @{:jm_getPickedUpLayerInterfaceFactoryInterface jm_getPickedUpLayerInterfaceFactoryInterface :jm_setPickedUp jm_setPickedUp})
+(set jproto @{:java-type "PickedUpLayerInterface" :java-interfaces ["LayerInterface" ] :jm_getPickedUpLayerInterfaceFactoryInterface jm_getPickedUpLayerInterfaceFactoryInterface :jm_getPickedUpLayerInterfaceFactoryInterface_0 jm_getPickedUpLayerInterfaceFactoryInterface :jm_setPickedUp jm_setPickedUp :jm_setPickedUp_0 jm_setPickedUp})
 
 

@@ -29,36 +29,33 @@
 
     
 (set jnew_2 (fn jnew_2 [_id _name]
-    (var this (table/setproto @{:jclass "Input" :f_id 0 :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Input" :jname "org.allbinary.game.input.Input" :f_id 0 :f_name nil} jproto))
     
     (put this :f_name ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
-        (:jm_setId this _id)
-        (:jm_setName this _name)
+        (JR/invoke this :jm_setId _id)
+        (JR/invoke this :jm_setName _name)
     this))
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn (this :f_id)))))
+        (this :f_id)))
     
 (set jm_setId (fn jm_setId [this _key]
         (set (this :f_id) _key)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_setName (fn jm_setName [this _keyName]
         (set (this :f_name) _keyName)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "Name: ")
-        (:jm_append _stringBuffer (:jm_getName this))
-        (:jm_append _stringBuffer " Id: ")
-        (:jm_appendint _stringBuffer (:jm_getId this))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "Name: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke this :jm_getName))
+        (JR/invoke _stringBuffer :jm_append " Id: ")
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getId))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_getId jm_getId :jm_setId jm_setId :jm_getName jm_getName :jm_setName jm_setName :jm_toString jm_toString})
+(set jproto @{:java-type "Input" :java-interfaces [] :jm_getId jm_getId :jm_getId_0 jm_getId :jm_setId jm_setId :jm_setId_1 jm_setId :jm_getName jm_getName :jm_getName_0 jm_getName :jm_setName jm_setName :types_jm_setName_1 ["Any" "String" ]  :jm_setName_1 jm_setName :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

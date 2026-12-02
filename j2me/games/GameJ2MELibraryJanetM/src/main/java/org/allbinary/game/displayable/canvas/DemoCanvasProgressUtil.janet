@@ -25,7 +25,7 @@
 (var jm_showProgressOptionallyInTheBackground nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoCanvasProgressUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoCanvasProgressUtil" :jname "org.allbinary.game.displayable.canvas.DemoCanvasProgressUtil"} jproto))
     this))
 
     
@@ -34,13 +34,13 @@
     
 (set jm_showProgressOptionallyInTheBackground (fn jm_showProgressOptionallyInTheBackground [_demoCanvas _background]
         (var _progressCanvas (ProgressCanvasFactory/jm_getInstance))
-        (:jm_startBackground _progressCanvas _background)
+        (JR/invoke _progressCanvas :jm_startBackground _background)
         (var _paintableArray (array/new-filled 2 nil))
         (set (_paintableArray 0) _progressCanvas)
-        (set (_paintableArray 1) (:jm_getDefaultPaintableInterface _demoCanvas))
-        (:jm_setDefaultPaintableInterface _demoCanvas (PaintableComposite/jnew_1 _paintableArray))
-        (:jm_setPaintableInterface _demoCanvas (:jm_getDefaultPaintableInterface _demoCanvas))))
+        (set (_paintableArray 1) (JR/invoke _demoCanvas :jm_getDefaultPaintableInterface))
+        (JR/invoke _demoCanvas :jm_setDefaultPaintableInterface (PaintableComposite/jnew_1 _paintableArray))
+        (JR/invoke _demoCanvas :jm_setPaintableInterface (JR/invoke _demoCanvas :jm_getDefaultPaintableInterface))))
 
-(set jproto @{})
+(set jproto @{:java-type "DemoCanvasProgressUtil" :java-interfaces [] })
 
 

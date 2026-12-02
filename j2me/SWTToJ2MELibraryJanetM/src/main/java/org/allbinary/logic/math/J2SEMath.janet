@@ -15,6 +15,7 @@
 
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../../java/lang/Math :as Math)
 
 # Java class J2SEMath
 (var jproto nil)

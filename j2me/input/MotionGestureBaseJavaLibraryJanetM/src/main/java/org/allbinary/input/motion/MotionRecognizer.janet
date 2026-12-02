@@ -24,7 +24,7 @@
 (var jm_processDraggedMotionEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MotionRecognizer"} jproto))
+    (var this (JR/constructorTable @{:jclass "MotionRecognizer" :jname "org.allbinary.input.motion.MotionRecognizer"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_processDraggedMotionEvent (fn jm_processDraggedMotionEvent [this _x _y _deviceId _modifiers]
     nil))
 
-(set jproto @{:jm_processStartMotionEvent jm_processStartMotionEvent :jm_processEndMotionEvent jm_processEndMotionEvent :jm_processDraggedMotionEvent jm_processDraggedMotionEvent})
+(set jproto @{:java-type "MotionRecognizer" :java-interfaces [] :jm_processStartMotionEvent jm_processStartMotionEvent :jm_processStartMotionEvent_4 jm_processStartMotionEvent :jm_processEndMotionEvent jm_processEndMotionEvent :jm_processEndMotionEvent_4 jm_processEndMotionEvent :jm_processDraggedMotionEvent jm_processDraggedMotionEvent :jm_processDraggedMotionEvent_4 jm_processDraggedMotionEvent})
 
 

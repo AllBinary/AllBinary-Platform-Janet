@@ -35,22 +35,20 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MidletExitProcessorFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "MidletExitProcessorFactory" :jname "org.allbinary.midlet.MidletExitProcessorFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getExitInstance (fn jm_getExitInstance [this _midlet]
-    (label jreturn
         (if (or (AppletUtil/jm_isAppletLoader _midlet) (J2MEUtil/jm_isJ2ME))
             (do
-            (return jreturn (Processor/jm_getInstance)))
+            (break (Processor/jm_getInstance)))
             (do
-            (return jreturn (MidletExitProcessor/jnew_1 _midlet)))))))
+            (break (MidletExitProcessor/jnew_1 _midlet))))))
 
-(set jproto @{:jm_getExitInstance jm_getExitInstance})
+(set jproto @{:java-type "MidletExitProcessorFactory" :java-interfaces [] :jm_getExitInstance jm_getExitInstance :types_jm_getExitInstance_1 ["Any" "MIDlet" ]  :jm_getExitInstance_1 jm_getExitInstance})
 
 

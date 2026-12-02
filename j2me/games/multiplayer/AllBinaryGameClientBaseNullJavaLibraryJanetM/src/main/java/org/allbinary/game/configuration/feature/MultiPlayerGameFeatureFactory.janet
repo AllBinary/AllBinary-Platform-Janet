@@ -21,18 +21,17 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MultiPlayerGameFeatureFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "MultiPlayerGameFeatureFactory" :jname "org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory"} jproto))
     this))
     
 (set jm_addCommands (fn jm_addCommands [this _anyType]
         (var _gameCommandsFactory (GameCommandsFactory/jm_getInstance))
         (var _canvas _anyType)
-        (:jm_addCommand _canvas (_gameCommandsFactory :f_QUIT_COMMAND))))
+        (JR/invoke _canvas :jm_addCommand (_gameCommandsFactory :f_QUIT_COMMAND))))
 
-(set jproto @{:jm_addCommands jm_addCommands})
+(set jproto @{:java-type "MultiPlayerGameFeatureFactory" :java-interfaces [] :jm_addCommands jm_addCommands :types_jm_addCommands_1 ["Any" "Any" ]  :jm_addCommands_1 jm_addCommands})
 
 

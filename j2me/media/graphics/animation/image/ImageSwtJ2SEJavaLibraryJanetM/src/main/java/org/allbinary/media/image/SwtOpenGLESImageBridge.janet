@@ -16,29 +16,24 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SwtOpenGLESImageBridge"} jproto))
+    (var this (JR/constructorTable @{:jclass "SwtOpenGLESImageBridge" :jname "org.allbinary.media.image.SwtOpenGLESImageBridge"} jproto))
     this))
     
 (set jm_addImage (fn jm_addImage [_util _image]
-    (label jreturn
-        (return jreturn (:jm_addImage _util _image)))))
+        (JR/invoke _util :jm_addImage _image)))
     
 (set jm_isCustomScaling (fn jm_isCustomScaling [_util _image]
-    (label jreturn
-        (return jreturn (:jm_isCustomScaling _util _image)))))
+        (JR/invoke _util :jm_isCustomScaling _image)))
     
 (set jm_getOpenGLESImage (fn jm_getOpenGLESImage [_image]
-    (label jreturn
-        (return jreturn _image))))
+        _image))
     
 (set jm_getBitmapImage (fn jm_getBitmapImage [_image]
-    (label jreturn
-        (return jreturn (JR/className (_image :f_openGLBitmap))))))
+        (JR/invoke (_image :f_openGLBitmap) :jm_getImage)))
     
 (set jm_asImage (fn jm_asImage [_image]
-    (label jreturn
-        (return jreturn _image))))
+        _image))
 
-(set jproto @{})
+(set jproto @{:java-type "SwtOpenGLESImageBridge" :java-interfaces [] })
 
 

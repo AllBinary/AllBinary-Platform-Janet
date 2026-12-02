@@ -22,9 +22,9 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoGameMidletState"} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoGameMidletState" :jname "org.allbinary.game.midlet.DemoGameMidletState"} jproto))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "DemoGameMidletState" :java-interfaces [] })
 
 

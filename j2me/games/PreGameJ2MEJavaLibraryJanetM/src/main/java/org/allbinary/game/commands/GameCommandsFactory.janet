@@ -39,14 +39,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameCommandsFactory" :f_TOGGLE_FULLSCREEN nil :f_TOGGLE_KEYBOARD nil :f_SET_MENU_DISPLAYABLE nil :f_APPLICATION_UPDATE nil :f_DISPLAY_ABOUT nil :f_OPEN_WEB_URL nil :f_CLOSE_OPTIONS nil :f_DISPLAY_OPTIONS nil :f_START_TRACE nil :f_STOP_TRACE nil :f_DEFAULT_OPTIONS nil :f_SHOW_GAME_CANVAS nil :f_CLOSE_AND_SHOW_GAME_CANVAS nil :f_QUIT_COMMAND nil :f_RESTART_COMMAND nil :f_DISPLAY_SAVE_FORM nil :f_SAVE nil :f_DISPLAY_LOAD_FORM nil :f_LOAD_FILE nil :f_DELETE_FILE nil :f_EXIT_COMMAND nil :f_EXIT_WITHOUT_PROGRESS_COMMAND nil :f_START_COMMAND nil :f_CONTINUE_COMMAND nil :f_SELECT_COMMAND nil :f_FEATURE_UPDATE nil :f_BUY_COMMAND nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameCommandsFactory" :jname "org.allbinary.game.commands.GameCommandsFactory" :f_TOGGLE_FULLSCREEN nil :f_TOGGLE_KEYBOARD nil :f_SET_MENU_DISPLAYABLE nil :f_APPLICATION_UPDATE nil :f_DISPLAY_ABOUT nil :f_OPEN_WEB_URL nil :f_CLOSE_OPTIONS nil :f_DISPLAY_OPTIONS nil :f_START_TRACE nil :f_STOP_TRACE nil :f_DEFAULT_OPTIONS nil :f_SHOW_GAME_CANVAS nil :f_CLOSE_AND_SHOW_GAME_CANVAS nil :f_QUIT_COMMAND nil :f_RESTART_COMMAND nil :f_DISPLAY_SAVE_FORM nil :f_SAVE nil :f_DISPLAY_LOAD_FORM nil :f_LOAD_FILE nil :f_DELETE_FILE nil :f_EXIT_COMMAND nil :f_EXIT_WITHOUT_PROGRESS_COMMAND nil :f_START_COMMAND nil :f_CONTINUE_COMMAND nil :f_SELECT_COMMAND nil :f_FEATURE_UPDATE nil :f_BUY_COMMAND nil} jproto))
     (put this :f_TOGGLE_FULLSCREEN (Command/jnew_4 "Toggle FullScreen" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 1))
     (put this :f_TOGGLE_KEYBOARD (Command/jnew_4 "Keyboard" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 1))
     (put this :f_SET_MENU_DISPLAYABLE (Command/jnew_4 "Set Menu Displayable" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 1))
@@ -76,6 +75,6 @@
     (put this :f_BUY_COMMAND (Command/jnew_4 "BUY" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Command/jstatic_SCREEN) 1))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "GameCommandsFactory" :java-interfaces [] })
 
 

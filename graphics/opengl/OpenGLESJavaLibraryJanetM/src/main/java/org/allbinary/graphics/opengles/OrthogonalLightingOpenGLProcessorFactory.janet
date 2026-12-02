@@ -31,16 +31,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OrthogonalLightingOpenGLProcessorFactory" :f_sceneLightingOrthogonalModeOpenGLProcessor nil :f_sceneLightsOrthogonalModeOpenGLProcessor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OrthogonalLightingOpenGLProcessorFactory" :jname "org.allbinary.graphics.opengles.OrthogonalLightingOpenGLProcessorFactory" :f_sceneLightingOrthogonalModeOpenGLProcessor nil :f_sceneLightsOrthogonalModeOpenGLProcessor nil} jproto))
     (put this :f_sceneLightingOrthogonalModeOpenGLProcessor (NullOpenGLProcessorFactory/jm_getInstance))
     (put this :f_sceneLightsOrthogonalModeOpenGLProcessor (NullOpenGLProcessorFactory/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "OrthogonalLightingOpenGLProcessorFactory" :java-interfaces [] })
 
 

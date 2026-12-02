@@ -25,7 +25,7 @@
 (var jm_getFrame nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "IndexedAnimationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "IndexedAnimationInterface" :jname "org.allbinary.animation.IndexedAnimationInterface"} jproto))
     this))
 
     
@@ -38,6 +38,6 @@
 (set jm_getFrame (fn jm_getFrame [this]
     (error (JR/newException "AbstractMethodError" "getFrame"))))
 
-(set jproto @{:jm_reset jm_reset :jm_setFrame jm_setFrame :jm_getFrame jm_getFrame})
+(set jproto @{:java-type "IndexedAnimationInterface" :java-interfaces ["SequentialAnimationInterface" ] :jm_reset jm_reset :jm_reset_0 jm_reset :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_getFrame jm_getFrame :jm_getFrame_0 jm_getFrame})
 
 

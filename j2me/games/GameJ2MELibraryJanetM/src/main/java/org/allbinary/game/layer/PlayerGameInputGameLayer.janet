@@ -34,17 +34,16 @@
 
     
 (set jnew_1 (fn jnew_1 [_playerInputId]
-    (var this (table/setproto @{:jclass "PlayerGameInputGameLayer" :f_playerGameInput nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlayerGameInputGameLayer" :jname "org.allbinary.game.layer.PlayerGameInputGameLayer" :f_playerGameInput nil} jproto))
+        (JR/initReceiver this AllBinaryGameLayer/jproto AllBinaryGameLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 0 0) (StaticViewPosition/jnew_3 0 0 0))
     
-        (JR/superInit this (AllBinaryGameLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 0 0) (StaticViewPosition/jnew_3 0 0 0)))
-        (set (this :f_playerGameInput) (PlayerGameInput/jnew_3 (:jm_getGameKeyEventList this) (BasicArrayListD/jnew_0) _playerInputId))
+        (set (this :f_playerGameInput) (PlayerGameInput/jnew_3 (JR/invoke this :jm_getGameKeyEventList) (BasicArrayListD/jnew_0) _playerInputId))
         (var _canvasStrings (CanvasStrings/jm_getInstance))
-        (JR/className (this :f_logUtil))
+        (JR/invoke (this :f_logUtil) :jm_putF "Danger Danger Danger: Should Not Be Called Except For Testing Input" this (_canvasStrings :f_PAINT))
     this))
     
 (set jm_getPlayerGameInput (fn jm_getPlayerGameInput [this]
-    (label jreturn
-        (return jreturn (this :f_playerGameInput)))))
+        (this :f_playerGameInput)))
     
 (set jm_initInputProcessors (fn jm_initInputProcessors [this]
     nil))
@@ -55,6 +54,6 @@
 (set jm_paint (fn jm_paint [this _graphics]
     nil))
 
-(set jproto (table/setproto @{:jm_getPlayerGameInput jm_getPlayerGameInput :jm_initInputProcessors jm_initInputProcessors :jm_processInput jm_processInput :jm_paint jm_paint} AllBinaryGameLayer/jproto))
+(set jproto (table/setproto @{:java-type "PlayerGameInputGameLayer" :java-interfaces ["PlayerGameInputCompositeInterface" ] :jm_getPlayerGameInput jm_getPlayerGameInput :jm_getPlayerGameInput_0 jm_getPlayerGameInput :jm_initInputProcessors jm_initInputProcessors :jm_initInputProcessors_0 jm_initInputProcessors :jm_processInput jm_processInput :types_jm_processInput_1 ["Any" "AllBinaryLayerManager" ]  :jm_processInput_1 jm_processInput :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} AllBinaryGameLayer/jproto))
 
 

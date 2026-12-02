@@ -43,11 +43,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LogFormatUtil" :f_timeStampUtil nil :f_commonSeps nil :f_NONE nil :f_LOG_ERROR nil :f_EMPTY nil :f_STACK_TRACE nil :f_TIME nil :f_CLASS_NAME nil :f_FUNCTION_CALL nil :f_SPECIAL_MESSAGE nil :f_stringUtil nil :f_exceptionUtil nil :f_nullUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LogFormatUtil" :jname "org.allbinary.logic.communication.log.LogFormatUtil" :f_timeStampUtil nil :f_commonSeps nil :f_NONE nil :f_LOG_ERROR nil :f_EMPTY nil :f_STACK_TRACE nil :f_TIME nil :f_CLASS_NAME nil :f_FUNCTION_CALL nil :f_SPECIAL_MESSAGE nil :f_stringUtil nil :f_exceptionUtil nil :f_nullUtil nil} jproto))
     (put this :f_timeStampUtil (TimeStampUtil/jm_getInstance))
     (put this :f_commonSeps (CommonSeps/jm_getInstance))
     (put this :f_NONE "None")
@@ -64,51 +63,47 @@
     this))
     
 (set jm_get (fn jm_get [this _className _functionName _specialMessage _exception]
-    (label jreturn
-        (var _stringBuffer (:jm_getF this _className _functionName))
-        (:jm_append _stringBuffer (:jm_getO this _exception))
-        (:jm_append _stringBuffer (this :f_SPECIAL_MESSAGE))
-        (:jm_append _stringBuffer _specialMessage)
-        (:jm_append _stringBuffer ((this :f_commonSeps) :f_NEW_LINE))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (var _stringBuffer (JR/invoke this :jm_getF _className _functionName))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke this :jm_getO _exception))
+        (JR/invoke _stringBuffer :jm_append (this :f_SPECIAL_MESSAGE))
+        (JR/invoke _stringBuffer :jm_append _specialMessage)
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonSeps) :f_NEW_LINE))
+        (JR/invoke _stringBuffer :jm_toString)))
     
 (set jm_getS (fn jm_getS [this _className _functionName _specialMessage]
-    (label jreturn
-        (var _stringBuffer (:jm_getF this _className _functionName))
-        (:jm_append _stringBuffer (this :f_SPECIAL_MESSAGE))
-        (:jm_append _stringBuffer _specialMessage)
-        (:jm_append _stringBuffer ((this :f_commonSeps) :f_NEW_LINE))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (var _stringBuffer (JR/invoke this :jm_getF _className _functionName))
+        (JR/invoke _stringBuffer :jm_append (this :f_SPECIAL_MESSAGE))
+        (JR/invoke _stringBuffer :jm_append _specialMessage)
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonSeps) :f_NEW_LINE))
+        (JR/invoke _stringBuffer :jm_toString)))
     
 (set jm_getF (fn jm_getF [this _className _functionName]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer (this :f_TIME))
-        (:jm_append _stringBuffer (:jm_getAsString (this :f_timeStampUtil)))
-        (:jm_append _stringBuffer (this :f_CLASS_NAME))
-        (:jm_append _stringBuffer _className)
-        (:jm_append _stringBuffer (this :f_FUNCTION_CALL))
-        (:jm_append _stringBuffer _functionName)
-        (return jreturn _stringBuffer))))
+        (JR/invoke _stringBuffer :jm_append (this :f_TIME))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_timeStampUtil) :jm_getAsString))
+        (JR/invoke _stringBuffer :jm_append (this :f_CLASS_NAME))
+        (JR/invoke _stringBuffer :jm_append _className)
+        (JR/invoke _stringBuffer :jm_append (this :f_FUNCTION_CALL))
+        (JR/invoke _stringBuffer :jm_append _functionName)
+        _stringBuffer))
     
 (set jm_getO (fn jm_getO [this _exception]
-    (label jreturn
         (if (not= _exception ((this :f_nullUtil) :f_NULL_OBJECT))
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer (this :f_LOG_ERROR))
+            (JR/invoke _stringBuffer :jm_append (this :f_LOG_ERROR))
             (var _exceptionAsString (JR/toString _exception))
-            (:jm_append _stringBuffer _exceptionAsString)
-            (:jm_append _stringBuffer (this :f_STACK_TRACE))
+            (JR/invoke _stringBuffer :jm_append _exceptionAsString)
+            (JR/invoke _stringBuffer :jm_append (this :f_STACK_TRACE))
             (if (not= _exception ((this :f_nullUtil) :f_NULL_OBJECT))
                 (do
-                (:jm_append _stringBuffer (:jm_getStackTrace (this :f_exceptionUtil) _exception)))
+                (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_exceptionUtil) :jm_getStackTrace _exception)))
                 (do
-                (:jm_append _stringBuffer ((this :f_stringUtil) :f_NULL_STRING))))
-            (return jreturn (:jm_toString _stringBuffer)))
+                (JR/invoke _stringBuffer :jm_append ((this :f_stringUtil) :f_NULL_STRING))))
+            (break (JR/invoke _stringBuffer :jm_toString)))
             (do
-            (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))))
+            (break ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))))
 
-(set jproto @{:jm_get jm_get :jm_getS jm_getS :jm_getF jm_getF :jm_getO jm_getO})
+(set jproto @{:java-type "LogFormatUtil" :java-interfaces [] :jm_get jm_get :types_jm_get_4 ["Any" "String" "String" "String" "Any" ]  :jm_get_4 jm_get :jm_getS jm_getS :types_jm_getS_3 ["Any" "String" "String" "String" ]  :jm_getS_3 jm_getS :jm_getF jm_getF :types_jm_getF_2 ["Any" "String" "String" ]  :jm_getF_2 jm_getF :jm_getO jm_getO :types_jm_getO_1 ["Any" "Any" ]  :jm_getO_1 jm_getO})
 
 

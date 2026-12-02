@@ -40,8 +40,8 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullCanvas"} jproto))
-    (JR/superInit this (Canvas/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NullCanvas" :jname "javax.microedition.lcdui.NullCanvas"} jproto))
+    (JR/initReceiver this Canvas/jproto Canvas/jnew_0)
     this))
     
 (set jm_setFullScreenMode (fn jm_setFullScreenMode [this _mode]
@@ -104,6 +104,6 @@
 (set jm_pointerReleased (fn jm_pointerReleased [this _x _y]
     nil))
 
-(set jproto (table/setproto @{:jm_setFullScreenMode jm_setFullScreenMode :jm_sizeChanged jm_sizeChanged :jm_getCommandStack jm_getCommandStack :jm_isCommand jm_isCommand :jm_addCommand jm_addCommand :jm_removeCommand jm_removeCommand :jm_removeAllCommands jm_removeAllCommands :jm_setCommandListener jm_setCommandListener :jm_getCustomCommandListener jm_getCustomCommandListener :jm_isPaused jm_isPaused :jm_removePauseCommand jm_removePauseCommand :jm_pause jm_pause :jm_unPause jm_unPause :jm_process jm_process :jm_paint jm_paint :jm_destroy jm_destroy :jm_setPaused jm_setPaused :jm_pointerDragged jm_pointerDragged :jm_pointerPressed jm_pointerPressed :jm_pointerReleased jm_pointerReleased} Canvas/jproto))
+(set jproto (table/setproto @{:java-type "NullCanvas" :java-interfaces [] :jm_setFullScreenMode jm_setFullScreenMode :jm_setFullScreenMode_1 jm_setFullScreenMode :jm_sizeChanged jm_sizeChanged :jm_sizeChanged_2 jm_sizeChanged :jm_getCommandStack jm_getCommandStack :jm_getCommandStack_0 jm_getCommandStack :jm_isCommand jm_isCommand :types_jm_isCommand_1 ["Any" "Command" ]  :jm_isCommand_1 jm_isCommand :jm_addCommand jm_addCommand :types_jm_addCommand_1 ["Any" "Command" ]  :jm_addCommand_1 jm_addCommand :jm_removeCommand jm_removeCommand :types_jm_removeCommand_1 ["Any" "Command" ]  :jm_removeCommand_1 jm_removeCommand :jm_removeAllCommands jm_removeAllCommands :jm_removeAllCommands_0 jm_removeAllCommands :jm_setCommandListener jm_setCommandListener :types_jm_setCommandListener_1 ["Any" "CommandListener" ]  :jm_setCommandListener_1 jm_setCommandListener :jm_getCustomCommandListener jm_getCustomCommandListener :jm_getCustomCommandListener_0 jm_getCustomCommandListener :jm_isPaused jm_isPaused :jm_isPaused_0 jm_isPaused :jm_removePauseCommand jm_removePauseCommand :jm_removePauseCommand_0 jm_removePauseCommand :jm_pause jm_pause :jm_pause_0 jm_pause :jm_unPause jm_unPause :jm_unPause_0 jm_unPause :jm_process jm_process :jm_process_0 jm_process :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_destroy jm_destroy :jm_destroy_0 jm_destroy :jm_setPaused jm_setPaused :jm_setPaused_1 jm_setPaused :jm_pointerDragged jm_pointerDragged :jm_pointerDragged_2 jm_pointerDragged :jm_pointerPressed jm_pointerPressed :jm_pointerPressed_2 jm_pointerPressed :jm_pointerReleased jm_pointerReleased :jm_pointerReleased_2 jm_pointerReleased} Canvas/jproto))
 
 

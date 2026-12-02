@@ -30,26 +30,24 @@
 
     
 (set jm_createFactory (fn jm_createFactory [_image]
-    (label jreturn
-        (return jreturn (jnew_6 _image (:jm_getWidth _image) (:jm_getHeight _image) 0 0 (AnimationBehaviorFactory/jm_getInstance))))))
+        (jnew_6 _image (JR/invoke _image :jm_getWidth) (JR/invoke _image :jm_getHeight) 0 0 (AnimationBehaviorFactory/jm_getInstance))))
     
 (set jnew_6 (fn jnew_6 [_image _width _height _dx _dy _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "ImageAnimationFactory"} jproto))
-        (JR/superInit this (BaseImageAnimationFactory/jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) _width _height _dx _dy _animationBehaviorFactory))
+    (var this (JR/constructorTable @{:jclass "ImageAnimationFactory" :jname "org.allbinary.animation.image.ImageAnimationFactory"} jproto))
+        (JR/initReceiver this BaseImageAnimationFactory/jproto BaseImageAnimationFactory/jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) _width _height _dx _dy _animationBehaviorFactory)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (var _scaledImage (JR/className (this :f_animationFactoryImageScaleUtil)))
+        (var _scaledImage (JR/invoke (this :f_animationFactoryImageScaleUtil) :jm_createImage (JR/invoke this :jm_getImage) ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleWidth) ((this :f_scaleProperties) :f_scaleHeight)))
         (var _openGLUtil (OpenGLUtil/jm_getInstance))
-        (set _scaledImage (:jm_addImage _openGLUtil _scaledImage))
+        (set _scaledImage (JR/invoke _openGLUtil :jm_addImage _scaledImage))
         (if (or (not= ((this :f_animationFactoryInitializationVisitor) :f_dx) 0) (not= ((this :f_animationFactoryInitializationVisitor) :f_dy) 0))
             (do
-            (JR/className (this :f_animationFactoryImageScaleUtil))
-            (return jreturn (AdjustedImageAnimation/jnew_4 _scaledImage ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))
+            (JR/invoke (this :f_animationFactoryImageScaleUtil) :jm_processAdjust this)
+            (break (AdjustedImageAnimation/jnew_4 _scaledImage ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
             (do
-            (return jreturn (ImageAnimation/jnew_2 _scaledImage (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))))
+            (break (ImageAnimation/jnew_2 _scaledImage (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance)))))))
 
-(set jproto (table/setproto @{:jm_getInstance jm_getInstance} BaseImageAnimationFactory/jproto))
+(set jproto (table/setproto @{:java-type "ImageAnimationFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance} BaseImageAnimationFactory/jproto))
 
 

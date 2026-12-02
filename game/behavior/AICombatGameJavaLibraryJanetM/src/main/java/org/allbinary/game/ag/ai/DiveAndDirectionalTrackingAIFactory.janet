@@ -28,21 +28,20 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DiveAndDirectionalTrackingAIFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "DiveAndDirectionalTrackingAIFactory" :jname "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAIFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _hashtable _ownerLayerInterface _gameInput]
-    (label jreturn
-        (var _visitorCanBeNull (:jm_get _hashtable (BasicAI/jstatic_AI_VISITOR)))
+        (var _visitorCanBeNull (JR/invoke _hashtable :jm_get (BasicAI/jstatic_AI_VISITOR)))
         (if (nil? _visitorCanBeNull)
             (do
             (set _visitorCanBeNull (ThrustAIVisitorFactory/jm_getInstance))))
-        (var _hashtable2 (:jm_getInstance (BasicProbabilityAIDataFactory/jnew_0)))
-        (:jm_put _hashtable2 (BasicAI/jstatic_AI_VISITOR) (LastKeyAIVisitorFactory/jm_getInstance))
-        (var _artificialIntelligenceInterface (:jm_getInstance (BasicRandomAIFactory/jnew_0) _hashtable2 _ownerLayerInterface _gameInput))
-        (return jreturn (DiveAndDirectionalTrackingAI/jnew_4 _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitorCanBeNull)))))
+        (var _hashtable2 (JR/invoke (BasicProbabilityAIDataFactory/jnew_0) :jm_getInstance))
+        (JR/invoke _hashtable2 :jm_put (BasicAI/jstatic_AI_VISITOR) (LastKeyAIVisitorFactory/jm_getInstance))
+        (var _artificialIntelligenceInterface (JR/invoke (BasicRandomAIFactory/jnew_0) :jm_getInstance _hashtable2 _ownerLayerInterface _gameInput))
+        (DiveAndDirectionalTrackingAI/jnew_4 _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitorCanBeNull)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "DiveAndDirectionalTrackingAIFactory" :java-interfaces ["ArtificialIntelligenceInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_3 ["Any" "ABHashtable" "AllBinaryLayer" "GameInput" ]  :jm_getInstance_3 jm_getInstance})
 
 

@@ -25,18 +25,18 @@
 
     
 (set jnew_1 (fn jnew_1 [_animationInterface]
-    (var this (table/setproto @{:jclass "AnimationCompositePaintable" :f_animationInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationCompositePaintable" :jname "org.allbinary.graphics.paint.AnimationCompositePaintable" :f_animationInterface nil} jproto))
+    (JR/initReceiver this InitUpdatePaintable/jproto InitUpdatePaintable/jnew_0)
     
-    (JR/superInit this (InitUpdatePaintable/jnew_0))
         (set (this :f_animationInterface) _animationInterface)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paintXY (this :f_animationInterface) _graphics 0 0)))
+        (JR/invoke (this :f_animationInterface) :jm_paintXY _graphics 0 0)))
     
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
-        (:jm_paintThreedXYZ (this :f_animationInterface) _graphics 0 0 0)))
+        (JR/invoke (this :f_animationInterface) :jm_paintThreedXYZ _graphics 0 0 0)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint :jm_paintThreed jm_paintThreed} InitUpdatePaintable/jproto))
+(set jproto (table/setproto @{:java-type "AnimationCompositePaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed} InitUpdatePaintable/jproto))
 
 

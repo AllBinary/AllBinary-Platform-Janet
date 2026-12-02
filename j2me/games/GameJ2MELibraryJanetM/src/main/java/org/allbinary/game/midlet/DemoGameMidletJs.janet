@@ -22,13 +22,13 @@
 (var jm_createDemoGameCanvasRunnableInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoGameMidletJs"} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoGameMidletJs" :jname "org.allbinary.game.midlet.DemoGameMidletJs"} jproto))
     this))
 
     
 (set jm_createDemoGameCanvasRunnableInterface (fn jm_createDemoGameCanvasRunnableInterface [this]
     (error (JR/newException "AbstractMethodError" "createDemoGameCanvasRunnableInterface"))))
 
-(set jproto @{:jm_createDemoGameCanvasRunnableInterface jm_createDemoGameCanvasRunnableInterface})
+(set jproto @{:java-type "DemoGameMidletJs" :java-interfaces [] :jm_createDemoGameCanvasRunnableInterface jm_createDemoGameCanvasRunnableInterface :jm_createDemoGameCanvasRunnableInterface_0 jm_createDemoGameCanvasRunnableInterface})
 
 

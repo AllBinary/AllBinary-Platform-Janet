@@ -28,7 +28,7 @@
 (var jm_setRange nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SimpleWeaponProperties" :f_damage 0 :f_dissipation 0 :f_range 0} jproto))
+    (var this (JR/constructorTable @{:jclass "SimpleWeaponProperties" :jname "org.allbinary.game.combat.weapon.SimpleWeaponProperties" :f_damage 0 :f_dissipation 0 :f_range 0} jproto))
     
     
     
@@ -36,31 +36,28 @@
 
     
 (set jm_set (fn jm_set [this _simpleWeaponProperties]
-        (:jm_setDamage this (:jm_getDamage _simpleWeaponProperties))
-        (:jm_setDissipation this (:jm_getDissipation _simpleWeaponProperties))
-        (:jm_setRange this (:jm_getRange _simpleWeaponProperties))))
+        (JR/invoke this :jm_setDamage (JR/invoke _simpleWeaponProperties :jm_getDamage))
+        (JR/invoke this :jm_setDissipation (JR/invoke _simpleWeaponProperties :jm_getDissipation))
+        (JR/invoke this :jm_setRange (JR/invoke _simpleWeaponProperties :jm_getRange))))
     
 (set jm_setDamage (fn jm_setDamage [this _damage]
         (set (this :f_damage) _damage)))
     
 (set jm_getDamage (fn jm_getDamage [this]
-    (label jreturn
-        (return jreturn (this :f_damage)))))
+        (this :f_damage)))
     
 (set jm_setDissipation (fn jm_setDissipation [this _dissipation]
         (set (this :f_dissipation) _dissipation)))
     
 (set jm_getDissipation (fn jm_getDissipation [this]
-    (label jreturn
-        (return jreturn (this :f_dissipation)))))
+        (this :f_dissipation)))
     
 (set jm_getRange (fn jm_getRange [this]
-    (label jreturn
-        (return jreturn (this :f_range)))))
+        (this :f_range)))
     
 (set jm_setRange (fn jm_setRange [this _range]
         (set (this :f_range) _range)))
 
-(set jproto @{:jm_set jm_set :jm_setDamage jm_setDamage :jm_getDamage jm_getDamage :jm_setDissipation jm_setDissipation :jm_getDissipation jm_getDissipation :jm_getRange jm_getRange :jm_setRange jm_setRange})
+(set jproto @{:java-type "SimpleWeaponProperties" :java-interfaces [] :jm_set jm_set :types_jm_set_1 ["Any" "SimpleWeaponProperties" ]  :jm_set_1 jm_set :jm_setDamage jm_setDamage :jm_setDamage_1 jm_setDamage :jm_getDamage jm_getDamage :jm_getDamage_0 jm_getDamage :jm_setDissipation jm_setDissipation :jm_setDissipation_1 jm_setDissipation :jm_getDissipation jm_getDissipation :jm_getDissipation_0 jm_getDissipation :jm_getRange jm_getRange :jm_getRange_0 jm_getRange :jm_setRange jm_setRange :jm_setRange_1 jm_setRange})
 
 

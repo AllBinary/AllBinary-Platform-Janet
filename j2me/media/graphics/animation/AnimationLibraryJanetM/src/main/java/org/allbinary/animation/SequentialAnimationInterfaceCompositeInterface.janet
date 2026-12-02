@@ -22,10 +22,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SequentialAnimationInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "SequentialAnimationInterfaceCompositeInterface" :jname "org.allbinary.animation.SequentialAnimationInterfaceCompositeInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "SequentialAnimationInterfaceCompositeInterface" :java-interfaces ["IndexedAnimationInterfaceCompositeInterface" ] })
 
 

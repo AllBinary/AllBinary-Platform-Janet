@@ -29,25 +29,24 @@
 
     
 (set jnew_2 (fn jnew_2 [_gameKeyEventList _gameCanvas]
-    (var this (table/setproto @{:jclass "DemoCanvasBasicStartInputProcessor"} jproto))
-        (JR/superInit this (BasicMenuInputProcessor/jnew_3 _gameKeyEventList (JR/i32 (- 1)) _gameCanvas))
+    (var this (JR/constructorTable @{:jclass "DemoCanvasBasicStartInputProcessor" :jname "org.allbinary.game.displayable.canvas.DemoCanvasBasicStartInputProcessor"} jproto))
+        (JR/initReceiver this BasicMenuInputProcessor/jproto BasicMenuInputProcessor/jnew_3 _gameKeyEventList (JR/i32 (- 1)) _gameCanvas)
     this))
     
 (set jm_processInputList (fn jm_processInputList [this]
-    (label jreturn
-        (var _list (:jm_getGameKeyEventList this))
-        (var _size (:jm_size _list))
+        (var _list (JR/invoke this :jm_getGameKeyEventList))
+        (var _size (JR/invoke _list :jm_size))
         (var _gameKeyEvent nil)
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (set _gameKeyEvent ((_list :f_objectArray) _index))
-            (JR/className (this :f_logUtil)))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Start GameKey: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _gameKeyEvent)) :jm_toString) this ((GameInputStrings/jm_getInstance) :f_PROCESS_INPUT)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (JR/className (JR/className (:jm_getCanvas this)))
-        (return jreturn _size))))
+        (JR/invoke (JR/invoke (JR/invoke this :jm_getCanvas) :jm_getCustomCommandListener) :jm_commandAction ((GameCommandsFactory/jm_getInstance) :f_START_COMMAND) (NullCanvas/jstatic_NULL_CANVAS))
+        _size))
 
-(set jproto (table/setproto @{:jm_processInputList jm_processInputList} BasicMenuInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "DemoCanvasBasicStartInputProcessor" :java-interfaces [] :jm_processInputList jm_processInputList :jm_processInputList_0 jm_processInputList} BasicMenuInputProcessor/jproto))
 
 

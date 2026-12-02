@@ -27,34 +27,34 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameCanvas]
-    (var this (table/setproto @{:jclass "EndGameProcessor" :f_gameStateFactory nil :f_gameCanvas nil :f_WAIT 0} jproto))
+    (var this (JR/constructorTable @{:jclass "EndGameProcessor" :jname "org.allbinary.game.displayable.canvas.EndGameProcessor" :f_gameStateFactory nil :f_gameCanvas nil :f_WAIT 0} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     (put this :f_gameStateFactory (GameStateFactory/jm_getInstance))
     
     (put this :f_WAIT 5000)
-    (JR/superInit this (Processor/jnew_0))
         (set (this :f_gameCanvas) _gameCanvas)
     this))
     
 (set jm_process (fn jm_process [this]
-        (if (:jm_isHighScoreSubmitted (this :f_gameCanvas))
+        (if (JR/invoke (this :f_gameCanvas) :jm_isHighScoreSubmitted)
             (do
-            (if (JR/className (:jm_getGameStateTimeHelper (this :f_gameCanvas)))
+            (if (JR/invoke (JR/invoke (this :f_gameCanvas) :jm_getGameStateTimeHelper) :jm_isElapsedTNT (this :f_WAIT))
                 (do
-                (if (= (:jm_getGameState (this :f_gameCanvas)) ((this :f_gameStateFactory) :f_SHOW_END_RESULT_GAME_STATE))
+                (if (= (JR/invoke (this :f_gameCanvas) :jm_getGameState) ((this :f_gameStateFactory) :f_SHOW_END_RESULT_GAME_STATE))
                     (do
                     (var _highScoresBase ((this :f_gameCanvas) :f_highScoresHelper))
-                    (var _highScores (:jm_getSelectedHighScores _highScoresBase))
+                    (var _highScores (JR/invoke _highScoresBase :jm_getSelectedHighScores))
                     (if (not= _highScores (NullHighScoresSingletonFactory/jm_getInstance))
                         (do
-                        (:jm_selectHighScores _highScoresBase)
-                        (JR/className (:jm_getRealHighScoresPaintable (this :f_gameCanvas)))
-                        (:jm_setGameState (this :f_gameCanvas) ((this :f_gameStateFactory) :f_SHOW_HIGH_SCORE_GAME_STATE))
-                        (:jm_setHighScoresPaintable (this :f_gameCanvas) (:jm_getRealHighScoresPaintable (this :f_gameCanvas))))))
-                    (if (= (:jm_getGameState (this :f_gameCanvas)) ((this :f_gameStateFactory) :f_SHOW_HIGH_SCORE_GAME_STATE))
+                        (JR/invoke _highScoresBase :jm_selectHighScores)
+                        (JR/invoke (JR/invoke (this :f_gameCanvas) :jm_getRealHighScoresPaintable) :jm_setHighScores _highScores)
+                        (JR/invoke (this :f_gameCanvas) :jm_setGameState ((this :f_gameStateFactory) :f_SHOW_HIGH_SCORE_GAME_STATE))
+                        (JR/invoke (this :f_gameCanvas) :jm_setHighScoresPaintable (JR/invoke (this :f_gameCanvas) :jm_getRealHighScoresPaintable)))))
+                    (if (= (JR/invoke (this :f_gameCanvas) :jm_getGameState) ((this :f_gameStateFactory) :f_SHOW_HIGH_SCORE_GAME_STATE))
                     (do
-                    (:jm_setGameState (this :f_gameCanvas) ((this :f_gameStateFactory) :f_SHOW_END_RESULT_GAME_STATE))
-                    (:jm_setHighScoresPaintable (this :f_gameCanvas) (NullPaintable/jm_getInstance)))))))))))
+                    (JR/invoke (this :f_gameCanvas) :jm_setGameState ((this :f_gameStateFactory) :f_SHOW_END_RESULT_GAME_STATE))
+                    (JR/invoke (this :f_gameCanvas) :jm_setHighScoresPaintable (NullPaintable/jm_getInstance)))))))))))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "EndGameProcessor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

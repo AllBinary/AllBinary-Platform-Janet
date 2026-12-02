@@ -24,13 +24,13 @@
 
     
 (set jnew_2 (fn jnew_2 [_shaderComposite _handleIndex]
-    (var this (table/setproto @{:jclass "UniformLightPositionOpenGLProcessor"} jproto))
-    (JR/superInit this (OpenGLObject3dProcessor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "UniformLightPositionOpenGLProcessor" :jname "org.allbinary.graphics.opengles.shader.UniformLightPositionOpenGLProcessor"} jproto))
+    (JR/initReceiver this OpenGLObject3dProcessor/jproto OpenGLObject3dProcessor/jnew_0)
     this))
     
 (set jm_process (fn jm_process [this _gl _unused]
     nil))
 
-(set jproto (table/setproto @{:jm_process jm_process} OpenGLObject3dProcessor/jproto))
+(set jproto (table/setproto @{:java-type "UniformLightPositionOpenGLProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "GL10" "Any" ]  :jm_process_2 jm_process} OpenGLObject3dProcessor/jproto))
 
 

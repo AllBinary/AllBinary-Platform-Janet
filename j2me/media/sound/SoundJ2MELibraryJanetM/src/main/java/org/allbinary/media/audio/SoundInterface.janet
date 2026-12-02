@@ -24,7 +24,7 @@
 (var jm_init nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SoundInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "SoundInterface" :jname "org.allbinary.media.audio.SoundInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_init (fn jm_init [this]
     (error (JR/newException "AbstractMethodError" "init"))))
 
-(set jproto @{:jm_getResource jm_getResource :jm_getPlayerP jm_getPlayerP :jm_init jm_init})
+(set jproto @{:java-type "SoundInterface" :java-interfaces [] :jm_getResource jm_getResource :jm_getResource_0 jm_getResource :jm_getPlayerP jm_getPlayerP :jm_getPlayerP_0 jm_getPlayerP :jm_init jm_init :jm_init_0 jm_init})
 
 

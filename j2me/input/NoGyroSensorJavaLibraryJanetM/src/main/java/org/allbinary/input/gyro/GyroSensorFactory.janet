@@ -33,7 +33,7 @@
 (set jsetstatic_allBinaryGyroSensor (fn jsetstatic_allBinaryGyroSensor [value] (set jcell_allBinaryGyroSensor value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GyroSensorFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "GyroSensorFactory" :jname "org.allbinary.input.gyro.GyroSensorFactory"} jproto))
     this))
 
     
@@ -41,9 +41,8 @@
         (set jcell_allBinaryGyroSensor (NoGyroSensor/jnew_0))))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_allBinaryGyroSensor)))))
+        (jstatic_allBinaryGyroSensor)))
 
-(set jproto @{})
+(set jproto @{:java-type "GyroSensorFactory" :java-interfaces [] })
 
 

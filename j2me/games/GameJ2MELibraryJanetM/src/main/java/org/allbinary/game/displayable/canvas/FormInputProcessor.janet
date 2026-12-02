@@ -36,7 +36,8 @@
 
     
 (set jnew_1 (fn jnew_1 [_allBinaryGameCanvas]
-    (var this (table/setproto @{:jclass "FormInputProcessor" :f_logUtil nil :f_commonStrings nil :f_gameKeyEventFactory nil :f_downKeyEventHandler nil :f_upGameKeyEventHandler nil :f_inputFactory nil :f_platformKeyFactory nil :f_allBinaryGameCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "FormInputProcessor" :jname "org.allbinary.game.displayable.canvas.FormInputProcessor" :f_logUtil nil :f_commonStrings nil :f_gameKeyEventFactory nil :f_downKeyEventHandler nil :f_upGameKeyEventHandler nil :f_inputFactory nil :f_platformKeyFactory nil :f_allBinaryGameCanvas nil} jproto))
+    (JR/initReceiver this InputProcessor/jproto InputProcessor/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_gameKeyEventFactory (GameKeyEventFactory/jm_getInstance))
@@ -45,35 +46,34 @@
     (put this :f_inputFactory (InputFactory/jm_getInstance))
     (put this :f_platformKeyFactory (PlatformKeyFactory/jm_getInstance))
     
-    (JR/superInit this (InputProcessor/jnew_0))
         (set (this :f_allBinaryGameCanvas) _allBinaryGameCanvas)
     this))
     
 (set jm_keyPressedByDevice (fn jm_keyPressedByDevice [this _keyCode _deviceId]
         (try
             (do
-            (PreLogUtil/jm_put (:jm_toString (:jm_appendint (:jm_append (:jm_append (:jm_appendint (:jm_append (StringMaker/jnew_0) ((this :f_inputFactory) :f_KEY_CODE_LABEL)) _keyCode) ((CommonSeps/jm_getInstance) :f_SPACE)) ((this :f_inputFactory) :f_DEVICE_ID_LABEL)) _deviceId)) this ((this :f_gameInputStrings) :f_KEY_PRESSED))
-            (var _input (:jm_getInstanceById (this :f_inputFactory) _keyCode))
-            (var _gameKeyEvent (:jm_getInstanceForInput (this :f_gameKeyEventFactory) (this :f_allBinaryGameCanvas) _input))
-            (:jm_fireEventForGameKeyEvent (this :f_downKeyEventHandler) _gameKeyEvent))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT) _e))))))
+            (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_inputFactory) :f_KEY_CODE_LABEL)) :jm_appendint _keyCode) :jm_append ((CommonSeps/jm_getInstance) :f_SPACE)) :jm_append ((this :f_inputFactory) :f_DEVICE_ID_LABEL)) :jm_appendint _deviceId) :jm_toString) this ((this :f_gameInputStrings) :f_KEY_PRESSED))
+            (var _input (JR/invoke (this :f_inputFactory) :jm_getInstanceById _keyCode))
+            (var _gameKeyEvent (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForInput (this :f_allBinaryGameCanvas) _input))
+            (JR/invoke (this :f_downKeyEventHandler) :jm_fireEventForGameKeyEvent _gameKeyEvent))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT) _e))))))
     
 (set jm_keyReleasedByDevice (fn jm_keyReleasedByDevice [this _canvas _keyCode _deviceId]
         (try
             (do
-            (var _input (:jm_getInstanceById (this :f_inputFactory) _keyCode))
-            (if (:jm_isEnter (this :f_platformKeyFactory) _input)
+            (var _input (JR/invoke (this :f_inputFactory) :jm_getInstanceById _keyCode))
+            (if (JR/invoke (this :f_platformKeyFactory) :jm_isEnter _input)
                 (do
-                (PreLogUtil/jm_put (:jm_toString (:jm_appendint (:jm_append (:jm_append (:jm_appendint (:jm_append (StringMaker/jnew_0) ((this :f_inputFactory) :f_KEY_CODE_LABEL)) _keyCode) ((CommonSeps/jm_getInstance) :f_SPACE)) ((this :f_inputFactory) :f_DEVICE_ID_LABEL)) _deviceId)) this ((this :f_gameInputStrings) :f_KEY_RELEASED))
+                (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_inputFactory) :f_KEY_CODE_LABEL)) :jm_appendint _keyCode) :jm_append ((CommonSeps/jm_getInstance) :f_SPACE)) :jm_append ((this :f_inputFactory) :f_DEVICE_ID_LABEL)) :jm_appendint _deviceId) :jm_toString) this ((this :f_gameInputStrings) :f_KEY_RELEASED))
                 (var _gameKey ((GameKeyFactory/jm_getInstance) :f_KEY_NUM0))
                 (var _gameKeyEventSourceInterface _canvas)
-                (var _gameKeyEvent (:jm_getInstanceForInput (this :f_gameKeyEventFactory) _gameKeyEventSourceInterface _gameKey))
-                (:jm_fireEvent (this :f_upGameKeyEventHandler) _gameKeyEvent)
-                (JR/className (:jm_getInstanceForDevice (this :f_upGameKeyEventHandler) _deviceId)))))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT) _e))))))
+                (var _gameKeyEvent (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForInput _gameKeyEventSourceInterface _gameKey))
+                (JR/invoke (this :f_upGameKeyEventHandler) :jm_fireEvent _gameKeyEvent)
+                (JR/invoke (JR/invoke (this :f_upGameKeyEventHandler) :jm_getInstanceForDevice _deviceId) :jm_fireEvent _gameKeyEvent))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT) _e))))))
 
-(set jproto (table/setproto @{:jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice} InputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "FormInputProcessor" :java-interfaces [] :jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyPressedByDevice_2 jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice :types_jm_keyReleasedByDevice_3 ["Any" "Canvas" "INT" "INT" ]  :jm_keyReleasedByDevice_3 jm_keyReleasedByDevice} InputProcessor/jproto))
 
 

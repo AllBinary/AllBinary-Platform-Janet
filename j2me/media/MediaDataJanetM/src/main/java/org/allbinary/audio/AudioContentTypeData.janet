@@ -23,15 +23,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "AudioContentTypeData" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AudioContentTypeData" :jname "org.allbinary.audio.AudioContentTypeData" :f_name nil} jproto))
     
         (set (this :f_name) _name)
     this))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
 
-(set jproto @{:jm_getName jm_getName})
+(set jproto @{:java-type "AudioContentTypeData" :java-interfaces [] :jm_getName jm_getName :jm_getName_0 jm_getName})
 
 

@@ -24,10 +24,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OptimizedTickableLayerManager"} jproto))
-        (JR/superInit this (LayerManager/jnew_1 (LayerManagerNoDebug/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "OptimizedTickableLayerManager" :jname "org.allbinary.game.tick.OptimizedTickableLayerManager"} jproto))
+        (JR/initReceiver this LayerManager/jproto LayerManager/jnew_1 (LayerManagerNoDebug/jm_getInstance))
     this))
 
-(set jproto (table/setproto @{} LayerManager/jproto))
+(set jproto (table/setproto @{:java-type "OptimizedTickableLayerManager" :java-interfaces [] } LayerManager/jproto))
 
 

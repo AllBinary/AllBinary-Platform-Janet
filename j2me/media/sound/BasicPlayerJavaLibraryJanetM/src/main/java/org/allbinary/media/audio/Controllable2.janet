@@ -22,13 +22,13 @@
 (var jm_setVolume nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Controllable2"} jproto))
+    (var this (JR/constructorTable @{:jclass "Controllable2" :jname "org.allbinary.media.audio.Controllable2"} jproto))
     this))
 
     
 (set jm_setVolume (fn jm_setVolume [this _leftVolume _rightVolume]
     (error (JR/newException "AbstractMethodError" "setVolume"))))
 
-(set jproto @{:jm_setVolume jm_setVolume})
+(set jproto @{:java-type "Controllable2" :java-interfaces [] :jm_setVolume jm_setVolume :jm_setVolume_2 jm_setVolume})
 
 

@@ -41,12 +41,12 @@
 
     
 (set jnew_3 (fn jnew_3 [_angleInfo _circularIndexUtil _animationBehavior]
-    (var this (table/setproto @{:jclass "RotationAnimation" :f_frameUtil nil :f_directionUtil nil :f_angleInfo nil :f_circularIndexUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RotationAnimation" :jname "org.allbinary.animation.RotationAnimation" :f_frameUtil nil :f_directionUtil nil :f_angleInfo nil :f_circularIndexUtil nil} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     (put this :f_frameUtil (FrameUtil/jm_getInstance))
     (put this :f_directionUtil (DirectionUtil/jm_getInstance))
     
     
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
         (set (this :f_angleInfo) _angleInfo)
         (set (this :f_circularIndexUtil) _circularIndexUtil)
     this))
@@ -58,10 +58,10 @@
     nil))
     
 (set jm_nextRotation (fn jm_nextRotation [this]
-        (:jm_adjustAngle (this :f_angleInfo) (:jm_next (this :f_circularIndexUtil)))))
+        (JR/invoke (this :f_angleInfo) :jm_adjustAngle (JR/invoke (this :f_circularIndexUtil) :jm_next))))
     
 (set jm_previousRotation (fn jm_previousRotation [this]
-        (:jm_adjustAngle (this :f_angleInfo) (:jm_previous (this :f_circularIndexUtil)))))
+        (JR/invoke (this :f_angleInfo) :jm_adjustAngle (JR/invoke (this :f_circularIndexUtil) :jm_previous))))
     
 (set jm_nextRotationZ (fn jm_nextRotationZ [this]
     nil))
@@ -70,39 +70,35 @@
     nil))
     
 (set jm_setFrame (fn jm_setFrame [this _index]
-        (:jm_setIndex (this :f_circularIndexUtil) _index)
-        (var _newFrame (:jm_getIndex (this :f_circularIndexUtil)))
-        (:jm_adjustAngle (this :f_angleInfo) _newFrame)))
+        (JR/invoke (this :f_circularIndexUtil) :jm_setIndex _index)
+        (var _newFrame (JR/invoke (this :f_circularIndexUtil) :jm_getIndex))
+        (JR/invoke (this :f_angleInfo) :jm_adjustAngle _newFrame)))
     
 (set jm_setFrameByDirection (fn jm_setFrameByDirection [this _direction]
-        (var _angle (:jm_getFrameAngle (this :f_directionUtil) _direction))
-        (:jm_adjustFrameToAngle this _angle)))
+        (var _angle (JR/invoke (this :f_directionUtil) :jm_getFrameAngle _direction))
+        (JR/invoke this :jm_adjustFrameToAngle _angle)))
     
 (set jm_setFrameToAngle (fn jm_setFrameToAngle [this _angle]
-        (:jm_adjustFrameToAngle this _angle)))
+        (JR/invoke this :jm_adjustFrameToAngle _angle)))
     
 (set jm_adjustFrameToAngle (fn jm_adjustFrameToAngle [this _angle]
-        (:jm_adjustFrame this (:jm_getValue _angle))))
+        (JR/invoke this :jm_adjustFrame (JR/invoke _angle :jm_getValue))))
     
 (set jm_adjustFrame (fn jm_adjustFrame [this _angle]
-        (:jm_setFrame this (:jm_getFrameForAngle (this :f_frameUtil) _angle (JR/className (:jm_getAngleIncrementInfo (this :f_angleInfo)))))))
+        (JR/invoke this :jm_setFrame (JR/invoke (this :f_frameUtil) :jm_getFrameForAngle _angle (JR/invoke (JR/invoke (this :f_angleInfo) :jm_getAngleIncrementInfo) :jm_getAngleIncrement)))))
     
 (set jm_getFrame (fn jm_getFrame [this]
-    (label jreturn
-        (return jreturn (:jm_getIndex (this :f_circularIndexUtil))))))
+        (JR/invoke (this :f_circularIndexUtil) :jm_getIndex)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn (:jm_getSize (this :f_circularIndexUtil))))))
+        (JR/invoke (this :f_circularIndexUtil) :jm_getSize)))
     
 (set jm_getAngleInfoP (fn jm_getAngleInfoP [this]
-    (label jreturn
-        (return jreturn (this :f_angleInfo)))))
+        (this :f_angleInfo)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_append (:jm_append (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) ((get IndexedAnimation/jproto :jm_toString) this)) "circularIndexUtil: ") (:jm_toString (this :f_circularIndexUtil))) "angleInfo: ") (:jm_toString (this :f_angleInfo))))))))
+        (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/invokeFrom IndexedAnimation/jproto this :jm_toString)) :jm_append "circularIndexUtil: ") :jm_append (JR/invoke (this :f_circularIndexUtil) :jm_toString)) :jm_append "angleInfo: ") :jm_append (JR/invoke (this :f_angleInfo) :jm_toString)) :jm_toString)))
 
-(set jproto (table/setproto @{:jm_nextRotationX jm_nextRotationX :jm_previousRotationX jm_previousRotationX :jm_nextRotation jm_nextRotation :jm_previousRotation jm_previousRotation :jm_nextRotationZ jm_nextRotationZ :jm_previousRotationZ jm_previousRotationZ :jm_setFrame jm_setFrame :jm_setFrameByDirection jm_setFrameByDirection :jm_setFrameToAngle jm_setFrameToAngle :jm_adjustFrameToAngle jm_adjustFrameToAngle :jm_adjustFrame jm_adjustFrame :jm_getFrame jm_getFrame :jm_getSize jm_getSize :jm_getAngleInfoP jm_getAngleInfoP :jm_toString jm_toString} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "RotationAnimation" :java-interfaces ["RotationAnimationInterface" ] :jm_nextRotationX jm_nextRotationX :jm_nextRotationX_0 jm_nextRotationX :jm_previousRotationX jm_previousRotationX :jm_previousRotationX_0 jm_previousRotationX :jm_nextRotation jm_nextRotation :jm_nextRotation_0 jm_nextRotation :jm_previousRotation jm_previousRotation :jm_previousRotation_0 jm_previousRotation :jm_nextRotationZ jm_nextRotationZ :jm_nextRotationZ_0 jm_nextRotationZ :jm_previousRotationZ jm_previousRotationZ :jm_previousRotationZ_0 jm_previousRotationZ :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_setFrameByDirection jm_setFrameByDirection :types_jm_setFrameByDirection_1 ["Any" "Direction" ]  :jm_setFrameByDirection_1 jm_setFrameByDirection :jm_setFrameToAngle jm_setFrameToAngle :types_jm_setFrameToAngle_1 ["Any" "Angle" ]  :jm_setFrameToAngle_1 jm_setFrameToAngle :jm_adjustFrameToAngle jm_adjustFrameToAngle :types_jm_adjustFrameToAngle_1 ["Any" "Angle" ]  :jm_adjustFrameToAngle_1 jm_adjustFrameToAngle :jm_adjustFrame jm_adjustFrame :jm_adjustFrame_1 jm_adjustFrame :jm_getFrame jm_getFrame :jm_getFrame_0 jm_getFrame :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_getAngleInfoP jm_getAngleInfoP :jm_getAngleInfoP_0 jm_getAngleInfoP :jm_toString jm_toString :jm_toString_0 jm_toString} IndexedAnimation/jproto))
 
 

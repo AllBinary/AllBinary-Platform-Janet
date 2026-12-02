@@ -38,17 +38,16 @@
 
     
 (set jnew_1 (fn jnew_1 [_remoteInfo]
-    (var this (table/setproto @{:jclass "FallingPickupLayer"} jproto))
-        (JR/superInit this (PickupLayer/jnew_7 (jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory/jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR/className (NullAnimationFactory/jm_getFactoryInstance)) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 0 0) (ViewPosition/jm_getInstanceD)))
+    (var this (JR/constructorTable @{:jclass "FallingPickupLayer" :jname "org.allbinary.game.ag.layer.pickup.FallingPickupLayer"} jproto))
+        (JR/initReceiver this PickupLayer/jproto PickupLayer/jnew_7 (jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory/jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 0 0) (ViewPosition/jm_getInstanceD))
     this))
     
 (set jm_processTick (fn jm_processTick [this _allBinaryLayerManager]
-        (:jm_setPosition this (this :f_x) (JR/i32 (+ (this :f_y) 1)) (this :f_z))))
+        (JR/invoke this :jm_setPosition (this :f_x) (JR/add (this :f_y) 1 true) (this :f_z))))
     
 (set jm_implmentsTickableInterface (fn jm_implmentsTickableInterface [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto (table/setproto @{:jm_processTick jm_processTick :jm_implmentsTickableInterface jm_implmentsTickableInterface} PickupLayer/jproto))
+(set jproto (table/setproto @{:java-type "FallingPickupLayer" :java-interfaces ["TickableInterface" ] :jm_processTick jm_processTick :types_jm_processTick_1 ["Any" "AllBinaryLayerManager" ]  :jm_processTick_1 jm_processTick :jm_implmentsTickableInterface jm_implmentsTickableInterface :jm_implmentsTickableInterface_0 jm_implmentsTickableInterface} PickupLayer/jproto))
 
 

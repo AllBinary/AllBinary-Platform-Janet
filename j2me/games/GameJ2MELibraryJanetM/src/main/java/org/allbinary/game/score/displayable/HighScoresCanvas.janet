@@ -53,7 +53,8 @@
 
     
 (set jnew_6 (fn jnew_6 [_commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface]
-    (var this (table/setproto @{:jclass "HighScoresCanvas" :f_paintable nil :f_highScoreCommandsFactory nil :f_waitPaintable nil :f_highScoresPaintable nil :f_highScoresFactoryInterface nil :f_colorFillPaintable nil :f_highScoresHelper nil :f_gameInfo nil :f_highScoresCanvasInputProcessor nil :f_currentCommand nil :f_hasPainted false} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresCanvas" :jname "org.allbinary.game.score.displayable.HighScoresCanvas" :f_paintable nil :f_highScoreCommandsFactory nil :f_waitPaintable nil :f_highScoresPaintable nil :f_highScoresFactoryInterface nil :f_colorFillPaintable nil :f_highScoresHelper nil :f_gameInfo nil :f_highScoresCanvasInputProcessor nil :f_currentCommand nil :f_hasPainted false} jproto))
+        (JR/initReceiver this GameCommandCanvas/jproto GameCommandCanvas/jnew_4 _commandListener (jstatic_NAME) (JR/invoke _allBinaryGameLayerManager :jm_getBackgroundBasicColor) (JR/invoke _allBinaryGameLayerManager :jm_getForegroundBasicColor))
     (put this :f_paintable (NullPaintable/jm_getInstance))
     (put this :f_highScoreCommandsFactory (HighScoreCommandsFactory/jm_getInstance))
     (put this :f_waitPaintable (SimpleTextPaintable/jnew_2 ((this :f_commonStrings) :f_PLEASE_WAIT_FOR_SERVER) ((BasicColorFactory/jm_getInstance) :f_WHITE)))
@@ -65,107 +66,104 @@
     
     (put this :f_currentCommand (((this :f_highScoreCommandsFactory) :f_HIGH_SCORE_COMMANDS) 0))
     (put this :f_hasPainted false)
-        (JR/superInit this (GameCommandCanvas/jnew_4 _commandListener (jstatic_NAME) (:jm_getBackgroundBasicColor _allBinaryGameLayerManager) (:jm_getForegroundBasicColor _allBinaryGameLayerManager)))
-        (JR/className (this :f_logUtil))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
         (set (this :f_highScoresPaintable) _paintable)
         (set (this :f_highScoresFactoryInterface) _highScoresFactoryInterface)
-        (set (this :f_highScoresCanvasInputProcessor) (:jm_getInstance _highScoresCanvasInputProcessorFactoryInterface this))
+        (set (this :f_highScoresCanvasInputProcessor) (JR/invoke _highScoresCanvasInputProcessorFactoryInterface :jm_getInstance this))
         (set (this :f_gameInfo) _gameInfo)
-        (:jm_setBasicColorP (this :f_waitPaintable) (:jm_getForegroundBasicColor _allBinaryGameLayerManager))
-        (:jm_setBasicColorP (:jm_getHighScoresPaintable this) (:jm_getForegroundBasicColor _allBinaryGameLayerManager))
-        (set (this :f_colorFillPaintable) (:jm_getInstance (ColorFillPaintableFactory/jm_getInstance) (:jm_getBackgroundBasicColor _allBinaryGameLayerManager) false))
-        (if (= (length (:jm_getHighScoresArray (this :f_highScoresHelper))) (length ((NoHighScoresFactory/jm_getInstance) :f_NO_HIGH_SCORES)))
+        (JR/invoke (this :f_waitPaintable) :jm_setBasicColorP (JR/invoke _allBinaryGameLayerManager :jm_getForegroundBasicColor))
+        (JR/invoke (JR/invoke this :jm_getHighScoresPaintable) :jm_setBasicColorP (JR/invoke _allBinaryGameLayerManager :jm_getForegroundBasicColor))
+        (set (this :f_colorFillPaintable) (JR/invoke (ColorFillPaintableFactory/jm_getInstance) :jm_getInstance (JR/invoke _allBinaryGameLayerManager :jm_getBackgroundBasicColor) false))
+        (if (= (length (JR/invoke (this :f_highScoresHelper) :jm_getHighScoresArray)) (length ((NoHighScoresFactory/jm_getInstance) :f_NO_HIGH_SCORES)))
             (do
-            (:jm_setPaintable this (this :f_waitPaintable)))
+            (JR/invoke this :jm_setPaintable (this :f_waitPaintable)))
             (do
-            (JR/className (this :f_logUtil))
-            (:jm_updateCommand this (this :f_currentCommand))
-            (:jm_setPaintable this (:jm_getHighScoresPaintable this))))
-        (:jm_runTask (SecondaryThreadPool/jm_getInstance) (HighScoreRunnable/jnew_1 this))
+            (JR/invoke (this :f_logUtil) :jm_putF "Show HighScores that are already loaded" this ((this :f_commonStrings) :f_CONSTRUCTOR))
+            (JR/invoke this :jm_updateCommand (this :f_currentCommand))
+            (JR/invoke this :jm_setPaintable (JR/invoke this :jm_getHighScoresPaintable))))
+        (JR/invoke (SecondaryThreadPool/jm_getInstance) :jm_runTask (HighScoreRunnable/jnew_1 this))
     this))
     
 (set jm_initCommands (fn jm_initCommands [this _cmdListener]
-        (:jm_removeAllCommands this)
-        (:jm_addCommand this ((GameCommandsFactory/jm_getInstance) :f_CLOSE_AND_SHOW_GAME_CANVAS))
-        (:jm_setCommandListener this _cmdListener)))
+        (JR/invoke this :jm_removeAllCommands)
+        (JR/invoke this :jm_addCommand ((GameCommandsFactory/jm_getInstance) :f_CLOSE_AND_SHOW_GAME_CANVAS))
+        (JR/invoke this :jm_setCommandListener _cmdListener)))
     
 (set jm_open (fn jm_open [this]
-        ((get GameCommandCanvas/jproto :jm_open) this)
-        (:jm_open (this :f_highScoresCanvasInputProcessor))))
+        (JR/invokeFrom GameCommandCanvas/jproto this :jm_open)
+        (JR/invoke (this :f_highScoresCanvasInputProcessor) :jm_open)))
     
 (set jm_close (fn jm_close [this]
-        ((get GameCommandCanvas/jproto :jm_close) this)
-        (:jm_close (this :f_highScoresCanvasInputProcessor))))
+        (JR/invokeFrom GameCommandCanvas/jproto this :jm_close)
+        (JR/invoke (this :f_highScoresCanvasInputProcessor) :jm_close)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint (this :f_colorFillPaintable) _graphics)
-        (:jm_paint (this :f_paintable) _graphics)
+        (JR/invoke (this :f_colorFillPaintable) :jm_paint _graphics)
+        (JR/invoke (this :f_paintable) :jm_paint _graphics)
         (if (not= (this :f_waitPaintable) (this :f_paintable))
             (do
-            (:jm_paint (this :f_highScoresCanvasInputProcessor) _graphics)))
-        ((get GameCommandCanvas/jproto :jm_paint) this _graphics)
+            (JR/invoke (this :f_highScoresCanvasInputProcessor) :jm_paint _graphics)))
+        (JR/invokeFrom GameCommandCanvas/jproto this :jm_paint _graphics)
         (set (this :f_hasPainted) true)))
     
 (set jm_executeUpdate (fn jm_executeUpdate [this]
         (try
             (do
-            (:jm_fetchHighScores (this :f_highScoresFactoryInterface) (:jm_getGameInfo this) this))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+            (JR/invoke (this :f_highScoresFactoryInterface) :jm_fetchHighScores (JR/invoke this :jm_getGameInfo) this))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_UPDATE) _e))))))
     
 (set jm_getHighScoresPaintable (fn jm_getHighScoresPaintable [this]
-    (label jreturn
-        (return jreturn (this :f_highScoresPaintable)))))
+        (this :f_highScoresPaintable)))
     
 (set jm_setHighScoresArray (fn jm_setHighScoresArray [this _highScoresArray]
         (try
             (do
             (if (not (nil? _highScoresArray))
                 (do
-                (JR/className (this :f_logUtil)))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_commonStrings) :f_START)) :jm_appendint (length _highScoresArray)) :jm_toString) this "setHighScoresArray"))
                 (do
-                (JR/className (this :f_logUtil))))
-            (:jm_setHighScoresArray (this :f_highScoresHelper) _highScoresArray)
-            (:jm_updateCommand this (this :f_currentCommand))
-            (:jm_setPaintable this (:jm_getHighScoresPaintable this)))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this "setHighScoresArray")))
+            (JR/invoke (this :f_highScoresHelper) :jm_setHighScoresArray _highScoresArray)
+            (JR/invoke this :jm_updateCommand (this :f_currentCommand))
+            (JR/invoke this :jm_setPaintable (JR/invoke this :jm_getHighScoresPaintable)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_UPDATE) _e))))))
     
 (set jm_updateCommand (fn jm_updateCommand [this _command]
-        (JR/className (this :f_logUtil))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_commonStrings) :f_START)) :jm_append (JR/toString (this :f_stringUtil))) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
         (var _gameCommandsFactory (GameCommandsFactory/jm_getInstance))
-        (if (:jm_isHighScoreCommand (this :f_highScoreCommandsFactory) _command)
+        (if (JR/invoke (this :f_highScoreCommandsFactory) :jm_isHighScoreCommand _command)
             (do
-            (var _index (:jm_getIndex (this :f_highScoreCommandsFactory) _command))
+            (var _index (JR/invoke (this :f_highScoreCommandsFactory) :jm_getIndex _command))
             (var _nextIndex (JR/i32 (+ _index 1)))
-            (var _highScoresArray (:jm_getHighScoresArray (this :f_highScoresHelper)))
+            (var _highScoresArray (JR/invoke (this :f_highScoresHelper) :jm_getHighScoresArray))
             (if (>= _nextIndex (length _highScoresArray))
                 (do
                 (set _nextIndex 0)))
             (if (> (length _highScoresArray) 0)
                 (do
-                (:jm_setHighScores (:jm_getHighScoresPaintable this) (_highScoresArray _index)))
+                (JR/invoke (JR/invoke this :jm_getHighScoresPaintable) :jm_setHighScores (_highScoresArray _index)))
                 (do
-                (:jm_setHighScores (:jm_getHighScoresPaintable this) (NullHighScoresSingletonFactory/jm_getInstance))))
+                (JR/invoke (JR/invoke this :jm_getHighScoresPaintable) :jm_setHighScores (NullHighScoresSingletonFactory/jm_getInstance))))
             (if (not= _index _nextIndex)
                 (do
-                (:jm_removeAllCommands this)
-                (:jm_addCommand this (_gameCommandsFactory :f_CLOSE_AND_SHOW_GAME_CANVAS))
-                (:jm_addCommand this (((this :f_highScoreCommandsFactory) :f_HIGH_SCORE_COMMANDS) _nextIndex))))))
+                (JR/invoke this :jm_removeAllCommands)
+                (JR/invoke this :jm_addCommand (_gameCommandsFactory :f_CLOSE_AND_SHOW_GAME_CANVAS))
+                (JR/invoke this :jm_addCommand (((this :f_highScoreCommandsFactory) :f_HIGH_SCORE_COMMANDS) _nextIndex))))))
         (set (this :f_currentCommand) _command)
-        (:jm_close this)
-        ((get GameCommandCanvas/jproto :jm_initMenu) this)
-        (:jm_open this)
-        (JR/className (this :f_repaintBehavior))))
+        (JR/invoke this :jm_close)
+        (JR/invokeFrom GameCommandCanvas/jproto this :jm_initMenu)
+        (JR/invoke this :jm_open)
+        (JR/invoke (this :f_repaintBehavior) :jm_onChangeRepaint this)))
     
 (set jm_getGameInfo (fn jm_getGameInfo [this]
-    (label jreturn
-        (return jreturn (this :f_gameInfo)))))
+        (this :f_gameInfo)))
     
 (set jm_setPaintable (fn jm_setPaintable [this _paintable]
         (set (this :f_paintable) _paintable)
-        (JR/className (this :f_repaintBehavior))))
+        (JR/invoke (this :f_repaintBehavior) :jm_onChangeRepaint this)))
 
-(set jproto (table/setproto @{:jm_initCommands jm_initCommands :jm_open jm_open :jm_close jm_close :jm_paint jm_paint :jm_executeUpdate jm_executeUpdate :jm_getHighScoresPaintable jm_getHighScoresPaintable :jm_setHighScoresArray jm_setHighScoresArray :jm_updateCommand jm_updateCommand :jm_getGameInfo jm_getGameInfo :jm_setPaintable jm_setPaintable} GameCommandCanvas/jproto))
+(set jproto (table/setproto @{:java-type "HighScoresCanvas" :java-interfaces ["HighScoresResultsListener" ] :jm_initCommands jm_initCommands :types_jm_initCommands_1 ["Any" "CommandListener" ]  :jm_initCommands_1 jm_initCommands :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_executeUpdate jm_executeUpdate :jm_executeUpdate_0 jm_executeUpdate :jm_getHighScoresPaintable jm_getHighScoresPaintable :jm_getHighScoresPaintable_0 jm_getHighScoresPaintable :jm_setHighScoresArray jm_setHighScoresArray :jm_setHighScoresArray_1 jm_setHighScoresArray :jm_updateCommand jm_updateCommand :types_jm_updateCommand_1 ["Any" "Command" ]  :jm_updateCommand_1 jm_updateCommand :jm_getGameInfo jm_getGameInfo :jm_getGameInfo_0 jm_getGameInfo :jm_setPaintable jm_setPaintable :types_jm_setPaintable_1 ["Any" "Paintable" ]  :jm_setPaintable_1 jm_setPaintable} GameCommandCanvas/jproto))
 
 

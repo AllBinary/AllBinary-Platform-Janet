@@ -44,33 +44,32 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TextNotificationUtil" :f_TWO nil :f_FALSE nil :f_gameNotificationEventHandler nil} jproto))
-    (put this :f_TWO (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 2))
+    (var this (JR/constructorTable @{:jclass "TextNotificationUtil" :jname "org.allbinary.game.input.TextNotificationUtil" :f_TWO nil :f_FALSE nil :f_gameNotificationEventHandler nil} jproto))
+    (put this :f_TWO (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_getAt 2))
     (put this :f_FALSE ((BooleanFactory/jm_getInstance) :f_FALSE))
     (put this :f_gameNotificationEventHandler (GameNotificationEventHandler/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_fireError (fn jm_fireError [this _message]
-        (:jm_add (PrimaryPlayerQueueFactory/jm_getInstance) (ErrorSound/jm_getInstance))
-        (:jm_fire this _message)))
+        (JR/invoke (PrimaryPlayerQueueFactory/jm_getInstance) :jm_add (ErrorSound/jm_getInstance))
+        (JR/invoke this :jm_fire _message)))
     
 (set jm_fireNew (fn jm_fireNew [this _message]
-        (:jm_add (PrimaryPlayerQueueFactory/jm_getInstance) (SelectSound/jm_getInstance))
-        (:jm_fire this _message)))
+        (JR/invoke (PrimaryPlayerQueueFactory/jm_getInstance) :jm_add (SelectSound/jm_getInstance))
+        (JR/invoke this :jm_fire _message)))
     
 (set jm_fireSuccess (fn jm_fireSuccess [this _message]
-        (:jm_add (PrimaryPlayerQueueFactory/jm_getInstance) (SelectSound/jm_getInstance))
-        (:jm_fire this _message)))
+        (JR/invoke (PrimaryPlayerQueueFactory/jm_getInstance) :jm_add (SelectSound/jm_getInstance))
+        (JR/invoke this :jm_fire _message)))
     
 (set jm_fire (fn jm_fire [this _message]
         (var _gameNotificationEvent (GameNotificationEvent/jnew_5 this _message (this :f_TWO) ((BasicColorFactory/jm_getInstance) :f_RED) (this :f_FALSE)))
-        (:jm_fireEvent (this :f_gameNotificationEventHandler) _gameNotificationEvent)))
+        (JR/invoke (this :f_gameNotificationEventHandler) :jm_fireEvent _gameNotificationEvent)))
 
-(set jproto @{:jm_fireError jm_fireError :jm_fireNew jm_fireNew :jm_fireSuccess jm_fireSuccess :jm_fire jm_fire})
+(set jproto @{:java-type "TextNotificationUtil" :java-interfaces [] :jm_fireError jm_fireError :types_jm_fireError_1 ["Any" "String" ]  :jm_fireError_1 jm_fireError :jm_fireNew jm_fireNew :types_jm_fireNew_1 ["Any" "String" ]  :jm_fireNew_1 jm_fireNew :jm_fireSuccess jm_fireSuccess :types_jm_fireSuccess_1 ["Any" "String" ]  :jm_fireSuccess_1 jm_fireSuccess :jm_fire jm_fire :types_jm_fire_1 ["Any" "String" ]  :jm_fire_1 jm_fire})
 
 

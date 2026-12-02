@@ -34,23 +34,20 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageCreationUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageCreationUtil" :jname "org.allbinary.media.image.ImageCreationUtil"} jproto))
     this))
     
 (set jm_createImageWH (fn jm_createImageWH [this _width _height]
-    (label jreturn
-        (var _image (:jm_get (GameFeatureImageCacheFactory/jm_getInstance) (JR/className this) _width _height))
-        (return jreturn _image))))
+        (var _image (JR/invoke (GameFeatureImageCacheFactory/jm_getInstance) :jm_get (JR/invoke (JR/classOf this) :jm_getName) _width _height))
+        _image))
     
 (set jm_createImage (fn jm_createImage [this _width _height _maxScaleX _maxScaleY]
-    (label jreturn
-        (var _image (:jm_get (GameFeatureImageCacheFactory/jm_getInstance) (JR/className this) (JR/i32 (+ (JR/d2i (* _width _maxScaleX)) 1)) (JR/i32 (+ (JR/d2i (* _height _maxScaleY)) 1))))
-        (return jreturn _image))))
+        (var _image (JR/invoke (GameFeatureImageCacheFactory/jm_getInstance) :jm_get (JR/invoke (JR/classOf this) :jm_getName) (JR/i32 (+ (JR/d2i (* _width _maxScaleX)) 1)) (JR/i32 (+ (JR/d2i (* _height _maxScaleY)) 1))))
+        _image))
 
-(set jproto @{:jm_createImageWH jm_createImageWH :jm_createImage jm_createImage})
+(set jproto @{:java-type "ImageCreationUtil" :java-interfaces [] :jm_createImageWH jm_createImageWH :jm_createImageWH_2 jm_createImageWH :jm_createImage jm_createImage :jm_createImage_4 jm_createImage})
 
 

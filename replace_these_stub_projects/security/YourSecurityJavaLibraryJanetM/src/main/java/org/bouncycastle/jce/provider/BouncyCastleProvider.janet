@@ -28,13 +28,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BouncyCastleProvider"} jproto))
-        (JR/superInit this (Provider/jnew_3 (jstatic_PROVIDER_NAME) 1.41 (jstatic_info)))
+    (var this (JR/constructorTable @{:jclass "BouncyCastleProvider" :jname "org.bouncycastle.jce.provider.BouncyCastleProvider"} jproto))
+        (JR/initReceiver this Provider/jproto Provider/jnew_3 (jstatic_PROVIDER_NAME) 1.41 (jstatic_info))
     this))
     
 (set jm_setParameter (fn jm_setParameter [this _parameterName _parameter]
     nil))
 
-(set jproto (table/setproto @{:jm_setParameter jm_setParameter} Provider/jproto))
+(set jproto (table/setproto @{:java-type "BouncyCastleProvider" :java-interfaces [] :jm_setParameter jm_setParameter :types_jm_setParameter_2 ["Any" "String" "Any" ]  :jm_setParameter_2 jm_setParameter} Provider/jproto))
 
 

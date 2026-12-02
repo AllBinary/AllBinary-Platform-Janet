@@ -30,42 +30,42 @@
 
     
 (set jnew_3 (fn jnew_3 [_image _sequenceArray _animationBehavior]
-    (var this (table/setproto @{:jclass "LeftToRightImageAnimation" :f_currentWidth 0 :f_anchor 0} jproto))
+    (var this (JR/constructorTable @{:jclass "LeftToRightImageAnimation" :jname "org.allbinary.animation.image.LeftToRightImageAnimation" :f_currentWidth 0 :f_anchor 0} jproto))
+        (JR/initReceiver this ImageSegmentAnimation/jproto ImageSegmentAnimation/jnew_3 _image _sequenceArray _animationBehavior)
     
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
-        (JR/superInit this (ImageSegmentAnimation/jnew_3 _image _sequenceArray _animationBehavior))
         (set (this :f_currentWidth) 0)
-        (if (= ((:jm_getSequence this) 0) (JR/i32 (- 1)))
+        (if (= ((JR/invoke this :jm_getSequence) 0) (JR/i32 (- 1)))
             (do
-            (:jm_setFrame this (JR/i32 (- (:jm_getSize this) 1)))))
+            (JR/invoke this :jm_setFrame (JR/i32 (- (JR/invoke this :jm_getSize) 1)))))
     this))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
-        (if (= ((:jm_getSequence this) 0) (JR/i32 (- 1)))
+        (if (= ((JR/invoke this :jm_getSequence) 0) (JR/i32 (- 1)))
             (do
-            ((get ImageSegmentAnimation/jproto :jm_previousFrame) this))
+            (JR/invokeFrom ImageSegmentAnimation/jproto this :jm_previousFrame))
             (do
-            ((get ImageSegmentAnimation/jproto :jm_nextFrame) this)))
-        (:jm_update this)))
+            (JR/invokeFrom ImageSegmentAnimation/jproto this :jm_nextFrame)))
+        (JR/invoke this :jm_update)))
     
 (set jm_previousFrame (fn jm_previousFrame [this]
-        (if (= ((:jm_getSequence this) 0) (JR/i32 (- 1)))
+        (if (= ((JR/invoke this :jm_getSequence) 0) (JR/i32 (- 1)))
             (do
-            ((get ImageSegmentAnimation/jproto :jm_nextFrame) this))
+            (JR/invokeFrom ImageSegmentAnimation/jproto this :jm_nextFrame))
             (do
-            ((get ImageSegmentAnimation/jproto :jm_previousFrame) this)))
-        (:jm_update this)))
+            (JR/invokeFrom ImageSegmentAnimation/jproto this :jm_previousFrame)))
+        (JR/invoke this :jm_update)))
     
 (set jm_setFrame (fn jm_setFrame [this _index]
-        ((get ImageSegmentAnimation/jproto :jm_setFrame) this _index)
-        (:jm_update this)))
+        (JR/invokeFrom ImageSegmentAnimation/jproto this :jm_setFrame _index)
+        (JR/invoke this :jm_update)))
     
 (set jm_update (fn jm_update [this]
-        (set (this :f_currentWidth) (JR/idiv (JR/i32 (* (:jm_getDrawWidth this) (:jm_getFrame this))) (:jm_getSize this)))))
+        (set (this :f_currentWidth) (JR/idiv (JR/i32 (* (JR/invoke this :jm_getDrawWidth) (JR/invoke this :jm_getFrame))) (JR/invoke this :jm_getSize)))))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_drawRegion _graphics (:jm_getImage this) (:jm_getStartX this) (:jm_getStartY this) (this :f_currentWidth) (:jm_getDrawHeight this) (Sprite/jstatic_TRANS_NONE) _x _y (this :f_anchor))))
+        (JR/invoke _graphics :jm_drawRegion (JR/invoke this :jm_getImage) (JR/invoke this :jm_getStartX) (JR/invoke this :jm_getStartY) (this :f_currentWidth) (JR/invoke this :jm_getDrawHeight) (Sprite/jstatic_TRANS_NONE) _x _y (this :f_anchor))))
 
-(set jproto (table/setproto @{:jm_nextFrame jm_nextFrame :jm_previousFrame jm_previousFrame :jm_setFrame jm_setFrame :jm_update jm_update :jm_paintXY jm_paintXY} ImageSegmentAnimation/jproto))
+(set jproto (table/setproto @{:java-type "LeftToRightImageAnimation" :java-interfaces [] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_previousFrame jm_previousFrame :jm_previousFrame_0 jm_previousFrame :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_update jm_update :jm_update_0 jm_update :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} ImageSegmentAnimation/jproto))
 
 

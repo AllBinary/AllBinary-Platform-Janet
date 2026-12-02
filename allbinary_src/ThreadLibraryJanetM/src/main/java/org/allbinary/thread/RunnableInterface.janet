@@ -26,7 +26,7 @@
 (var jm_setThread nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RunnableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "RunnableInterface" :jname "org.allbinary.thread.RunnableInterface"} jproto))
     this))
 
     
@@ -39,6 +39,6 @@
 (set jm_setThread (fn jm_setThread [this _thread]
     (error (JR/newException "AbstractMethodError" "setThread"))))
 
-(set jproto @{:jm_isRunning jm_isRunning :jm_setRunning jm_setRunning :jm_setThread jm_setThread})
+(set jproto @{:java-type "RunnableInterface" :java-interfaces ["Runnable" ] :jm_isRunning jm_isRunning :jm_isRunning_0 jm_isRunning :jm_setRunning jm_setRunning :jm_setRunning_1 jm_setRunning :jm_setThread jm_setThread :types_jm_setThread_1 ["Any" "Thread" ]  :jm_setThread_1 jm_setThread})
 
 

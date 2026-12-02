@@ -32,19 +32,17 @@
 (set jsetstatic_gameFeatureListener (fn jsetstatic_gameFeatureListener [value] (set jcell_gameFeatureListener value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ChangedGameFeatureListener"} jproto))
-    (JR/superInit this (BaseChangedGameFeatureListener/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ChangedGameFeatureListener" :jname "org.allbinary.game.configuration.event.ChangedGameFeatureListener"} jproto))
+    (JR/initReceiver this BaseChangedGameFeatureListener/jproto BaseChangedGameFeatureListener/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_gameFeatureListener)))))
+        (jstatic_gameFeatureListener)))
     
 (set jm_isChangedGameConfiguration (fn jm_isChangedGameConfiguration [this _gameConfiguration]
-    (label jreturn
-        (return jreturn (JR/className (this :f_list))))))
+        (JR/invoke (this :f_list) :jm_contains _gameConfiguration)))
 
-(set jproto (table/setproto @{:jm_isChangedGameConfiguration jm_isChangedGameConfiguration} BaseChangedGameFeatureListener/jproto))
+(set jproto (table/setproto @{:java-type "ChangedGameFeatureListener" :java-interfaces [] :jm_isChangedGameConfiguration jm_isChangedGameConfiguration :types_jm_isChangedGameConfiguration_1 ["Any" "GameConfiguration" ]  :jm_isChangedGameConfiguration_1 jm_isChangedGameConfiguration} BaseChangedGameFeatureListener/jproto))
 
 

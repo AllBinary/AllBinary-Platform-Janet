@@ -46,7 +46,8 @@
 
     
 (set jnew_8 (fn jnew_8 [_title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "ScrollCurrentSelectionForm" :f_moveForSmallScreen false :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_processor nil :f_preItemIndexDx nil :f_dx 0 :f_dy 0 :f_maxWidth 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ScrollCurrentSelectionForm" :jname "org.allbinary.graphics.form.ScrollCurrentSelectionForm" :f_moveForSmallScreen false :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_processor nil :f_preItemIndexDx nil :f_dx 0 :f_dy 0 :f_maxWidth 0} jproto))
+        (JR/initReceiver this ScrollSelectionForm/jproto ScrollSelectionForm/jnew_7 _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
     
     (put this :f_updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (put this :f_myFontProcessor (this :f_updateMyFontProcessor))
@@ -55,12 +56,11 @@
     
     
     (put this :f_maxWidth 0)
-        (JR/superInit this (ScrollSelectionForm/jnew_7 _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor))
         (set (this :f_moveForSmallScreen) _moveForSmallScreen)
     this))
     
 (set jm_init (fn jm_init [this _rectangle _formType]
-        ((get ScrollSelectionForm/jproto :jm_init) this _rectangle _formType)
+        (JR/invokeFrom ScrollSelectionForm/jproto this :jm_init _rectangle _formType)
         (var _formTypeFactory (FormTypeFactory/jm_getInstance))
         (if (= _formType (_formTypeFactory :f_TEMP_HORIZONTAL_FORM))
             (do
@@ -78,29 +78,29 @@
             (do
             nil)
             (do
-            (JR/className (this :f_logUtil)))))))
+            (JR/invoke (this :f_logUtil) :jm_putF (_formTypeFactory :f_UNK) this ((this :f_commonStrings) :f_INIT)))))))
         (set (this :f_myFontProcessor) (this :f_updateMyFontProcessor))))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
 (set jm_processTempHorizontalForm (fn jm_processTempHorizontalForm [this]
-        (set (this :f_dx) (JR/i32 (+ (JR/i32 (- (this :f_x) 30)) (brshift (:jm_getWidth (this :f_rectangle)) 1))))
+        (set (this :f_dx) (JR/add (JR/i32 (- (this :f_x) 30)) (brshift (JR/invoke (this :f_rectangle) :jm_getWidth) 1) true))
         (set (this :f_dy) (this :f_y))))
     
 (set jm_processHorizontalForm (fn jm_processHorizontalForm [this]
-        (var _size (:jm_size this))
+        (var _size (JR/invoke this :jm_size))
         (var _totalWidth 0)
         (var _item nil)
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set _item (:jm_get this _index))
-            (set _totalWidth (JR/i32 (+ _totalWidth (JR/i32 (+ (:jm_getMinimumWidth _item) (this :f_border)))))))
+            (set _item (JR/invoke this :jm_get _index))
+            (set _totalWidth (JR/i32 (+ _totalWidth (JR/add (JR/invoke _item :jm_getMinimumWidth) (this :f_border) true)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (set (this :f_dx) (JR/i32 (- (JR/i32 (+ (this :f_x) (brshift (:jm_getWidth (this :f_rectangle)) 1))) (brshift _totalWidth 1))))
-        (set (this :f_dy) (JR/i32 (+ (this :f_y) (brshift (:jm_getHeight (this :f_rectangle)) 1))))
+        (set (this :f_dx) (JR/i32 (- (JR/add (this :f_x) (brshift (JR/invoke (this :f_rectangle) :jm_getWidth) 1) true) (brshift _totalWidth 1))))
+        (set (this :f_dy) (JR/add (this :f_y) (brshift (JR/invoke (this :f_rectangle) :jm_getHeight) 1) true))
         (if (this :f_moveForSmallScreen)
             (do
             (var _maxTitleHeight 175)
@@ -110,22 +110,22 @@
     
 (set jm_processVerticalForm (fn jm_processVerticalForm [this]
         (var _totalHeight 0)
-        (var _size (:jm_size this))
+        (var _size (JR/invoke this :jm_size))
         (var _item2 nil)
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set _item2 (:jm_get this _index))
-            (if (< (this :f_maxWidth) (:jm_getMinimumWidth _item2))
+            (set _item2 (JR/invoke this :jm_get _index))
+            (if (< (this :f_maxWidth) (JR/invoke _item2 :jm_getMinimumWidth))
                 (do
-                (set (this :f_maxWidth) (:jm_getMinimumWidth _item2))))
-            (set _totalHeight (JR/i32 (+ _totalHeight (JR/i32 (+ (:jm_getMinimumHeight _item2) (this :f_border)))))))
+                (set (this :f_maxWidth) (JR/invoke _item2 :jm_getMinimumWidth))))
+            (set _totalHeight (JR/i32 (+ _totalHeight (JR/add (JR/invoke _item2 :jm_getMinimumHeight) (this :f_border) true)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (set (this :f_dx) (JR/idiv (JR/i32 (- (:jm_getWidth (this :f_rectangle)) (this :f_maxWidth))) 2))
-        (if (> (:jm_size this) 0)
+        (set (this :f_dx) (JR/idiv (JR/i32 (- (JR/invoke (this :f_rectangle) :jm_getWidth) (this :f_maxWidth))) 2))
+        (if (> (JR/invoke this :jm_size) 0)
             (do
-            (set (this :f_dy) (JR/i32 (+ (this :f_y) (JR/idiv (JR/i32 (- (:jm_getHeight (this :f_rectangle)) _totalHeight)) 2))))
+            (set (this :f_dy) (JR/add (this :f_y) (JR/idiv (JR/i32 (- (JR/invoke (this :f_rectangle) :jm_getHeight) _totalHeight)) 2) true))
             (if (this :f_moveForSmallScreen)
                 (do
                 (var _maxTitleHeight 175)
@@ -136,52 +136,46 @@
             (set (this :f_dy) (this :f_y))))))
     
 (set jm_getXTempHorizontalForm (fn jm_getXTempHorizontalForm [this _index _item _dx _dy]
-    (label jreturn
-        (return jreturn (:jm_getDiffX this _item)))))
+        (JR/invoke this :jm_getDiffX _item)))
     
 (set jm_getXHorizontalForm (fn jm_getXHorizontalForm [this _index _item _dx _dy]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getXVerticalForm (fn jm_getXVerticalForm [this _index _item _dx _dy]
-    (label jreturn
-        (return jreturn (JR/i32 (+ (:jm_getDiffX this _item) (this :f_halfBorder)))))))
+        (JR/add (JR/invoke this :jm_getDiffX _item) (this :f_halfBorder) true)))
     
 (set jm_getDiffX (fn jm_getDiffX [this _item]
-    (label jreturn
-        (return jreturn (brshift (JR/i32 (- (this :f_maxWidth) (:jm_getMinimumWidth _item))) 1)))))
+        (brshift (JR/i32 (- (this :f_maxWidth) (JR/invoke _item :jm_getMinimumWidth))) 1)))
     
 (set jm_getDx (fn jm_getDx [this]
-    (label jreturn
-        (return jreturn (this :f_dx)))))
+        (this :f_dx)))
     
 (set jm_getDy (fn jm_getDy [this]
-    (label jreturn
-        (return jreturn (this :f_dy)))))
+        (this :f_dy)))
     
 (set jm_paint (fn jm_paint [this _graphics]
         (try
             (do
-            (:jm_process (this :f_processor))
+            (JR/invoke (this :f_processor) :jm_process)
             (var _delta 0)
-            (var _deltaX (:jm_getDx this))
-            (var _deltaY (:jm_getDy this))
-            (var _size (:jm_size this))
+            (var _deltaX (JR/invoke this :jm_getDx))
+            (var _deltaY (JR/invoke this :jm_getDy))
+            (var _size (JR/invoke this :jm_size))
             (var _formTypeFactory (FormTypeFactory/jm_getInstance))
             (var _item nil)
             (do
                 (var _index 0)
                 (while (< _index _size)
                     (do
-                (set _item (:jm_get this _index))
-                (var _diffX (:jm_getDx (this :f_preItemIndexDx) _index _item (this :f_dx) (this :f_dy)))
-                (if (= _index (:jm_getSelectedIndex this))
+                (set _item (JR/invoke this :jm_get _index))
+                (var _diffX (JR/invoke (this :f_preItemIndexDx) :jm_getDx _index _item (this :f_dx) (this :f_dy)))
+                (if (= _index (JR/invoke this :jm_getSelectedIndex))
                     (do
-                    (set _delta (:jm_paintItem this _graphics _index _item (JR/i32 (+ _deltaX _diffX)) _deltaY))
-                    (JR/className (this :f_paintable)))
+                    (set _delta (JR/invoke this :jm_paintItem _graphics _index _item (JR/i32 (+ _deltaX _diffX)) _deltaY))
+                    (JR/invoke (this :f_paintable) :jm_paint _graphics _index (JR/i32 (+ _deltaX _diffX)) _deltaY))
                     (do
-                    (set _delta (:jm_paintUnselectedItem this _graphics _index _item (JR/i32 (+ _deltaX _diffX)) _deltaY))
-                    (JR/className (this :f_paintable))))
+                    (set _delta (JR/invoke this :jm_paintUnselectedItem _graphics _index _item (JR/i32 (+ _deltaX _diffX)) _deltaY))
+                    (JR/invoke (this :f_paintable) :jm_paint _graphics _index (JR/i32 (+ _deltaX _diffX)) _deltaY)))
                 (if (= (this :f_formType) (_formTypeFactory :f_TEMP_HORIZONTAL_FORM))
                     (do
                     nil)
@@ -194,9 +188,9 @@
                     (do
                     (error (JR/newException "Exception" (_formTypeFactory :f_UNK))))))))
                     (do (set _index (JR/i32 (+ _index 1)))))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_canvasStrings) :f_PAINT) _e))))))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_updateMeasurement jm_updateMeasurement :jm_processTempHorizontalForm jm_processTempHorizontalForm :jm_processHorizontalForm jm_processHorizontalForm :jm_processVerticalForm jm_processVerticalForm :jm_getXTempHorizontalForm jm_getXTempHorizontalForm :jm_getXHorizontalForm jm_getXHorizontalForm :jm_getXVerticalForm jm_getXVerticalForm :jm_getDiffX jm_getDiffX :jm_getDx jm_getDx :jm_getDy jm_getDy :jm_paint jm_paint} ScrollSelectionForm/jproto))
+(set jproto (table/setproto @{:java-type "ScrollCurrentSelectionForm" :java-interfaces ["UpdateMyFontInterface" ] :jm_init jm_init :types_jm_init_2 ["Any" "Rectangle" "FormType" ]  :jm_init_2 jm_init :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_processTempHorizontalForm jm_processTempHorizontalForm :jm_processTempHorizontalForm_0 jm_processTempHorizontalForm :jm_processHorizontalForm jm_processHorizontalForm :jm_processHorizontalForm_0 jm_processHorizontalForm :jm_processVerticalForm jm_processVerticalForm :jm_processVerticalForm_0 jm_processVerticalForm :jm_getXTempHorizontalForm jm_getXTempHorizontalForm :types_jm_getXTempHorizontalForm_4 ["Any" "INT" "ABCustomItem" "INT" "INT" ]  :jm_getXTempHorizontalForm_4 jm_getXTempHorizontalForm :jm_getXHorizontalForm jm_getXHorizontalForm :types_jm_getXHorizontalForm_4 ["Any" "INT" "ABCustomItem" "INT" "INT" ]  :jm_getXHorizontalForm_4 jm_getXHorizontalForm :jm_getXVerticalForm jm_getXVerticalForm :types_jm_getXVerticalForm_4 ["Any" "INT" "ABCustomItem" "INT" "INT" ]  :jm_getXVerticalForm_4 jm_getXVerticalForm :jm_getDiffX jm_getDiffX :types_jm_getDiffX_1 ["Any" "ABCustomItem" ]  :jm_getDiffX_1 jm_getDiffX :jm_getDx jm_getDx :jm_getDx_0 jm_getDx :jm_getDy jm_getDy :jm_getDy_0 jm_getDy :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} ScrollSelectionForm/jproto))
 
 

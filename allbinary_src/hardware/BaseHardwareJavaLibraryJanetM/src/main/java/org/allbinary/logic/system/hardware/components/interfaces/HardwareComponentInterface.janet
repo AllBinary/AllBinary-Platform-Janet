@@ -23,7 +23,7 @@
 (var jm_toString nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HardwareComponentInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HardwareComponentInterface" :jname "org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_toString (fn jm_toString [this]
     (error (JR/newException "AbstractMethodError" "toString"))))
 
-(set jproto @{:jm_compareTo jm_compareTo :jm_toString jm_toString})
+(set jproto @{:java-type "HardwareComponentInterface" :java-interfaces [] :jm_compareTo jm_compareTo :types_jm_compareTo_1 ["Any" "HardwareComponentInterface" ]  :jm_compareTo_1 jm_compareTo :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

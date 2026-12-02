@@ -40,11 +40,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageScaleUtil" :f_logUtil nil :f_commonStrings nil :f_imageCopyUtil nil :f_gameFeatureFactory nil :f_features nil :f_NO_COPY nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageScaleUtil" :jname "org.allbinary.media.image.ImageScaleUtil" :f_logUtil nil :f_commonStrings nil :f_imageCopyUtil nil :f_gameFeatureFactory nil :f_features nil :f_NO_COPY nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_imageCopyUtil (ImageCopyUtil/jm_getInstance))
@@ -54,31 +53,29 @@
     this))
     
 (set jm_createImage2 (fn jm_createImage2 [this _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached]
-    (label jreturn
-        (return jreturn (:jm_createImage3 this _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached true)))))
+        (JR/invoke this :jm_createImage3 _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached true)))
     
 (set jm_createImage3 (fn jm_createImage3 [this _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached _mutable]
-    (label jreturn
-        (if (not (:jm_isFeature (this :f_features) ((this :f_gameFeatureFactory) :f_POST_IMAGE_LOADING_MODIFICATION)))
+        (if (not (JR/invoke (this :f_features) :jm_isFeature ((this :f_gameFeatureFactory) :f_POST_IMAGE_LOADING_MODIFICATION)))
             (do
-            (:jm_putF (this :f_logUtil) (this :f_NO_COPY) this ((this :f_commonStrings) :f_CONSTRUCTOR))
-            (return jreturn _originalImage)))
-        (var _width (:jm_getWidth _originalImage))
-        (var _height (:jm_getHeight _originalImage))
+            (JR/invoke (this :f_logUtil) :jm_putF (this :f_NO_COPY) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+            (break _originalImage)))
+        (var _width (JR/invoke _originalImage :jm_getWidth))
+        (var _height (JR/invoke _originalImage :jm_getHeight))
         (var _scaleX (/ _scaleNominatorX _scaleDenominatorX))
         (var _scaleY (/ _scaleNominatorY _scaleDenominatorY))
-        (var _scaledImage (:jm_createImageWH (this :f_imageCopyUtil) _originalImage (JR/d2i (* _scaleX _width)) (JR/d2i (* _scaleY _height)) _mutable))
-        (return jreturn _scaledImage))))
+        (var _scaledImage (JR/invoke (this :f_imageCopyUtil) :jm_createImageWH _originalImage (JR/d2i (* _scaleX _width)) (JR/d2i (* _scaleY _height)) _mutable))
+        (break _scaledImage)))
     
 (set jm_scale2 (fn jm_scale2 [this _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY]
-        (:jm_scale this _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY true)))
+        (JR/invoke this :jm_scale _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY true)))
     
 (set jm_scale (fn jm_scale [this _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY _mutable]
-        (var _width (:jm_getWidth _originalImage))
-        (var _height (:jm_getHeight _originalImage))
-        (var _scaledImage (:jm_createImageWH (this :f_imageCopyUtil) _originalImage (JR/d2i (* _scaleX _width)) (JR/d2i (* _scaleY _height)) _mutable))
+        (var _width (JR/invoke _originalImage :jm_getWidth))
+        (var _height (JR/invoke _originalImage :jm_getHeight))
+        (var _scaledImage (JR/invoke (this :f_imageCopyUtil) :jm_createImageWH _originalImage (JR/d2i (* _scaleX _width)) (JR/d2i (* _scaleY _height)) _mutable))
         (set (_originalImageArray 0) _scaledImage)))
 
-(set jproto @{:jm_createImage2 jm_createImage2 :jm_createImage3 jm_createImage3 :jm_scale2 jm_scale2 :jm_scale jm_scale})
+(set jproto @{:java-type "ImageScaleUtil" :java-interfaces [] :jm_createImage2 jm_createImage2 :types_jm_createImage2_7 ["Any" "ImageCache" "Image" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "BOOLEAN" ]  :jm_createImage2_7 jm_createImage2 :jm_createImage3 jm_createImage3 :types_jm_createImage3_8 ["Any" "ImageCache" "Image" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "BOOLEAN" "BOOLEAN" ]  :jm_createImage3_8 jm_createImage3 :jm_scale2 jm_scale2 :types_jm_scale2_8 ["Any" "Image" "[Image" "[Image" "INT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" ]  :jm_scale2_8 jm_scale2 :jm_scale jm_scale :types_jm_scale_9 ["Any" "Image" "[Image" "[Image" "INT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "BOOLEAN" ]  :jm_scale_9 jm_scale})
 
 

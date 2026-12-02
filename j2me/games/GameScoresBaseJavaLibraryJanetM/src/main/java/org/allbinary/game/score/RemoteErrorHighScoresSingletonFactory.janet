@@ -32,14 +32,13 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RemoteErrorHighScoresSingletonFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "RemoteErrorHighScoresSingletonFactory" :jname "org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "RemoteErrorHighScoresSingletonFactory" :java-interfaces [] })
 
 

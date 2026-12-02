@@ -31,18 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LicenseLevelUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "LicenseLevelUtil" :jname "org.allbinary.game.midlet.LicenseLevelUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getMaxLevel (fn jm_getMaxLevel [this _maxLevel _demoLevel]
-    (label jreturn
-        (return jreturn _demoLevel))))
+        _demoLevel))
 
-(set jproto @{:jm_getMaxLevel jm_getMaxLevel})
+(set jproto @{:java-type "LicenseLevelUtil" :java-interfaces [] :jm_getMaxLevel jm_getMaxLevel :jm_getMaxLevel_2 jm_getMaxLevel})
 
 

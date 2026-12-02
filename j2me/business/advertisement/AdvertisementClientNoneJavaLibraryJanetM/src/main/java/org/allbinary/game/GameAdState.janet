@@ -26,17 +26,17 @@
 
     
 (set jnew_1 (fn jnew_1 [_adConfiguration]
-    (var this (table/setproto @{:jclass "GameAdState"} jproto))
-        (JR/superInit this (GameAdStateBase/jnew_1 _adConfiguration))
-        (:jm_addListenerInterface (VirtualKeyboardEventHandler/jm_getInstance) this)
+    (var this (JR/constructorTable @{:jclass "GameAdState" :jname "org.allbinary.game.GameAdState"} jproto))
+        (JR/initReceiver this GameAdStateBase/jproto GameAdStateBase/jnew_1 _adConfiguration)
+        (JR/invoke (VirtualKeyboardEventHandler/jm_getInstance) :jm_addListenerInterface this)
     this))
     
 (set jm_onVirtualKeyboardEvent (fn jm_onVirtualKeyboardEvent [this _virtualKeyboardEvent]
     nil))
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
-        ((get GameAdStateBase/jproto :jm_onEvent) this _eventObject)))
+        (JR/invokeFrom GameAdStateBase/jproto this :jm_onEvent _eventObject)))
 
-(set jproto (table/setproto @{:jm_onVirtualKeyboardEvent jm_onVirtualKeyboardEvent :jm_onEvent jm_onEvent} GameAdStateBase/jproto))
+(set jproto (table/setproto @{:java-type "GameAdState" :java-interfaces ["VirtualKeyboardEventListenerInterface" ] :jm_onVirtualKeyboardEvent jm_onVirtualKeyboardEvent :types_jm_onVirtualKeyboardEvent_1 ["Any" "VirtualKeyboardEvent" ]  :jm_onVirtualKeyboardEvent_1 jm_onVirtualKeyboardEvent :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent} GameAdStateBase/jproto))
 
 

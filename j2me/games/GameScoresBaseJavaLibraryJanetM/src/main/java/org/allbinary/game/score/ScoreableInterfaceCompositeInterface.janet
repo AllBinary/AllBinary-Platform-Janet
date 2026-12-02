@@ -22,13 +22,13 @@
 (var jm_getScoreableInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScoreableInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScoreableInterfaceCompositeInterface" :jname "org.allbinary.game.score.ScoreableInterfaceCompositeInterface"} jproto))
     this))
 
     
 (set jm_getScoreableInterface (fn jm_getScoreableInterface [this]
     (error (JR/newException "AbstractMethodError" "getScoreableInterface"))))
 
-(set jproto @{:jm_getScoreableInterface jm_getScoreableInterface})
+(set jproto @{:java-type "ScoreableInterfaceCompositeInterface" :java-interfaces [] :jm_getScoreableInterface jm_getScoreableInterface :jm_getScoreableInterface_0 jm_getScoreableInterface})
 
 

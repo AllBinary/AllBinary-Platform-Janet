@@ -28,26 +28,26 @@
 
     
 (set jnew_1 (fn jnew_1 [_demoCanvas]
-    (var this (table/setproto @{:jclass "DemoGameRunnable" :f_logUtil nil :f_demoCanvas nil :f_gameTickTimeDelayHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoGameRunnable" :jname "org.allbinary.game.displayable.canvas.DemoGameRunnable" :f_logUtil nil :f_demoCanvas nil :f_gameTickTimeDelayHelper nil} jproto))
+    (JR/initReceiver this GameRunnable/jproto GameRunnable/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     (put this :f_gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory/jm_getInstance))
-    (JR/superInit this (GameRunnable/jnew_0))
         (set (this :f_demoCanvas) _demoCanvas)
     this))
     
 (set jm_run (fn jm_run [this]
         (try
             (do
-            (JR/className (:jm_getLoopTimeHelperP (this :f_demoCanvas)))
-            (:jm_processGame (this :f_demoCanvas)))
-            ([_e] (do
+            (JR/invoke (JR/invoke (this :f_demoCanvas) :jm_getLoopTimeHelperP) :jm_setStartTime (JR/invoke (this :f_gameTickTimeDelayHelper) :jm_setStartTime))
+            (JR/invoke (this :f_demoCanvas) :jm_processGame))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
     
 (set jm_processLoopSleep (fn jm_processLoopSleep [this]
-        (:jm_processLoopSleep (this :f_demoCanvas))))
+        (JR/invoke (this :f_demoCanvas) :jm_processLoopSleep)))
 
-(set jproto (table/setproto @{:jm_run jm_run :jm_processLoopSleep jm_processLoopSleep} GameRunnable/jproto))
+(set jproto (table/setproto @{:java-type "DemoGameRunnable" :java-interfaces [] :jm_run jm_run :jm_run_0 jm_run :jm_processLoopSleep jm_processLoopSleep :jm_processLoopSleep_0 jm_processLoopSleep} GameRunnable/jproto))
 
 

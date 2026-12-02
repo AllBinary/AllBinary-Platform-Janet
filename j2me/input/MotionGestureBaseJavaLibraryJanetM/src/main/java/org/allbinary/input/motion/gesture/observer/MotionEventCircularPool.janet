@@ -28,20 +28,18 @@
 
     
 (set jm_createPool (fn jm_createPool [_id]
-    (label jreturn
-        (return jreturn (jnew_1 _id)))))
+        (jnew_1 _id)))
     
 (set jnew_1 (fn jnew_1 [_id]
-    (var this (table/setproto @{:jclass "MotionEventCircularPool" :f_MIN 0 :f_eventPool nil} jproto))
-    (put this :f_MIN (JR/className ((TouchMotionGestureFactory/jm_getInstance) :f_LAST_MOTION)))
+    (var this (JR/constructorTable @{:jclass "MotionEventCircularPool" :jname "org.allbinary.input.motion.gesture.observer.MotionEventCircularPool" :f_MIN 0 :f_eventPool nil} jproto))
+    (put this :f_MIN (JR/invoke ((TouchMotionGestureFactory/jm_getInstance) :f_LAST_MOTION) :jm_getId))
     (put this :f_eventPool (AllBinaryEventCircularPool/jnew_1 (JR/i32 (- (JR/i32 (- ((InputFactory/jm_getInstance) :f_MAX) 1)) (this :f_MIN)))))
-        (:jm_initAllBinaryEventCircularPool (this :f_eventPool) (MotionEventFactory/jnew_2 (this :f_eventPool) _id))
+        (JR/invoke (this :f_eventPool) :jm_initAllBinaryEventCircularPool (MotionEventFactory/jnew_2 (this :f_eventPool) _id))
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _motionGestureInput]
-    (label jreturn
-        (return jreturn (:jm_getInstance (this :f_eventPool) (JR/i32 (- (:jm_getId _motionGestureInput) (this :f_MIN))))))))
+        (JR/invoke (this :f_eventPool) :jm_getInstance (JR/i32 (- (JR/invoke _motionGestureInput :jm_getId) (this :f_MIN))))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "MotionEventCircularPool" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_1 ["Any" "MotionGestureInput" ]  :jm_getInstance_1 jm_getInstance})
 
 

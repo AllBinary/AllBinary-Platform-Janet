@@ -36,23 +36,22 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicLayerProcessor" :f_logUtil nil :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicLayerProcessor" :jname "org.allbinary.layer.BasicLayerProcessor" :f_logUtil nil :f_list nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_list (BasicArrayListD/jnew_0))
     this))
     
 (set jm_add (fn jm_add [this _layerInterface]
-        (if (not (:jm_contains (this :f_list) _layerInterface))
+        (if (not (JR/invoke (this :f_list) :jm_contains _layerInterface))
             (do
-            (:jm_add (this :f_list) _layerInterface)))))
+            (JR/invoke (this :f_list) :jm_add _layerInterface)))))
     
 (set jm_process (fn jm_process [this _allBinaryLayerManager]
         (error (JR/newException "Exception" ((CommonStrings/jm_getInstance) :f_NOT_IMPLEMENTED)))))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
 
-(set jproto @{:jm_add jm_add :jm_process jm_process :jm_getList jm_getList})
+(set jproto @{:java-type "BasicLayerProcessor" :java-interfaces [] :jm_add jm_add :types_jm_add_1 ["Any" "AllBinaryLayer" ]  :jm_add_1 jm_add :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryLayerManager" ]  :jm_process_1 jm_process :jm_getList jm_getList :jm_getList_0 jm_getList})
 
 

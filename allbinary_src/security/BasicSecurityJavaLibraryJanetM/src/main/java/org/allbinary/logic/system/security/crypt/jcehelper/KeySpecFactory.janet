@@ -38,11 +38,10 @@
 
     
 (set jm_getInstance_0 (fn jm_getInstance_0 []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "KeySpecFactory" :f_DES nil :f_DESEDE nil :f_BLOWFISH nil} jproto))
+    (var this (JR/constructorTable @{:jclass "KeySpecFactory" :jname "org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory" :f_DES nil :f_DESEDE nil :f_BLOWFISH nil} jproto))
     (put this :f_DES "DES")
     (put this :f_DESEDE "DESede")
     (put this :f_BLOWFISH "Blowfish")
@@ -53,19 +52,19 @@
         (try
             (do
             (var _tsUtil (TsUtil/jm_getInstance_0))
-            (if (= (:jm_compareTo _tsUtil _algorithm (this :f_DES)) 0)
+            (if (= (JR/invoke _tsUtil :jm_compareTo _algorithm (this :f_DES)) 0)
                 (do
                 (return jreturn (DESKeySpec/jnew_1 _keyData)))
-                (if (= (:jm_compareTo _tsUtil _algorithm (this :f_DESEDE)) 0)
+                (if (= (JR/invoke _tsUtil :jm_compareTo _algorithm (this :f_DESEDE)) 0)
                 (do
                 (return jreturn (DESedeKeySpec/jnew_1 _keyData)))
                 (do
                 (error (JR/newException "RuntimeException"))))))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance_0))
             (PreLogUtil/jm_putOE (_commonStrings :f_EXCEPTION) this (_commonStrings :f_GET_INSTANCE) _e)
             (error (JR/newException "RuntimeException"))))))))
 
-(set jproto @{:jm_getInstance_2 jm_getInstance_2})
+(set jproto @{:java-type "KeySpecFactory" :java-interfaces [] :jm_getInstance_2 jm_getInstance_2 :types_jm_getInstance_2 ["Any" "String" "[B" ] })
 
 

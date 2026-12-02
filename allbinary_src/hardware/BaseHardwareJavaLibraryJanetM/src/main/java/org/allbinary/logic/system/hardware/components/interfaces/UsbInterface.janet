@@ -21,10 +21,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "UsbInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "UsbInterface" :jname "org.allbinary.logic.system.hardware.components.interfaces.UsbInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "UsbInterface" :java-interfaces [] })
 
 

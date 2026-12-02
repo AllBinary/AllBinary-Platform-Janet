@@ -31,17 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageCompleteUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageCompleteUtil" :jname "org.allbinary.media.image.ImageCompleteUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_waitForImage (fn jm_waitForImage [this _image _name]
     nil))
 
-(set jproto @{:jm_waitForImage jm_waitForImage})
+(set jproto @{:java-type "ImageCompleteUtil" :java-interfaces [] :jm_waitForImage jm_waitForImage :types_jm_waitForImage_2 ["Any" "Image" "String" ]  :jm_waitForImage_2 jm_waitForImage})
 
 

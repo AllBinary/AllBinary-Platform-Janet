@@ -38,7 +38,8 @@
 
     
 (set jnew_9 (fn jnew_9 [_animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior]
-    (var this (table/setproto @{:jclass "CaptionIndexedAnimation" :f_animationInterface nil :f_movieIndexedAnimationInterface nil :f_captionDx 0 :f_captionDy 0 :f_dx 0 :f_dy 0 :f_time 0 :f_END_EVENT nil :f_timeDelayHelper nil :f_player nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CaptionIndexedAnimation" :jname "org.allbinary.animation.caption.CaptionIndexedAnimation" :f_animationInterface nil :f_movieIndexedAnimationInterface nil :f_captionDx 0 :f_captionDy 0 :f_dx 0 :f_dy 0 :f_time 0 :f_END_EVENT nil :f_timeDelayHelper nil :f_player nil} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     
     
     
@@ -49,7 +50,6 @@
     
     
     
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
         (set (this :f_animationInterface) _animationInterface)
         (set (this :f_movieIndexedAnimationInterface) _movieIndexedAnimationInterface)
         (set (this :f_captionDx) _captionDx)
@@ -58,57 +58,53 @@
         (set (this :f_dy) _dy)
         (set (this :f_time) _time)
         (set (this :f_END_EVENT) (AllBinaryEventObject/jnew_1 this))
-        (var _timePerFrame (JR/idiv (this :f_time) (:jm_getSize this)))
+        (var _timePerFrame (JR/idiv (this :f_time) (JR/invoke this :jm_getSize)))
         (set (this :f_timeDelayHelper) (TimeDelayHelper/jnew_1 _timePerFrame))
         (set (this :f_player) _player)
-        (:jm_start (this :f_player))
+        (JR/invoke (this :f_player) :jm_start)
     this))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
-        (if (:jm_isTime (this :f_timeDelayHelper) ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
+        (if (JR/invoke (this :f_timeDelayHelper) :jm_isTime ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
             (do
-            (:jm_nextFrame (this :f_movieIndexedAnimationInterface))))
-        (if (:jm_isLastFrame this)
+            (JR/invoke (this :f_movieIndexedAnimationInterface) :jm_nextFrame)))
+        (if (JR/invoke this :jm_isLastFrame)
             (do
-            (:jm_fireEvent (AnimationEventHandler/jm_getInstance) (this :f_END_EVENT))))))
+            (JR/invoke (AnimationEventHandler/jm_getInstance) :jm_fireEvent (this :f_END_EVENT))))))
     
 (set jm_isLastFrame (fn jm_isLastFrame [this]
-    (label jreturn
-        (if (= (:jm_getFrame (this :f_movieIndexedAnimationInterface)) (JR/i32 (- (:jm_getSize this) 1)))
+        (if (= (JR/invoke (this :f_movieIndexedAnimationInterface) :jm_getFrame) (JR/i32 (- (JR/invoke this :jm_getSize) 1)))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_previousFrame (fn jm_previousFrame [this]
-        (:jm_previousFrame (this :f_movieIndexedAnimationInterface))))
+        (JR/invoke (this :f_movieIndexedAnimationInterface) :jm_previousFrame)))
     
 (set jm_setFrame (fn jm_setFrame [this _index]
-        (:jm_setFrame (this :f_movieIndexedAnimationInterface) _index)))
+        (JR/invoke (this :f_movieIndexedAnimationInterface) :jm_setFrame _index)))
     
 (set jm_getFrame (fn jm_getFrame [this]
-    (label jreturn
-        (return jreturn (:jm_getFrame (this :f_movieIndexedAnimationInterface))))))
+        (JR/invoke (this :f_movieIndexedAnimationInterface) :jm_getFrame)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn (:jm_getSize (this :f_movieIndexedAnimationInterface))))))
+        (JR/invoke (this :f_movieIndexedAnimationInterface) :jm_getSize)))
     
 (set jm_setSequence (fn jm_setSequence [this _sequence]
     nil))
     
 (set jm_getSequence (fn jm_getSequence [this]
-    (label jreturn
-        (return jreturn (PrimitiveIntUtil/jm_getArrayInstance)))))
+        (PrimitiveIntUtil/jm_getArrayInstance)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_paintXY (this :f_animationInterface) _graphics (JR/i32 (+ _x (this :f_captionDx))) (JR/i32 (+ _y (this :f_captionDy))))
-        (:jm_paintXY (this :f_movieIndexedAnimationInterface) _graphics (JR/i32 (+ (JR/i32 (+ _x (this :f_captionDx))) (this :f_dx))) (JR/i32 (+ (JR/i32 (+ _y (this :f_captionDy))) (this :f_dy))))))
+        (JR/invoke (this :f_animationInterface) :jm_paintXY _graphics (JR/i32 (+ _x (this :f_captionDx))) (JR/i32 (+ _y (this :f_captionDy))))
+        (JR/invoke (this :f_movieIndexedAnimationInterface) :jm_paintXY _graphics (JR/i32 (+ (JR/i32 (+ _x (this :f_captionDx))) (this :f_dx))) (JR/i32 (+ (JR/i32 (+ _y (this :f_captionDy))) (this :f_dy))))))
     
 (set jm_paintThreedXYZ (fn jm_paintThreedXYZ [this _graphics _x _y _z]
-        (:jm_paintThreedXYZ (this :f_animationInterface) _graphics (JR/i32 (+ _x (this :f_captionDx))) (JR/i32 (+ _y (this :f_captionDy))) _z)
-        (:jm_paintThreedXYZ (this :f_movieIndexedAnimationInterface) _graphics (JR/i32 (+ (JR/i32 (+ _x (this :f_captionDx))) (this :f_dx))) (JR/i32 (+ (JR/i32 (+ _y (this :f_captionDy))) (this :f_dy))) _z)))
+        (JR/invoke (this :f_animationInterface) :jm_paintThreedXYZ _graphics (JR/i32 (+ _x (this :f_captionDx))) (JR/i32 (+ _y (this :f_captionDy))) _z)
+        (JR/invoke (this :f_movieIndexedAnimationInterface) :jm_paintThreedXYZ _graphics (JR/i32 (+ (JR/i32 (+ _x (this :f_captionDx))) (this :f_dx))) (JR/i32 (+ (JR/i32 (+ _y (this :f_captionDy))) (this :f_dy))) _z)))
 
-(set jproto (table/setproto @{:jm_nextFrame jm_nextFrame :jm_isLastFrame jm_isLastFrame :jm_previousFrame jm_previousFrame :jm_setFrame jm_setFrame :jm_getFrame jm_getFrame :jm_getSize jm_getSize :jm_setSequence jm_setSequence :jm_getSequence jm_getSequence :jm_paintXY jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "CaptionIndexedAnimation" :java-interfaces [] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_isLastFrame jm_isLastFrame :jm_isLastFrame_0 jm_isLastFrame :jm_previousFrame jm_previousFrame :jm_previousFrame_0 jm_previousFrame :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_getFrame jm_getFrame :jm_getFrame_0 jm_getFrame :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_setSequence jm_setSequence :jm_setSequence_1 jm_setSequence :jm_getSequence jm_getSequence :jm_getSequence_0 jm_getSequence :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_paintThreedXYZ jm_paintThreedXYZ :types_jm_paintThreedXYZ_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paintThreedXYZ_4 jm_paintThreedXYZ} IndexedAnimation/jproto))
 
 

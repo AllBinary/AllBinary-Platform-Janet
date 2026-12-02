@@ -22,13 +22,13 @@
 (var jm_onEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "EventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "EventListenerInterface" :jname "org.allbinary.logic.util.event.EventListenerInterface"} jproto))
     this))
 
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
     (error (JR/newException "AbstractMethodError" "onEvent"))))
 
-(set jproto @{:jm_onEvent jm_onEvent})
+(set jproto @{:java-type "EventListenerInterface" :java-interfaces [] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent})
 
 

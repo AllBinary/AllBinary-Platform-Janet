@@ -36,24 +36,22 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoHighScoresFactory" :f_logUtil nil :f_NO_HIGH_SCORES nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NoHighScoresFactory" :jname "org.allbinary.game.score.NoHighScoresFactory" :f_logUtil nil :f_NO_HIGH_SCORES nil} jproto))
+    (JR/initReceiver this HighScoresBase/jproto HighScoresBase/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_NO_HIGH_SCORES (array/new-filled 0 nil))
-    (JR/superInit this (HighScoresBase/jnew_0))
     this))
     
 (set jm_fetchHighScores (fn jm_fetchHighScores [this _gameInfo _highScoresResultsListener]
-        (:jm_putF (this :f_logUtil) "Getting No HighScores" this "fetchHighScores")
-        (:jm_setHighScoresArray _highScoresResultsListener (this :f_NO_HIGH_SCORES))))
+        (JR/invoke (this :f_logUtil) :jm_putF "Getting No HighScores" this "fetchHighScores")
+        (JR/invoke _highScoresResultsListener :jm_setHighScoresArray (this :f_NO_HIGH_SCORES))))
     
 (set jm_createHighScoresHelper (fn jm_createHighScoresHelper [this]
-    (label jreturn
-        (return jreturn (HighScoresHelperBase/jnew_0)))))
+        (HighScoresHelperBase/jnew_0)))
 
-(set jproto (table/setproto @{:jm_fetchHighScores jm_fetchHighScores :jm_createHighScoresHelper jm_createHighScoresHelper} HighScoresBase/jproto))
+(set jproto (table/setproto @{:java-type "NoHighScoresFactory" :java-interfaces [] :jm_fetchHighScores jm_fetchHighScores :types_jm_fetchHighScores_2 ["Any" "GameInfo" "HighScoresResultsListener" ]  :jm_fetchHighScores_2 jm_fetchHighScores :jm_createHighScoresHelper jm_createHighScoresHelper :jm_createHighScoresHelper_0 jm_createHighScoresHelper} HighScoresBase/jproto))
 
 

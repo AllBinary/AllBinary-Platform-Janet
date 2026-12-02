@@ -26,19 +26,19 @@
 
     
 (set jnew_2 (fn jnew_2 [_speedBasicDecimal _customGravity]
-    (var this (table/setproto @{:jclass "CustomGravityConstantVelocityMovement" :f_customGravity 0 :f_gravityUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CustomGravityConstantVelocityMovement" :jname "org.allbinary.physics.movement.CustomGravityConstantVelocityMovement" :f_customGravity 0 :f_gravityUtil nil} jproto))
+        (JR/initReceiver this BasicConstantVelocityMovement/jproto BasicConstantVelocityMovement/jnew_2 _speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke _speedBasicDecimal :jm_getUnscaled)) (JR/i32 (JR/invoke _speedBasicDecimal :jm_getUnscaled))))
     
     (put this :f_gravityUtil (GravityUtil/jm_getInstance))
-        (JR/superInit this (BasicConstantVelocityMovement/jnew_2 _speedBasicDecimal (VelocityProperties/jnew_2 (:jm_getUnscaled _speedBasicDecimal) (:jm_getUnscaled _speedBasicDecimal))))
         (set (this :f_customGravity) _customGravity)
     this))
     
 (set jm_process (fn jm_process [this _layer]
-        ((get BasicConstantVelocityMovement/jproto :jm_process) this _layer)
-        (:jm_process (this :f_gravityUtil) (:jm_getVelocityProperties this) (this :f_customGravity))
-        (var _velocityProperties (:jm_getVelocityProperties this))
-        (:jm_limitMaxYForwardVelocity _velocityProperties)))
+        (JR/invokeFrom BasicConstantVelocityMovement/jproto this :jm_process _layer)
+        (JR/invoke (this :f_gravityUtil) :jm_process (JR/invoke this :jm_getVelocityProperties) (this :f_customGravity))
+        (var _velocityProperties (JR/invoke this :jm_getVelocityProperties))
+        (JR/invoke _velocityProperties :jm_limitMaxYForwardVelocity)))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicConstantVelocityMovement/jproto))
+(set jproto (table/setproto @{:java-type "CustomGravityConstantVelocityMovement" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryGameLayer" ]  :jm_process_1 jm_process} BasicConstantVelocityMovement/jproto))
 
 

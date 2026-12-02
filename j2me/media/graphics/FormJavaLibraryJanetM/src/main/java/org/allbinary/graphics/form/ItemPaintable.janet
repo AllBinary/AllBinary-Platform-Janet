@@ -22,13 +22,13 @@
 (var jm_paint nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ItemPaintable"} jproto))
+    (var this (JR/constructorTable @{:jclass "ItemPaintable" :jname "org.allbinary.graphics.form.ItemPaintable"} jproto))
     this))
 
     
 (set jm_paint (fn jm_paint [this _graphics _currentIndex _x _y]
     nil))
 
-(set jproto @{:jm_paint jm_paint})
+(set jproto @{:java-type "ItemPaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_4 ["Any" "Graphics" "INT" "INT" "INT" ]  :jm_paint_4 jm_paint})
 
 

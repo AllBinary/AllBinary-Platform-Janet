@@ -50,22 +50,20 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "GameMode" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameMode" :jname "org.allbinary.game.GameMode" :f_name nil} jproto))
     (put this :f_name ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
-        (:jm_setName this _name)
+        (JR/invoke this :jm_setName _name)
     this))
     
 (set jm_setName (fn jm_setName [this _name]
         (set (this :f_name) _name)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_getName this)))))
+        (JR/invoke this :jm_getName)))
 
-(set jproto @{:jm_setName jm_setName :jm_getName jm_getName :jm_toString jm_toString})
+(set jproto @{:java-type "GameMode" :java-interfaces [] :jm_setName jm_setName :types_jm_setName_1 ["Any" "String" ]  :jm_setName_1 jm_setName :jm_getName jm_getName :jm_getName_0 jm_getName :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

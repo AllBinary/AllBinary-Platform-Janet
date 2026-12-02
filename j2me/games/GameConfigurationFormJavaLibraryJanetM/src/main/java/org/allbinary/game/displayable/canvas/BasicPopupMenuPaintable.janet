@@ -51,7 +51,8 @@
 
     
 (set jnew_3 (fn jnew_3 [_rectangle _backgroundBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "BasicPopupMenuPaintable" :f_basicSetColorUtil nil :f_drawStringUtil nil :f_label nil :f_foregroundBasicColor nil :f_myFontProcessor nil :f_rectangle nil :f_BORDER 0 :f_heightOffset 0 :f_offset 0 :f_animationInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicPopupMenuPaintable" :jname "org.allbinary.game.displayable.canvas.BasicPopupMenuPaintable" :f_basicSetColorUtil nil :f_drawStringUtil nil :f_label nil :f_foregroundBasicColor nil :f_myFontProcessor nil :f_rectangle nil :f_BORDER 0 :f_heightOffset 0 :f_offset 0 :f_animationInterface nil} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     (put this :f_basicSetColorUtil (BasicColorSetUtil/jm_getInstance))
     (put this :f_drawStringUtil (DrawVerticalStringUtil/jm_getInstance))
     
@@ -62,23 +63,22 @@
     
     
     
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_foregroundBasicColor) _foregroundBasicColor)
         (set (this :f_label) (jstatic_NAME))
         (set (this :f_rectangle) _rectangle)
         (if (or (J2MEUtil/jm_isJ2ME) (J2MEUtil/jm_isHTML))
             (do
-            (set (this :f_animationInterface) (JR/className (NullAnimationFactory/jm_getFactoryInstance))))
+            (set (this :f_animationInterface) (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0)))
             (do
-            (set (this :f_animationInterface) (RectangleFilledAnimation/jnew_3 (:jm_getWidth (this :f_rectangle)) (:jm_getHeight (this :f_rectangle)) ((BasicColorFactory/jm_getInstance) :f_TRANSPARENT_GREY)))))
-        (:jm_init this _rectangle)
+            (set (this :f_animationInterface) (RectangleFilledAnimation/jnew_3 (JR/invoke (this :f_rectangle) :jm_getWidth) (JR/invoke (this :f_rectangle) :jm_getHeight) ((BasicColorFactory/jm_getInstance) :f_TRANSPARENT_GREY)))))
+        (JR/invoke this :jm_init _rectangle)
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
+        (var _font (JR/invoke _graphics :jm_getFont))
         (var _features (Features/jm_getInstance))
-        (var _isOpenGL (:jm_isDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL)))
-        (:jm_updateMeasurement (this :f_drawStringUtil) _graphics (this :f_label))
+        (var _isOpenGL (JR/invoke _features :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL)))
+        (JR/invoke (this :f_drawStringUtil) :jm_updateMeasurement _graphics (this :f_label))
         (var _BORDER 0)
         (if (or (J2MEUtil/jm_isHTML) _isOpenGL)
             (do
@@ -89,42 +89,42 @@
             (do
             (set _BORDER (JR/i32 (* (MyFontProcessor/jm_defaultCharWidth _font) 2))))))
         (set (this :f_BORDER) _BORDER)
-        (set (this :f_heightOffset) (JR/i32 (- (:jm_getHeight (this :f_rectangle)) (JR/i32 (* (:jm_getHeight _font) (JR/className (jstatic_NAME)))))))
-        (if (:jm_isAnyThreed (OpenGLFeatureUtil/jm_getInstance))
+        (set (this :f_heightOffset) (JR/i32 (- (JR/invoke (this :f_rectangle) :jm_getHeight) (JR/i32 (* (JR/invoke _font :jm_getHeight) (JR/invoke (jstatic_NAME) :jm_length))))))
+        (if (JR/invoke (OpenGLFeatureUtil/jm_getInstance) :jm_isAnyThreed)
             (do
-            (set (this :f_heightOffset) (JR/i32 (- (this :f_heightOffset) (JR/i32 (+ (:jm_getHeight _font) 2)))))
+            (set (this :f_heightOffset) (JR/i32 (- (this :f_heightOffset) (JR/i32 (+ (JR/invoke _font :jm_getHeight) 2)))))
             (if (AndroidUtil/jm_isAndroid)
                 (do
-                (set (this :f_heightOffset) (:jm_getHeight _font)))
+                (set (this :f_heightOffset) (JR/invoke _font :jm_getHeight)))
                 (do
-                (set (this :f_heightOffset) (JR/i32 (- (this :f_heightOffset) (JR/i32 (+ (:jm_getHeight _font) 2)))))))))
-        (set (this :f_offset) (JR/i32 (+ (brshift (this :f_heightOffset) 1) (if (:jm_isJOGL (SWTJOGLProcessor/jm_getInstance)) 4 0))))
+                (set (this :f_heightOffset) (JR/i32 (- (this :f_heightOffset) (JR/i32 (+ (JR/invoke _font :jm_getHeight) 2)))))))))
+        (set (this :f_offset) (JR/i32 (+ (brshift (this :f_heightOffset) 1) (if (JR/invoke (SWTJOGLProcessor/jm_getInstance) :jm_isJOGL) 4 0))))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
 (set jm_init (fn jm_init [this _rectangle]
         (set (this :f_rectangle) _rectangle)
-        (var _width (:jm_getWidth (this :f_rectangle)))
-        (var _height (:jm_getHeight (this :f_rectangle)))
+        (var _width (JR/invoke (this :f_rectangle) :jm_getWidth))
+        (var _height (JR/invoke (this :f_rectangle) :jm_getHeight))
         (if (or (J2MEUtil/jm_isJ2ME) (J2MEUtil/jm_isHTML))
             (do
             nil)
             (do
             (var _rectangleFilledAnimation (this :f_animationInterface))
-            (:jm_setWidth _rectangleFilledAnimation _width)
-            (:jm_setHeight _rectangleFilledAnimation _height)))))
+            (JR/invoke _rectangleFilledAnimation :jm_setWidth _width)
+            (JR/invoke _rectangleFilledAnimation :jm_setHeight _height)))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_process (this :f_myFontProcessor) _graphics)
-        (var _point (:jm_getPoint (this :f_rectangle)))
-        (var _x (:jm_getX _point))
-        (var _y (:jm_getY _point))
-        (var _width (:jm_getWidth (this :f_rectangle)))
-        (var _height (:jm_getHeight (this :f_rectangle)))
-        (:jm_paintXY (this :f_animationInterface) _graphics _x _y)
-        (:jm_setBasicColorP (this :f_basicSetColorUtil) _graphics (this :f_foregroundBasicColor))
-        (:jm_paintVerticle (this :f_drawStringUtil) _graphics (this :f_label) (JR/i32 (+ _x (this :f_BORDER))) (JR/i32 (+ _y (this :f_offset))) 0)
-        (:jm_drawRect _graphics _x _y _width _height)))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (var _point (JR/invoke (this :f_rectangle) :jm_getPoint))
+        (var _x (JR/invoke _point :jm_getX))
+        (var _y (JR/invoke _point :jm_getY))
+        (var _width (JR/invoke (this :f_rectangle) :jm_getWidth))
+        (var _height (JR/invoke (this :f_rectangle) :jm_getHeight))
+        (JR/invoke (this :f_animationInterface) :jm_paintXY _graphics _x _y)
+        (JR/invoke (this :f_basicSetColorUtil) :jm_setBasicColorP _graphics (this :f_foregroundBasicColor))
+        (JR/invoke (this :f_drawStringUtil) :jm_paintVerticle _graphics (this :f_label) (JR/i32 (+ _x (this :f_BORDER))) (JR/i32 (+ _y (this :f_offset))) 0)
+        (JR/invoke _graphics :jm_drawRect _x _y _width _height)))
 
-(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_init jm_init :jm_paint jm_paint} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "BasicPopupMenuPaintable" :java-interfaces ["UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_init jm_init :types_jm_init_1 ["Any" "Rectangle" ]  :jm_init_1 jm_init :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} Paintable/jproto))
 
 

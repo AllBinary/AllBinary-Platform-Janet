@@ -33,14 +33,13 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CommandUriAction" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommandUriAction" :jname "org.allbinary.content.CommandUriAction" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_add (fn jm_add [this _command _url]
     nil))
@@ -48,6 +47,6 @@
 (set jm_process (fn jm_process [this _command]
     nil))
 
-(set jproto @{:jm_add jm_add :jm_process jm_process})
+(set jproto @{:java-type "CommandUriAction" :java-interfaces [] :jm_add jm_add :types_jm_add_2 ["Any" "Command" "String" ]  :jm_add_2 jm_add :jm_process jm_process :types_jm_process_1 ["Any" "Command" ]  :jm_process_1 jm_process})
 
 

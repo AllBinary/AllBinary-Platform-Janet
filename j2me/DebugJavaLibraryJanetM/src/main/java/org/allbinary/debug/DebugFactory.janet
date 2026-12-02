@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DebugFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "DebugFactory" :jname "org.allbinary.debug.DebugFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (NoDebug/jm_getInstance)))))
+        (NoDebug/jm_getInstance)))
 
-(set jproto @{})
+(set jproto @{:java-type "DebugFactory" :java-interfaces [] })
 
 

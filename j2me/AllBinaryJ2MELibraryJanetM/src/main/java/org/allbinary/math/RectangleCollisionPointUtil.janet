@@ -25,7 +25,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RectangleCollisionPointUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "RectangleCollisionPointUtil" :jname "org.allbinary.math.RectangleCollisionPointUtil"} jproto))
     this))
     
 (set jm_allPointsInside (fn jm_allPointsInside [_rectX1 _rectY1 _rectX2 _rectY2 _list]
@@ -33,11 +33,11 @@
         (var _rectangleCollisionUtil (RectangleCollisionUtil/jm_getInstance))
         (var _point nil)
         (do
-            (var _index (:jm_size _list))
+            (var _index (JR/invoke _list :jm_size))
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
             (set _point ((_list :f_objectArray) _index))
-            (if (not (:jm_isInside _rectangleCollisionUtil _rectX1 _rectY1 _rectX2 _rectY2 (:jm_getX _point) (:jm_getY _point)))
+            (if (not (JR/invoke _rectangleCollisionUtil :jm_isInside _rectX1 _rectY1 _rectX2 _rectY2 (JR/invoke _point :jm_getX) (JR/invoke _point :jm_getY)))
                 (do
                 (return jreturn false))))))
         (return jreturn true))))
@@ -47,15 +47,15 @@
         (var _rectangleCollisionUtil (RectangleCollisionUtil/jm_getInstance))
         (var _point nil)
         (do
-            (var _index (:jm_size _list))
+            (var _index (JR/invoke _list :jm_size))
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
             (set _point ((_list :f_objectArray) _index))
-            (if (not (:jm_isInside _rectangleCollisionUtil _rectX1 _rectY1 _rectX2 _rectY2 (JR/i32 (* (:jm_getX _point) _xCellSize)) (JR/i32 (* (:jm_getY _point) _yCellSize))))
+            (if (not (JR/invoke _rectangleCollisionUtil :jm_isInside _rectX1 _rectY1 _rectX2 _rectY2 (JR/i32 (* (JR/invoke _point :jm_getX) _xCellSize)) (JR/i32 (* (JR/invoke _point :jm_getY) _yCellSize))))
                 (do
                 (return jreturn false))))))
         (return jreturn true))))
 
-(set jproto @{})
+(set jproto @{:java-type "RectangleCollisionPointUtil" :java-interfaces [] })
 
 

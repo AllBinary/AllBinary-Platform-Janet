@@ -43,25 +43,23 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ExceptionUtil" :f_NONE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ExceptionUtil" :jname "org.allbinary.logic.java.exception.ExceptionUtil" :f_NONE nil} jproto))
     (put this :f_NONE "No Stack Trace")
     this))
     
 (set jm_getStackTrace (fn jm_getStackTrace [this _e]
-    (label jreturn
         (if (not (nil? _e))
             (do
             (var _byteArrayOutputStream (ByteArrayOutputStream/jnew_0))
             (var _printStream (PrintStream/jnew_1 _byteArrayOutputStream))
-            (:jm_printStackTrace _e _printStream)
-            (var _output (:jm_toString _byteArrayOutputStream))
-            (return jreturn _output)))
-        (return jreturn (this :f_NONE)))))
+            (JR/invoke _e :jm_printStackTrace _printStream)
+            (var _output (JR/invoke _byteArrayOutputStream :jm_toString))
+            (break _output)))
+        (break (this :f_NONE))))
 
-(set jproto @{:jm_getStackTrace jm_getStackTrace})
+(set jproto @{:java-type "ExceptionUtil" :java-interfaces [] :jm_getStackTrace jm_getStackTrace :types_jm_getStackTrace_1 ["Any" "Throwable" ]  :jm_getStackTrace_1 jm_getStackTrace})
 
 

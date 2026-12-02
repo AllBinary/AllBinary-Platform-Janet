@@ -170,7 +170,8 @@
 
     
 (set jnew_7 (fn jnew_7 [_abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue]
-    (var this (table/setproto @{:jclass "StartCanvas" :f_basicColorFactory nil :f_features nil :f_openGLFeatureFactory nil :f_myCommandsFactory nil :f_gameAdStateFactory nil :f_gameStateFactory nil :f_gameInputStrings nil :f_formUtil nil :f_basicGameDemoPaintable nil :f_specialAnimationInterface nil :f_paintedSpecialAnimationInterface nil :f_fullScreenUtil nil :f_highScoresHelper nil :f_realHighScoresPaintable nil :f_highScoresPaintable nil :f_state 0 :f_timeDelayHelper nil :f_highScoresFactoryInterface nil :f_menuInputProcessor nil :f_menuForm nil :f_gameInitializationInterfaceFactoryInterface nil :f_initialized false :f_defaultPaintableInterface nil :f_paintableInterface nil :f_overlayPaintable nil :f_tempWait 0 :f_inputToGameKeyMapping nil :f_gameRunnable nil :f_progressPaintable nil :f_isSingleKeyRepeatableProcessing false :f_NONE nil :f_gameKeyEventFactory nil :f_SET_STATE nil :f_baseGameStatistics nil} jproto))
+    (var this (JR/constructorTable @{:jclass "StartCanvas" :jname "org.allbinary.game.displayable.canvas.StartCanvas" :f_basicColorFactory nil :f_features nil :f_openGLFeatureFactory nil :f_myCommandsFactory nil :f_gameAdStateFactory nil :f_gameStateFactory nil :f_gameInputStrings nil :f_formUtil nil :f_basicGameDemoPaintable nil :f_specialAnimationInterface nil :f_paintedSpecialAnimationInterface nil :f_fullScreenUtil nil :f_highScoresHelper nil :f_realHighScoresPaintable nil :f_highScoresPaintable nil :f_state 0 :f_timeDelayHelper nil :f_highScoresFactoryInterface nil :f_menuInputProcessor nil :f_menuForm nil :f_gameInitializationInterfaceFactoryInterface nil :f_initialized false :f_defaultPaintableInterface nil :f_paintableInterface nil :f_overlayPaintable nil :f_tempWait 0 :f_inputToGameKeyMapping nil :f_gameRunnable nil :f_progressPaintable nil :f_isSingleKeyRepeatableProcessing false :f_NONE nil :f_gameKeyEventFactory nil :f_SET_STATE nil :f_baseGameStatistics nil} jproto))
+        (JR/initReceiver this RunnableCanvas/jproto RunnableCanvas/jnew_3 _commandListener ((CurrentDisplayableFactory/jm_getInstance) :f_DEFAULT_CHILD_NAME_LIST) true)
     (put this :f_basicColorFactory (BasicColorFactory/jm_getInstance))
     (put this :f_features (Features/jm_getInstance))
     (put this :f_openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
@@ -197,30 +198,29 @@
     (put this :f_paintableInterface (NullPaintable/jm_getInstance))
     
     (put this :f_tempWait ((NullWaitGameRunnable/jm_getInstance) :f_WAIT))
-    (put this :f_inputToGameKeyMapping (JR/className (:jm_getPersistentInputMappingInstance (PlatformInputMappingFactory/jm_getInstance))))
+    (put this :f_inputToGameKeyMapping (JR/invoke (JR/invoke (PlatformInputMappingFactory/jm_getInstance) :jm_getPersistentInputMappingInstance) :jm_getInputMapping))
     (put this :f_gameRunnable (NullWaitGameRunnable/jm_getInstance))
     (put this :f_progressPaintable (ProgressCanvasFactory/jm_getLazyInstance))
-    (put this :f_isSingleKeyRepeatableProcessing (:jm_isFeature (this :f_features) ((InputFeatureFactory/jm_getInstance) :f_SINGLE_KEY_REPEAT_PRESS)))
+    (put this :f_isSingleKeyRepeatableProcessing (JR/invoke (this :f_features) :jm_isFeature ((InputFeatureFactory/jm_getInstance) :f_SINGLE_KEY_REPEAT_PRESS)))
     (put this :f_NONE ((GameKeyFactory/jm_getInstance) :f_NONE))
     (put this :f_gameKeyEventFactory (GameKeyEventFactory/jm_getInstance))
     (put this :f_SET_STATE "setState")
     (put this :f_baseGameStatistics (GameStatisticsFactory/jm_getInstance))
-        (JR/superInit this (RunnableCanvas/jnew_3 _commandListener ((CurrentDisplayableFactory/jm_getInstance) :f_DEFAULT_CHILD_NAME_LIST) true))
-        (:jm_setWait this ((NullWaitGameRunnable/jm_getInstance) :f_WAIT))
+        (JR/invoke this :jm_setWait ((NullWaitGameRunnable/jm_getInstance) :f_WAIT))
         (set (this :f_gameInitializationInterfaceFactoryInterface) _gameInitializationInterfaceFactoryInterface)
-        (:jm_initDemo (GameInitializationUtil/jm_getInstance) _abeClientInformation this _gameInitializationInterfaceFactoryInterface)
-        (:jm_fireEvent (ResizableListenerHandler/jm_getInstance) false)
+        (JR/invoke (GameInitializationUtil/jm_getInstance) :jm_initDemo _abeClientInformation this _gameInitializationInterfaceFactoryInterface)
+        (JR/invoke (ResizableListenerHandler/jm_getInstance) :jm_fireEvent false)
         (set (this :f_overlayPaintable) _overlayPaintable)
         (set (this :f_highScoresFactoryInterface) _highScoresFactoryInterface)
-        (:jm_setDefaultPaintableInterface this _paintable)
-        (:jm_setPaintableInterface this (:jm_getDefaultPaintableInterface this))
+        (JR/invoke this :jm_setDefaultPaintableInterface _paintable)
+        (JR/invoke this :jm_setPaintableInterface (JR/invoke this :jm_getDefaultPaintableInterface))
         (if _isContinue
             (do
-            (:jm_addCommand this ((GameCommandsFactory/jm_getInstance) :f_CONTINUE_COMMAND))))
-        (if (:jm_isChangedFeature (ChangedGameFeatureListener/jm_getInstance) ((GameFeatureFactory/jm_getInstance) :f_SOUND))
+            (JR/invoke this :jm_addCommand ((GameCommandsFactory/jm_getInstance) :f_CONTINUE_COMMAND))))
+        (if (JR/invoke (ChangedGameFeatureListener/jm_getInstance) :jm_isChangedFeature ((GameFeatureFactory/jm_getInstance) :f_SOUND))
             (do
-            (:jm_mediaInit this)))
-        (:jm_addListenerInterface (DisplayChangeEventHandler/jm_getInstance) this)
+            (JR/invoke this :jm_mediaInit)))
+        (JR/invoke (DisplayChangeEventHandler/jm_getInstance) :jm_addListenerInterface this)
     this))
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
@@ -229,15 +229,15 @@
 (set jm_onDisplayChangeEvent (fn jm_onDisplayChangeEvent [this _displayChangeEvent]
         (try
             (do
-            (var _scrollSelectionForm (:jm_getMenuForm this))
+            (var _scrollSelectionForm (JR/invoke this :jm_getMenuForm))
             (if (not (nil? _scrollSelectionForm))
                 (do
-                (var _formType (:jm_getFormType (FormTypeFactory/jm_getInstance)))
-                (var _rectangle (:jm_createFormRectangle (this :f_formUtil)))
-                (:jm_init _scrollSelectionForm _rectangle _formType)))
-            (:jm_init (this :f_overlayPaintable)))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (var _formType (JR/invoke (FormTypeFactory/jm_getInstance) :jm_getFormType))
+                (var _rectangle (JR/invoke (this :f_formUtil) :jm_createFormRectangle))
+                (JR/invoke _scrollSelectionForm :jm_init _rectangle _formType)))
+            (JR/invoke (this :f_overlayPaintable) :jm_init))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_canvasStrings) :f_ON_DISPLAY_CHANGE_EVENT) _e))))))
     
 (set jm_getCustomCommands (fn jm_getCustomCommands [this]
     (label jreturn
@@ -248,44 +248,44 @@
             (return jreturn _commandArray))
             (do
             (var _commandList (BasicArrayListD/jnew_0))
-            (:jm_add _commandList (_gameCommandsFactory :f_START_COMMAND))
+            (JR/invoke _commandList :jm_add (_gameCommandsFactory :f_START_COMMAND))
             (var _inApplicationPurchaseFactory (InApplicationPurchaseFactory/jm_getInstance))
-            (if (:jm_isEnabled _inApplicationPurchaseFactory)
+            (if (JR/invoke _inApplicationPurchaseFactory :jm_isEnabled)
                 (do
-                (var _list (:jm_getList (LockableFeatureFactory/jm_getInstance)))
-                (if (and (> (:jm_size _list) 0) (not (:jm_isPurchased _inApplicationPurchaseFactory (:jm_get _list 0))))
+                (var _list (JR/invoke (LockableFeatureFactory/jm_getInstance) :jm_getList))
+                (if (and (> (JR/invoke _list :jm_size) 0) (not (JR/invoke _inApplicationPurchaseFactory :jm_isPurchased (JR/invoke _list :jm_get 0))))
                     (do
-                    (:jm_add _commandList (_gameCommandsFactory :f_BUY_COMMAND))))))
-            (:jm_add _commandList ((HighScoreCommands/jm_getInstance) :f_DISPLAY))
+                    (JR/invoke _commandList :jm_add (_gameCommandsFactory :f_BUY_COMMAND))))))
+            (JR/invoke _commandList :jm_add ((HighScoreCommands/jm_getInstance) :f_DISPLAY))
             (try
                 (do
-                (var _isOverScan (JR/className (:jm_getOperatingSystemInstance (OperatingSystemFactory/jm_getInstance))))
+                (var _isOverScan (JR/invoke (JR/invoke (OperatingSystemFactory/jm_getInstance) :jm_getOperatingSystemInstance) :jm_isOverScan))
                 (if (SWTUtil/jstatic_isSWT)
                     (do
-                    (:jm_add _commandList (GameInputMappingCanvas/jstatic_DISPLAY)))
+                    (JR/invoke _commandList :jm_add (GameInputMappingCanvas/jstatic_DISPLAY)))
                     (if (not _isOverScan)
                     (do
-                    (:jm_add _commandList (_gameCommandsFactory :f_DISPLAY_OPTIONS))
-                    (:jm_add _commandList (_gameCommandsFactory :f_DISPLAY_LOAD_FORM))
-                    (:jm_add _commandList (GameInputMappingCanvas/jstatic_DISPLAY))))))
-                ([_e] (do
+                    (JR/invoke _commandList :jm_add (_gameCommandsFactory :f_DISPLAY_OPTIONS))
+                    (JR/invoke _commandList :jm_add (_gameCommandsFactory :f_DISPLAY_LOAD_FORM))
+                    (JR/invoke _commandList :jm_add (GameInputMappingCanvas/jstatic_DISPLAY))))))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
                 nil)))
-            (:jm_add _commandList (_gameCommandsFactory :f_DISPLAY_ABOUT))
-            (var _commandArray (:jm_toArray _commandList))
+            (JR/invoke _commandList :jm_add (_gameCommandsFactory :f_DISPLAY_ABOUT))
+            (var _commandArray (JR/invoke _commandList :jm_toArray))
             (return jreturn _commandArray))))))
     
 (set jm_initCommands (fn jm_initCommands [this _cmdListener]
-        (:jm_removeAllCommands this)
-        (var _commandArray (:jm_getCustomCommands this))
+        (JR/invoke this :jm_removeAllCommands)
+        (var _commandArray (JR/invoke this :jm_getCustomCommands))
         (var _size (length _commandArray))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (:jm_addCommand this (_commandArray _index)))
+            (JR/invoke this :jm_addCommand (_commandArray _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
         (CustomGameMenuUtil/jm_add this)
-        (:jm_setCommandListener this _cmdListener)))
+        (JR/invoke this :jm_setCommandListener _cmdListener)))
     
 (set jm_initPostPaint (fn jm_initPostPaint [this]
     nil))
@@ -297,118 +297,113 @@
         (ForcedLogUtil/jm_log ((this :f_commonStrings) :f_NOT_IMPLEMENTED) this)))
     
 (set jm_initMenu (fn jm_initMenu [this]
-        (:jm_close this)
-        (:jm_open this)))
+        (JR/invoke this :jm_close)
+        (JR/invoke this :jm_open)))
     
 (set jm_open (fn jm_open [this]
-        (:jm_addListenerInterface (BasicMotionGesturesHandler/jm_getInstance) (:jm_getMenuInputProcessor this))
-        (:jm_addListener (GameKeyEventHandler/jm_getInstance) (:jm_getMenuInputProcessor this))))
+        (JR/invoke (BasicMotionGesturesHandler/jm_getInstance) :jm_addListenerInterface (JR/invoke this :jm_getMenuInputProcessor))
+        (JR/invoke (GameKeyEventHandler/jm_getInstance) :jm_addListener (JR/invoke this :jm_getMenuInputProcessor))))
     
 (set jm_close (fn jm_close [this]
-        (:jm_removeListener (BasicMotionGesturesHandler/jm_getInstance) (:jm_getMenuInputProcessor this))
-        (:jm_removeListener (GameKeyEventHandler/jm_getInstance) (:jm_getMenuInputProcessor this))))
+        (JR/invoke (BasicMotionGesturesHandler/jm_getInstance) :jm_removeListener (JR/invoke this :jm_getMenuInputProcessor))
+        (JR/invoke (GameKeyEventHandler/jm_getInstance) :jm_removeListener (JR/invoke this :jm_getMenuInputProcessor))))
     
 (set jm_getSourceId (fn jm_getSourceId [this]
-    (label jreturn
-        (return jreturn (jstatic_id)))))
+        (jstatic_id)))
     
 (set jm_keyPressed (fn jm_keyPressed [this _keyCode]
-        (:jm_keyPressedByDevice this _keyCode 0)))
+        (JR/invoke this :jm_keyPressedByDevice _keyCode 0)))
     
 (set jm_keyReleased (fn jm_keyReleased [this _keyCode]
-        (:jm_keyReleasedByDevice this _keyCode 0)))
+        (JR/invoke this :jm_keyReleasedByDevice _keyCode 0)))
     
 (set jm_keyRepeated (fn jm_keyRepeated [this _keyCode]
-        (:jm_keyRepeatedByDevice this _keyCode 0)))
+        (JR/invoke this :jm_keyRepeatedByDevice _keyCode 0)))
     
 (set jm_keyPressedByDevice (fn jm_keyPressedByDevice [this _keyCode _deviceId]
-        (:jm_addGameKeyEvent this _keyCode false)))
+        (JR/invoke this :jm_addGameKeyEvent _keyCode false)))
     
 (set jm_keyReleasedByDevice (fn jm_keyReleasedByDevice [this _keyCode _deviceId]
-        (:jm_removeGameKeyEvent this _keyCode false)))
+        (JR/invoke this :jm_removeGameKeyEvent _keyCode false)))
     
 (set jm_keyRepeatedByDevice (fn jm_keyRepeatedByDevice [this _keyCode _deviceId]
         (if (this :f_isSingleKeyRepeatableProcessing)
             (do
-            (:jm_addGameKeyEvent this _keyCode true)))))
+            (JR/invoke this :jm_addGameKeyEvent _keyCode true)))))
     
 (set jm_addGameKeyEvent (fn jm_addGameKeyEvent [this _keyCode _repeated]
         (try
             (do
-            (var _gameKey (:jm_getInstanceForCanvas (this :f_inputToGameKeyMapping) this _keyCode))
+            (var _gameKey (JR/invoke (this :f_inputToGameKeyMapping) :jm_getInstanceForCanvas this _keyCode))
             (if (not= _gameKey (this :f_NONE))
                 (do
-                (var _gameKeyEvent (:jm_getInstanceForInput (this :f_gameKeyEventFactory) this _gameKey))
-                (:jm_fireEvent (DownGameKeyEventHandler/jm_getInstance) _gameKeyEvent))
+                (var _gameKeyEvent (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForInput this _gameKey))
+                (JR/invoke (DownGameKeyEventHandler/jm_getInstance) :jm_fireEvent _gameKeyEvent))
                 (do
-                (JR/className (this :f_logUtil)))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_gameInputStrings) :f_NO_KEY)) :jm_appendint _keyCode) :jm_toString) this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put "Key Event Error" this ((this :f_gameInputStrings) :f_ADD_KEY_EVENT) _e))))))
     
 (set jm_removeGameKeyEvent (fn jm_removeGameKeyEvent [this _keyCode _repeated]
         (try
             (do
-            (var _gameKey (:jm_getInstanceForCanvas (this :f_inputToGameKeyMapping) this _keyCode))
+            (var _gameKey (JR/invoke (this :f_inputToGameKeyMapping) :jm_getInstanceForCanvas this _keyCode))
             (if (not= _gameKey (this :f_NONE))
                 (do
-                (var _gameKeyEvent (:jm_getInstanceForInput (this :f_gameKeyEventFactory) this _gameKey))
-                (:jm_fireEvent (UpGameKeyEventHandler/jm_getInstance) _gameKeyEvent))
+                (var _gameKeyEvent (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForInput this _gameKey))
+                (JR/invoke (UpGameKeyEventHandler/jm_getInstance) :jm_fireEvent _gameKeyEvent))
                 (do
-                (JR/className (this :f_logUtil)))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_gameInputStrings) :f_NO_KEY)) :jm_appendint _keyCode) :jm_toString) this ((this :f_gameInputStrings) :f_REMOVE_KEY_EVENT)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put "Key Event Error" this ((this :f_gameInputStrings) :f_REMOVE_KEY_EVENT) _e))))))
     
 (set jm_pause (fn jm_pause [this]
-        (:jm_close this)
-        (:jm_setPaused this true)))
+        (JR/invoke this :jm_close)
+        (JR/invoke this :jm_setPaused true)))
     
 (set jm_unPause (fn jm_unPause [this]
-        (:jm_open this)
-        (:jm_setPaused this false)))
+        (JR/invoke this :jm_open)
+        (JR/invoke this :jm_setPaused false)))
     
 (set jm_isPausable (fn jm_isPausable [this]
-    (label jreturn
-        (if (= (:jm_getUsedRunnable (CurrentDisplayableFactory/jm_getInstance)) (NullWaitGameRunnable/jm_getInstance))
+        (if (= (JR/invoke (CurrentDisplayableFactory/jm_getInstance) :jm_getUsedRunnable) (NullWaitGameRunnable/jm_getInstance))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_isGameOver (fn jm_isGameOver [this]
-    (label jreturn
-        (JR/className (this :f_logUtil))
-        (return jreturn false))))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_commonStrings) :f_NOT_IMPLEMENTED)) :jm_append " since not a game") :jm_toString) this "isGameOver")
+        false))
     
 (set jm_setLoadStateHashtable (fn jm_setLoadStateHashtable [this _hashtable]
-        (JR/className (this :f_logUtil))))
+        (JR/invoke (this :f_logUtil) :jm_putF "Trying to continue a demo lol - only continue a game canvas not the demo" this "setLoadStateHashtable")))
     
 (set jm_getLoadStateHashtable (fn jm_getLoadStateHashtable [this]
-    (label jreturn
-        (JR/className (this :f_logUtil))
-        (return jreturn ((this :f_stdUtil) :f_NULL_TABLE)))))
+        (JR/invoke (this :f_logUtil) :jm_putF "Trying to continue a demo lol - only continue a game canvas not the demo" this "getLoadStateHashtable")
+        ((this :f_stdUtil) :f_NULL_TABLE)))
     
 (set jm_getCurrentStateHashtable (fn jm_getCurrentStateHashtable [this]
-    (label jreturn
-        (JR/className (this :f_logUtil))
-        (return jreturn ((this :f_stdUtil) :f_NULL_TABLE)))))
+        (JR/invoke (this :f_logUtil) :jm_putF "Trying to save the AI lol" this "getCurrentStateHashtable")
+        ((this :f_stdUtil) :f_NULL_TABLE)))
     
 (set jm_setHighScoreSubmitted (fn jm_setHighScoreSubmitted [this _isNotUsed]
     nil))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint (this :f_paintableInterface) _graphics)
-        (:jm_paintXY (this :f_paintedSpecialAnimationInterface) _graphics 0 0)
-        (:jm_paint (this :f_highScoresPaintable) _graphics)
-        (:jm_paint (:jm_getBasicGameDemoPaintable this) _graphics)
-        (:jm_paint (this :f_overlayPaintable) _graphics)
-        (:jm_paint (this :f_progressPaintable) _graphics)))
+        (JR/invoke (this :f_paintableInterface) :jm_paint _graphics)
+        (JR/invoke (this :f_paintedSpecialAnimationInterface) :jm_paintXY _graphics 0 0)
+        (JR/invoke (this :f_highScoresPaintable) :jm_paint _graphics)
+        (JR/invoke (JR/invoke this :jm_getBasicGameDemoPaintable) :jm_paint _graphics)
+        (JR/invoke (this :f_overlayPaintable) :jm_paint _graphics)
+        (JR/invoke (this :f_progressPaintable) :jm_paint _graphics)))
     
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
-        (:jm_paintThreed (this :f_paintableInterface) _graphics)
-        (:jm_paintThreedXYZ (this :f_paintedSpecialAnimationInterface) _graphics 0 0 0)))
+        (JR/invoke (this :f_paintableInterface) :jm_paintThreed _graphics)
+        (JR/invoke (this :f_paintedSpecialAnimationInterface) :jm_paintThreedXYZ _graphics 0 0 0)))
     
 (set jm_processGameOver (fn jm_processGameOver [this]
-        (JR/className (this :f_logUtil))))
+        (JR/invoke (this :f_logUtil) :jm_putF "Not Implemented since not a game" this "setGameOver")))
     
 (set jm_demoStateChange (fn jm_demoStateChange [this]
         (var _newState (JR/i32 (+ (this :f_state) 1)))
@@ -417,35 +412,35 @@
             (set _newState 0))
             (if (= _newState 2)
             (do
-            (if (not (:jm_isAnyHighScores (this :f_highScoresHelper)))
+            (if (not (JR/invoke (this :f_highScoresHelper) :jm_isAnyHighScores))
                 (do
                 (set _newState 0))
                 (do
-                (var _highScores (:jm_getNextHighScores (this :f_highScoresHelper)))
+                (var _highScores (JR/invoke (this :f_highScoresHelper) :jm_getNextHighScores))
                 (if (= _highScores (NullHighScoresSingletonFactory/jm_getInstance))
                     (do
                     (set _newState 0))
                     (do
-                    (:jm_setHighScores (:jm_getRealHighScoresPaintable this) _highScores))))))))
-        (:jm_setState this _newState)
-        (:jm_updateDemoState this)))
+                    (JR/invoke (JR/invoke this :jm_getRealHighScoresPaintable) :jm_setHighScores _highScores))))))))
+        (JR/invoke this :jm_setState _newState)
+        (JR/invoke this :jm_updateDemoState)))
     
 (set jm_updateDemoState (fn jm_updateDemoState [this]
-        (PreLogUtil/jm_put (JR/toString (:jm_createInstance (SmallIntegerSingletonFactory/jm_getInstance) (this :f_state))) this (this :f_SET_STATE))
-        (:jm_setState (:jm_getBasicGameDemoPaintable this) (this :f_state))
+        (PreLogUtil/jm_put (JR/toString (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_createInstance (this :f_state))) this (this :f_SET_STATE))
+        (JR/invoke (JR/invoke this :jm_getBasicGameDemoPaintable) :jm_setState (this :f_state))
         (if (= (this :f_state) 0)
             (do
             (set (this :f_highScoresPaintable) (NullPaintable/jm_getInstance))
-            (set (this :f_paintedSpecialAnimationInterface) (:jm_getSpecialAnimationInterface this))
-            (:jm_reset (:jm_getSpecialAnimationInterface this)))
+            (set (this :f_paintedSpecialAnimationInterface) (JR/invoke this :jm_getSpecialAnimationInterface))
+            (JR/invoke (JR/invoke this :jm_getSpecialAnimationInterface) :jm_reset))
             (if (= (this :f_state) 1)
             (do
             (set (this :f_paintedSpecialAnimationInterface) (SpecialAnimation/jm_getInstance)))
             (if (= (this :f_state) 2)
             (do
-            (set (this :f_highScoresPaintable) (:jm_getRealHighScoresPaintable this))))))
-        (var _gameAdState (:jm_getCurrentInstance (this :f_gameAdStateFactory)))
-        (:jm_processPageAdState _gameAdState)))
+            (set (this :f_highScoresPaintable) (JR/invoke this :jm_getRealHighScoresPaintable))))))
+        (var _gameAdState (JR/invoke (this :f_gameAdStateFactory) :jm_getCurrentInstance))
+        (JR/invoke _gameAdState :jm_processPageAdState)))
     
 (set jm_getNextRandom (fn jm_getNextRandom [this]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
@@ -458,206 +453,186 @@
     
 (set jm_createCanvas (fn jm_createCanvas [this]
         (set (this :f_highScoresPaintable) (NullPaintable/jm_getInstance))
-        (var _randomLevel (:jm_getNextRandom this))))
+        (var _randomLevel (JR/invoke this :jm_getNextRandom))))
     
 (set jm_start (fn jm_start [this]
     nil))
     
 (set jm_preDemoProcess (fn jm_preDemoProcess [this]
-        (:jm_update (this :f_overlayPaintable))))
+        (JR/invoke (this :f_overlayPaintable) :jm_update)))
     
 (set jm_process (fn jm_process [this]
-        (:jm_processInputList (:jm_getMenuInputProcessor this))
-        (:jm_preDemoProcess this)
+        (JR/invoke (JR/invoke this :jm_getMenuInputProcessor) :jm_processInputList)
+        (JR/invoke this :jm_preDemoProcess)
         (if (= (this :f_state) 0)
             (do
-            (var _indexedAnimationBehavior (:jm_getAnimationBehavior (:jm_getSpecialAnimationInterface this)))
+            (var _indexedAnimationBehavior (JR/invoke (JR/invoke this :jm_getSpecialAnimationInterface) :jm_getAnimationBehavior))
             (if (< (_indexedAnimationBehavior :f_loopIndex) 1)
                 (do
-                (:jm_setStartTimeTNT (this :f_timeDelayHelper))))
-            (var _demoGameMidlet (:jm_getCustomCommandListener this))))))
+                (JR/invoke (this :f_timeDelayHelper) :jm_setStartTimeTNT)))
+            (var _demoGameMidlet (JR/invoke this :jm_getCustomCommandListener))))))
     
 (set jm_startDemoGame (fn jm_startDemoGame [this]
     nil))
     
 (set jm_processGame (fn jm_processGame [this]
-        (:jm_run (this :f_gameRunnable))
-        (:jm_nextFrame (this :f_specialAnimationInterface))
-        (:jm_process this)))
+        (JR/invoke (this :f_gameRunnable) :jm_run)
+        (JR/invoke (this :f_specialAnimationInterface) :jm_nextFrame)
+        (JR/invoke this :jm_process)))
     
 (set jm_run (fn jm_run [this]
-        (JR/className (this :f_logUtil))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START_RUNNABLE) this ((this :f_commonStrings) :f_RUN))
         (try
             (do
             (var _progressCanvas (ProgressCanvasFactory/jm_getInstance))
-            (:jm_addNormalPortion _progressCanvas 50 "Demo Thread")
-            (:jm_setCurrentThread this)
-            (:jm_setRunning this true)
-            (if (:jm_isFeature (this :f_features) ((MainFeatureFactory/jm_getInstance) :f_LOAD_ONDEMAND))
+            (JR/invoke _progressCanvas :jm_addNormalPortion 50 "Demo Thread")
+            (JR/invoke this :jm_setCurrentThread)
+            (JR/invoke this :jm_setRunning true)
+            (if (JR/invoke (this :f_features) :jm_isFeature ((MainFeatureFactory/jm_getInstance) :f_LOAD_ONDEMAND))
                 (do
-                (:jm_end _progressCanvas))
+                (JR/invoke _progressCanvas :jm_end))
                 (do
-                (:jm_addNormalPortion _progressCanvas 50 "Demo Thread Running")))
-            (:jm_initOnRun (this :f_fullScreenUtil) this (:jm_getCustomCommandListener this))
-            (:jm_initMenu this)
-            (:jm_initPostPaint this)
-            (:jm_updateDemoState this)
-            (if (:jm_isDefault (this :f_features) ((this :f_openGLFeatureFactory) :f_OPENGL_AS_GAME_THREAD))
+                (JR/invoke _progressCanvas :jm_addNormalPortion 50 "Demo Thread Running")))
+            (JR/invoke (this :f_fullScreenUtil) :jm_initOnRun this (JR/invoke this :jm_getCustomCommandListener))
+            (JR/invoke this :jm_initMenu)
+            (JR/invoke this :jm_initPostPaint)
+            (JR/invoke this :jm_updateDemoState)
+            (if (JR/invoke (this :f_features) :jm_isDefault ((this :f_openGLFeatureFactory) :f_OPENGL_AS_GAME_THREAD))
                 (do
-                (:jm_onResume (OpenGLThreadUtil/jm_getInstance))))
-            (if (or (:jm_isDefault (this :f_features) ((this :f_openGLFeatureFactory) :f_OPENGL_AS_GAME_THREAD)) (J2MEUtil/jm_isHTML))
+                (JR/invoke (OpenGLThreadUtil/jm_getInstance) :jm_onResume)))
+            (if (or (JR/invoke (this :f_features) :jm_isDefault ((this :f_openGLFeatureFactory) :f_OPENGL_AS_GAME_THREAD)) (J2MEUtil/jm_isHTML))
                 (do
                 nil)
                 (do
                 (do
-                    (while (:jm_isRunning this)
+                    (while (JR/invoke this :jm_isRunning)
                         (do
-                    (JR/className (this :f_loopTimeHelper))
-                    (:jm_processGame this)
-                    (:jm_processLoopSleep this))))
-                (:jm_end this))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))
-        (JR/className (this :f_logUtil))))
+                    (JR/invoke (this :f_loopTimeHelper) :jm_setStartTimeTNT)
+                    (JR/invoke this :jm_processGame)
+                    (JR/invoke this :jm_processLoopSleep))))
+                (JR/invoke this :jm_end))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e))))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_END_RUNNABLE) this ((this :f_commonStrings) :f_RUN))))
     
 (set jm_setRunning (fn jm_setRunning [this _running]
-        ((get RunnableCanvas/jproto :jm_setRunning) this _running)
+        (JR/invokeFrom RunnableCanvas/jproto this :jm_setRunning _running)
         (try
             (do
-            (if (and (or (:jm_isDefault (this :f_features) ((this :f_openGLFeatureFactory) :f_OPENGL)) (J2MEUtil/jm_isHTML)) (not _running))
+            (if (and (or (JR/invoke (this :f_features) :jm_isDefault ((this :f_openGLFeatureFactory) :f_OPENGL)) (J2MEUtil/jm_isHTML)) (not _running))
                 (do
                 (var _currentDisplayableFactory (CurrentDisplayableFactory/jm_getInstance))
-                (:jm_clearRunnable _currentDisplayableFactory)
-                (:jm_end this))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke _currentDisplayableFactory :jm_clearRunnable)
+                (JR/invoke this :jm_end))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this (this :f_SET_RUNNING) _e))))))
     
 (set jm_end (fn jm_end [this]
         (var _progressCanvas (ProgressCanvasFactory/jm_getInstance))
-        (:jm_add (this :f_baseGameStatistics) (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) (jstatic_BOT_GAME_STATS)) (:jm_toString (this :f_baseGameStatistics))) ((CommonSeps/jm_getInstance) :f_NEW_LINE))))
-        (:jm_init (this :f_baseGameStatistics))
-        (if (:jm_isFeature (this :f_features) ((MainFeatureFactory/jm_getInstance) :f_LOAD_ONDEMAND))
+        (JR/invoke (this :f_baseGameStatistics) :jm_add (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (jstatic_BOT_GAME_STATS)) :jm_append (JR/invoke (this :f_baseGameStatistics) :jm_toString)) :jm_append ((CommonSeps/jm_getInstance) :f_NEW_LINE)) :jm_toString))
+        (JR/invoke (this :f_baseGameStatistics) :jm_init)
+        (if (JR/invoke (this :f_features) :jm_isFeature ((MainFeatureFactory/jm_getInstance) :f_LOAD_ONDEMAND))
             (do
-            (:jm_start _progressCanvas)))
-        (JR/className (this :f_logUtil))
-        (:jm_close this)
-        (:jm_removeListener (DisplayChangeEventHandler/jm_getInstance) this)))
+            (JR/invoke _progressCanvas :jm_start)))
+        (JR/invoke (this :f_logUtil) :jm_putF "Demo End" this ((this :f_commonStrings) :f_RUN))
+        (JR/invoke this :jm_close)
+        (JR/invoke (DisplayChangeEventHandler/jm_getInstance) :jm_removeListener this)))
     
 (set jm_setGameState (fn jm_setGameState [this _gameState]
     nil))
     
 (set jm_getGameState (fn jm_getGameState [this]
-    (label jreturn
-        (return jreturn ((this :f_gameStateFactory) :f_PLAYING_GAME_STATE)))))
+        ((this :f_gameStateFactory) :f_PLAYING_GAME_STATE)))
     
 (set jm_getState (fn jm_getState [this]
-    (label jreturn
-        (return jreturn (this :f_state)))))
+        (this :f_state)))
     
 (set jm_setState (fn jm_setState [this _state]
         (set (this :f_state) _state)))
     
 (set jm_isHighScoreSubmitted (fn jm_isHighScoreSubmitted [this]
-    (label jreturn
-        (JR/className (this :f_logUtil))
-        (return jreturn false))))
+        (JR/invoke (this :f_logUtil) :jm_putF "Wow the AI got a high score!" this "isHighScoreSubmitted")
+        false))
     
 (set jm_getRealHighScoresPaintable (fn jm_getRealHighScoresPaintable [this]
-    (label jreturn
-        (return jreturn (this :f_realHighScoresPaintable)))))
+        (this :f_realHighScoresPaintable)))
     
 (set jm_setSpecialAnimationInterface (fn jm_setSpecialAnimationInterface [this _specialAnimationInterface]
-        (:jm_setFrame _specialAnimationInterface 0)
+        (JR/invoke _specialAnimationInterface :jm_setFrame 0)
         (set (this :f_specialAnimationInterface) _specialAnimationInterface)))
     
 (set jm_getSpecialAnimationInterface (fn jm_getSpecialAnimationInterface [this]
-    (label jreturn
-        (return jreturn (this :f_specialAnimationInterface)))))
+        (this :f_specialAnimationInterface)))
     
 (set jm_setPaintableInterface (fn jm_setPaintableInterface [this _paintableInterface]
         (set (this :f_paintableInterface) _paintableInterface)))
     
 (set jm_getPaintableInterface (fn jm_getPaintableInterface [this]
-    (label jreturn
-        (return jreturn (this :f_paintableInterface)))))
+        (this :f_paintableInterface)))
     
 (set jm_setDefaultPaintableInterface (fn jm_setDefaultPaintableInterface [this _defaultPaintableInterface]
         (set (this :f_defaultPaintableInterface) _defaultPaintableInterface)))
     
 (set jm_getDefaultPaintableInterface (fn jm_getDefaultPaintableInterface [this]
-    (label jreturn
-        (return jreturn (this :f_defaultPaintableInterface)))))
+        (this :f_defaultPaintableInterface)))
     
 (set jm_getHighScoresFactoryInterface (fn jm_getHighScoresFactoryInterface [this]
-    (label jreturn
-        (return jreturn (this :f_highScoresFactoryInterface)))))
+        (this :f_highScoresFactoryInterface)))
     
 (set jm_setMenuInputProcessor (fn jm_setMenuInputProcessor [this _menuInputProcessor]
         (set (this :f_menuInputProcessor) _menuInputProcessor)))
     
 (set jm_getMenuInputProcessor (fn jm_getMenuInputProcessor [this]
-    (label jreturn
-        (return jreturn (this :f_menuInputProcessor)))))
+        (this :f_menuInputProcessor)))
     
 (set jm_getMenuForm (fn jm_getMenuForm [this]
-    (label jreturn
-        (return jreturn (this :f_menuForm)))))
+        (this :f_menuForm)))
     
 (set jm_setMenuForm (fn jm_setMenuForm [this _menuForm]
         (set (this :f_menuForm) _menuForm)))
     
 (set jm_isInitialized (fn jm_isInitialized [this]
-    (label jreturn
-        (return jreturn (this :f_initialized)))))
+        (this :f_initialized)))
     
 (set jm_getOverlayPaintable (fn jm_getOverlayPaintable [this]
-    (label jreturn
-        (return jreturn (this :f_overlayPaintable)))))
+        (this :f_overlayPaintable)))
     
 (set jm_setBasicGameDemoPaintable (fn jm_setBasicGameDemoPaintable [this _basicGameDemoPaintable]
         (set (this :f_basicGameDemoPaintable) _basicGameDemoPaintable)))
     
 (set jm_getBasicGameDemoPaintable (fn jm_getBasicGameDemoPaintable [this]
-    (label jreturn
-        (return jreturn (this :f_basicGameDemoPaintable)))))
+        (this :f_basicGameDemoPaintable)))
     
 (set jm_setTempWait (fn jm_setTempWait [this _tempWait]
         (set (this :f_tempWait) _tempWait)))
     
 (set jm_getTempWait (fn jm_getTempWait [this]
-    (label jreturn
-        (return jreturn (this :f_tempWait)))))
+        (this :f_tempWait)))
     
 (set jm_isSingleThread (fn jm_isSingleThread [this]
-    (label jreturn
-        (return jreturn (or (:jm_isAnyThreed (OpenGLFeatureUtil/jm_getInstance)) (SWTUtil/jstatic_isSWT))))))
+        (or (JR/invoke (OpenGLFeatureUtil/jm_getInstance) :jm_isAnyThreed) (SWTUtil/jstatic_isSWT))))
     
 (set jm_isRunningInAnotherThread (fn jm_isRunningInAnotherThread [this]
-    (label jreturn
         (var _features (Features/jm_getInstance))
         (var _openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
-        (if (:jm_isDefault _features (_openGLFeatureFactory :f_OPENGL_AS_GAME_THREAD))
+        (if (JR/invoke _features :jm_isDefault (_openGLFeatureFactory :f_OPENGL_AS_GAME_THREAD))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn (:jm_isRunning this)))))))
+            (break (JR/invoke this :jm_isRunning))))))
     
 (set jm_getGameInitializationInterfaceFactoryInterface (fn jm_getGameInitializationInterfaceFactoryInterface [this]
-    (label jreturn
-        (return jreturn (this :f_gameInitializationInterfaceFactoryInterface)))))
+        (this :f_gameInitializationInterfaceFactoryInterface)))
     
 (set jm_getTitle (fn jm_getTitle [this]
-    (label jreturn
-        (return jreturn ((get RunnableCanvas/jproto :jm_getTitle) this)))))
+        (JR/invokeFrom RunnableCanvas/jproto this :jm_getTitle)))
     
 (set jm_isPaused (fn jm_isPaused [this]
-    (label jreturn
-        (return jreturn ((get RunnableCanvas/jproto :jm_isPaused) this)))))
+        (JR/invokeFrom RunnableCanvas/jproto this :jm_isPaused)))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn ((get RunnableCanvas/jproto :jm_getType) this)))))
+        (JR/invokeFrom RunnableCanvas/jproto this :jm_getType)))
 
-(set jproto (table/setproto @{:jm_onEvent jm_onEvent :jm_onDisplayChangeEvent jm_onDisplayChangeEvent :jm_getCustomCommands jm_getCustomCommands :jm_initCommands jm_initCommands :jm_initPostPaint jm_initPostPaint :jm_mediaInit jm_mediaInit :jm_itemStateChanged jm_itemStateChanged :jm_initMenu jm_initMenu :jm_open jm_open :jm_close jm_close :jm_getSourceId jm_getSourceId :jm_keyPressed jm_keyPressed :jm_keyReleased jm_keyReleased :jm_keyRepeated jm_keyRepeated :jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice :jm_keyRepeatedByDevice jm_keyRepeatedByDevice :jm_addGameKeyEvent jm_addGameKeyEvent :jm_removeGameKeyEvent jm_removeGameKeyEvent :jm_pause jm_pause :jm_unPause jm_unPause :jm_isPausable jm_isPausable :jm_isGameOver jm_isGameOver :jm_setLoadStateHashtable jm_setLoadStateHashtable :jm_getLoadStateHashtable jm_getLoadStateHashtable :jm_getCurrentStateHashtable jm_getCurrentStateHashtable :jm_setHighScoreSubmitted jm_setHighScoreSubmitted :jm_paint jm_paint :jm_paintThreed jm_paintThreed :jm_processGameOver jm_processGameOver :jm_demoStateChange jm_demoStateChange :jm_updateDemoState jm_updateDemoState :jm_getNextRandom jm_getNextRandom :jm_createGameLayerManager jm_createGameLayerManager :jm_createRunnable jm_createRunnable :jm_createCanvas jm_createCanvas :jm_start jm_start :jm_preDemoProcess jm_preDemoProcess :jm_process jm_process :jm_startDemoGame jm_startDemoGame :jm_processGame jm_processGame :jm_run jm_run :jm_setRunning jm_setRunning :jm_end jm_end :jm_setGameState jm_setGameState :jm_getGameState jm_getGameState :jm_getState jm_getState :jm_setState jm_setState :jm_isHighScoreSubmitted jm_isHighScoreSubmitted :jm_getRealHighScoresPaintable jm_getRealHighScoresPaintable :jm_setSpecialAnimationInterface jm_setSpecialAnimationInterface :jm_getSpecialAnimationInterface jm_getSpecialAnimationInterface :jm_setPaintableInterface jm_setPaintableInterface :jm_getPaintableInterface jm_getPaintableInterface :jm_setDefaultPaintableInterface jm_setDefaultPaintableInterface :jm_getDefaultPaintableInterface jm_getDefaultPaintableInterface :jm_getHighScoresFactoryInterface jm_getHighScoresFactoryInterface :jm_setMenuInputProcessor jm_setMenuInputProcessor :jm_getMenuInputProcessor jm_getMenuInputProcessor :jm_getMenuForm jm_getMenuForm :jm_setMenuForm jm_setMenuForm :jm_isInitialized jm_isInitialized :jm_getOverlayPaintable jm_getOverlayPaintable :jm_setBasicGameDemoPaintable jm_setBasicGameDemoPaintable :jm_getBasicGameDemoPaintable jm_getBasicGameDemoPaintable :jm_setTempWait jm_setTempWait :jm_getTempWait jm_getTempWait :jm_isSingleThread jm_isSingleThread :jm_isRunningInAnotherThread jm_isRunningInAnotherThread :jm_getGameInitializationInterfaceFactoryInterface jm_getGameInitializationInterfaceFactoryInterface :jm_getTitle jm_getTitle :jm_isPaused jm_isPaused :jm_getType jm_getType} RunnableCanvas/jproto))
+(set jproto (table/setproto @{:java-type "StartCanvas" :java-interfaces ["GameCanvasRunnableInterface" "MenuListener" "DisplayChangeEventListener" ] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onDisplayChangeEvent jm_onDisplayChangeEvent :types_jm_onDisplayChangeEvent_1 ["Any" "DisplayChangeEvent" ]  :jm_onDisplayChangeEvent_1 jm_onDisplayChangeEvent :jm_getCustomCommands jm_getCustomCommands :jm_getCustomCommands_0 jm_getCustomCommands :jm_initCommands jm_initCommands :types_jm_initCommands_1 ["Any" "CommandListener" ]  :jm_initCommands_1 jm_initCommands :jm_initPostPaint jm_initPostPaint :jm_initPostPaint_0 jm_initPostPaint :jm_mediaInit jm_mediaInit :jm_mediaInit_0 jm_mediaInit :jm_itemStateChanged jm_itemStateChanged :types_jm_itemStateChanged_1 ["Any" "Item" ]  :jm_itemStateChanged_1 jm_itemStateChanged :jm_initMenu jm_initMenu :jm_initMenu_0 jm_initMenu :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close :jm_getSourceId jm_getSourceId :jm_getSourceId_0 jm_getSourceId :jm_keyPressed jm_keyPressed :jm_keyPressed_1 jm_keyPressed :jm_keyReleased jm_keyReleased :jm_keyReleased_1 jm_keyReleased :jm_keyRepeated jm_keyRepeated :jm_keyRepeated_1 jm_keyRepeated :jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyPressedByDevice_2 jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice :jm_keyReleasedByDevice_2 jm_keyReleasedByDevice :jm_keyRepeatedByDevice jm_keyRepeatedByDevice :jm_keyRepeatedByDevice_2 jm_keyRepeatedByDevice :jm_addGameKeyEvent jm_addGameKeyEvent :jm_addGameKeyEvent_2 jm_addGameKeyEvent :jm_removeGameKeyEvent jm_removeGameKeyEvent :jm_removeGameKeyEvent_2 jm_removeGameKeyEvent :jm_pause jm_pause :jm_pause_0 jm_pause :jm_unPause jm_unPause :jm_unPause_0 jm_unPause :jm_isPausable jm_isPausable :jm_isPausable_0 jm_isPausable :jm_isGameOver jm_isGameOver :jm_isGameOver_0 jm_isGameOver :jm_setLoadStateHashtable jm_setLoadStateHashtable :types_jm_setLoadStateHashtable_1 ["Any" "ABHashtable" ]  :jm_setLoadStateHashtable_1 jm_setLoadStateHashtable :jm_getLoadStateHashtable jm_getLoadStateHashtable :jm_getLoadStateHashtable_0 jm_getLoadStateHashtable :jm_getCurrentStateHashtable jm_getCurrentStateHashtable :jm_getCurrentStateHashtable_0 jm_getCurrentStateHashtable :jm_setHighScoreSubmitted jm_setHighScoreSubmitted :jm_setHighScoreSubmitted_1 jm_setHighScoreSubmitted :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed :jm_processGameOver jm_processGameOver :jm_processGameOver_0 jm_processGameOver :jm_demoStateChange jm_demoStateChange :jm_demoStateChange_0 jm_demoStateChange :jm_updateDemoState jm_updateDemoState :jm_updateDemoState_0 jm_updateDemoState :jm_getNextRandom jm_getNextRandom :jm_getNextRandom_0 jm_getNextRandom :jm_createGameLayerManager jm_createGameLayerManager :jm_createGameLayerManager_1 jm_createGameLayerManager :jm_createRunnable jm_createRunnable :jm_createRunnable_1 jm_createRunnable :jm_createCanvas jm_createCanvas :jm_createCanvas_0 jm_createCanvas :jm_start jm_start :jm_start_0 jm_start :jm_preDemoProcess jm_preDemoProcess :jm_preDemoProcess_0 jm_preDemoProcess :jm_process jm_process :jm_process_0 jm_process :jm_startDemoGame jm_startDemoGame :jm_startDemoGame_0 jm_startDemoGame :jm_processGame jm_processGame :jm_processGame_0 jm_processGame :jm_run jm_run :jm_run_0 jm_run :jm_setRunning jm_setRunning :jm_setRunning_1 jm_setRunning :jm_end jm_end :jm_end_0 jm_end :jm_setGameState jm_setGameState :types_jm_setGameState_1 ["Any" "GameState" ]  :jm_setGameState_1 jm_setGameState :jm_getGameState jm_getGameState :jm_getGameState_0 jm_getGameState :jm_getState jm_getState :jm_getState_0 jm_getState :jm_setState jm_setState :jm_setState_1 jm_setState :jm_isHighScoreSubmitted jm_isHighScoreSubmitted :jm_isHighScoreSubmitted_0 jm_isHighScoreSubmitted :jm_getRealHighScoresPaintable jm_getRealHighScoresPaintable :jm_getRealHighScoresPaintable_0 jm_getRealHighScoresPaintable :jm_setSpecialAnimationInterface jm_setSpecialAnimationInterface :types_jm_setSpecialAnimationInterface_1 ["Any" "SpecialAnimation" ]  :jm_setSpecialAnimationInterface_1 jm_setSpecialAnimationInterface :jm_getSpecialAnimationInterface jm_getSpecialAnimationInterface :jm_getSpecialAnimationInterface_0 jm_getSpecialAnimationInterface :jm_setPaintableInterface jm_setPaintableInterface :types_jm_setPaintableInterface_1 ["Any" "PaintableInterface" ]  :jm_setPaintableInterface_1 jm_setPaintableInterface :jm_getPaintableInterface jm_getPaintableInterface :jm_getPaintableInterface_0 jm_getPaintableInterface :jm_setDefaultPaintableInterface jm_setDefaultPaintableInterface :types_jm_setDefaultPaintableInterface_1 ["Any" "Paintable" ]  :jm_setDefaultPaintableInterface_1 jm_setDefaultPaintableInterface :jm_getDefaultPaintableInterface jm_getDefaultPaintableInterface :jm_getDefaultPaintableInterface_0 jm_getDefaultPaintableInterface :jm_getHighScoresFactoryInterface jm_getHighScoresFactoryInterface :jm_getHighScoresFactoryInterface_0 jm_getHighScoresFactoryInterface :jm_setMenuInputProcessor jm_setMenuInputProcessor :types_jm_setMenuInputProcessor_1 ["Any" "BasicMenuInputProcessor" ]  :jm_setMenuInputProcessor_1 jm_setMenuInputProcessor :jm_getMenuInputProcessor jm_getMenuInputProcessor :jm_getMenuInputProcessor_0 jm_getMenuInputProcessor :jm_getMenuForm jm_getMenuForm :jm_getMenuForm_0 jm_getMenuForm :jm_setMenuForm jm_setMenuForm :types_jm_setMenuForm_1 ["Any" "ScrollSelectionForm" ]  :jm_setMenuForm_1 jm_setMenuForm :jm_isInitialized jm_isInitialized :jm_isInitialized_0 jm_isInitialized :jm_getOverlayPaintable jm_getOverlayPaintable :jm_getOverlayPaintable_0 jm_getOverlayPaintable :jm_setBasicGameDemoPaintable jm_setBasicGameDemoPaintable :types_jm_setBasicGameDemoPaintable_1 ["Any" "StatePaintable" ]  :jm_setBasicGameDemoPaintable_1 jm_setBasicGameDemoPaintable :jm_getBasicGameDemoPaintable jm_getBasicGameDemoPaintable :jm_getBasicGameDemoPaintable_0 jm_getBasicGameDemoPaintable :jm_setTempWait jm_setTempWait :jm_setTempWait_1 jm_setTempWait :jm_getTempWait jm_getTempWait :jm_getTempWait_0 jm_getTempWait :jm_isSingleThread jm_isSingleThread :jm_isSingleThread_0 jm_isSingleThread :jm_isRunningInAnotherThread jm_isRunningInAnotherThread :jm_isRunningInAnotherThread_0 jm_isRunningInAnotherThread :jm_getGameInitializationInterfaceFactoryInterface jm_getGameInitializationInterfaceFactoryInterface :jm_getGameInitializationInterfaceFactoryInterface_0 jm_getGameInitializationInterfaceFactoryInterface :jm_getTitle jm_getTitle :jm_getTitle_0 jm_getTitle :jm_isPaused jm_isPaused :jm_isPaused_0 jm_isPaused :jm_getType jm_getType :jm_getType_0 jm_getType} RunnableCanvas/jproto))
 
 

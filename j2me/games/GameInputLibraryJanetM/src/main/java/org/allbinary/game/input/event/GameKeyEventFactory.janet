@@ -38,14 +38,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameKeyEventFactory" :f_logUtil nil :f_TOUCH_BUTTON_SOURCE_ID 0 :f_MOTION_GESTURE_SOURCE_ID 0 :f_MAX_SOURCES 0 :f_ARRAY nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyEventFactory" :jname "org.allbinary.game.input.event.GameKeyEventFactory" :f_logUtil nil :f_TOUCH_BUTTON_SOURCE_ID 0 :f_MOTION_GESTURE_SOURCE_ID 0 :f_MAX_SOURCES 0 :f_ARRAY nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_TOUCH_BUTTON_SOURCE_ID 2)
     (put this :f_MOTION_GESTURE_SOURCE_ID 3)
@@ -67,15 +66,13 @@
                 (set (((this :f_ARRAY) _index) _index2) (GameKeyEvent/jm_createEvent (_nullUtil :f_NULL_OBJECT) _index _index2))))))))))
     
 (set jm_getInstanceForKey (fn jm_getInstanceForKey [this _anyType _key]
-    (label jreturn
-        (var _gameKeyEvent (((this :f_ARRAY) (:jm_getSourceId _anyType)) _key))
-        (return jreturn _gameKeyEvent))))
+        (var _gameKeyEvent (((this :f_ARRAY) (JR/invoke _anyType :jm_getSourceId)) _key))
+        _gameKeyEvent))
     
 (set jm_getInstanceForInput (fn jm_getInstanceForInput [this _anyType _input]
-    (label jreturn
-        (var _gameKeyEvent (((this :f_ARRAY) (:jm_getSourceId _anyType)) (:jm_getId _input)))
-        (return jreturn _gameKeyEvent))))
+        (var _gameKeyEvent (((this :f_ARRAY) (JR/invoke _anyType :jm_getSourceId)) (JR/invoke _input :jm_getId)))
+        _gameKeyEvent))
 
-(set jproto @{:jm_init jm_init :jm_getInstanceForKey jm_getInstanceForKey :jm_getInstanceForInput jm_getInstanceForInput})
+(set jproto @{:java-type "GameKeyEventFactory" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_getInstanceForKey jm_getInstanceForKey :types_jm_getInstanceForKey_2 ["Any" "GameKeyEventSourceInterface" "INT" ]  :jm_getInstanceForKey_2 jm_getInstanceForKey :jm_getInstanceForInput jm_getInstanceForInput :types_jm_getInstanceForInput_2 ["Any" "GameKeyEventSourceInterface" "Input" ]  :jm_getInstanceForInput_2 jm_getInstanceForInput})
 
 

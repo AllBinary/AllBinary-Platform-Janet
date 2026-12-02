@@ -24,13 +24,13 @@
 (var jm_onUpKeyEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "UpKeyEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "UpKeyEventListenerInterface" :jname "org.allbinary.game.input.event.UpKeyEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onUpKeyEvent (fn jm_onUpKeyEvent [this _keyAsInteger]
     (error (JR/newException "AbstractMethodError" "onUpKeyEvent"))))
 
-(set jproto @{:jm_onUpKeyEvent jm_onUpKeyEvent})
+(set jproto @{:java-type "UpKeyEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onUpKeyEvent jm_onUpKeyEvent :types_jm_onUpKeyEvent_1 ["Any" "Integer" ]  :jm_onUpKeyEvent_1 jm_onUpKeyEvent})
 
 

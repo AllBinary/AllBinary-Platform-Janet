@@ -31,11 +31,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInfoData" :f_GAME_TYPE nil :f_GAME_MODE nil :f_PLAYER_TYPE nil :f_HIGHEST_LEVEL nil :f_CURRENT_LEVEL nil :f_SOFTWARE_INFORMATION nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInfoData" :jname "org.allbinary.game.GameInfoData" :f_GAME_TYPE nil :f_GAME_MODE nil :f_PLAYER_TYPE nil :f_HIGHEST_LEVEL nil :f_CURRENT_LEVEL nil :f_SOFTWARE_INFORMATION nil} jproto))
     (put this :f_GAME_TYPE "GAME_TYPE")
     (put this :f_GAME_MODE "GAME_MODE")
     (put this :f_PLAYER_TYPE "PLAYER_TYPE")
@@ -44,6 +43,6 @@
     (put this :f_SOFTWARE_INFORMATION "SOFTWARE_INFORMATION")
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "GameInfoData" :java-interfaces [] })
 
 

@@ -37,34 +37,32 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LevelLayersFinder" :f_enumerationUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LevelLayersFinder" :jname "org.allbinary.game.layer.LevelLayersFinder" :f_enumerationUtil nil} jproto))
     (put this :f_enumerationUtil (EnumerationUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_get (fn jm_get [this _hashtable]
-    (label jreturn
         (var _smallIntegerSingletonFactory (SmallIntegerSingletonFactory/jm_getInstance))
         (var _list (BasicArrayListD/jnew_0))
-        (var _enumeration (:jm_keys _hashtable))
+        (var _enumeration (JR/invoke _hashtable :jm_keys))
         (var _layerHashtableCanBeNull nil)
         (var _integerCanBeNull nil)
         (var _cachedIntegerCanBeNull nil)
         (do
-            (while (:jm_hasMoreElements (this :f_enumerationUtil) _enumeration)
+            (while (JR/invoke (this :f_enumerationUtil) :jm_hasMoreElements _enumeration)
                 (do
-            (set _layerHashtableCanBeNull (:jm_get _hashtable (:jm_nextElement (this :f_enumerationUtil) _enumeration)))
-            (set _integerCanBeNull (:jm_get _layerHashtableCanBeNull (Layer/jstatic_ID)))
-            (set _cachedIntegerCanBeNull (:jm_getAt _smallIntegerSingletonFactory (:jm_intValue _integerCanBeNull)))
-            (if (not (:jm_contains _list _cachedIntegerCanBeNull))
+            (set _layerHashtableCanBeNull (JR/invoke _hashtable :jm_get (JR/invoke (this :f_enumerationUtil) :jm_nextElement _enumeration)))
+            (set _integerCanBeNull (JR/invoke _layerHashtableCanBeNull :jm_get (Layer/jstatic_ID)))
+            (set _cachedIntegerCanBeNull (JR/invoke _smallIntegerSingletonFactory :jm_getAt (JR/invoke _integerCanBeNull :jm_intValue)))
+            (if (not (JR/invoke _list :jm_contains _cachedIntegerCanBeNull))
                 (do
-                (:jm_add _list _cachedIntegerCanBeNull))))))
-        (return jreturn _list))))
+                (JR/invoke _list :jm_add _cachedIntegerCanBeNull))))))
+        _list))
 
-(set jproto @{:jm_get jm_get})
+(set jproto @{:java-type "LevelLayersFinder" :java-interfaces [] :jm_get jm_get :types_jm_get_1 ["Any" "ABHashtable" ]  :jm_get_1 jm_get})
 
 

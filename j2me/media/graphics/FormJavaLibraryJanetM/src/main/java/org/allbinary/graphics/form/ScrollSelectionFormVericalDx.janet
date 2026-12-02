@@ -24,16 +24,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_scrollSelectionForm]
-    (var this (table/setproto @{:jclass "ScrollSelectionFormVericalDx" :f_scrollSelectionForm nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ScrollSelectionFormVericalDx" :jname "org.allbinary.graphics.form.ScrollSelectionFormVericalDx" :f_scrollSelectionForm nil} jproto))
+    (JR/initReceiver this ItemIndexDx/jproto ItemIndexDx/jnew_0)
     
-    (JR/superInit this (ItemIndexDx/jnew_0))
         (set (this :f_scrollSelectionForm) _scrollSelectionForm)
     this))
     
 (set jm_getDx (fn jm_getDx [this _index _item _dx _dy]
-    (label jreturn
-        (return jreturn (:jm_getSelectedIndexForPointVerticalDx (this :f_scrollSelectionForm) _index _item _dx _dy)))))
+        (JR/invoke (this :f_scrollSelectionForm) :jm_getSelectedIndexForPointVerticalDx _index _item _dx _dy)))
 
-(set jproto (table/setproto @{:jm_getDx jm_getDx} ItemIndexDx/jproto))
+(set jproto (table/setproto @{:java-type "ScrollSelectionFormVericalDx" :java-interfaces [] :jm_getDx jm_getDx :types_jm_getDx_4 ["Any" "INT" "ABCustomItem" "INT" "INT" ]  :jm_getDx_4 jm_getDx} ItemIndexDx/jproto))
 
 

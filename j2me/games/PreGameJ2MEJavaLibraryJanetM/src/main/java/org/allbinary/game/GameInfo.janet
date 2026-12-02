@@ -61,7 +61,7 @@
 
     
 (set jnew_5 (fn jnew_5 [_gameType _gameMode _playerType _highestLevel _currentLevel]
-    (var this (table/setproto @{:jclass "GameInfo" :f_logUtil nil :f_gameInfoData nil :f_gameType nil :f_gameMode nil :f_playerType nil :f_highestLevel 0 :f_currentLevel 0 :f_NEW_LEVEL nil :f_SET_CURRENT_LEVEL nil :f_NEXT_GAME_LEVEL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInfo" :jname "org.allbinary.game.GameInfo" :f_logUtil nil :f_gameInfoData nil :f_gameType nil :f_gameMode nil :f_playerType nil :f_highestLevel 0 :f_currentLevel 0 :f_NEW_LEVEL nil :f_SET_CURRENT_LEVEL nil :f_NEXT_GAME_LEVEL nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_gameInfoData (GameInfoData/jm_getInstance))
     
@@ -74,92 +74,84 @@
     (put this :f_NEXT_GAME_LEVEL "nextGameLevel")
         (set (this :f_gameType) _gameType)
         (set (this :f_gameMode) _gameMode)
-        (:jm_setHighestLevel this _highestLevel)
+        (JR/invoke this :jm_setHighestLevel _highestLevel)
         (set (this :f_currentLevel) _currentLevel)
         (set (this :f_playerType) _playerType)
     this))
     
 (set jm_getGameType (fn jm_getGameType [this]
-    (label jreturn
-        (return jreturn (this :f_gameType)))))
+        (this :f_gameType)))
     
 (set jm_getGameMode (fn jm_getGameMode [this]
-    (label jreturn
-        (return jreturn (this :f_gameMode)))))
+        (this :f_gameMode)))
     
 (set jm_getPlayerType (fn jm_getPlayerType [this]
-    (label jreturn
-        (return jreturn (this :f_playerType)))))
+        (this :f_playerType)))
     
 (set jm_getHighestLevel (fn jm_getHighestLevel [this]
-    (label jreturn
-        (return jreturn (this :f_highestLevel)))))
+        (this :f_highestLevel)))
     
 (set jm_setHighestLevel (fn jm_setHighestLevel [this _highestLevel]
         (set (this :f_highestLevel) _highestLevel)))
     
 (set jm_getCurrentLevel (fn jm_getCurrentLevel [this]
-    (label jreturn
-        (return jreturn (this :f_currentLevel)))))
+        (this :f_currentLevel)))
     
 (set jm_setCurrentLevel (fn jm_setCurrentLevel [this _currentLevel]
         (set (this :f_currentLevel) _currentLevel)
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) (this :f_NEW_LEVEL)) (:jm_getCurrentLevel this))) this (this :f_SET_CURRENT_LEVEL))))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (this :f_NEW_LEVEL)) :jm_appendint (JR/invoke this :jm_getCurrentLevel)) :jm_toString) this (this :f_SET_CURRENT_LEVEL))))
     
 (set jm_nextGameLevel (fn jm_nextGameLevel [this]
-        (if (< (:jm_getCurrentLevel this) (:jm_getHighestLevel this))
+        (if (< (JR/invoke this :jm_getCurrentLevel) (JR/invoke this :jm_getHighestLevel))
             (do
             (set (this :f_currentLevel) (JR/i32 (+ (this :f_currentLevel) 1)))))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_NEXT)) ((CommonSeps/jm_getInstance) :f_SPACE)) (this :f_NEW_LEVEL)) (:jm_getCurrentLevel this))) this (this :f_NEXT_GAME_LEVEL))))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_NEXT)) :jm_append ((CommonSeps/jm_getInstance) :f_SPACE)) :jm_append (this :f_NEW_LEVEL)) :jm_appendint (JR/invoke this :jm_getCurrentLevel)) :jm_toString) this (this :f_NEXT_GAME_LEVEL))))
     
 (set jm_previousGameLevel (fn jm_previousGameLevel [this]
-        (if (> (:jm_getCurrentLevel this) 1)
+        (if (> (JR/invoke this :jm_getCurrentLevel) 1)
             (do
             (set (this :f_currentLevel) (JR/i32 (- (this :f_currentLevel) 1)))))))
     
 (set jm_isLastLevel (fn jm_isLastLevel [this]
-    (label jreturn
-        (if (>= (:jm_getCurrentLevel this) (:jm_getHighestLevel this))
+        (if (>= (JR/invoke this :jm_getCurrentLevel) (JR/invoke this :jm_getHighestLevel))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_toHashtable (fn jm_toHashtable [this]
-    (label jreturn
-        (var _hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
-        (:jm_put _hashtable ((this :f_gameInfoData) :f_GAME_TYPE) (:jm_toString (:jm_getGameType this)))
-        (:jm_put _hashtable ((this :f_gameInfoData) :f_GAME_MODE) (:jm_toString (this :f_gameMode)))
-        (:jm_put _hashtable ((this :f_gameInfoData) :f_PLAYER_TYPE) (:jm_toString (this :f_playerType)))
-        (:jm_put _hashtable ((this :f_gameInfoData) :f_HIGHEST_LEVEL) (JR/str (:jm_getHighestLevel this)))
-        (:jm_put _hashtable ((this :f_gameInfoData) :f_CURRENT_LEVEL) (JR/str (this :f_currentLevel)))
-        (return jreturn _hashtable))))
+        (var _hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
+        (JR/invoke _hashtable :jm_put ((this :f_gameInfoData) :f_GAME_TYPE) (JR/invoke (JR/invoke this :jm_getGameType) :jm_toString))
+        (JR/invoke _hashtable :jm_put ((this :f_gameInfoData) :f_GAME_MODE) (JR/invoke (this :f_gameMode) :jm_toString))
+        (JR/invoke _hashtable :jm_put ((this :f_gameInfoData) :f_PLAYER_TYPE) (JR/invoke (this :f_playerType) :jm_toString))
+        (JR/invoke _hashtable :jm_put ((this :f_gameInfoData) :f_HIGHEST_LEVEL) (JR/str (JR/invoke this :jm_getHighestLevel)))
+        (JR/invoke _hashtable :jm_put ((this :f_gameInfoData) :f_CURRENT_LEVEL) (JR/str (this :f_currentLevel)))
+        _hashtable))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (var _commonSeps (CommonSeps/jm_getInstance))
-        (:jm_append _stringBuffer ((this :f_gameInfoData) :f_GAME_TYPE))
-        (:jm_append _stringBuffer (_commonSeps :f_EQUALS))
-        (:jm_append _stringBuffer (:jm_toString (:jm_getGameType this)))
-        (:jm_append _stringBuffer (_commonSeps :f_COMMA_SEP))
-        (:jm_append _stringBuffer ((this :f_gameInfoData) :f_GAME_MODE))
-        (:jm_append _stringBuffer (_commonSeps :f_EQUALS))
-        (:jm_append _stringBuffer (:jm_toString (this :f_gameMode)))
-        (:jm_append _stringBuffer (_commonSeps :f_COMMA_SEP))
-        (:jm_append _stringBuffer ((this :f_gameInfoData) :f_PLAYER_TYPE))
-        (:jm_append _stringBuffer (_commonSeps :f_EQUALS))
-        (:jm_append _stringBuffer (:jm_toString_1 (StringUtil/jm_getInstance) (this :f_playerType)))
-        (:jm_append _stringBuffer (_commonSeps :f_COMMA_SEP))
-        (:jm_append _stringBuffer ((this :f_gameInfoData) :f_HIGHEST_LEVEL))
-        (:jm_append _stringBuffer (_commonSeps :f_EQUALS))
-        (:jm_appendint _stringBuffer (:jm_getHighestLevel this))
-        (:jm_append _stringBuffer (_commonSeps :f_COMMA_SEP))
-        (:jm_append _stringBuffer ((this :f_gameInfoData) :f_CURRENT_LEVEL))
-        (:jm_append _stringBuffer (_commonSeps :f_EQUALS))
-        (:jm_appendint _stringBuffer (this :f_currentLevel))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append ((this :f_gameInfoData) :f_GAME_TYPE))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_EQUALS))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (JR/invoke this :jm_getGameType) :jm_toString))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COMMA_SEP))
+        (JR/invoke _stringBuffer :jm_append ((this :f_gameInfoData) :f_GAME_MODE))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_EQUALS))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_gameMode) :jm_toString))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COMMA_SEP))
+        (JR/invoke _stringBuffer :jm_append ((this :f_gameInfoData) :f_PLAYER_TYPE))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_EQUALS))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (this :f_playerType)))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COMMA_SEP))
+        (JR/invoke _stringBuffer :jm_append ((this :f_gameInfoData) :f_HIGHEST_LEVEL))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_EQUALS))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke this :jm_getHighestLevel))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_COMMA_SEP))
+        (JR/invoke _stringBuffer :jm_append ((this :f_gameInfoData) :f_CURRENT_LEVEL))
+        (JR/invoke _stringBuffer :jm_append (_commonSeps :f_EQUALS))
+        (JR/invoke _stringBuffer :jm_appendint (this :f_currentLevel))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_getGameType jm_getGameType :jm_getGameMode jm_getGameMode :jm_getPlayerType jm_getPlayerType :jm_getHighestLevel jm_getHighestLevel :jm_setHighestLevel jm_setHighestLevel :jm_getCurrentLevel jm_getCurrentLevel :jm_setCurrentLevel jm_setCurrentLevel :jm_nextGameLevel jm_nextGameLevel :jm_previousGameLevel jm_previousGameLevel :jm_isLastLevel jm_isLastLevel :jm_toHashtable jm_toHashtable :jm_toString jm_toString})
+(set jproto @{:java-type "GameInfo" :java-interfaces [] :jm_getGameType jm_getGameType :jm_getGameType_0 jm_getGameType :jm_getGameMode jm_getGameMode :jm_getGameMode_0 jm_getGameMode :jm_getPlayerType jm_getPlayerType :jm_getPlayerType_0 jm_getPlayerType :jm_getHighestLevel jm_getHighestLevel :jm_getHighestLevel_0 jm_getHighestLevel :jm_setHighestLevel jm_setHighestLevel :jm_setHighestLevel_1 jm_setHighestLevel :jm_getCurrentLevel jm_getCurrentLevel :jm_getCurrentLevel_0 jm_getCurrentLevel :jm_setCurrentLevel jm_setCurrentLevel :jm_setCurrentLevel_1 jm_setCurrentLevel :jm_nextGameLevel jm_nextGameLevel :jm_nextGameLevel_0 jm_nextGameLevel :jm_previousGameLevel jm_previousGameLevel :jm_previousGameLevel_0 jm_previousGameLevel :jm_isLastLevel jm_isLastLevel :jm_isLastLevel_0 jm_isLastLevel :jm_toHashtable jm_toHashtable :jm_toHashtable_0 jm_toHashtable :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

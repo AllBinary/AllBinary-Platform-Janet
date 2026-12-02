@@ -23,13 +23,13 @@
 (var jm_onPressGameKeyEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PressGameKeyEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PressGameKeyEventListenerInterface" :jname "org.allbinary.game.input.event.PressGameKeyEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onPressGameKeyEvent (fn jm_onPressGameKeyEvent [this _gameKeyEvent]
     (error (JR/newException "AbstractMethodError" "onPressGameKeyEvent"))))
 
-(set jproto @{:jm_onPressGameKeyEvent jm_onPressGameKeyEvent})
+(set jproto @{:java-type "PressGameKeyEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onPressGameKeyEvent jm_onPressGameKeyEvent :types_jm_onPressGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onPressGameKeyEvent_1 jm_onPressGameKeyEvent})
 
 

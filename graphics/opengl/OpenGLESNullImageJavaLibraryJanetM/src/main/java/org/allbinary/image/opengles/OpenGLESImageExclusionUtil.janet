@@ -32,19 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLESImageExclusionUtil" :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESImageExclusionUtil" :jname "org.allbinary.image.opengles.OpenGLESImageExclusionUtil" :f_list nil} jproto))
     (put this :f_list (BasicArrayListD/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_isCustomScaling (fn jm_isCustomScaling [this _image]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{:jm_isCustomScaling jm_isCustomScaling})
+(set jproto @{:java-type "OpenGLESImageExclusionUtil" :java-interfaces [] :jm_isCustomScaling jm_isCustomScaling :types_jm_isCustomScaling_1 ["Any" "Image" ]  :jm_isCustomScaling_1 jm_isCustomScaling})
 
 

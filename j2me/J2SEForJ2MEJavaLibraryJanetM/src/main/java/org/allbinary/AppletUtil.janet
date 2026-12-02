@@ -33,16 +33,15 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AppletUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "AppletUtil" :jname "org.allbinary.AppletUtil"} jproto))
     this))
     
 (set jm_setApplet (fn jm_setApplet []
         (set jcell_applet true)))
     
 (set jm_isAppletLoader (fn jm_isAppletLoader [_anyType]
-    (label jreturn
-        (return jreturn (jstatic_applet)))))
+        (jstatic_applet)))
 
-(set jproto @{})
+(set jproto @{:java-type "AppletUtil" :java-interfaces [] })
 
 

@@ -36,51 +36,48 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HashtableUtil" :f_enumerationUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HashtableUtil" :jname "org.allbinary.util.HashtableUtil" :f_enumerationUtil nil} jproto))
     (put this :f_enumerationUtil (EnumerationUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_putAll (fn jm_putAll [this _fromHashtable _hashtable]
-        (var _enumeration (:jm_keys _fromHashtable))
+        (var _enumeration (JR/invoke _fromHashtable :jm_keys))
         (var _keyCanBeNull nil)
         (var _valueCanBeNull nil)
         (do
-            (while (:jm_hasMoreElements (this :f_enumerationUtil) _enumeration)
+            (while (JR/invoke (this :f_enumerationUtil) :jm_hasMoreElements _enumeration)
                 (do
-            (set _keyCanBeNull (:jm_nextElement (this :f_enumerationUtil) _enumeration))
-            (set _valueCanBeNull (:jm_get _hashtable _keyCanBeNull))
+            (set _keyCanBeNull (JR/invoke (this :f_enumerationUtil) :jm_nextElement _enumeration))
+            (set _valueCanBeNull (JR/invoke _hashtable :jm_get _keyCanBeNull))
             (if (nil? _valueCanBeNull)
                 (do
                 nil)
                 (do
-                (:jm_put _hashtable _keyCanBeNull _valueCanBeNull))))))))
+                (JR/invoke _hashtable :jm_put _keyCanBeNull _valueCanBeNull))))))))
     
 (set jm_getKeysAsArray (fn jm_getKeysAsArray [this _hashtable]
-    (label jreturn
-        (var _objectArray (array/new-filled (:jm_size _hashtable) nil))
+        (var _objectArray (array/new-filled (JR/invoke _hashtable :jm_size) nil))
         (var _index 0)
-        (var _enumeration (:jm_keys _hashtable))
+        (var _enumeration (JR/invoke _hashtable :jm_keys))
         (do
-            (while (:jm_hasMoreElements (this :f_enumerationUtil) _enumeration)
+            (while (JR/invoke (this :f_enumerationUtil) :jm_hasMoreElements _enumeration)
                 (do
-            (set (_objectArray (do (def jold _index) (set _index (JR/i32 (+ _index 1))) jold)) (:jm_nextElement (this :f_enumerationUtil) _enumeration)))))
-        (return jreturn _objectArray))))
+            (set (_objectArray (do (def jold _index) (set _index (JR/i32 (+ _index 1))) jold)) (JR/invoke (this :f_enumerationUtil) :jm_nextElement _enumeration)))))
+        _objectArray))
     
 (set jm_getKeysAsList (fn jm_getKeysAsList [this _hashtable]
-    (label jreturn
-        (var _list (BasicArrayListS/jnew_1 (:jm_size _hashtable)))
-        (var _enumeration (:jm_keys _hashtable))
+        (var _list (BasicArrayListS/jnew_1 (JR/invoke _hashtable :jm_size)))
+        (var _enumeration (JR/invoke _hashtable :jm_keys))
         (do
-            (while (:jm_hasMoreElements (this :f_enumerationUtil) _enumeration)
+            (while (JR/invoke (this :f_enumerationUtil) :jm_hasMoreElements _enumeration)
                 (do
-            (:jm_add _list (:jm_nextElement (this :f_enumerationUtil) _enumeration)))))
-        (return jreturn _list))))
+            (JR/invoke _list :jm_add (JR/invoke (this :f_enumerationUtil) :jm_nextElement _enumeration)))))
+        _list))
 
-(set jproto @{:jm_putAll jm_putAll :jm_getKeysAsArray jm_getKeysAsArray :jm_getKeysAsList jm_getKeysAsList})
+(set jproto @{:java-type "HashtableUtil" :java-interfaces [] :jm_putAll jm_putAll :types_jm_putAll_2 ["Any" "ABHashtable" "ABHashtable" ]  :jm_putAll_2 jm_putAll :jm_getKeysAsArray jm_getKeysAsArray :types_jm_getKeysAsArray_1 ["Any" "ABHashtable" ]  :jm_getKeysAsArray_1 jm_getKeysAsArray :jm_getKeysAsList jm_getKeysAsList :types_jm_getKeysAsList_1 ["Any" "ABHashtable" ]  :jm_getKeysAsList_1 jm_getKeysAsList})
 
 

@@ -27,24 +27,21 @@
 
     
 (set jnew_3 (fn jnew_3 [_layer _point _typesAllowedList]
-    (var this (table/setproto @{:jclass "RelativeLayerRelationship" :f_layer nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RelativeLayerRelationship" :jname "org.allbinary.layer.relationship.RelativeLayerRelationship" :f_layer nil} jproto))
+        (JR/initReceiver this RelativeRelationship/jproto RelativeRelationship/jnew_2 _point _typesAllowedList)
     (put this :f_layer (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER))
-        (JR/superInit this (RelativeRelationship/jnew_2 _point _typesAllowedList))
         (set (this :f_layer) _layer)
     this))
     
 (set jm_getX (fn jm_getX [this]
-    (label jreturn
-        (return jreturn (JR/i32 (+ (:jm_getXP (this :f_layer)) ((get RelativeRelationship/jproto :jm_getX) this)))))))
+        (JR/add (JR/invoke (this :f_layer) :jm_getXP) (JR/invokeFrom RelativeRelationship/jproto this :jm_getX) true)))
     
 (set jm_getY (fn jm_getY [this]
-    (label jreturn
-        (return jreturn (JR/i32 (+ (:jm_getYP (this :f_layer)) ((get RelativeRelationship/jproto :jm_getY) this)))))))
+        (JR/add (JR/invoke (this :f_layer) :jm_getYP) (JR/invokeFrom RelativeRelationship/jproto this :jm_getY) true)))
     
 (set jm_getZ (fn jm_getZ [this]
-    (label jreturn
-        (return jreturn (JR/i32 (+ (:jm_getZP (this :f_layer)) ((get RelativeRelationship/jproto :jm_getZ) this)))))))
+        (JR/add (JR/invoke (this :f_layer) :jm_getZP) (JR/invokeFrom RelativeRelationship/jproto this :jm_getZ) true)))
 
-(set jproto (table/setproto @{:jm_getX jm_getX :jm_getY jm_getY :jm_getZ jm_getZ} RelativeRelationship/jproto))
+(set jproto (table/setproto @{:java-type "RelativeLayerRelationship" :java-interfaces [] :jm_getX jm_getX :jm_getX_0 jm_getX :jm_getY jm_getY :jm_getY_0 jm_getY :jm_getZ jm_getZ :jm_getZ_0 jm_getZ} RelativeRelationship/jproto))
 
 

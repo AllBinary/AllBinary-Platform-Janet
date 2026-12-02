@@ -24,8 +24,8 @@
 (var jm_sendNotifications nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SingleSensorGameUpdateProcessor"} jproto))
-    (JR/superInit this (SensorGameUpdateProcessor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "SingleSensorGameUpdateProcessor" :jname "org.allbinary.input.gyro.SingleSensorGameUpdateProcessor"} jproto))
+    (JR/initReceiver this SensorGameUpdateProcessor/jproto SensorGameUpdateProcessor/jnew_0)
     this))
 
     
@@ -35,6 +35,6 @@
 (set jm_sendNotifications (fn jm_sendNotifications [this _anyType]
     nil))
 
-(set jproto (table/setproto @{:jm_process jm_process :jm_sendNotifications jm_sendNotifications} SensorGameUpdateProcessor/jproto))
+(set jproto (table/setproto @{:java-type "SingleSensorGameUpdateProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "Any" ]  :jm_process_1 jm_process :jm_sendNotifications jm_sendNotifications :types_jm_sendNotifications_1 ["Any" "Any" ]  :jm_sendNotifications_1 jm_sendNotifications} SensorGameUpdateProcessor/jproto))
 
 

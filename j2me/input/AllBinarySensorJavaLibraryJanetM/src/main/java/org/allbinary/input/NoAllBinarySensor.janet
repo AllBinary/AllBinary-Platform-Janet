@@ -32,14 +32,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoAllBinarySensor"} jproto))
-    (JR/superInit this (AllBinarySensor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NoAllBinarySensor" :jname "org.allbinary.input.NoAllBinarySensor"} jproto))
+    (JR/initReceiver this AllBinarySensor/jproto AllBinarySensor/jnew_0)
     this))
 
-(set jproto (table/setproto @{} AllBinarySensor/jproto))
+(set jproto (table/setproto @{:java-type "NoAllBinarySensor" :java-interfaces [] } AllBinarySensor/jproto))
 
 

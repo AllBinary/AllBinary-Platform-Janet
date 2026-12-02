@@ -24,14 +24,14 @@
 (var jm_removeAllListeners nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameEventHandlerUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameEventHandlerUtil" :jname "org.allbinary.game.displayable.canvas.GameEventHandlerUtil"} jproto))
     this))
 
     
 (set jm_removeAllListeners (fn jm_removeAllListeners []
-        (:jm_removeAllListeners (UpGameKeyEventHandler/jm_getInstance))
-        (:jm_removeAllListeners (DownGameKeyEventHandler/jm_getInstance))))
+        (JR/invoke (UpGameKeyEventHandler/jm_getInstance) :jm_removeAllListeners)
+        (JR/invoke (DownGameKeyEventHandler/jm_getInstance) :jm_removeAllListeners)))
 
-(set jproto @{})
+(set jproto @{:java-type "GameEventHandlerUtil" :java-interfaces [] })
 
 

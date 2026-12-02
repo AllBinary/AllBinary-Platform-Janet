@@ -31,10 +31,10 @@
 (var jm_onCompleteMotionGestureInputEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameKeyFromMotionGestureEventListener" :f_logUtil nil :f_previousGameKeyEvent nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyFromMotionGestureEventListener" :jname "org.allbinary.game.input.motion.action.GameKeyFromMotionGestureEventListener" :f_logUtil nil :f_previousGameKeyEvent nil} jproto))
+    (JR/initReceiver this CompleteMotionGestureInputEventListener/jproto CompleteMotionGestureInputEventListener/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_previousGameKeyEvent (GameKeyEvent/jstatic_NONE))
-    (JR/superInit this (CompleteMotionGestureInputEventListener/jnew_0))
     this))
 
     
@@ -45,20 +45,20 @@
         (try
             (do
             (var _gameKeyCompleteMotionGestureInputEvent _completeMotionGestureInputEvent)
-            (var _gameKeyEvent (:jm_getGameKeyEvent _gameKeyCompleteMotionGestureInputEvent))
+            (var _gameKeyEvent (JR/invoke _gameKeyCompleteMotionGestureInputEvent :jm_getGameKeyEvent))
             (if (not= _gameKeyEvent (this :f_previousGameKeyEvent))
                 (do
                 (if (not= (this :f_previousGameKeyEvent) (GameKeyEvent/jstatic_NONE))
                     (do
-                    (:jm_fireEvent (UpGameKeyEventHandler/jm_getInstance) (this :f_previousGameKeyEvent))))
+                    (JR/invoke (UpGameKeyEventHandler/jm_getInstance) :jm_fireEvent (this :f_previousGameKeyEvent))))
                 (set (this :f_previousGameKeyEvent) _gameKeyEvent)
                 (if (and (not (nil? _gameKeyEvent)) (not= _gameKeyEvent (GameKeyEvent/jstatic_NONE)))
                     (do
-                    (:jm_fireEvent (DownGameKeyEventHandler/jm_getInstance) _gameKeyEvent))))))
-            ([_e] (do
+                    (JR/invoke (DownGameKeyEventHandler/jm_getInstance) :jm_fireEvent _gameKeyEvent))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this "onCompleteMotionGestureInputEvent" _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this "onCompleteMotionGestureInputEvent" _e))))))
 
-(set jproto (table/setproto @{:jm_onEvent jm_onEvent :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent} CompleteMotionGestureInputEventListener/jproto))
+(set jproto (table/setproto @{:java-type "GameKeyFromMotionGestureEventListener" :java-interfaces [] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent :types_jm_onCompleteMotionGestureInputEvent_1 ["Any" "CompleteMotionGestureInputEvent" ]  :jm_onCompleteMotionGestureInputEvent_1 jm_onCompleteMotionGestureInputEvent} CompleteMotionGestureInputEventListener/jproto))
 
 

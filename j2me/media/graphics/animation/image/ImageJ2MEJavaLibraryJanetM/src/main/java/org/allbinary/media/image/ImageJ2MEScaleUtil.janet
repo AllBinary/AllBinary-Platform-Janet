@@ -55,9 +55,9 @@
     (label jreturn
         (var _sourceWidth (:jm_getWidth _image))
         (var _sourceHeight (:jm_getHeight _image))
-        (var _originalData (array/new-filled (JR/i32 (* (:jm_getWidth _image) (:jm_getHeight _image))) 0))
+        (var _originalData (JR/tagArray "I" (array/new-filled (JR/i32 (* (:jm_getWidth _image) (:jm_getHeight _image))) 0)))
         (:jm_getRGB _image _originalData 0 (:jm_getWidth _image) 0 0 (:jm_getWidth _image) (:jm_getHeight _image))
-        (var _scaledData (array/new-filled (JR/i32 (* _width _height)) 0))
+        (var _scaledData (JR/tagArray "I" (array/new-filled (JR/i32 (* _width _height)) 0)))
         (var _heightRatioFactor (JR/idiv (JR/i32 (* 8 _sourceHeight)) _height))
         (var _widthRatioFactor (JR/idiv (JR/i32 (* 8 _sourceWidth)) _width))
         (var _scaledIndex (JR/i32 (- (length _scaledData) 1)))

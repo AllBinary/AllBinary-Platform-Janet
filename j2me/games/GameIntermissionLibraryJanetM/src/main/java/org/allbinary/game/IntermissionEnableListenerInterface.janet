@@ -22,13 +22,13 @@
 (var jm_notifyIntermission nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "IntermissionEnableListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "IntermissionEnableListenerInterface" :jname "org.allbinary.game.IntermissionEnableListenerInterface"} jproto))
     this))
 
     
 (set jm_notifyIntermission (fn jm_notifyIntermission [this _enable]
     (error (JR/newException "AbstractMethodError" "notifyIntermission"))))
 
-(set jproto @{:jm_notifyIntermission jm_notifyIntermission})
+(set jproto @{:java-type "IntermissionEnableListenerInterface" :java-interfaces [] :jm_notifyIntermission jm_notifyIntermission :jm_notifyIntermission_1 jm_notifyIntermission})
 
 

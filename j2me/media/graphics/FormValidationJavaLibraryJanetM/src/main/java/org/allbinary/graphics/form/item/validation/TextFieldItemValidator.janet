@@ -29,12 +29,12 @@
 
     
 (set jnew_4 (fn jnew_4 [_textFieldItem _min _max _allowOnEmpty]
-    (var this (table/setproto @{:jclass "TextFieldItemValidator" :f_textFieldItem nil :f_min 0 :f_max 0 :f_allowOnEmpty false} jproto))
+    (var this (JR/constructorTable @{:jclass "TextFieldItemValidator" :jname "org.allbinary.graphics.form.item.validation.TextFieldItemValidator" :f_textFieldItem nil :f_min 0 :f_max 0 :f_allowOnEmpty false} jproto))
+    (JR/initReceiver this ValidatorBase/jproto ValidatorBase/jnew_0)
     
     
     
     
-    (JR/superInit this (ValidatorBase/jnew_0))
         (set (this :f_textFieldItem) _textFieldItem)
         (set (this :f_min) _min)
         (set (this :f_max) _max)
@@ -42,10 +42,9 @@
     this))
     
 (set jm_isValid (fn jm_isValid [this]
-    (label jreturn
         (var _booleanFactory (BooleanFactory/jm_getInstance))
         (var _result (_booleanFactory :f_TRUE))
-        (var _string (:jm_getString (this :f_textFieldItem)))
+        (var _string (JR/invoke (this :f_textFieldItem) :jm_getString))
         (var _textLength (length _string))
         (if (or (and (= _textLength 0) (this :f_allowOnEmpty)) (and (> _textLength (this :f_min)) (< _textLength (this :f_max))))
             (do
@@ -57,27 +56,26 @@
                 (if (> _textLength (this :f_max))
                 (do
                 (set _result (_booleanFactory :f_FALSE)))))))
-        (return jreturn _result))))
+        _result))
     
 (set jm_toList (fn jm_toList [this]
-    (label jreturn
         (var _list (BasicArrayListD/jnew_0))
-        (var _string (:jm_getString (this :f_textFieldItem)))
+        (var _string (JR/invoke (this :f_textFieldItem) :jm_getString))
         (var _textLength (length _string))
         (if (and (> _textLength (this :f_min)) (< _textLength (this :f_max)))
             (do
             nil)
             (do
-            (var _label (:jm_getLabel (this :f_textFieldItem)))
+            (var _label (JR/invoke (this :f_textFieldItem) :jm_getLabel))
             (var _name (JR/substring _label 0 (JR/i32 (- (length _label) 2))))
             (if (< _textLength (this :f_min))
                 (do
-                (:jm_add _list (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) _name) " is to short"))))
+                (JR/invoke _list :jm_add (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append _name) :jm_append " is to short") :jm_toString)))
                 (if (> _textLength (this :f_max))
                 (do
-                (:jm_add _list (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) _name) " is to long"))))))))
-        (return jreturn _list))))
+                (JR/invoke _list :jm_add (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append _name) :jm_append " is to long") :jm_toString)))))))
+        _list))
 
-(set jproto (table/setproto @{:jm_isValid jm_isValid :jm_toList jm_toList} ValidatorBase/jproto))
+(set jproto (table/setproto @{:java-type "TextFieldItemValidator" :java-interfaces [] :jm_isValid jm_isValid :jm_isValid_0 jm_isValid :jm_toList jm_toList :jm_toList_0 jm_toList} ValidatorBase/jproto))
 
 

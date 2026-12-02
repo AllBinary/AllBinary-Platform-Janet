@@ -69,7 +69,7 @@
 (set jm_write (fn jm_write [this _initData]
         (if (= (this :f_filePath) ((this :f_stringUtil) :f_EMPTY_STRING))
             (do
-            (set (this :f_filePath) (JR/i32 (+ (URLGLOBALS/jm_getMainPath) ((PATH_GLOBALS/jm_getInstance) :f_INIT_PATH))))))
+            (set (this :f_filePath) (string (URLGLOBALS/jm_getMainPath) ((PATH_GLOBALS/jm_getInstance) :f_INIT_PATH)))))
         (try
             (do
             (var _tsUtil (TsUtil/jm_getInstance))
@@ -100,7 +100,7 @@
         (var _METHOD_NAME "readAgain")
         (if (= (this :f_filePath) ((this :f_stringUtil) :f_EMPTY_STRING))
             (do
-            (set (this :f_filePath) (JR/i32 (+ (URLGLOBALS/jm_getMainPath) ((PATH_GLOBALS/jm_getInstance) :f_INIT_PATH))))))
+            (set (this :f_filePath) (string (URLGLOBALS/jm_getMainPath) ((PATH_GLOBALS/jm_getInstance) :f_INIT_PATH)))))
         (try
             (do
             (:jm_putF (this :f_logUtil) (string "LicenseInitInfo File: " (this :f_INITFILENAME)) this _METHOD_NAME)
@@ -123,7 +123,7 @@
                     (set _decodedByteArray (DatabaseEncoder/jm_decode (:jm_readUTF _iData)))
                     (set _licenseServerDecoded _decodedByteArray)
                     (:jm_setServer _initInfo (:jm_decrypt (WeakCrypt/jnew_1 3) _licenseServerDecoded) _index)
-                    (:jm_putF (this :f_logUtil) (string _NEXT_FILE (JR/str (:jm_getServer _initInfo _index))) this _METHOD_NAME))
+                    (:jm_putF (this :f_logUtil) (string _NEXT_FILE (:jm_getServer _initInfo _index)) this _METHOD_NAME))
                         (do (set _index (JR/i32 (+ _index 1))))))
                 (return jreturn _initInfo))
                 (do

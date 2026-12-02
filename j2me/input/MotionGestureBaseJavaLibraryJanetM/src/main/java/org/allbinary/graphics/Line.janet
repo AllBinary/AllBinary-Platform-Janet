@@ -31,49 +31,44 @@
 
     
 (set jnew_2 (fn jnew_2 [_p1 _p2]
-    (var this (table/setproto @{:jclass "Line" :f_p1 nil :f_p2 nil :f_deltaX 0.0 :f_deltaY 0.0} jproto))
+    (var this (JR/constructorTable @{:jclass "Line" :jname "org.allbinary.graphics.Line" :f_p1 nil :f_p2 nil :f_deltaX 0.0 :f_deltaY 0.0} jproto))
     
     
     
     
         (set (this :f_p1) ((PointFactory/jm_getInstance) :f_ZERO_ZERO))
         (set (this :f_p2) (this :f_p1))
-        (:jm_setP1 this _p1)
-        (:jm_setP2 this _p2)
+        (JR/invoke this :jm_setP1 _p1)
+        (JR/invoke this :jm_setP2 _p2)
     this))
     
 (set jm_getGradient (fn jm_getGradient [this]
-    (label jreturn
-        (return jreturn (/ (:jm_getDeltaY this) (:jm_getDeltaX this))))))
+        (/ (JR/invoke this :jm_getDeltaY) (JR/invoke this :jm_getDeltaX))))
     
 (set jm_update (fn jm_update [this]
-        (set (this :f_deltaX) (- (:jm_getX (:jm_getP1 this)) (:jm_getX (:jm_getP2 this))))
-        (set (this :f_deltaY) (- (:jm_getY (:jm_getP1 this)) (:jm_getY (:jm_getP2 this))))))
+        (set (this :f_deltaX) (- (JR/invoke (JR/invoke this :jm_getP1) :jm_getX) (JR/invoke (JR/invoke this :jm_getP2) :jm_getX)))
+        (set (this :f_deltaY) (- (JR/invoke (JR/invoke this :jm_getP1) :jm_getY) (JR/invoke (JR/invoke this :jm_getP2) :jm_getY)))))
     
 (set jm_getDeltaX (fn jm_getDeltaX [this]
-    (label jreturn
-        (return jreturn (this :f_deltaX)))))
+        (this :f_deltaX)))
     
 (set jm_getDeltaY (fn jm_getDeltaY [this]
-    (label jreturn
-        (return jreturn (this :f_deltaY)))))
+        (this :f_deltaY)))
     
 (set jm_getP1 (fn jm_getP1 [this]
-    (label jreturn
-        (return jreturn (this :f_p1)))))
+        (this :f_p1)))
     
 (set jm_getP2 (fn jm_getP2 [this]
-    (label jreturn
-        (return jreturn (this :f_p2)))))
+        (this :f_p2)))
     
 (set jm_setP1 (fn jm_setP1 [this _p1]
         (set (this :f_p1) _p1)
-        (:jm_update this)))
+        (JR/invoke this :jm_update)))
     
 (set jm_setP2 (fn jm_setP2 [this _p2]
         (set (this :f_p2) _p2)
-        (:jm_update this)))
+        (JR/invoke this :jm_update)))
 
-(set jproto @{:jm_getGradient jm_getGradient :jm_update jm_update :jm_getDeltaX jm_getDeltaX :jm_getDeltaY jm_getDeltaY :jm_getP1 jm_getP1 :jm_getP2 jm_getP2 :jm_setP1 jm_setP1 :jm_setP2 jm_setP2})
+(set jproto @{:java-type "Line" :java-interfaces [] :jm_getGradient jm_getGradient :jm_getGradient_0 jm_getGradient :jm_update jm_update :jm_update_0 jm_update :jm_getDeltaX jm_getDeltaX :jm_getDeltaX_0 jm_getDeltaX :jm_getDeltaY jm_getDeltaY :jm_getDeltaY_0 jm_getDeltaY :jm_getP1 jm_getP1 :jm_getP1_0 jm_getP1 :jm_getP2 jm_getP2 :jm_getP2_0 jm_getP2 :jm_setP1 jm_setP1 :types_jm_setP1_1 ["Any" "GPoint" ]  :jm_setP1_1 jm_setP1 :jm_setP2 jm_setP2 :types_jm_setP2_1 ["Any" "GPoint" ]  :jm_setP2_1 jm_setP2})
 
 

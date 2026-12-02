@@ -47,7 +47,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_objectArray]
-    (var this (table/setproto @{:jclass "BasicArrayList" :f_arrayUtil nil :f_objectArray nil :f_currentIndex 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicArrayList" :jname "org.allbinary.util.BasicArrayList" :f_arrayUtil nil :f_objectArray nil :f_currentIndex 0} jproto))
     (put this :f_arrayUtil (ArrayUtil/jm_getInstance))
     
     (put this :f_currentIndex 0)
@@ -58,39 +58,37 @@
         (if (or (> _index (this :f_currentIndex)) (< _index 0))
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer ((CommonLabels/jm_getInstance) :f_INDEX_LABEL))
-            (:jm_appendint _stringBuffer _index)
-            (:jm_append _stringBuffer (jstatic_SIZE))
-            (:jm_appendint _stringBuffer (this :f_currentIndex))
-            (error (JR/newException "IndexOutOfBoundsException" (:jm_toString _stringBuffer)))))
-        (:jm_ensureCapacity this (JR/i32 (+ (this :f_currentIndex) 1)))
+            (JR/invoke _stringBuffer :jm_append ((CommonLabels/jm_getInstance) :f_INDEX_LABEL))
+            (JR/invoke _stringBuffer :jm_appendint _index)
+            (JR/invoke _stringBuffer :jm_append (jstatic_SIZE))
+            (JR/invoke _stringBuffer :jm_appendint (this :f_currentIndex))
+            (error (JR/newException "IndexOutOfBoundsException" (JR/invoke _stringBuffer :jm_toString)))))
+        (JR/invoke this :jm_ensureCapacity (JR/i32 (+ (this :f_currentIndex) 1)))
         (JR/arraycopy (this :f_objectArray) _index (this :f_objectArray) (JR/i32 (+ _index 1)) (JR/i32 (- (this :f_currentIndex) _index)))
         (set ((this :f_objectArray) _index) _element)
         (set (this :f_currentIndex) (JR/i32 (+ (this :f_currentIndex) 1)))))
     
 (set jm_add (fn jm_add [this _anyType]
-    (label jreturn
-        (:jm_ensureCapacity this (JR/i32 (+ (this :f_currentIndex) 1)))
+        (JR/invoke this :jm_ensureCapacity (JR/i32 (+ (this :f_currentIndex) 1)))
         (set ((this :f_objectArray) (do (def jold (this :f_currentIndex)) (set (this :f_currentIndex) (JR/i32 (+ (this :f_currentIndex) 1))) jold)) _anyType)
-        (return jreturn true))))
+        true))
     
 (set jm_removeAt (fn jm_removeAt [this _index]
-    (label jreturn
         (if (>= _index (this :f_currentIndex))
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer ((CommonLabels/jm_getInstance) :f_INDEX_LABEL))
-            (:jm_appendint _stringBuffer _index)
-            (:jm_append _stringBuffer (jstatic_SIZE))
-            (:jm_appendint _stringBuffer (this :f_currentIndex))
-            (error (JR/newException "IndexOutOfBoundsException" (:jm_toString _stringBuffer)))))
+            (JR/invoke _stringBuffer :jm_append ((CommonLabels/jm_getInstance) :f_INDEX_LABEL))
+            (JR/invoke _stringBuffer :jm_appendint _index)
+            (JR/invoke _stringBuffer :jm_append (jstatic_SIZE))
+            (JR/invoke _stringBuffer :jm_appendint (this :f_currentIndex))
+            (error (JR/newException "IndexOutOfBoundsException" (JR/invoke _stringBuffer :jm_toString)))))
         (var _oldValue ((this :f_objectArray) _index))
         (var _numMoved (JR/i32 (- (JR/i32 (- (this :f_currentIndex) _index)) 1)))
         (if (> _numMoved 0)
             (do
             (JR/arraycopy (this :f_objectArray) (JR/i32 (+ _index 1)) (this :f_objectArray) _index _numMoved)))
         (set ((this :f_objectArray) (set (this :f_currentIndex) (JR/i32 (- (this :f_currentIndex) 1)))) nil)
-        (return jreturn _oldValue))))
+        _oldValue))
     
 (set jm_remove (fn jm_remove [this _anyType]
     (label jreturn
@@ -126,24 +124,22 @@
         (return jreturn false))))
     
 (set jm_removeAll2 (fn jm_removeAll2 [this _list]
-    (label jreturn
         (var _result true)
-        (var _size (:jm_size _list))
+        (var _size (JR/invoke _list :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (if (:jm_remove this (:jm_get _list _index))
+            (if (JR/invoke this :jm_remove (JR/invoke _list :jm_get _index))
                 (do
                 nil)
                 (do
                 (set _result false))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _result))))
+        _result))
     
 (set jm_addAll2 (fn jm_addAll2 [this _list]
-    (label jreturn
-        (:jm_ensureCapacity this (JR/i32 (+ (this :f_currentIndex) (_list :f_currentIndex))))
+        (JR/invoke this :jm_ensureCapacity (JR/add (this :f_currentIndex) (_list :f_currentIndex) true))
         (var _listSize (_list :f_currentIndex))
         (do
             (var _index 0)
@@ -151,20 +147,18 @@
                 (do
             (set ((this :f_objectArray) (do (def jold (this :f_currentIndex)) (set (this :f_currentIndex) (JR/i32 (+ (this :f_currentIndex) 1))) jold)) ((_list :f_objectArray) _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn true))))
+        true))
     
 (set jm_addAllList (fn jm_addAllList [this _list]
-    (label jreturn
-        (var _newObjectArray (:jm_toArray _list))
-        (return jreturn (:jm_addAll this _newObjectArray)))))
+        (var _newObjectArray (JR/invoke _list :jm_toArray))
+        (JR/invoke this :jm_addAll _newObjectArray)))
     
 (set jm_addAll (fn jm_addAll [this _newObjectArray]
-    (label jreturn
         (var _numSize (length _newObjectArray))
-        (:jm_ensureCapacity this (JR/i32 (+ (this :f_currentIndex) _numSize)))
+        (JR/invoke this :jm_ensureCapacity (JR/i32 (+ (this :f_currentIndex) _numSize)))
         (JR/arraycopy _newObjectArray 0 (this :f_objectArray) (this :f_currentIndex) _numSize)
         (set (this :f_currentIndex) (JR/i32 (+ (this :f_currentIndex) _numSize)))
-        (return jreturn (not= _numSize 0)))))
+        (not= _numSize 0)))
     
 (set jm_ensureCapacity (fn jm_ensureCapacity [this _minSize]
         (var _oldCapacity (length (this :f_objectArray)))
@@ -174,13 +168,13 @@
             (if (< _newCapacity _minSize)
                 (do
                 (set _newCapacity _minSize)))
-            (set (this :f_objectArray) (:jm_copyOf (this :f_arrayUtil) (this :f_objectArray) _newCapacity))))))
+            (set (this :f_objectArray) (JR/invoke (this :f_arrayUtil) :jm_copyOf (this :f_objectArray) _newCapacity))))))
     
 (set jm_trimToSize (fn jm_trimToSize [this]
         (var _oldCapacity (length (this :f_objectArray)))
         (if (< (this :f_currentIndex) _oldCapacity)
             (do
-            (set (this :f_objectArray) (:jm_copyOf (this :f_arrayUtil) (this :f_objectArray) (this :f_currentIndex)))))))
+            (set (this :f_objectArray) (JR/invoke (this :f_arrayUtil) :jm_copyOf (this :f_objectArray) (this :f_currentIndex)))))))
     
 (set jm_indexOf (fn jm_indexOf [this _anyType]
     (label jreturn
@@ -229,30 +223,28 @@
         (return jreturn (JR/i32 (- 1))))))
     
 (set jm_get (fn jm_get [this _index]
-    (label jreturn
         (if (>= _index (this :f_currentIndex))
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer ((CommonLabels/jm_getInstance) :f_INDEX_LABEL))
-            (:jm_appendint _stringBuffer _index)
-            (:jm_append _stringBuffer (jstatic_SIZE))
-            (:jm_appendint _stringBuffer (this :f_currentIndex))
-            (error (JR/newException "IndexOutOfBoundsException" (:jm_toString _stringBuffer)))))
-        (return jreturn ((this :f_objectArray) _index)))))
+            (JR/invoke _stringBuffer :jm_append ((CommonLabels/jm_getInstance) :f_INDEX_LABEL))
+            (JR/invoke _stringBuffer :jm_appendint _index)
+            (JR/invoke _stringBuffer :jm_append (jstatic_SIZE))
+            (JR/invoke _stringBuffer :jm_appendint (this :f_currentIndex))
+            (error (JR/newException "IndexOutOfBoundsException" (JR/invoke _stringBuffer :jm_toString)))))
+        ((this :f_objectArray) _index)))
     
 (set jm_set (fn jm_set [this _index _element]
-    (label jreturn
         (if (>= _index (this :f_currentIndex))
             (do
             (var _stringBuffer (StringMaker/jnew_0))
-            (:jm_append _stringBuffer ((CommonLabels/jm_getInstance) :f_INDEX_LABEL))
-            (:jm_appendint _stringBuffer _index)
-            (:jm_append _stringBuffer (jstatic_SIZE))
-            (:jm_appendint _stringBuffer (this :f_currentIndex))
-            (error (JR/newException "IndexOutOfBoundsException" (:jm_toString _stringBuffer)))))
+            (JR/invoke _stringBuffer :jm_append ((CommonLabels/jm_getInstance) :f_INDEX_LABEL))
+            (JR/invoke _stringBuffer :jm_appendint _index)
+            (JR/invoke _stringBuffer :jm_append (jstatic_SIZE))
+            (JR/invoke _stringBuffer :jm_appendint (this :f_currentIndex))
+            (error (JR/newException "IndexOutOfBoundsException" (JR/invoke _stringBuffer :jm_toString)))))
         (var _oldValue ((this :f_objectArray) _index))
         (set ((this :f_objectArray) _index) _element)
-        (return jreturn _oldValue))))
+        _oldValue))
     
 (set jm_clear (fn jm_clear [this]
         (do
@@ -264,35 +256,29 @@
         (set (this :f_currentIndex) 0)))
     
 (set jm_size (fn jm_size [this]
-    (label jreturn
-        (return jreturn (this :f_currentIndex)))))
+        (this :f_currentIndex)))
     
 (set jm_isEmpty (fn jm_isEmpty [this]
-    (label jreturn
-        (return jreturn (= (this :f_currentIndex) 0)))))
+        (= (this :f_currentIndex) 0)))
     
 (set jm_contains (fn jm_contains [this _anyType]
-    (label jreturn
-        (return jreturn (>= (:jm_indexOf this _anyType) 0)))))
+        (>= (JR/invoke this :jm_indexOf _anyType) 0)))
     
 (set jm_toArray (fn jm_toArray [this]
-    (label jreturn
-        (return jreturn (:jm_copyOf (this :f_arrayUtil) (this :f_objectArray) (this :f_currentIndex))))))
+        (JR/invoke (this :f_arrayUtil) :jm_copyOf (this :f_objectArray) (this :f_currentIndex))))
     
 (set jm_toArrayType (fn jm_toArrayType [this _objectArray]
-    (label jreturn
         (if (< (length _objectArray) (this :f_currentIndex))
             (do
-            (return jreturn (:jm_copyOfType (this :f_arrayUtil) (this :f_objectArray) (this :f_currentIndex) (JR/className _objectArray)))))
+            (break (JR/invoke (this :f_arrayUtil) :jm_copyOfType (this :f_objectArray) (this :f_currentIndex) (JR/classOf _objectArray)))))
         (JR/arraycopy (this :f_objectArray) 0 _objectArray 0 (this :f_currentIndex))
         (if (> (length _objectArray) (this :f_currentIndex))
             (do
             (set (_objectArray (this :f_currentIndex)) nil)))
-        (return jreturn _objectArray))))
+        (break _objectArray)))
     
 (set jm_clone (fn jm_clone [this]
-    (label jreturn
-        (var _size (:jm_size this))
+        (var _size (JR/invoke this :jm_size))
         (var _list (BasicArrayListS/jnew_1 _size))
         (var _anyType nil)
         (do
@@ -300,23 +286,22 @@
             (while (< _index _size)
                 (do
             (set _anyType ((this :f_objectArray) _index))
-            (:jm_add _list _anyType))
+            (JR/invoke _list :jm_add _anyType))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _list))))
+        _list))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _COMMA_SEP ((CommonSeps/jm_getInstance) :f_COMMA_SEP))
         (var _stringBuffer (StringMaker/jnew_0))
         (do
             (var _index 0)
             (while (< _index (this :f_currentIndex))
                 (do
-            (:jm_append _stringBuffer (JR/toString ((this :f_objectArray) _index)))
-            (:jm_append _stringBuffer _COMMA_SEP))
+            (JR/invoke _stringBuffer :jm_append (JR/toString ((this :f_objectArray) _index)))
+            (JR/invoke _stringBuffer :jm_append _COMMA_SEP))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_addAt jm_addAt :jm_add jm_add :jm_removeAt jm_removeAt :jm_remove jm_remove :jm_removeAll2 jm_removeAll2 :jm_addAll2 jm_addAll2 :jm_addAllList jm_addAllList :jm_addAll jm_addAll :jm_ensureCapacity jm_ensureCapacity :jm_trimToSize jm_trimToSize :jm_indexOf jm_indexOf :jm_lastIndexOf jm_lastIndexOf :jm_get jm_get :jm_set jm_set :jm_clear jm_clear :jm_size jm_size :jm_isEmpty jm_isEmpty :jm_contains jm_contains :jm_toArray jm_toArray :jm_toArrayType jm_toArrayType :jm_clone jm_clone :jm_toString jm_toString})
+(set jproto @{:java-type "BasicArrayList" :java-interfaces [] :jm_addAt jm_addAt :types_jm_addAt_2 ["Any" "INT" "Any" ]  :jm_addAt_2 jm_addAt :jm_add jm_add :types_jm_add_1 ["Any" "Any" ]  :jm_add_1 jm_add :jm_removeAt jm_removeAt :jm_removeAt_1 jm_removeAt :jm_remove jm_remove :types_jm_remove_1 ["Any" "Any" ]  :jm_remove_1 jm_remove :jm_removeAll2 jm_removeAll2 :types_jm_removeAll2_1 ["Any" "BasicArrayList" ]  :jm_removeAll2_1 jm_removeAll2 :jm_addAll2 jm_addAll2 :types_jm_addAll2_1 ["Any" "BasicArrayList" ]  :jm_addAll2_1 jm_addAll2 :jm_addAllList jm_addAllList :types_jm_addAllList_1 ["Any" "BasicArrayList" ]  :jm_addAllList_1 jm_addAllList :jm_addAll jm_addAll :jm_addAll_1 jm_addAll :jm_ensureCapacity jm_ensureCapacity :jm_ensureCapacity_1 jm_ensureCapacity :jm_trimToSize jm_trimToSize :jm_trimToSize_0 jm_trimToSize :jm_indexOf jm_indexOf :types_jm_indexOf_1 ["Any" "Any" ]  :jm_indexOf_1 jm_indexOf :jm_lastIndexOf jm_lastIndexOf :types_jm_lastIndexOf_1 ["Any" "Any" ]  :jm_lastIndexOf_1 jm_lastIndexOf :jm_get jm_get :jm_get_1 jm_get :jm_set jm_set :types_jm_set_2 ["Any" "INT" "Any" ]  :jm_set_2 jm_set :jm_clear jm_clear :jm_clear_0 jm_clear :jm_size jm_size :jm_size_0 jm_size :jm_isEmpty jm_isEmpty :jm_isEmpty_0 jm_isEmpty :jm_contains jm_contains :types_jm_contains_1 ["Any" "Any" ]  :jm_contains_1 jm_contains :jm_toArray jm_toArray :jm_toArray_0 jm_toArray :jm_toArrayType jm_toArrayType :jm_toArrayType_1 jm_toArrayType :jm_clone jm_clone :jm_clone_0 jm_clone :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

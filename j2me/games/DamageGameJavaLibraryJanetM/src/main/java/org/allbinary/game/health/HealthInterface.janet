@@ -29,7 +29,7 @@
 (var jm_addListener nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HealthInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HealthInterface" :jname "org.allbinary.game.health.HealthInterface"} jproto))
     this))
 
     
@@ -57,6 +57,6 @@
 (set jm_addListener (fn jm_addListener [this _healthListenerInterface]
     (error (JR/newException "AbstractMethodError" "addListener"))))
 
-(set jproto @{:jm_isAlive jm_isAlive :jm_damage jm_damage :jm_heal jm_heal :jm_healMax jm_healMax :jm_getMaxHealth jm_getMaxHealth :jm_setMaxHealth jm_setMaxHealth :jm_getHealth jm_getHealth :jm_addListener jm_addListener})
+(set jproto @{:java-type "HealthInterface" :java-interfaces [] :jm_isAlive jm_isAlive :jm_isAlive_0 jm_isAlive :jm_damage jm_damage :jm_damage_1 jm_damage :jm_heal jm_heal :jm_heal_1 jm_heal :jm_healMax jm_healMax :jm_healMax_0 jm_healMax :jm_getMaxHealth jm_getMaxHealth :jm_getMaxHealth_0 jm_getMaxHealth :jm_setMaxHealth jm_setMaxHealth :jm_setMaxHealth_1 jm_setMaxHealth :jm_getHealth jm_getHealth :jm_getHealth_0 jm_getHealth :jm_addListener jm_addListener :types_jm_addListener_1 ["Any" "HealthListenerInterface" ]  :jm_addListener_1 jm_addListener})
 
 

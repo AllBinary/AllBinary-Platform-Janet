@@ -31,17 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TextChangeListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "TextChangeListener" :jname "org.allbinary.animation.text.TextChangeListener"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_onMeasure (fn jm_onMeasure [this]
     nil))
 
-(set jproto @{:jm_onMeasure jm_onMeasure})
+(set jproto @{:java-type "TextChangeListener" :java-interfaces [] :jm_onMeasure jm_onMeasure :jm_onMeasure_0 jm_onMeasure})
 
 

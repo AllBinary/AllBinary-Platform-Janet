@@ -24,7 +24,7 @@
 (var jm_createHighScoresHelper nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoresFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresFactoryInterface" :jname "org.allbinary.game.score.HighScoresFactoryInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_createHighScoresHelper (fn jm_createHighScoresHelper [this]
     (error (JR/newException "AbstractMethodError" "createHighScoresHelper"))))
 
-(set jproto @{:jm_fetchHighScores jm_fetchHighScores :jm_fetchHighScoresPreload jm_fetchHighScoresPreload :jm_createHighScoresHelper jm_createHighScoresHelper})
+(set jproto @{:java-type "HighScoresFactoryInterface" :java-interfaces [] :jm_fetchHighScores jm_fetchHighScores :types_jm_fetchHighScores_2 ["Any" "GameInfo" "HighScoresResultsListener" ]  :jm_fetchHighScores_2 jm_fetchHighScores :jm_fetchHighScoresPreload jm_fetchHighScoresPreload :types_jm_fetchHighScoresPreload_3 ["Any" "GameInfo" "HighScoresResultsListener" "BOOLEAN" ]  :jm_fetchHighScoresPreload_3 jm_fetchHighScoresPreload :jm_createHighScoresHelper jm_createHighScoresHelper :jm_createHighScoresHelper_0 jm_createHighScoresHelper})
 
 

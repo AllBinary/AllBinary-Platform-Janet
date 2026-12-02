@@ -33,21 +33,19 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PickupLayerCircularStaticPool"} jproto))
-    (JR/superInit this (AllBinaryLayerCircularPool/jnew_0))
+    (var this (JR/constructorTable @{:jclass "PickupLayerCircularStaticPool" :jname "org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool"} jproto))
+    (JR/initReceiver this AllBinaryLayerCircularPool/jproto AllBinaryLayerCircularPool/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_getInstanceXYZ (fn jm_getInstanceXYZ [this _pickedUpLayerInterfaceFactoryInterface _x _y _z]
-    (label jreturn
-        (var _pickupLayer (:jm_getNextInstance this))
-        (:jm_initXYZ _pickupLayer _x _y _z)
-        (:jm_init _pickupLayer _pickedUpLayerInterfaceFactoryInterface (:jm_getAnimationInterface _pickedUpLayerInterfaceFactoryInterface))
-        (return jreturn _pickupLayer))))
+        (var _pickupLayer (JR/invoke this :jm_getNextInstance))
+        (JR/invoke _pickupLayer :jm_initXYZ _x _y _z)
+        (JR/invoke _pickupLayer :jm_init _pickedUpLayerInterfaceFactoryInterface (JR/invoke _pickedUpLayerInterfaceFactoryInterface :jm_getAnimationInterface))
+        _pickupLayer))
 
-(set jproto (table/setproto @{:jm_getInstanceXYZ jm_getInstanceXYZ} AllBinaryLayerCircularPool/jproto))
+(set jproto (table/setproto @{:java-type "PickupLayerCircularStaticPool" :java-interfaces [] :jm_getInstanceXYZ jm_getInstanceXYZ :types_jm_getInstanceXYZ_4 ["Any" "PickedUpLayerInterfaceFactoryInterface" "INT" "INT" "INT" ]  :jm_getInstanceXYZ_4 jm_getInstanceXYZ} AllBinaryLayerCircularPool/jproto))
 
 

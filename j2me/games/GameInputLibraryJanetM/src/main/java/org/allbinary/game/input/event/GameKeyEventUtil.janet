@@ -23,14 +23,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameKeyEventUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyEventUtil" :jname "org.allbinary.game.input.event.GameKeyEventUtil"} jproto))
     this))
     
 (set jm_getKey (fn jm_getKey [_anyType]
-    (label jreturn
         (var _gameKeyEvent _anyType)
-        (return jreturn (:jm_getKey _gameKeyEvent)))))
+        (JR/invoke _gameKeyEvent :jm_getKey)))
 
-(set jproto @{})
+(set jproto @{:java-type "GameKeyEventUtil" :java-interfaces [] })
 
 

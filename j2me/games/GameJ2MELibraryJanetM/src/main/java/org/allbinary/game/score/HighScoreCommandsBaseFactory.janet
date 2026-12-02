@@ -25,7 +25,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_HIGH_SCORE_COMMANDS]
-    (var this (table/setproto @{:jclass "HighScoreCommandsBaseFactory" :f_logUtil nil :f_HIGH_SCORE_COMMANDS nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoreCommandsBaseFactory" :jname "org.allbinary.game.score.HighScoreCommandsBaseFactory" :f_logUtil nil :f_HIGH_SCORE_COMMANDS nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
         (set (this :f_HIGH_SCORE_COMMANDS) _HIGH_SCORE_COMMANDS)
@@ -55,6 +55,6 @@
                 (do (set _index (JR/i32 (- _index 1))))))
         (error (JR/newException "Exception" "No Such Command")))))
 
-(set jproto @{:jm_isHighScoreCommand jm_isHighScoreCommand :jm_getIndex jm_getIndex})
+(set jproto @{:java-type "HighScoreCommandsBaseFactory" :java-interfaces [] :jm_isHighScoreCommand jm_isHighScoreCommand :types_jm_isHighScoreCommand_1 ["Any" "Command" ]  :jm_isHighScoreCommand_1 jm_isHighScoreCommand :jm_getIndex jm_getIndex :types_jm_getIndex_1 ["Any" "Command" ]  :jm_getIndex_1 jm_getIndex})
 
 

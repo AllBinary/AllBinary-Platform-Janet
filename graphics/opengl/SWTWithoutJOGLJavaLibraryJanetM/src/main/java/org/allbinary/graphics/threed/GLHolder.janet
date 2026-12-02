@@ -25,7 +25,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GLHolder" :f_isCreated false} jproto))
+    (var this (JR/constructorTable @{:jclass "GLHolder" :jname "org.allbinary.graphics.threed.GLHolder" :f_isCreated false} jproto))
     (put this :f_isCreated true)
     this))
     
@@ -38,6 +38,6 @@
 (set jm_run (fn jm_run [this _renderer]
     nil))
 
-(set jproto @{:jm_runOnSurfaceCreated jm_runOnSurfaceCreated :jm_runOnSurfaceChanged jm_runOnSurfaceChanged :jm_run jm_run})
+(set jproto @{:java-type "GLHolder" :java-interfaces [] :jm_runOnSurfaceCreated jm_runOnSurfaceCreated :types_jm_runOnSurfaceCreated_1 ["Any" "Any" ]  :jm_runOnSurfaceCreated_1 jm_runOnSurfaceCreated :jm_runOnSurfaceChanged jm_runOnSurfaceChanged :types_jm_runOnSurfaceChanged_3 ["Any" "Any" "INT" "INT" ]  :jm_runOnSurfaceChanged_3 jm_runOnSurfaceChanged :jm_run jm_run :types_jm_run_1 ["Any" "Any" ]  :jm_run_1 jm_run})
 
 

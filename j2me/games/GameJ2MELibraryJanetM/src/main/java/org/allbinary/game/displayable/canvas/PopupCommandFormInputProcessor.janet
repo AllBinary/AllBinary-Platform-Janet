@@ -25,17 +25,16 @@
 
     
 (set jnew_5 (fn jnew_5 [_gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor]
-    (var this (table/setproto @{:jclass "PopupCommandFormInputProcessor"} jproto))
-        (JR/superInit this (CommandFormInputProcessor/jnew_4 _gameKeyEventList _playerInputId _gameCanvas _form))
+    (var this (JR/constructorTable @{:jclass "PopupCommandFormInputProcessor" :jname "org.allbinary.game.displayable.canvas.PopupCommandFormInputProcessor"} jproto))
+        (JR/initReceiver this CommandFormInputProcessor/jproto CommandFormInputProcessor/jnew_4 _gameKeyEventList _playerInputId _gameCanvas _form)
     this))
     
 (set jm_processInput (fn jm_processInput [this _key]
-    (label jreturn
-        (return jreturn ((get CommandFormInputProcessor/jproto :jm_processInput) this _key)))))
+        (JR/invokeFrom CommandFormInputProcessor/jproto this :jm_processInput _key)))
     
 (set jm_processMotionInput (fn jm_processMotionInput [this _motionGestureEvent]
-        ((get CommandFormInputProcessor/jproto :jm_processMotionInput) this _motionGestureEvent)))
+        (JR/invokeFrom CommandFormInputProcessor/jproto this :jm_processMotionInput _motionGestureEvent)))
 
-(set jproto (table/setproto @{:jm_processInput jm_processInput :jm_processMotionInput jm_processMotionInput} CommandFormInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "PopupCommandFormInputProcessor" :java-interfaces [] :jm_processInput jm_processInput :jm_processInput_1 jm_processInput :jm_processMotionInput jm_processMotionInput :types_jm_processMotionInput_1 ["Any" "MotionGestureEvent" ]  :jm_processMotionInput_1 jm_processMotionInput} CommandFormInputProcessor/jproto))
 
 

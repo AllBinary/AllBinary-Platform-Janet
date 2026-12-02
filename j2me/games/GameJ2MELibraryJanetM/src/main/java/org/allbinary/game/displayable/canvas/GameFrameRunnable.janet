@@ -28,12 +28,12 @@
 
     
 (set jnew_1 (fn jnew_1 [_allBinaryGameCanvas]
-    (var this (table/setproto @{:jclass "GameFrameRunnable" :f_logUtil nil :f_gameTickDisplayInfoSingleton nil :f_allBinaryGameCanvas nil :f_gameTickTimeDelayHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFrameRunnable" :jname "org.allbinary.game.displayable.canvas.GameFrameRunnable" :f_logUtil nil :f_gameTickDisplayInfoSingleton nil :f_allBinaryGameCanvas nil :f_gameTickTimeDelayHelper nil} jproto))
+    (JR/initReceiver this GameRunnable/jproto GameRunnable/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_gameTickDisplayInfoSingleton (GameTickDisplayInfoSingleton/jm_getInstance))
     
     (put this :f_gameTickTimeDelayHelper (GameTickTimeDelayHelperFactory/jm_getInstance))
-    (JR/superInit this (GameRunnable/jnew_0))
         (set (this :f_allBinaryGameCanvas) _allBinaryGameCanvas)
     this))
     
@@ -41,16 +41,16 @@
         (try
             (do
             (var _allBinaryGameCanvas (this :f_allBinaryGameCanvas))
-            (JR/className (:jm_getLoopTimeHelperP _allBinaryGameCanvas))
-            (:jm_update (this :f_gameTickDisplayInfoSingleton))
-            (:jm_processGame _allBinaryGameCanvas)
-            (if (or (not (:jm_isRunning _allBinaryGameCanvas)) (:jm_isPaused _allBinaryGameCanvas))
+            (JR/invoke (JR/invoke _allBinaryGameCanvas :jm_getLoopTimeHelperP) :jm_setStartTime (JR/invoke (this :f_gameTickTimeDelayHelper) :jm_setStartTime))
+            (JR/invoke (this :f_gameTickDisplayInfoSingleton) :jm_update)
+            (JR/invoke _allBinaryGameCanvas :jm_processGame)
+            (if (or (not (JR/invoke _allBinaryGameCanvas :jm_isRunning)) (JR/invoke _allBinaryGameCanvas :jm_isPaused))
                 (do
-                (:jm_notifyDonePainting _allBinaryGameCanvas))))
-            ([_e] (do
+                (JR/invoke _allBinaryGameCanvas :jm_notifyDonePainting))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
 
-(set jproto (table/setproto @{:jm_run jm_run} GameRunnable/jproto))
+(set jproto (table/setproto @{:java-type "GameFrameRunnable" :java-interfaces [] :jm_run jm_run :jm_run_0 jm_run} GameRunnable/jproto))
 
 

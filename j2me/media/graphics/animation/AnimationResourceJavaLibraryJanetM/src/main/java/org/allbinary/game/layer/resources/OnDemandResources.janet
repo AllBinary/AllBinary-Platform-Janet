@@ -34,7 +34,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OnDemandResources" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OnDemandResources" :jname "org.allbinary.game.layer.resources.OnDemandResources" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
     
@@ -45,9 +45,8 @@
     nil))
     
 (set jm_initAt (fn jm_initAt [this _imageCache _resourceAnimationInterfaceFactoryInterfaceFactory _portion _loadingString _index]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_waitFor jm_waitFor :jm_init jm_init :jm_initAt jm_initAt})
+(set jproto @{:java-type "OnDemandResources" :java-interfaces [] :jm_waitFor jm_waitFor :jm_waitFor_0 jm_waitFor :jm_init jm_init :jm_init_0 jm_init :jm_initAt jm_initAt :types_jm_initAt_5 ["Any" "ImageCache" "BaseResourceAnimationInterfaceFactoryInterfaceFactory" "INT" "String" "INT" ]  :jm_initAt_5 jm_initAt})
 
 

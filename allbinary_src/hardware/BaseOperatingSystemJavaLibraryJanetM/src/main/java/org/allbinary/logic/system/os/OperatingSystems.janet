@@ -33,7 +33,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OperatingSystems" :f_LINUX nil :f_WINDOWS nil :f_SOLARIS nil :f_WINDOWS2000 nil :f_WINDOWS_NT nil :f_WINDOWS_10 nil :f_WINDOWS_11 nil :f_WINDOWS_VISTA nil :f_WINDOWS_XP nil :f_ANDROID nil :f_HARMONY nil :f_unknownSpecificOSAllowed false} jproto))
+    (var this (JR/constructorTable @{:jclass "OperatingSystems" :jname "org.allbinary.logic.system.os.OperatingSystems" :f_LINUX nil :f_WINDOWS nil :f_SOLARIS nil :f_WINDOWS2000 nil :f_WINDOWS_NT nil :f_WINDOWS_10 nil :f_WINDOWS_11 nil :f_WINDOWS_VISTA nil :f_WINDOWS_XP nil :f_ANDROID nil :f_HARMONY nil :f_unknownSpecificOSAllowed false} jproto))
     (put this :f_LINUX "Linux")
     (put this :f_WINDOWS "Windows")
     (put this :f_SOLARIS "Solaris")
@@ -49,16 +49,14 @@
     this))
     
 (set jm_isUnknownSpecificOSAllowed (fn jm_isUnknownSpecificOSAllowed [this]
-    (label jreturn
-        (return jreturn (this :f_unknownSpecificOSAllowed)))))
+        (this :f_unknownSpecificOSAllowed)))
     
 (set jm_setUnknownSpecificOSAllowed (fn jm_setUnknownSpecificOSAllowed [this _aUnknownSpecificOSAllowed]
         (set (this :f_unknownSpecificOSAllowed) _aUnknownSpecificOSAllowed)))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{:jm_isUnknownSpecificOSAllowed jm_isUnknownSpecificOSAllowed :jm_setUnknownSpecificOSAllowed jm_setUnknownSpecificOSAllowed})
+(set jproto @{:java-type "OperatingSystems" :java-interfaces [] :jm_isUnknownSpecificOSAllowed jm_isUnknownSpecificOSAllowed :jm_isUnknownSpecificOSAllowed_0 jm_isUnknownSpecificOSAllowed :jm_setUnknownSpecificOSAllowed jm_setUnknownSpecificOSAllowed :jm_setUnknownSpecificOSAllowed_1 jm_setUnknownSpecificOSAllowed})
 
 

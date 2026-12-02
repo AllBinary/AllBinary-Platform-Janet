@@ -15,6 +15,7 @@
 
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../../javax/sound/sampled/Control :as Control)
 
 # Java class NullJ2SEControl
 (var jproto nil)
@@ -22,10 +23,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_type]
-    (var this (table/setproto @{:jclass "NullJ2SEControl"} jproto))
-        (JR/superInit this (Control/jnew_1 _type))
+    (var this (JR/constructorTable @{:jclass "NullJ2SEControl" :jname "org.allbinary.media.audio.NullJ2SEControl"} jproto))
+        (JR/initReceiver this Control/jproto Control/jnew_1 _type)
     this))
 
-(set jproto (table/setproto @{} Control/jproto))
+(set jproto (table/setproto @{:java-type "NullJ2SEControl" :java-interfaces [] } Control/jproto))
 
 

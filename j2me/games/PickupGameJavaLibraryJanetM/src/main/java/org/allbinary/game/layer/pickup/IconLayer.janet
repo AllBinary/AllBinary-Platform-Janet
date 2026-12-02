@@ -33,28 +33,27 @@
 (var jm_getAnimationInterface nil)
 
 (set jstatic_NULL_ICON_LAYER (fn jstatic_NULL_ICON_LAYER []
-  (when (= jcell_NULL_ICON_LAYER :jnone) (set jcell_NULL_ICON_LAYER (jnew_3 (JR/className (NullAnimationFactory/jm_getFactoryInstance)) 0 0)))
+  (when (= jcell_NULL_ICON_LAYER :jnone) (set jcell_NULL_ICON_LAYER (jnew_3 (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0) 0 0)))
   jcell_NULL_ICON_LAYER))
 (set jsetstatic_NULL_ICON_LAYER (fn jsetstatic_NULL_ICON_LAYER [value] (set jcell_NULL_ICON_LAYER value)))
 
     
 (set jnew_3 (fn jnew_3 [_animationInterface _width _height]
-    (var this (table/setproto @{:jclass "IconLayer" :f_animationInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "IconLayer" :jname "org.allbinary.game.layer.pickup.IconLayer" :f_animationInterface nil} jproto))
+        (JR/initReceiver this AllBinaryLayer/jproto AllBinaryLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) _width _height) (ViewPosition/jm_getInstanceD))
     
-        (JR/superInit this (AllBinaryLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) _width _height) (ViewPosition/jm_getInstanceD)))
         (set (this :f_animationInterface) _animationInterface)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paintXY (this :f_animationInterface) _graphics (this :f_x) (this :f_y))))
+        (JR/invoke (this :f_animationInterface) :jm_paintXY _graphics (this :f_x) (this :f_y))))
     
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
-        (:jm_paintThreedXYZ (this :f_animationInterface) _graphics (this :f_x) (this :f_y) (this :f_z))))
+        (JR/invoke (this :f_animationInterface) :jm_paintThreedXYZ _graphics (this :f_x) (this :f_y) (this :f_z))))
     
 (set jm_getAnimationInterface (fn jm_getAnimationInterface [this]
-    (label jreturn
-        (return jreturn (this :f_animationInterface)))))
+        (this :f_animationInterface)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint :jm_paintThreed jm_paintThreed :jm_getAnimationInterface jm_getAnimationInterface} AllBinaryLayer/jproto))
+(set jproto (table/setproto @{:java-type "IconLayer" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed :jm_getAnimationInterface jm_getAnimationInterface :jm_getAnimationInterface_0 jm_getAnimationInterface} AllBinaryLayer/jproto))
 
 

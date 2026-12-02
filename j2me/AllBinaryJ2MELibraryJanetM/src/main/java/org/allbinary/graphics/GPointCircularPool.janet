@@ -25,8 +25,8 @@
 
     
 (set jnew_1 (fn jnew_1 [_size]
-    (var this (table/setproto @{:jclass "GPointCircularPool"} jproto))
-    (JR/superInit this (BaseCircularPool/jnew_0))
+    (var this (JR/constructorTable @{:jclass "GPointCircularPool" :jname "org.allbinary.graphics.GPointCircularPool"} jproto))
+    (JR/initReceiver this BaseCircularPool/jproto BaseCircularPool/jnew_0)
         (set (this :f_circularIndexUtil) (CircularIndexUtil/jm_createInstance _size))
         (set (this :f_OBJECT_ARRAY) (array/new-filled _size nil))
         (do
@@ -37,6 +37,6 @@
                 (do (set _index (JR/i32 (- _index 1))))))
     this))
 
-(set jproto (table/setproto @{} BaseCircularPool/jproto))
+(set jproto (table/setproto @{:java-type "GPointCircularPool" :java-interfaces [] } BaseCircularPool/jproto))
 
 

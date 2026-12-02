@@ -22,13 +22,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PartFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PartFactoryInterface" :jname "org.allbinary.game.part.PartFactoryInterface"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _sourceLayerInterface _relativeRelationship]
     (error (JR/newException "AbstractMethodError" "getInstance"))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "PartFactoryInterface" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_2 ["Any" "AllBinaryLayer" "RelativeRelationship" ]  :jm_getInstance_2 jm_getInstance})
 
 

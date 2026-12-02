@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CommonPhoneStrings" :f_UP nil :f_DOWN nil :f_LEFT nil :f_RIGHT nil :f_ZERO nil :f_ONE nil :f_TWO nil :f_THREE nil :f_FOUR nil :f_FIVE nil :f_SIX nil :f_SEVEN nil :f_EIGHT nil :f_NINE nil :f_POUND nil :f_STAR nil :f_FIRE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommonPhoneStrings" :jname "org.allbinary.string.CommonPhoneStrings" :f_UP nil :f_DOWN nil :f_LEFT nil :f_RIGHT nil :f_ZERO nil :f_ONE nil :f_TWO nil :f_THREE nil :f_FOUR nil :f_FIVE nil :f_SIX nil :f_SEVEN nil :f_EIGHT nil :f_NINE nil :f_POUND nil :f_STAR nil :f_FIRE nil} jproto))
     (put this :f_UP "UP")
     (put this :f_DOWN "DOWN")
     (put this :f_LEFT "LEFT")
@@ -52,9 +52,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "CommonPhoneStrings" :java-interfaces [] })
 
 

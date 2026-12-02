@@ -24,20 +24,19 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RandomTranslation"} jproto))
+    (var this (JR/constructorTable @{:jclass "RandomTranslation" :jname "org.allbinary.graphics.pipeline.RandomTranslation"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [_vector _howMuch]
-    (label jreturn
         (var _myRandomFactory (MyRandomFactory/jm_getInstance))
-        (var _x (JR/i32 (- (:jm_getNextInt _myRandomFactory _howMuch))))
-        (var _y (:jm_getNextInt _myRandomFactory _howMuch))
+        (var _x (JR/i32 (- (JR/invoke _myRandomFactory :jm_getNextInt _howMuch))))
+        (var _y (JR/invoke _myRandomFactory :jm_getNextInt _howMuch))
         (var _graphicsPipe (BasicGraphicsPipeline/jnew_1 _vector))
-        (:jm_createMatrix _graphicsPipe)
-        (:jm_translate _graphicsPipe _x _y)
-        (return jreturn (:jm_getMatrix _graphicsPipe)))))
+        (JR/invoke _graphicsPipe :jm_createMatrix)
+        (JR/invoke _graphicsPipe :jm_translate _x _y)
+        (JR/invoke _graphicsPipe :jm_getMatrix)))
 
-(set jproto @{})
+(set jproto @{:java-type "RandomTranslation" :java-interfaces [] })
 
 

@@ -34,30 +34,28 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ThreadUtil" :f_logUtil nil :f_JOIN nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ThreadUtil" :jname "org.allbinary.thread.ThreadUtil" :f_logUtil nil :f_JOIN nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_JOIN "join")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_isRunning (fn jm_isRunning [this _thread]
-    (label jreturn
-        (if (and (not (nil? _thread)) (:jm_isAlive _thread))
+        (if (and (not (nil? _thread)) (JR/invoke _thread :jm_isAlive))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_join (fn jm_join [this _thread]
-        (if (:jm_isRunning (jm_getInstance) _thread)
+        (if (JR/invoke (jm_getInstance) :jm_isRunning _thread)
             (do
-            (:jm_putF (this :f_logUtil) "Waiting for Thread To Join/End" this (this :f_JOIN))
-            (:jm_join _thread)))))
+            (JR/invoke (this :f_logUtil) :jm_putF "Waiting for Thread To Join/End" this (this :f_JOIN))
+            (JR/invoke _thread :jm_join)))))
 
-(set jproto @{:jm_isRunning jm_isRunning :jm_join jm_join})
+(set jproto @{:java-type "ThreadUtil" :java-interfaces [] :jm_isRunning jm_isRunning :types_jm_isRunning_1 ["Any" "Thread" ]  :jm_isRunning_1 jm_isRunning :jm_join jm_join :types_jm_join_1 ["Any" "Thread" ]  :jm_join_1 jm_join})
 
 

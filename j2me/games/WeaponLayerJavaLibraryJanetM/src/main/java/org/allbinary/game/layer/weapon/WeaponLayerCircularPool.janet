@@ -24,17 +24,16 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "WeaponLayerCircularPool"} jproto))
-    (JR/superInit this (AllBinaryLayerCircularPool/jnew_0))
+    (var this (JR/constructorTable @{:jclass "WeaponLayerCircularPool" :jname "org.allbinary.game.layer.weapon.WeaponLayerCircularPool"} jproto))
+    (JR/initReceiver this AllBinaryLayerCircularPool/jproto AllBinaryLayerCircularPool/jnew_0)
     this))
     
 (set jm_getInstanceWeaponLayer (fn jm_getInstanceWeaponLayer [this _sourceLayerInterface _x _y _z _angle _otherAngle _weaponProperties _scoreable]
-    (label jreturn
-        (var _weaponLayer ((get AllBinaryLayerCircularPool/jproto :jm_getNextInstance) this))
-        (:jm_initXYZ _weaponLayer _x _y _z)
-        (:jm_init _weaponLayer _sourceLayerInterface _angle _otherAngle _weaponProperties _scoreable)
-        (return jreturn _weaponLayer))))
+        (var _weaponLayer (JR/invokeFrom AllBinaryLayerCircularPool/jproto this :jm_getNextInstance))
+        (JR/invoke _weaponLayer :jm_initXYZ _x _y _z)
+        (JR/invoke _weaponLayer :jm_init _sourceLayerInterface _angle _otherAngle _weaponProperties _scoreable)
+        _weaponLayer))
 
-(set jproto (table/setproto @{:jm_getInstanceWeaponLayer jm_getInstanceWeaponLayer} AllBinaryLayerCircularPool/jproto))
+(set jproto (table/setproto @{:java-type "WeaponLayerCircularPool" :java-interfaces [] :jm_getInstanceWeaponLayer jm_getInstanceWeaponLayer :types_jm_getInstanceWeaponLayer_8 ["Any" "AllBinaryLayer" "INT" "INT" "INT" "INT" "INT" "WeaponProperties" "ScoreableInterface" ]  :jm_getInstanceWeaponLayer_8 jm_getInstanceWeaponLayer} AllBinaryLayerCircularPool/jproto))
 
 

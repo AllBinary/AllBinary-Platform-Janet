@@ -25,7 +25,7 @@
 (var jm_setListener nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "IntermissionInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "IntermissionInterface" :jname "org.allbinary.game.IntermissionInterface"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_setListener (fn jm_setListener [this _enableListener]
     (error (JR/newException "AbstractMethodError" "setListener"))))
 
-(set jproto @{:jm_getTimeDelayHelper jm_getTimeDelayHelper :jm_isEnabled jm_isEnabled :jm_setEnabled jm_setEnabled :jm_setListener jm_setListener})
+(set jproto @{:java-type "IntermissionInterface" :java-interfaces [] :jm_getTimeDelayHelper jm_getTimeDelayHelper :jm_getTimeDelayHelper_0 jm_getTimeDelayHelper :jm_isEnabled jm_isEnabled :jm_isEnabled_0 jm_isEnabled :jm_setEnabled jm_setEnabled :jm_setEnabled_1 jm_setEnabled :jm_setListener jm_setListener :types_jm_setListener_1 ["Any" "IntermissionEnableListenerInterface" ]  :jm_setListener_1 jm_setListener})
 
 

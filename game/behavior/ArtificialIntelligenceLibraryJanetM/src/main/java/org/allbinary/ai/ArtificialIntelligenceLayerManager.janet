@@ -24,10 +24,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligenceLayerManager"} jproto))
-        (JR/superInit this (LayerManager/jnew_1 (LayerManagerNoDebug/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligenceLayerManager" :jname "org.allbinary.ai.ArtificialIntelligenceLayerManager"} jproto))
+        (JR/initReceiver this LayerManager/jproto LayerManager/jnew_1 (LayerManagerNoDebug/jm_getInstance))
     this))
 
-(set jproto (table/setproto @{} LayerManager/jproto))
+(set jproto (table/setproto @{:java-type "ArtificialIntelligenceLayerManager" :java-interfaces [] } LayerManager/jproto))
 
 

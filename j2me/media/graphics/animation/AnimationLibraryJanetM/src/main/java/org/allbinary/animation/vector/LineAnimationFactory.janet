@@ -25,18 +25,17 @@
 
     
 (set jnew_1 (fn jnew_1 [_basicColor]
-    (var this (table/setproto @{:jclass "LineAnimationFactory" :f_basicColor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LineAnimationFactory" :jname "org.allbinary.animation.vector.LineAnimationFactory" :f_basicColor nil} jproto))
     
         (set (this :f_basicColor) _basicColor)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (return jreturn (LineAnimation/jnew_1 (this :f_basicColor))))))
+        (LineAnimation/jnew_1 (this :f_basicColor))))
     
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
     nil))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_setInitialScale jm_setInitialScale})
+(set jproto @{:java-type "LineAnimationFactory" :java-interfaces ["AnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale})
 
 

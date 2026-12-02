@@ -44,30 +44,29 @@
 
     
 (set jnew_1 (fn jnew_1 [_viewPosition]
-    (var this (table/setproto @{:jclass "MineLayer" :f_viewPositionEventHandler nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MineLayer" :jname "org.allbinary.game.ag.layer.weapon.mine.MineLayer" :f_viewPositionEventHandler nil} jproto))
+        (JR/initReceiver this SimpleWeaponLayer/jproto SimpleWeaponLayer/jnew_8 (jstatic_NAME) (RemoteInfo/jstatic_REMOTE_INFO) (JR/i32 (- 1)) (JR/invoke (NoMovementFactory/jm_getInstance) :jm_getMovmentInstance) (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get ((MineWeaponResources/jm_getInstance) :f_RESOURCE)) :jm_getInstance 0) (SimpleWeaponLayer/jm_createDestroyed) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 10 10) _viewPosition)
     (put this :f_viewPositionEventHandler (ViewPositionEventHandler/jm_getInstance))
-        (JR/superInit this (SimpleWeaponLayer/jnew_8 (jstatic_NAME) (RemoteInfo/jstatic_REMOTE_INFO) (JR/i32 (- 1)) (:jm_getMovmentInstance (NoMovementFactory/jm_getInstance)) (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) ((MineWeaponResources/jm_getInstance) :f_RESOURCE))) (SimpleWeaponLayer/jm_createDestroyed) (Rectangle/jnew_3 ((PointFactory/jm_getInstance) :f_ZERO_ZERO) 10 10) _viewPosition))
     this))
     
 (set jm_initXYZ (fn jm_initXYZ [this _x _y _z]
-        (:jm_setPosition this (JR/i32 (+ _x 5)) (JR/i32 (+ _y 5)) _z)
-        (:jm_addListener (this :f_viewPositionEventHandler) this)
-        (:jm_add (SecondaryPlayerQueueFactory/jm_getInstance) (DropWeaponSound/jm_getInstance))))
+        (JR/invoke this :jm_setPosition (JR/i32 (+ _x 5)) (JR/i32 (+ _y 5)) _z)
+        (JR/invoke (this :f_viewPositionEventHandler) :jm_addListener this)
+        (JR/invoke (SecondaryPlayerQueueFactory/jm_getInstance) :jm_add (DropWeaponSound/jm_getInstance))))
     
 (set jm_damage (fn jm_damage [this _damage _damageType]
-        (set (this :f_totalDamage) (JR/i32 (+ (:jm_getInitDamage this) 1)))))
+        (set (this :f_totalDamage) (JR/i32 (+ (JR/invoke this :jm_getInitDamage) 1)))))
     
 (set jm_getDamage (fn jm_getDamage [this _damageType]
-    (label jreturn
-        ((get SimpleWeaponLayer/jproto :jm_getDamage) this _damageType)
-        (return jreturn (:jm_getInitDamage this)))))
+        (JR/invokeFrom SimpleWeaponLayer/jproto this :jm_getDamage _damageType)
+        (JR/invoke this :jm_getInitDamage)))
     
 (set jm_setDestroyed (fn jm_setDestroyed [this _destroyed]
-        ((get SimpleWeaponLayer/jproto :jm_setDestroyed) this _destroyed)
-        (if (:jm_isDestroyed this)
+        (JR/invokeFrom SimpleWeaponLayer/jproto this :jm_setDestroyed _destroyed)
+        (if (JR/invoke this :jm_isDestroyed)
             (do
-            (:jm_removeListener (this :f_viewPositionEventHandler) this)))))
+            (JR/invoke (this :f_viewPositionEventHandler) :jm_removeListener this)))))
 
-(set jproto (table/setproto @{:jm_initXYZ jm_initXYZ :jm_damage jm_damage :jm_getDamage jm_getDamage :jm_setDestroyed jm_setDestroyed} SimpleWeaponLayer/jproto))
+(set jproto (table/setproto @{:java-type "MineLayer" :java-interfaces [] :jm_initXYZ jm_initXYZ :jm_initXYZ_3 jm_initXYZ :jm_damage jm_damage :jm_damage_2 jm_damage :jm_getDamage jm_getDamage :jm_getDamage_1 jm_getDamage :jm_setDestroyed jm_setDestroyed :jm_setDestroyed_1 jm_setDestroyed} SimpleWeaponLayer/jproto))
 
 

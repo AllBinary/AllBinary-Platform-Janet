@@ -15,6 +15,8 @@
 
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../../org/allbinary/game/configuration/feature/GameFeatureControlledInterface :as GameFeatureControlledInterface)
+(import ../../../../org/allbinary/game/resource/RectangleResourceFactoryInterface :as RectangleResourceFactoryInterface)
 (import ./ResourceAnimationInterfaceFactoryInterface :as ResourceAnimationInterfaceFactoryInterface)
 
 # Java class FeatureResourceAnimationInterfaceFactoryInterface
@@ -23,13 +25,13 @@
 (var jm_getHashtable nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FeatureResourceAnimationInterfaceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "FeatureResourceAnimationInterfaceFactoryInterface" :jname "org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface"} jproto))
     this))
 
     
 (set jm_getHashtable (fn jm_getHashtable [this]
     (error (JR/newException "AbstractMethodError" "getHashtable"))))
 
-(set jproto @{:jm_getHashtable jm_getHashtable})
+(set jproto @{:java-type "FeatureResourceAnimationInterfaceFactoryInterface" :java-interfaces ["ResourceAnimationInterfaceFactoryInterface" "RectangleResourceFactoryInterface" "GameFeatureControlledInterface" ] :jm_getHashtable jm_getHashtable :jm_getHashtable_0 jm_getHashtable})
 
 

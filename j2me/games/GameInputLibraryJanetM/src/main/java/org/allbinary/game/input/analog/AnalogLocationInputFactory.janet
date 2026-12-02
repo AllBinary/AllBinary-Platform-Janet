@@ -25,32 +25,29 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnalogLocationInputFactory" :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AnalogLocationInputFactory" :jname "org.allbinary.game.input.analog.AnalogLocationInputFactory" :f_list nil} jproto))
     (put this :f_list (BasicArrayListD/jnew_0))
     this))
     
 (set jm_addPlayer (fn jm_addPlayer [this _playerInputId]
         (var _analogLocationInput (AnalogLocationInput/jstatic_NULL_ANALOG_LOCATION_INPUT))
-        (if (< _playerInputId (:jm_size (this :f_list)))
+        (if (< _playerInputId (JR/invoke (this :f_list) :jm_size))
             (do
-            (set _analogLocationInput (:jm_get (this :f_list) _playerInputId))))
+            (set _analogLocationInput (JR/invoke (this :f_list) :jm_get _playerInputId))))
         (if (= _analogLocationInput (AnalogLocationInput/jstatic_NULL_ANALOG_LOCATION_INPUT))
             (do
             (set _analogLocationInput (AnalogLocationInput/jnew_1 _playerInputId))
-            (:jm_add (this :f_list) _analogLocationInput)))))
+            (JR/invoke (this :f_list) :jm_add _analogLocationInput)))))
     
 (set jm_getInstanceForPlayer (fn jm_getInstanceForPlayer [this _playerInputId]
-    (label jreturn
-        (return jreturn (:jm_get (this :f_list) _playerInputId)))))
+        (JR/invoke (this :f_list) :jm_get _playerInputId)))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
 
-(set jproto @{:jm_addPlayer jm_addPlayer :jm_getInstanceForPlayer jm_getInstanceForPlayer :jm_getList jm_getList})
+(set jproto @{:java-type "AnalogLocationInputFactory" :java-interfaces [] :jm_addPlayer jm_addPlayer :jm_addPlayer_1 jm_addPlayer :jm_getInstanceForPlayer jm_getInstanceForPlayer :jm_getInstanceForPlayer_1 jm_getInstanceForPlayer :jm_getList jm_getList :jm_getList_0 jm_getList})
 
 

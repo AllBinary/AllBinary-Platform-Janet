@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInputStrings" :f_PROCESS_INPUT nil :f_KEY_PRESSED nil :f_KEY_RELEASED nil :f_KEY_REPEATED nil :f_ON_PRESS_GAME_KEY nil :f_ON_DOWN_GAME_KEY nil :f_ON_UP_GAME_KEY nil :f_NO_KEY nil :f_ADD_KEY_EVENT nil :f_REMOVE_KEY_EVENT nil :f_STRAFE_LEFT nil :f_STRAFE_RIGHT nil :f_PROCESS_MOTION_INPUT nil :f_UDPATE_CURRENT_TOUCH_INPUT_FACTORY nil :f_ENABLE_PLAYER_GAME_INPUTS nil :f_ENABLE_PLAYER_GAME_INPUT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInputStrings" :jname "org.allbinary.game.input.GameInputStrings" :f_PROCESS_INPUT nil :f_KEY_PRESSED nil :f_KEY_RELEASED nil :f_KEY_REPEATED nil :f_ON_PRESS_GAME_KEY nil :f_ON_DOWN_GAME_KEY nil :f_ON_UP_GAME_KEY nil :f_NO_KEY nil :f_ADD_KEY_EVENT nil :f_REMOVE_KEY_EVENT nil :f_STRAFE_LEFT nil :f_STRAFE_RIGHT nil :f_PROCESS_MOTION_INPUT nil :f_UDPATE_CURRENT_TOUCH_INPUT_FACTORY nil :f_ENABLE_PLAYER_GAME_INPUTS nil :f_ENABLE_PLAYER_GAME_INPUT nil} jproto))
     (put this :f_PROCESS_INPUT "processInput")
     (put this :f_KEY_PRESSED "keyPressed")
     (put this :f_KEY_RELEASED "keyReleased")
@@ -51,9 +51,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GameInputStrings" :java-interfaces [] })
 
 

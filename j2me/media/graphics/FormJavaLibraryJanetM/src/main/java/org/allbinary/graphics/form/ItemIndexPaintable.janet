@@ -31,18 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ItemIndexPaintable"} jproto))
+    (var this (JR/constructorTable @{:jclass "ItemIndexPaintable" :jname "org.allbinary.graphics.form.ItemIndexPaintable"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_paint (fn jm_paint [this _graphics _index _item _dx _dy]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_paint jm_paint})
+(set jproto @{:java-type "ItemIndexPaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_5 ["Any" "Graphics" "INT" "ABCustomItem" "INT" "INT" ]  :jm_paint_5 jm_paint})
 
 

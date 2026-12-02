@@ -29,21 +29,21 @@
 
     
 (set jnew_5 (fn jnew_5 [_width _height _offsetX _offsetY _basicColor]
-    (var this (table/setproto @{:jclass "RectangleFilledAdjustedAnimation" :f_offsetX 0 :f_offsetY 0} jproto))
+    (var this (JR/constructorTable @{:jclass "RectangleFilledAdjustedAnimation" :jname "org.allbinary.animation.vector.RectangleFilledAdjustedAnimation" :f_offsetX 0 :f_offsetY 0} jproto))
+        (JR/initReceiver this RectangleFilledAnimation/jproto RectangleFilledAnimation/jnew_3 _width _height _basicColor)
     
     
-        (JR/superInit this (RectangleFilledAnimation/jnew_3 _width _height _basicColor))
         (set (this :f_offsetX) _offsetX)
         (set (this :f_offsetY) _offsetY)
-        (:jm_setBasicColorP this _basicColor)
+        (JR/invoke this :jm_setBasicColorP _basicColor)
     this))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
     nil))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (JR/className (this :f_basicSetColorUtil))
-        ((get RectangleFilledAnimation/jproto :jm_paintXY) this _graphics (JR/i32 (+ _x (this :f_offsetX))) (JR/i32 (+ _y (this :f_offsetY))))))
+        (JR/invoke (this :f_basicSetColorUtil) :jm_setBasicColorP3 _graphics (JR/invoke this :jm_getBasicColorP) (JR/invoke this :jm_getColor))
+        (JR/invokeFrom RectangleFilledAnimation/jproto this :jm_paintXY _graphics (JR/i32 (+ _x (this :f_offsetX))) (JR/i32 (+ _y (this :f_offsetY))))))
     
 (set jm_setOffsetX (fn jm_setOffsetX [this _offsetX]
         (set (this :f_offsetX) _offsetX)))
@@ -52,12 +52,11 @@
         (set (this :f_offsetY) _offsetY)))
     
 (set jm_getBasicColorP (fn jm_getBasicColorP [this]
-    (label jreturn
-        (return jreturn ((get RectangleFilledAnimation/jproto :jm_getBasicColorP) this)))))
+        (JR/invokeFrom RectangleFilledAnimation/jproto this :jm_getBasicColorP)))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
-        ((get RectangleFilledAnimation/jproto :jm_setBasicColorP) this _basicColor)))
+        (JR/invokeFrom RectangleFilledAnimation/jproto this :jm_setBasicColorP _basicColor)))
 
-(set jproto (table/setproto @{:jm_nextFrame jm_nextFrame :jm_paintXY jm_paintXY :jm_setOffsetX jm_setOffsetX :jm_setOffsetY jm_setOffsetY :jm_getBasicColorP jm_getBasicColorP :jm_setBasicColorP jm_setBasicColorP} RectangleFilledAnimation/jproto))
+(set jproto (table/setproto @{:java-type "RectangleFilledAdjustedAnimation" :java-interfaces ["ColorCompositeInterface" ] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_setOffsetX jm_setOffsetX :jm_setOffsetX_1 jm_setOffsetX :jm_setOffsetY jm_setOffsetY :jm_setOffsetY_1 jm_setOffsetY :jm_getBasicColorP jm_getBasicColorP :jm_getBasicColorP_0 jm_getBasicColorP :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP} RectangleFilledAnimation/jproto))
 
 

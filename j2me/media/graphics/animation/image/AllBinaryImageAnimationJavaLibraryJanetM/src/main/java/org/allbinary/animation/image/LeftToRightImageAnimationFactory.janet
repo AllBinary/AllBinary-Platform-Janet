@@ -26,20 +26,19 @@
 
     
 (set jnew_5 (fn jnew_5 [_image _sequenceArray _dx _dy _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "LeftToRightImageAnimationFactory"} jproto))
-        (JR/superInit this (BaseImageAnimationFactory/jnew_7 _image _sequenceArray (:jm_getWidth _image) (:jm_getHeight _image) _dx _dy _animationBehaviorFactory))
+    (var this (JR/constructorTable @{:jclass "LeftToRightImageAnimationFactory" :jname "org.allbinary.animation.image.LeftToRightImageAnimationFactory"} jproto))
+        (JR/initReceiver this BaseImageAnimationFactory/jproto BaseImageAnimationFactory/jnew_7 _image _sequenceArray (JR/invoke _image :jm_getWidth) (JR/invoke _image :jm_getHeight) _dx _dy _animationBehaviorFactory)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (var _scaledImage (JR/className (this :f_animationFactoryImageScaleUtil)))
+        (var _scaledImage (JR/invoke (this :f_animationFactoryImageScaleUtil) :jm_createImage (JR/invoke this :jm_getImage) ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleWidth) ((this :f_scaleProperties) :f_scaleHeight)))
         (if (or (not= ((this :f_animationFactoryInitializationVisitor) :f_dx) 0) (not= ((this :f_animationFactoryInitializationVisitor) :f_dy) 0))
             (do
-            (JR/className (this :f_animationFactoryImageScaleUtil))
-            (return jreturn (AdjustedLeftToRightImageAnimation/jnew_5 _scaledImage (:jm_getSequenceArray this) ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))
+            (JR/invoke (this :f_animationFactoryImageScaleUtil) :jm_processAdjust this)
+            (break (AdjustedLeftToRightImageAnimation/jnew_5 _scaledImage (JR/invoke this :jm_getSequenceArray) ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
             (do
-            (return jreturn (LeftToRightImageAnimation/jnew_3 _scaledImage (:jm_getSequenceArray this) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))))
+            (break (LeftToRightImageAnimation/jnew_3 _scaledImage (JR/invoke this :jm_getSequenceArray) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance)))))))
 
-(set jproto (table/setproto @{:jm_getInstance jm_getInstance} BaseImageAnimationFactory/jproto))
+(set jproto (table/setproto @{:java-type "LeftToRightImageAnimationFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance} BaseImageAnimationFactory/jproto))
 
 

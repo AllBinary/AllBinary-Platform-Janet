@@ -23,23 +23,22 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "IndexedAnimationToImageArrayUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "IndexedAnimationToImageArrayUtil" :jname "org.allbinary.image.IndexedAnimationToImageArrayUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [_width _height _sequentialAnimationInterface]
-    (label jreturn
-        (var _size (:jm_getAnimationSize _sequentialAnimationInterface))
+        (var _size (JR/invoke _sequentialAnimationInterface :jm_getAnimationSize))
         (var _imageArray (array/new-filled _size nil))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (:jm_setFrame _sequentialAnimationInterface _index)
-            (set (_imageArray _index) (:jm_getInstanceWH (AnimationFrameToImageUtil/jm_getInstance) _width _height _sequentialAnimationInterface)))
+            (JR/invoke _sequentialAnimationInterface :jm_setFrame _index)
+            (set (_imageArray _index) (JR/invoke (AnimationFrameToImageUtil/jm_getInstance) :jm_getInstanceWH _width _height _sequentialAnimationInterface)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _imageArray))))
+        _imageArray))
 
-(set jproto @{})
+(set jproto @{:java-type "IndexedAnimationToImageArrayUtil" :java-interfaces [] })
 
 

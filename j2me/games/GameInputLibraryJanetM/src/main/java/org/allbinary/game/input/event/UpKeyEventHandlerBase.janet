@@ -50,76 +50,75 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "UpKeyEventHandlerBase" :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "UpKeyEventHandlerBase" :jname "org.allbinary.game.input.event.UpKeyEventHandlerBase" :f_list nil} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     (put this :f_list (BasicArrayListD/jnew_0))
-    (JR/superInit this (BasicEventHandler/jnew_0))
     this))
     
 (set jm_addListener (fn jm_addListener [this _playerGameInput]
-        (if (not (:jm_contains (this :f_list) _playerGameInput))
+        (if (not (JR/invoke (this :f_list) :jm_contains _playerGameInput))
             (do
-            (:jm_add (this :f_list) _playerGameInput)))))
+            (JR/invoke (this :f_list) :jm_add _playerGameInput)))))
     
 (set jm_removeAllListeners (fn jm_removeAllListeners [this]
-        (:jm_clear (this :f_list))
-        ((get BasicEventHandler/jproto :jm_removeAllListeners) this)))
+        (JR/invoke (this :f_list) :jm_clear)
+        (JR/invokeFrom BasicEventHandler/jproto this :jm_removeAllListeners)))
     
 (set jm_removeListenerSingleThreaded (fn jm_removeListenerSingleThreaded [this _eventListenerInterface]
-        (:jm_remove (this :f_list) _eventListenerInterface)
-        ((get BasicEventHandler/jproto :jm_removeListenerSingleThreaded) this _eventListenerInterface)))
+        (JR/invoke (this :f_list) :jm_remove _eventListenerInterface)
+        (JR/invokeFrom BasicEventHandler/jproto this :jm_removeListenerSingleThreaded _eventListenerInterface)))
     
 (set jm_removeListener (fn jm_removeListener [this _eventListenerInterface]
-        (:jm_remove (this :f_list) _eventListenerInterface)
-        ((get BasicEventHandler/jproto :jm_removeListener) this _eventListenerInterface)))
+        (JR/invoke (this :f_list) :jm_remove _eventListenerInterface)
+        (JR/invokeFrom BasicEventHandler/jproto this :jm_removeListener _eventListenerInterface)))
     
 (set jm_fireEventForInteger (fn jm_fireEventForInteger [this _eventObject]
         (do
-            (var _index (:jm_size (this :f_list)))
+            (var _index (JR/invoke (this :f_list) :jm_size))
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
             (try
                 (do
                 (var _playerGameInput (((this :f_list) :f_objectArray) _index))
-                (:jm_onUpKeyEvent _playerGameInput _eventObject))
-                ([_e] (do
-                (JR/className (this :f_logUtil))))))))
+                (JR/invoke _playerGameInput :jm_onUpKeyEvent _eventObject))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((EventStrings/jm_getInstance) :f_FIRE_EVENT) _e)))))))
         (var _index 0)
         (var _eventListenerInterface nil)
         (do
-            (while (< _index (JR/className (this :f_eventListenerInterfaceList)))
+            (while (< _index (JR/invoke (this :f_eventListenerInterfaceList) :jm_size))
                 (do
             (try
                 (do
-                (set _eventListenerInterface (JR/className (this :f_eventListenerInterfaceList)))
-                (:jm_processForInteger this _eventObject _eventListenerInterface))
-                ([_e] (do
-                (JR/className (this :f_logUtil)))))
+                (set _eventListenerInterface (JR/invoke (this :f_eventListenerInterfaceList) :jm_get _index))
+                (JR/invoke this :jm_processForInteger _eventObject _eventListenerInterface))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((EventStrings/jm_getInstance) :f_FIRE_EVENT) _e))))
             (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_processForInteger (fn jm_processForInteger [this _eventObject _eventListenerInterface]
         (var _upKeyEventListenerInterface _eventListenerInterface)
-        (:jm_onUpKeyEvent _upKeyEventListenerInterface _eventObject)))
+        (JR/invoke _upKeyEventListenerInterface :jm_onUpKeyEvent _eventObject)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer ((get BasicEventHandler/jproto :jm_toString) this))
-        (:jm_append _stringBuffer (jstatic_TOTAL_LISTENERS))
-        (:jm_appendint _stringBuffer (:jm_size (this :f_list)))
+        (JR/invoke _stringBuffer :jm_append (JR/invokeFrom BasicEventHandler/jproto this :jm_toString))
+        (JR/invoke _stringBuffer :jm_append (jstatic_TOTAL_LISTENERS))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke (this :f_list) :jm_size))
         (do
             (var _index 0)
-            (while (< _index (:jm_size (this :f_list)))
+            (while (< _index (JR/invoke (this :f_list) :jm_size))
                 (do
             (try
                 (do
-                (var _eventListenerInterface (:jm_get (this :f_list) _index))
-                (:jm_append _stringBuffer (jstatic_LISTENER_LABEL))
-                (:jm_append _stringBuffer (:jm_toString _eventListenerInterface)))
-                ([_e] (do
-                (JR/className (this :f_logUtil))))))
+                (var _eventListenerInterface (JR/invoke (this :f_list) :jm_get _index))
+                (JR/invoke _stringBuffer :jm_append (jstatic_LISTENER_LABEL))
+                (JR/invoke _stringBuffer :jm_append (JR/invoke _eventListenerInterface :jm_toString)))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_TOSTRING) _e)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_addListener jm_addListener :jm_removeAllListeners jm_removeAllListeners :jm_removeListenerSingleThreaded jm_removeListenerSingleThreaded :jm_removeListener jm_removeListener :jm_fireEventForInteger jm_fireEventForInteger :jm_processForInteger jm_processForInteger :jm_toString jm_toString} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "UpKeyEventHandlerBase" :java-interfaces [] :jm_addListener jm_addListener :types_jm_addListener_1 ["Any" "PlayerGameInput" ]  :jm_addListener_1 jm_addListener :jm_removeAllListeners jm_removeAllListeners :jm_removeAllListeners_0 jm_removeAllListeners :jm_removeListenerSingleThreaded jm_removeListenerSingleThreaded :types_jm_removeListenerSingleThreaded_1 ["Any" "EventListenerInterface" ]  :jm_removeListenerSingleThreaded_1 jm_removeListenerSingleThreaded :jm_removeListener jm_removeListener :types_jm_removeListener_1 ["Any" "EventListenerInterface" ]  :jm_removeListener_1 jm_removeListener :jm_fireEventForInteger jm_fireEventForInteger :types_jm_fireEventForInteger_1 ["Any" "Integer" ]  :jm_fireEventForInteger_1 jm_fireEventForInteger :jm_processForInteger jm_processForInteger :types_jm_processForInteger_2 ["Any" "Integer" "EventListenerInterface" ]  :jm_processForInteger_2 jm_processForInteger :jm_toString jm_toString :jm_toString_0 jm_toString} BasicEventHandler/jproto))
 
 

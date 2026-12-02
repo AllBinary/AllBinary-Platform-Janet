@@ -46,7 +46,7 @@
     
     
         (var _size (:jm_size _types))
-        (var _typeArray (array/new-filled _size 0))
+        (var _typeArray (JR/tagArray "I" (array/new-filled _size 0)))
         (var _typeAsInteger nil)
         (var _type 0)
         (do

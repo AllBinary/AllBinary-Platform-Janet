@@ -32,13 +32,13 @@
 (var jm_toHashtable nil)
 
 (set jstatic_INPUT_PROBABILITY (fn jstatic_INPUT_PROBABILITY []
-  (when (= jcell_INPUT_PROBABILITY :jnone) (set jcell_INPUT_PROBABILITY (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 0)))
+  (when (= jcell_INPUT_PROBABILITY :jnone) (set jcell_INPUT_PROBABILITY (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_getAt 0)))
   jcell_INPUT_PROBABILITY))
 (set jsetstatic_INPUT_PROBABILITY (fn jsetstatic_INPUT_PROBABILITY [value] (set jcell_INPUT_PROBABILITY value)))
 
     
 (set jnew_4 (fn jnew_4 [_likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper]
-    (var this (table/setproto @{:jclass "InputProbability" :f_likelyhoodIntegerArray nil :f_repeatLikelyhoodIntegerArray nil :f_max 0 :f_timeDelayHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InputProbability" :jname "org.allbinary.game.ag.ai.InputProbability" :f_likelyhoodIntegerArray nil :f_repeatLikelyhoodIntegerArray nil :f_max 0 :f_timeDelayHelper nil} jproto))
     
     
     
@@ -50,27 +50,22 @@
     this))
     
 (set jm_getLikelyhoodIntegerArray (fn jm_getLikelyhoodIntegerArray [this]
-    (label jreturn
-        (return jreturn (this :f_likelyhoodIntegerArray)))))
+        (this :f_likelyhoodIntegerArray)))
     
 (set jm_getRepeatLikelyhoodIntegerArray (fn jm_getRepeatLikelyhoodIntegerArray [this]
-    (label jreturn
-        (return jreturn (this :f_repeatLikelyhoodIntegerArray)))))
+        (this :f_repeatLikelyhoodIntegerArray)))
     
 (set jm_getMax (fn jm_getMax [this]
-    (label jreturn
-        (return jreturn (this :f_max)))))
+        (this :f_max)))
     
 (set jm_getTimeDelayHelper (fn jm_getTimeDelayHelper [this]
-    (label jreturn
-        (return jreturn (this :f_timeDelayHelper)))))
+        (this :f_timeDelayHelper)))
     
 (set jm_toHashtable (fn jm_toHashtable [this]
-    (label jreturn
-        (var _hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
-        (:jm_put _hashtable (jstatic_INPUT_PROBABILITY) this)
-        (return jreturn _hashtable))))
+        (var _hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
+        (JR/invoke _hashtable :jm_put (jstatic_INPUT_PROBABILITY) this)
+        _hashtable))
 
-(set jproto @{:jm_getLikelyhoodIntegerArray jm_getLikelyhoodIntegerArray :jm_getRepeatLikelyhoodIntegerArray jm_getRepeatLikelyhoodIntegerArray :jm_getMax jm_getMax :jm_getTimeDelayHelper jm_getTimeDelayHelper :jm_toHashtable jm_toHashtable})
+(set jproto @{:java-type "InputProbability" :java-interfaces [] :jm_getLikelyhoodIntegerArray jm_getLikelyhoodIntegerArray :jm_getLikelyhoodIntegerArray_0 jm_getLikelyhoodIntegerArray :jm_getRepeatLikelyhoodIntegerArray jm_getRepeatLikelyhoodIntegerArray :jm_getRepeatLikelyhoodIntegerArray_0 jm_getRepeatLikelyhoodIntegerArray :jm_getMax jm_getMax :jm_getMax_0 jm_getMax :jm_getTimeDelayHelper jm_getTimeDelayHelper :jm_getTimeDelayHelper_0 jm_getTimeDelayHelper :jm_toHashtable jm_toHashtable :jm_toHashtable_0 jm_toHashtable})
 
 

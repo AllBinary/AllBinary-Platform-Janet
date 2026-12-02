@@ -57,52 +57,46 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicPlayer" :f_commonStrings nil :f_listenersList nil :f_stateP 0 :f_loopCountP 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicPlayer" :jname "org.allbinary.media.audio.BasicPlayer" :f_commonStrings nil :f_listenersList nil :f_stateP 0 :f_loopCountP 0} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_listenersList (BasicArrayListD/jnew_0))
     
     
-        (:jm_setLoopCount this 0)
-        (:jm_setState this (Player/jstatic_UNREALIZED))
+        (JR/invoke this :jm_setLoopCount 0)
+        (JR/invoke this :jm_setState (Player/jstatic_UNREALIZED))
     this))
     
 (set jm_getContentType (fn jm_getContentType [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_getControl (fn jm_getControl [this _controlType]
-    (label jreturn
-        (return jreturn (NullControl/jnew_0)))))
+        (NullControl/jnew_0)))
     
 (set jm_getControls (fn jm_getControls [this]
-    (label jreturn
-        (return jreturn (array/new-filled 0 nil)))))
+        (array/new-filled 0 nil)))
     
 (set jm_close (fn jm_close [this]
     nil))
     
 (set jm_addPlayerListener (fn jm_addPlayerListener [this _playerListener]
-        (if (not (:jm_contains (this :f_listenersList) _playerListener))
+        (if (not (JR/invoke (this :f_listenersList) :jm_contains _playerListener))
             (do
-            (:jm_add (this :f_listenersList) _playerListener)))))
+            (JR/invoke (this :f_listenersList) :jm_add _playerListener)))))
     
 (set jm_removePlayerListener (fn jm_removePlayerListener [this _playerListener]
-        (:jm_remove (this :f_listenersList) _playerListener)))
+        (JR/invoke (this :f_listenersList) :jm_remove _playerListener)))
     
 (set jm_getState (fn jm_getState [this]
-    (label jreturn
-        (return jreturn (this :f_stateP)))))
+        (this :f_stateP)))
     
 (set jm_setState (fn jm_setState [this _state]
         (set (this :f_stateP) _state)))
     
 (set jm_getDuration (fn jm_getDuration [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getMediaTime (fn jm_getMediaTime [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_deallocate (fn jm_deallocate [this]
     nil))
@@ -117,22 +111,20 @@
         (set (this :f_loopCountP) _count)))
     
 (set jm_getLoopCount (fn jm_getLoopCount [this]
-    (label jreturn
-        (return jreturn (this :f_loopCountP)))))
+        (this :f_loopCountP)))
     
 (set jm_setMediaTime (fn jm_setMediaTime [this _now]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_start (fn jm_start [this]
-        (:jm_setState this (Player/jstatic_STARTED))))
+        (JR/invoke this :jm_setState (Player/jstatic_STARTED))))
     
 (set jm_stop (fn jm_stop [this]
-        (:jm_setState this (Player/jstatic_PREFETCHED))))
+        (JR/invoke this :jm_setState (Player/jstatic_PREFETCHED))))
     
 (set jm_setVolume (fn jm_setVolume [this _leftVolume _rightVolume]
     nil))
 
-(set jproto @{:jm_getContentType jm_getContentType :jm_getControl jm_getControl :jm_getControls jm_getControls :jm_close jm_close :jm_addPlayerListener jm_addPlayerListener :jm_removePlayerListener jm_removePlayerListener :jm_getState jm_getState :jm_setState jm_setState :jm_getDuration jm_getDuration :jm_getMediaTime jm_getMediaTime :jm_deallocate jm_deallocate :jm_prefetch jm_prefetch :jm_realize jm_realize :jm_setLoopCount jm_setLoopCount :jm_getLoopCount jm_getLoopCount :jm_setMediaTime jm_setMediaTime :jm_start jm_start :jm_stop jm_stop :jm_setVolume jm_setVolume})
+(set jproto @{:java-type "BasicPlayer" :java-interfaces ["Player" "Controllable2" ] :jm_getContentType jm_getContentType :jm_getContentType_0 jm_getContentType :jm_getControl jm_getControl :types_jm_getControl_1 ["Any" "String" ]  :jm_getControl_1 jm_getControl :jm_getControls jm_getControls :jm_getControls_0 jm_getControls :jm_close jm_close :jm_close_0 jm_close :jm_addPlayerListener jm_addPlayerListener :types_jm_addPlayerListener_1 ["Any" "PlayerListener" ]  :jm_addPlayerListener_1 jm_addPlayerListener :jm_removePlayerListener jm_removePlayerListener :types_jm_removePlayerListener_1 ["Any" "PlayerListener" ]  :jm_removePlayerListener_1 jm_removePlayerListener :jm_getState jm_getState :jm_getState_0 jm_getState :jm_setState jm_setState :jm_setState_1 jm_setState :jm_getDuration jm_getDuration :jm_getDuration_0 jm_getDuration :jm_getMediaTime jm_getMediaTime :jm_getMediaTime_0 jm_getMediaTime :jm_deallocate jm_deallocate :jm_deallocate_0 jm_deallocate :jm_prefetch jm_prefetch :jm_prefetch_0 jm_prefetch :jm_realize jm_realize :jm_realize_0 jm_realize :jm_setLoopCount jm_setLoopCount :jm_setLoopCount_1 jm_setLoopCount :jm_getLoopCount jm_getLoopCount :jm_getLoopCount_0 jm_getLoopCount :jm_setMediaTime jm_setMediaTime :jm_setMediaTime_1 jm_setMediaTime :jm_start jm_start :jm_start_0 jm_start :jm_stop jm_stop :jm_stop_0 jm_stop :jm_setVolume jm_setVolume :jm_setVolume_2 jm_setVolume})
 
 

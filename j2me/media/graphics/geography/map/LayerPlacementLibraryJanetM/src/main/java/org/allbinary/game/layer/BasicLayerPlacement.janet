@@ -26,7 +26,7 @@
 
     
 (set jnew_3 (fn jnew_3 [_layerType _width _height]
-    (var this (table/setproto @{:jclass "BasicLayerPlacement" :f_layerType nil :f_width 0 :f_height 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicLayerPlacement" :jname "org.allbinary.game.layer.BasicLayerPlacement" :f_layerType nil :f_width 0 :f_height 0} jproto))
     
     
     
@@ -36,20 +36,17 @@
     this))
     
 (set jm_getWidth (fn jm_getWidth [this]
-    (label jreturn
-        (return jreturn (this :f_width)))))
+        (this :f_width)))
     
 (set jm_getHeight (fn jm_getHeight [this]
-    (label jreturn
-        (return jreturn (this :f_height)))))
+        (this :f_height)))
     
 (set jm_getLayerType (fn jm_getLayerType [this]
-    (label jreturn
-        (return jreturn (this :f_layerType)))))
+        (this :f_layerType)))
     
 (set jm_setLayerType (fn jm_setLayerType [this _layerType]
         (set (this :f_layerType) _layerType)))
 
-(set jproto @{:jm_getWidth jm_getWidth :jm_getHeight jm_getHeight :jm_getLayerType jm_getLayerType :jm_setLayerType jm_setLayerType})
+(set jproto @{:java-type "BasicLayerPlacement" :java-interfaces [] :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth :jm_getHeight jm_getHeight :jm_getHeight_0 jm_getHeight :jm_getLayerType jm_getLayerType :jm_getLayerType_0 jm_getLayerType :jm_setLayerType jm_setLayerType :types_jm_setLayerType_1 ["Any" "LayerPlacementType" ]  :jm_setLayerType_1 jm_setLayerType})
 
 

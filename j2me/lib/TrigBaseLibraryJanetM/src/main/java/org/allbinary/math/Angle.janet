@@ -23,15 +23,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_angle]
-    (var this (table/setproto @{:jclass "Angle" :f_value 0} jproto))
+    (var this (JR/constructorTable @{:jclass "Angle" :jname "org.allbinary.math.Angle" :f_value 0} jproto))
     
         (set (this :f_value) _angle)
     this))
     
 (set jm_getValue (fn jm_getValue [this]
-    (label jreturn
-        (return jreturn (this :f_value)))))
+        (this :f_value)))
 
-(set jproto @{:jm_getValue jm_getValue})
+(set jproto @{:java-type "Angle" :java-interfaces [] :jm_getValue jm_getValue :jm_getValue_0 jm_getValue})
 
 

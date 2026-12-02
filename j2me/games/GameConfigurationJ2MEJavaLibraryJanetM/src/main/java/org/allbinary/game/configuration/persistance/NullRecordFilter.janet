@@ -30,14 +30,13 @@
 (set jsetstatic_NULL_RECORD_FILTER (fn jsetstatic_NULL_RECORD_FILTER [value] (set jcell_NULL_RECORD_FILTER value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullRecordFilter"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullRecordFilter" :jname "org.allbinary.game.configuration.persistance.NullRecordFilter"} jproto))
     this))
 
     
 (set jm_matches (fn jm_matches [this _candidate]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto @{:jm_matches jm_matches})
+(set jproto @{:java-type "NullRecordFilter" :java-interfaces ["RecordFilter" ] :jm_matches jm_matches :jm_matches_1 jm_matches})
 
 

@@ -24,15 +24,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_viewPositionFactoryInterface]
-    (var this (table/setproto @{:jclass "MineLayerFactory" :f_viewPositionFactoryInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MineLayerFactory" :jname "org.allbinary.game.ag.layer.weapon.mine.MineLayerFactory" :f_viewPositionFactoryInterface nil} jproto))
     
         (set (this :f_viewPositionFactoryInterface) _viewPositionFactoryInterface)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (MineLayer/jnew_1 (:jm_getInstance (this :f_viewPositionFactoryInterface)))))))
+        (MineLayer/jnew_1 (JR/invoke (this :f_viewPositionFactoryInterface) :jm_getInstance))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "MineLayerFactory" :java-interfaces ["AllBinaryLayerFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

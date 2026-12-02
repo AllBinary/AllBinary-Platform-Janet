@@ -23,7 +23,7 @@
 (var jm_removeAllCommands nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MyCommandInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "MyCommandInterface" :jname "org.allbinary.graphics.displayable.command.MyCommandInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_removeAllCommands (fn jm_removeAllCommands [this]
     (error (JR/newException "AbstractMethodError" "removeAllCommands"))))
 
-(set jproto @{:jm_addCommand jm_addCommand :jm_removeAllCommands jm_removeAllCommands})
+(set jproto @{:java-type "MyCommandInterface" :java-interfaces [] :jm_addCommand jm_addCommand :types_jm_addCommand_1 ["Any" "Command" ]  :jm_addCommand_1 jm_addCommand :jm_removeAllCommands jm_removeAllCommands :jm_removeAllCommands_0 jm_removeAllCommands})
 
 

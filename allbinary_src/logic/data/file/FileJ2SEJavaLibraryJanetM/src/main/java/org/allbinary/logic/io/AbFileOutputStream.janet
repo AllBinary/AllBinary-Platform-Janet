@@ -28,26 +28,22 @@
 
     
 (set jm_createFromAbFile (fn jm_createFromAbFile [_file]
-    (label jreturn
-        (return jreturn (jnew_2 (:jm_getPath _file) false)))))
+        (jnew_2 (JR/invoke _file :jm_getPath) false)))
     
 (set jm_createFromAbFileAppend (fn jm_createFromAbFileAppend [_file _append]
-    (label jreturn
-        (return jreturn (jnew_2 (:jm_getPath _file) _append)))))
+        (jnew_2 (JR/invoke _file :jm_getPath) _append)))
     
 (set jm_createFromFilePath (fn jm_createFromFilePath [_name]
-    (label jreturn
-        (return jreturn (jnew_2 _name false)))))
+        (jnew_2 _name false)))
     
 (set jm_createFromFilePathAppend (fn jm_createFromFilePathAppend [_name _append]
-    (label jreturn
-        (return jreturn (jnew_2 _name _append)))))
+        (jnew_2 _name _append)))
     
 (set jnew_2 (fn jnew_2 [_name _append]
-    (var this (table/setproto @{:jclass "AbFileOutputStream"} jproto))
-        (JR/superInit this (FileOutputStream/jnew_2 _name _append))
+    (var this (JR/constructorTable @{:jclass "AbFileOutputStream" :jname "org.allbinary.logic.io.AbFileOutputStream"} jproto))
+        (JR/initReceiver this FileOutputStream/jproto FileOutputStream/jnew_2 _name _append)
     this))
 
-(set jproto (table/setproto @{} FileOutputStream/jproto))
+(set jproto (table/setproto @{:java-type "AbFileOutputStream" :java-interfaces [] } FileOutputStream/jproto))
 
 

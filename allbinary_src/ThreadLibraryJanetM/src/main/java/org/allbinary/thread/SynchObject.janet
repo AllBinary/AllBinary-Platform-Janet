@@ -21,10 +21,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SynchObject"} jproto))
+    (var this (JR/constructorTable @{:jclass "SynchObject" :jname "org.allbinary.thread.SynchObject"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "SynchObject" :java-interfaces [] })
 
 

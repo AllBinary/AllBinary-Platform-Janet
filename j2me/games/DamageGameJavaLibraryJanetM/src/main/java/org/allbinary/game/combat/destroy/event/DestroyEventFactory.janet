@@ -24,15 +24,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_combatGameCanvas]
-    (var this (table/setproto @{:jclass "DestroyEventFactory" :f_combatGameCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DestroyEventFactory" :jname "org.allbinary.game.combat.destroy.event.DestroyEventFactory" :f_combatGameCanvas nil} jproto))
     
         (set (this :f_combatGameCanvas) _combatGameCanvas)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (DestroyedEvent/jnew_1 (this :f_combatGameCanvas))))))
+        (DestroyedEvent/jnew_1 (this :f_combatGameCanvas))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "DestroyEventFactory" :java-interfaces ["AllBinaryEventObjectFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

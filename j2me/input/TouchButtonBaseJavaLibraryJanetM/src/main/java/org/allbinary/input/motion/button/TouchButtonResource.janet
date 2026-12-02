@@ -14,13 +14,13 @@
 
     
 (set jnew_2 (fn jnew_2 [_resource _hint]
-    (var this (table/setproto @{:jclass "TouchButtonResource" :f_RESOURCE nil :f_HINT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchButtonResource" :jname "org.allbinary.input.motion.button.TouchButtonResource" :f_RESOURCE nil :f_HINT nil} jproto))
     
     
         (set (this :f_RESOURCE) _resource)
         (set (this :f_HINT) _hint)
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "TouchButtonResource" :java-interfaces [] })
 
 

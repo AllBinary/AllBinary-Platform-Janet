@@ -31,15 +31,14 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OrientationData" :f_ORIENTATION_SENSOR_INPUT nil :f_ORIENTATION_TYPE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OrientationData" :jname "org.allbinary.input.gyro.OrientationData" :f_ORIENTATION_SENSOR_INPUT nil :f_ORIENTATION_TYPE nil} jproto))
     (put this :f_ORIENTATION_SENSOR_INPUT "Orientation Sensor Input")
     (put this :f_ORIENTATION_TYPE "Orientation Type")
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "OrientationData" :java-interfaces [] })
 
 

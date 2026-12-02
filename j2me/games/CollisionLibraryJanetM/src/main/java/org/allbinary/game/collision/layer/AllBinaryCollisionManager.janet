@@ -33,33 +33,32 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryCollisionManager"} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryCollisionManager" :jname "org.allbinary.game.collision.layer.AllBinaryCollisionManager"} jproto))
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_allBinaryCollisionManager)))))
+        (jstatic_allBinaryCollisionManager)))
     
 (set jm_process (fn jm_process [this _layerManager _collidableInterfaceCompositeInterface _startIndex]
-        (var _size (:jm_getSize _layerManager))
+        (var _size (JR/invoke _layerManager :jm_getSize))
         (do
             (var _index (JR/i32 (+ _startIndex 1)))
             (while (< _index _size)
                 (do
-            (var _collidableInterfaceCompositeInterface2 (:jm_getLayerAt _layerManager _index))
-            (:jm_collide this _layerManager _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface2))
+            (var _collidableInterfaceCompositeInterface2 (JR/invoke _layerManager :jm_getLayerAt _index))
+            (JR/invoke this :jm_collide _layerManager _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface2))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_collide (fn jm_collide [this _layerManager _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface2]
-        (var _collidableBase2 (:jm_getCollidableInferface _collidableInterfaceCompositeInterface2))
-        (var _collidableBase (:jm_getCollidableInferface _collidableInterfaceCompositeInterface))
-        (if (:jm_isCollidable _collidableBase2 _collidableInterfaceCompositeInterface)
+        (var _collidableBase2 (JR/invoke _collidableInterfaceCompositeInterface2 :jm_getCollidableInferface))
+        (var _collidableBase (JR/invoke _collidableInterfaceCompositeInterface :jm_getCollidableInferface))
+        (if (JR/invoke _collidableBase2 :jm_isCollidable _collidableInterfaceCompositeInterface)
             (do
-            (if (:jm_isCollisionInterface _collidableBase _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface2)
+            (if (JR/invoke _collidableBase :jm_isCollisionInterface _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface2)
                 (do
-                (:jm_collideInterface _collidableBase _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface2)
-                (:jm_collideInterface _collidableBase2 _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface)))))))
+                (JR/invoke _collidableBase :jm_collideInterface _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface2)
+                (JR/invoke _collidableBase2 :jm_collideInterface _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface)))))))
 
-(set jproto @{:jm_process jm_process :jm_collide jm_collide})
+(set jproto @{:java-type "AllBinaryCollisionManager" :java-interfaces [] :jm_process jm_process :types_jm_process_3 ["Any" "LayerManager" "CollidableInterfaceCompositeInterface" "INT" ]  :jm_process_3 jm_process :jm_collide jm_collide :types_jm_collide_3 ["Any" "LayerManager" "CollidableInterfaceCompositeInterface" "CollidableInterfaceCompositeInterface" ]  :jm_collide_3 jm_collide})
 
 

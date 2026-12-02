@@ -61,15 +61,15 @@
 
     
 (set jnew_3 (fn jnew_3 [_image _bitmapFactory _textureFactory]
-    (var this (table/setproto @{:jclass "OpenGLESImage" :f_commonStrings nil :f_textureFactory nil :f_openGLBitmap nil :f_openGLESImageProperties nil :f_imageProcessor nil :f_openGLESImageTranslate nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESImage" :jname "org.allbinary.image.opengles.OpenGLESImage" :f_commonStrings nil :f_textureFactory nil :f_openGLBitmap nil :f_openGLESImageProperties nil :f_imageProcessor nil :f_openGLESImageTranslate nil} jproto))
+    (JR/initReceiver this Image/jproto Image/jnew_0)
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
     
     (put this :f_openGLESImageProperties (OpenGLESImageProperties/jnew_0))
     (put this :f_imageProcessor (OpenGLESImageProcessor/jm_getInstance))
     (put this :f_openGLESImageTranslate (OpenGLESImageTranslate/jm_getInstance))
-    (JR/superInit this (Image/jnew_0))
-        (set (this :f_openGLBitmap) (:jm_createBitmap _bitmapFactory _image))
+        (set (this :f_openGLBitmap) (JR/invoke _bitmapFactory :jm_createBitmap _image))
         (set (this :f_textureFactory) _textureFactory)
     this))
     
@@ -77,8 +77,7 @@
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
     
 (set jm_initTexture (fn jm_initTexture [this _gl]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_drawRegion (fn jm_drawRegion [this _gl _viewHeight _x_src _y_src _width _height _x _y _z]
     nil))
@@ -87,9 +86,8 @@
     nil))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn (jstatic_TYPE)))))
+        (jstatic_TYPE)))
 
-(set jproto (table/setproto @{:jm_set jm_set :jm_initTexture jm_initTexture :jm_drawRegion jm_drawRegion :jm_draw jm_draw :jm_getType jm_getType} Image/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLESImage" :java-interfaces ["OpenGLSurfaceChangedInterface" ] :jm_set jm_set :types_jm_set_1 ["Any" "GL" ]  :jm_set_1 jm_set :jm_initTexture jm_initTexture :types_jm_initTexture_1 ["Any" "GL10" ]  :jm_initTexture_1 jm_initTexture :jm_drawRegion jm_drawRegion :types_jm_drawRegion_9 ["Any" "GL10" "INT" "FLOAT" "FLOAT" "FLOAT" "FLOAT" "INT" "INT" "INT" ]  :jm_drawRegion_9 jm_drawRegion :jm_draw jm_draw :types_jm_draw_4 ["Any" "GL10" "INT" "INT" "INT" ]  :jm_draw_4 jm_draw :jm_getType jm_getType :jm_getType_0 jm_getType} Image/jproto))
 
 

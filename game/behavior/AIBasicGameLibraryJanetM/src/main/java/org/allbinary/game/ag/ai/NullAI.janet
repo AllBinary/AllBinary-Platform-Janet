@@ -24,13 +24,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullAI"} jproto))
-    (JR/superInit this (ArtificialIntelligence/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NullAI" :jname "org.allbinary.game.ag.ai.NullAI"} jproto))
+    (JR/initReceiver this ArtificialIntelligence/jproto ArtificialIntelligence/jnew_0)
     this))
     
 (set jm_processAI (fn jm_processAI [this _allBinaryLayerManager]
     nil))
 
-(set jproto (table/setproto @{:jm_processAI jm_processAI} ArtificialIntelligence/jproto))
+(set jproto (table/setproto @{:java-type "NullAI" :java-interfaces [] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI} ArtificialIntelligence/jproto))
 
 

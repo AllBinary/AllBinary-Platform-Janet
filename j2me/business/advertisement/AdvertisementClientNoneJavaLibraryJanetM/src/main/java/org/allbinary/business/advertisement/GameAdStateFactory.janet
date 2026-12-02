@@ -23,29 +23,25 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameAdStateFactory" :f_gameAdStateArray nil :f_gameAdState nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameAdStateFactory" :jname "org.allbinary.business.advertisement.GameAdStateFactory" :f_gameAdStateArray nil :f_gameAdState nil} jproto))
     (put this :f_gameAdStateArray @[(GameAdState/jnew_1 (AppNameLicensingAdConfiguration/jnew_0))])
     (put this :f_gameAdState ((this :f_gameAdStateArray) 0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getCurrentInstance (fn jm_getCurrentInstance [this]
-    (label jreturn
-        (return jreturn (this :f_gameAdState)))))
+        (this :f_gameAdState)))
     
 (set jm_getInstanceForApp (fn jm_getInstanceForApp [this _softwareInformation]
-    (label jreturn
         (set (this :f_gameAdState) ((this :f_gameAdStateArray) 0))
-        (return jreturn ((this :f_gameAdStateArray) 0)))))
+        ((this :f_gameAdStateArray) 0)))
     
 (set jm_isEnabled (fn jm_isEnabled [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{:jm_getCurrentInstance jm_getCurrentInstance :jm_getInstanceForApp jm_getInstanceForApp :jm_isEnabled jm_isEnabled})
+(set jproto @{:java-type "GameAdStateFactory" :java-interfaces ["GameAdStateFactoryInterface" ] :jm_getCurrentInstance jm_getCurrentInstance :jm_getCurrentInstance_0 jm_getCurrentInstance :jm_getInstanceForApp jm_getInstanceForApp :types_jm_getInstanceForApp_1 ["Any" "SoftwareInformation" ]  :jm_getInstanceForApp_1 jm_getInstanceForApp :jm_isEnabled jm_isEnabled :jm_isEnabled_0 jm_isEnabled})
 
 

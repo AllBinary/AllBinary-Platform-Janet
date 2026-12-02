@@ -21,10 +21,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullControl"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullControl" :jname "org.allbinary.media.audio.NullControl"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "NullControl" :java-interfaces ["Control" ] })
 
 

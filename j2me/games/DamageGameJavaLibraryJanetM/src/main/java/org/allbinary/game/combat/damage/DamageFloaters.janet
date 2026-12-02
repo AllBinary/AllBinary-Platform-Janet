@@ -32,18 +32,17 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DamageFloaters"} jproto))
-    (JR/superInit this (Paintable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "DamageFloaters" :jname "org.allbinary.game.combat.damage.DamageFloaters"} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_add (fn jm_add [this _damage]
     nil))
 
-(set jproto (table/setproto @{:jm_add jm_add} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "DamageFloaters" :java-interfaces [] :jm_add jm_add :jm_add_1 jm_add} Paintable/jproto))
 
 

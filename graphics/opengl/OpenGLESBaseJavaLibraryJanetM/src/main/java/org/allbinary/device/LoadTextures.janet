@@ -22,13 +22,13 @@
 (var jm_load nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LoadTextures"} jproto))
+    (var this (JR/constructorTable @{:jclass "LoadTextures" :jname "org.allbinary.device.LoadTextures"} jproto))
     this))
 
     
 (set jm_load (fn jm_load [this _gl]
     nil))
 
-(set jproto @{:jm_load jm_load})
+(set jproto @{:java-type "LoadTextures" :java-interfaces [] :jm_load jm_load :types_jm_load_1 ["Any" "GL10" ]  :jm_load_1 jm_load})
 
 

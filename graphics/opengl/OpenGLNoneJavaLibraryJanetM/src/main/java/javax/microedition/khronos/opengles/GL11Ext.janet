@@ -163,7 +163,7 @@
 (set jsetstatic_GL_WEIGHT_ARRAY_TYPE_OES (fn jsetstatic_GL_WEIGHT_ARRAY_TYPE_OES [value] (set jcell_GL_WEIGHT_ARRAY_TYPE_OES value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GL11Ext"} jproto))
+    (var this (JR/constructorTable @{:jclass "GL11Ext" :jname "javax.microedition.khronos.opengles.GL11Ext"} jproto))
     this))
 
     
@@ -218,18 +218,18 @@
 (set jm_glLoadPaletteFromModelViewMatrixOES (fn jm_glLoadPaletteFromModelViewMatrixOES [this]
     (error (JR/newException "AbstractMethodError" "glLoadPaletteFromModelViewMatrixOES"))))
     
-(set jm_glMatrixIndexPointerOES_4 (fn jm_glMatrixIndexPointerOES_4 [this _size _type _stride _pointer]
-    (error (JR/newException "AbstractMethodError" "glMatrixIndexPointerOES"))))
+(set jm_glMatrixIndexPointerOES_4 (JR/overload jm_glMatrixIndexPointerOES_4 ["Any" "INT" "INT" "INT" "Buffer" ] (fn  [this _size _type _stride _pointer]
+    (error (JR/newException "AbstractMethodError" "glMatrixIndexPointerOES")))))
     
-(set jm_glMatrixIndexPointerOES_4 (fn jm_glMatrixIndexPointerOES_4 [this _size _type _stride _offset]
-    (error (JR/newException "AbstractMethodError" "glMatrixIndexPointerOES"))))
+(set jm_glMatrixIndexPointerOES_4 (JR/overload jm_glMatrixIndexPointerOES_4 ["Any" "INT" "INT" "INT" "INT" ] (fn  [this _size _type _stride _offset]
+    (error (JR/newException "AbstractMethodError" "glMatrixIndexPointerOES")))))
     
-(set jm_glWeightPointerOES_4 (fn jm_glWeightPointerOES_4 [this _size _type _stride _pointer]
-    (error (JR/newException "AbstractMethodError" "glWeightPointerOES"))))
+(set jm_glWeightPointerOES_4 (JR/overload jm_glWeightPointerOES_4 ["Any" "INT" "INT" "INT" "Buffer" ] (fn  [this _size _type _stride _pointer]
+    (error (JR/newException "AbstractMethodError" "glWeightPointerOES")))))
     
-(set jm_glWeightPointerOES_4 (fn jm_glWeightPointerOES_4 [this _size _type _stride _offset]
-    (error (JR/newException "AbstractMethodError" "glWeightPointerOES"))))
+(set jm_glWeightPointerOES_4 (JR/overload jm_glWeightPointerOES_4 ["Any" "INT" "INT" "INT" "INT" ] (fn  [this _size _type _stride _offset]
+    (error (JR/newException "AbstractMethodError" "glWeightPointerOES")))))
 
-(set jproto @{:jm_glTexParameterfv jm_glTexParameterfv :jm_glCurrentPaletteMatrixOES jm_glCurrentPaletteMatrixOES :jm_glDrawTexfOES jm_glDrawTexfOES :jm_glDrawTexfvOES_2 jm_glDrawTexfvOES_2 :jm_glDrawTexfvOES_1 jm_glDrawTexfvOES_1 :jm_glDrawTexiOES jm_glDrawTexiOES :jm_glDrawTexivOES_2 jm_glDrawTexivOES_2 :jm_glDrawTexivOES_1 jm_glDrawTexivOES_1 :jm_glDrawTexsOES jm_glDrawTexsOES :jm_glDrawTexsvOES_2 jm_glDrawTexsvOES_2 :jm_glDrawTexsvOES_1 jm_glDrawTexsvOES_1 :jm_glDrawTexxOES jm_glDrawTexxOES :jm_glDrawTexxvOES_2 jm_glDrawTexxvOES_2 :jm_glDrawTexxvOES_1 jm_glDrawTexxvOES_1 :jm_glEnable jm_glEnable :jm_glEnableClientState jm_glEnableClientState :jm_glLoadPaletteFromModelViewMatrixOES jm_glLoadPaletteFromModelViewMatrixOES :jm_glMatrixIndexPointerOES_4 jm_glMatrixIndexPointerOES_4 :jm_glMatrixIndexPointerOES_4 jm_glMatrixIndexPointerOES_4 :jm_glWeightPointerOES_4 jm_glWeightPointerOES_4 :jm_glWeightPointerOES_4 jm_glWeightPointerOES_4})
+(set jproto @{:java-type "GL11Ext" :java-interfaces ["GL" ] :jm_glTexParameterfv jm_glTexParameterfv :jm_glTexParameterfv_4 jm_glTexParameterfv :jm_glCurrentPaletteMatrixOES jm_glCurrentPaletteMatrixOES :jm_glCurrentPaletteMatrixOES_1 jm_glCurrentPaletteMatrixOES :jm_glDrawTexfOES jm_glDrawTexfOES :jm_glDrawTexfOES_5 jm_glDrawTexfOES :jm_glDrawTexfvOES_2 jm_glDrawTexfvOES_2 :jm_glDrawTexfvOES_1 jm_glDrawTexfvOES_1 :types_jm_glDrawTexfvOES_1 ["Any" "FloatBuffer" ]  :jm_glDrawTexiOES jm_glDrawTexiOES :jm_glDrawTexiOES_5 jm_glDrawTexiOES :jm_glDrawTexivOES_2 jm_glDrawTexivOES_2 :jm_glDrawTexivOES_1 jm_glDrawTexivOES_1 :types_jm_glDrawTexivOES_1 ["Any" "IntBuffer" ]  :jm_glDrawTexsOES jm_glDrawTexsOES :jm_glDrawTexsOES_5 jm_glDrawTexsOES :jm_glDrawTexsvOES_2 jm_glDrawTexsvOES_2 :jm_glDrawTexsvOES_1 jm_glDrawTexsvOES_1 :types_jm_glDrawTexsvOES_1 ["Any" "ShortBuffer" ]  :jm_glDrawTexxOES jm_glDrawTexxOES :jm_glDrawTexxOES_5 jm_glDrawTexxOES :jm_glDrawTexxvOES_2 jm_glDrawTexxvOES_2 :jm_glDrawTexxvOES_1 jm_glDrawTexxvOES_1 :types_jm_glDrawTexxvOES_1 ["Any" "IntBuffer" ]  :jm_glEnable jm_glEnable :jm_glEnable_1 jm_glEnable :jm_glEnableClientState jm_glEnableClientState :jm_glEnableClientState_1 jm_glEnableClientState :jm_glLoadPaletteFromModelViewMatrixOES jm_glLoadPaletteFromModelViewMatrixOES :jm_glLoadPaletteFromModelViewMatrixOES_0 jm_glLoadPaletteFromModelViewMatrixOES :jm_glMatrixIndexPointerOES_4 jm_glMatrixIndexPointerOES_4 :jm_glMatrixIndexPointerOES_4 jm_glMatrixIndexPointerOES_4 :jm_glWeightPointerOES_4 jm_glWeightPointerOES_4 :jm_glWeightPointerOES_4 jm_glWeightPointerOES_4})
 
 

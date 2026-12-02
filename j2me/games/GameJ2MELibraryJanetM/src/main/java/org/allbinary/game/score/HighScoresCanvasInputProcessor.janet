@@ -31,9 +31,9 @@
 
     
 (set jnew_1 (fn jnew_1 [_highScoresCanvas]
-    (var this (table/setproto @{:jclass "HighScoresCanvasInputProcessor" :f_highScoresCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresCanvasInputProcessor" :jname "org.allbinary.game.score.HighScoresCanvasInputProcessor" :f_highScoresCanvas nil} jproto))
+        (JR/initReceiver this PlayerGameInput/jproto PlayerGameInput/jnew_3 (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32 (- 1)))
     
-        (JR/superInit this (PlayerGameInput/jnew_3 (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32 (- 1))))
         (set (this :f_highScoresCanvas) _highScoresCanvas)
     this))
     
@@ -44,24 +44,23 @@
     nil))
     
 (set jm_onPressGameKeyEvent (fn jm_onPressGameKeyEvent [this _gameKeyEvent]
-        ((get PlayerGameInput/jproto :jm_onPressGameKeyEvent) this _gameKeyEvent)
-        (:jm_update this)))
+        (JR/invokeFrom PlayerGameInput/jproto this :jm_onPressGameKeyEvent _gameKeyEvent)
+        (JR/invoke this :jm_update)))
     
 (set jm_onDownGameKeyEvent (fn jm_onDownGameKeyEvent [this _gameKeyEvent]
-        ((get PlayerGameInput/jproto :jm_onDownGameKeyEvent) this _gameKeyEvent)
-        (:jm_update this)))
+        (JR/invokeFrom PlayerGameInput/jproto this :jm_onDownGameKeyEvent _gameKeyEvent)
+        (JR/invoke this :jm_update)))
     
 (set jm_onUpGameKeyEvent (fn jm_onUpGameKeyEvent [this _gameKeyEvent]
-        ((get PlayerGameInput/jproto :jm_onUpGameKeyEvent) this _gameKeyEvent)
-        (:jm_update this)))
+        (JR/invokeFrom PlayerGameInput/jproto this :jm_onUpGameKeyEvent _gameKeyEvent)
+        (JR/invoke this :jm_update)))
     
 (set jm_paint (fn jm_paint [this _graphics]
     nil))
     
 (set jm_getHighScoresCanvas (fn jm_getHighScoresCanvas [this]
-    (label jreturn
-        (return jreturn (this :f_highScoresCanvas)))))
+        (this :f_highScoresCanvas)))
 
-(set jproto (table/setproto @{:jm_open jm_open :jm_close jm_close :jm_onPressGameKeyEvent jm_onPressGameKeyEvent :jm_onDownGameKeyEvent jm_onDownGameKeyEvent :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :jm_paint jm_paint :jm_getHighScoresCanvas jm_getHighScoresCanvas} PlayerGameInput/jproto))
+(set jproto (table/setproto @{:java-type "HighScoresCanvasInputProcessor" :java-interfaces [] :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close :jm_onPressGameKeyEvent jm_onPressGameKeyEvent :types_jm_onPressGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onPressGameKeyEvent_1 jm_onPressGameKeyEvent :jm_onDownGameKeyEvent jm_onDownGameKeyEvent :types_jm_onDownGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onDownGameKeyEvent_1 jm_onDownGameKeyEvent :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :types_jm_onUpGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onUpGameKeyEvent_1 jm_onUpGameKeyEvent :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_getHighScoresCanvas jm_getHighScoresCanvas :jm_getHighScoresCanvas_0 jm_getHighScoresCanvas} PlayerGameInput/jproto))
 
 

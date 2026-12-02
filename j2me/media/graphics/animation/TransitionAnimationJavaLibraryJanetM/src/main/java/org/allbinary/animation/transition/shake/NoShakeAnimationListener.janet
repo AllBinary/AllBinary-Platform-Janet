@@ -30,11 +30,11 @@
 (set jsetstatic_NO_SHAKE_ANIMATION_LISTENER (fn jsetstatic_NO_SHAKE_ANIMATION_LISTENER [value] (set jcell_NO_SHAKE_ANIMATION_LISTENER value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoShakeAnimationListener"} jproto))
-    (JR/superInit this (ShakeAnimationListener/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NoShakeAnimationListener" :jname "org.allbinary.animation.transition.shake.NoShakeAnimationListener"} jproto))
+    (JR/initReceiver this ShakeAnimationListener/jproto ShakeAnimationListener/jnew_0)
     this))
 
 
-(set jproto (table/setproto @{} ShakeAnimationListener/jproto))
+(set jproto (table/setproto @{:java-type "NoShakeAnimationListener" :java-interfaces [] } ShakeAnimationListener/jproto))
 
 

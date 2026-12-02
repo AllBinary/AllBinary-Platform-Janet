@@ -10,10 +10,10 @@
 
     
 (set jnew_2 (fn jnew_2 [_code _message]
-    (var this (table/setproto @{:jclass "XmlRpcException"} jproto))
+    (var this (JR/constructorTable @{:jclass "XmlRpcException" :jname "org.apache.xmlrpc.XmlRpcException"} jproto))
         (JR/superThrowable this _message)
     this))
 
-(set jproto (table/setproto @{} JR/exceptionProto))
+(set jproto (table/setproto @{:java-type "XmlRpcException" :java-interfaces [] } JR/exceptionProto))
 
 

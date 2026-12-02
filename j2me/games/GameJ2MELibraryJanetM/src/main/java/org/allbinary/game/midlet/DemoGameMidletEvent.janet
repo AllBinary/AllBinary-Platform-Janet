@@ -26,22 +26,21 @@
 
     
 (set jnew_2 (fn jnew_2 [_anyType _demoGameMidletState]
-    (var this (table/setproto @{:jclass "DemoGameMidletEvent" :f_demoGameMidletState nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoGameMidletEvent" :jname "org.allbinary.game.midlet.DemoGameMidletEvent" :f_demoGameMidletState nil} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _anyType)
     
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
         (set (this :f_demoGameMidletState) _demoGameMidletState)
     this))
     
 (set jm_init (fn jm_init [this _anyType]
-        (:jm_setSource this _anyType)))
+        (JR/invoke this :jm_setSource _anyType)))
     
 (set jm_setDemoGameMidletState (fn jm_setDemoGameMidletState [this _demoGameMidletState]
         (set (this :f_demoGameMidletState) _demoGameMidletState)))
     
 (set jm_getDemoGameMidletState (fn jm_getDemoGameMidletState [this]
-    (label jreturn
-        (return jreturn (this :f_demoGameMidletState)))))
+        (this :f_demoGameMidletState)))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_setDemoGameMidletState jm_setDemoGameMidletState :jm_getDemoGameMidletState jm_getDemoGameMidletState} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "DemoGameMidletEvent" :java-interfaces [] :jm_init jm_init :types_jm_init_1 ["Any" "Any" ]  :jm_init_1 jm_init :jm_setDemoGameMidletState jm_setDemoGameMidletState :types_jm_setDemoGameMidletState_1 ["Any" "DemoGameMidletState" ]  :jm_setDemoGameMidletState_1 jm_setDemoGameMidletState :jm_getDemoGameMidletState jm_getDemoGameMidletState :jm_getDemoGameMidletState_0 jm_getDemoGameMidletState} AllBinaryEventObject/jproto))
 
 

@@ -29,22 +29,20 @@
 
     
 (set jm_createAnimation (fn jm_createAnimation [_width _height _xAdjustment _yAdjustment _basicColor]
-    (label jreturn
         (var _adjustedCircleAnimation (jnew_3 _width _height _basicColor))
-        (:jm_initXY _adjustedCircleAnimation _xAdjustment _yAdjustment)
-        (return jreturn _adjustedCircleAnimation))))
+        (JR/invoke _adjustedCircleAnimation :jm_initXY _xAdjustment _yAdjustment)
+        _adjustedCircleAnimation))
     
 (set jm_createW (fn jm_createW [_width _height _innerWidth _basicColor]
-    (label jreturn
         (var _adjustedCircleAnimation (jnew_3 _width _height _basicColor))
-        (:jm_init _adjustedCircleAnimation _innerWidth)
-        (return jreturn _adjustedCircleAnimation))))
+        (JR/invoke _adjustedCircleAnimation :jm_init _innerWidth)
+        _adjustedCircleAnimation))
     
 (set jnew_3 (fn jnew_3 [_width _height _basicColor]
-    (var this (table/setproto @{:jclass "AdjustedCircleAnimation" :f_xAdjustment 0 :f_yAdjustment 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AdjustedCircleAnimation" :jname "org.allbinary.animation.vector.AdjustedCircleAnimation" :f_xAdjustment 0 :f_yAdjustment 0} jproto))
+        (JR/initReceiver this CircleAnimation/jproto CircleAnimation/jnew_3 _width _height _basicColor)
     
     
-        (JR/superInit this (CircleAnimation/jnew_3 _width _height _basicColor))
     this))
     
 (set jm_initXY (fn jm_initXY [this _xAdjustment _yAdjustment]
@@ -62,9 +60,9 @@
             (set (this :f_yAdjustment) (this :f_xAdjustment))))))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (JR/className (this :f_basicSetColorUtil))
-        (:jm_drawArc _graphics (JR/i32 (+ _x (this :f_xAdjustment))) (JR/i32 (+ _y (this :f_yAdjustment))) (this :f_width) (this :f_height) 0 (this :f_TOTAL_ANGLE))))
+        (JR/invoke (this :f_basicSetColorUtil) :jm_setBasicColorP3 _graphics (JR/invoke this :jm_getBasicColorP) (JR/invoke this :jm_getColor))
+        (JR/invoke _graphics :jm_drawArc (JR/i32 (+ _x (this :f_xAdjustment))) (JR/i32 (+ _y (this :f_yAdjustment))) (this :f_width) (this :f_height) 0 (this :f_TOTAL_ANGLE))))
 
-(set jproto (table/setproto @{:jm_initXY jm_initXY :jm_init jm_init :jm_paintXY jm_paintXY} CircleAnimation/jproto))
+(set jproto (table/setproto @{:java-type "AdjustedCircleAnimation" :java-interfaces [] :jm_initXY jm_initXY :jm_initXY_2 jm_initXY :jm_init jm_init :jm_init_1 jm_init :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} CircleAnimation/jproto))
 
 

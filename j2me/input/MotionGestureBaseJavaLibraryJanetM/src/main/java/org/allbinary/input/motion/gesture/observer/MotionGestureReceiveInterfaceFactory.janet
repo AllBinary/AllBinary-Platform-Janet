@@ -25,19 +25,18 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MotionGestureReceiveInterfaceFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "MotionGestureReceiveInterfaceFactory" :jname "org.allbinary.input.motion.gesture.observer.MotionGestureReceiveInterfaceFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (var _configuration (MotionGestureConfigurationFactory/jm_getInstance))
-        (if (not (:jm_isExecutingActionsAllowed _configuration))
+        (if (not (JR/invoke _configuration :jm_isExecutingActionsAllowed))
             (do
-            (return jreturn (NullCompleteMotionGestureReceiver/jnew_0)))
+            (break (NullCompleteMotionGestureReceiver/jnew_0)))
             (do
-            (return jreturn (ResolveCompleteMotionGestureListener/jnew_0)))))))
+            (break (ResolveCompleteMotionGestureListener/jnew_0))))))
 
-(set jproto @{})
+(set jproto @{:java-type "MotionGestureReceiveInterfaceFactory" :java-interfaces [] })
 
 

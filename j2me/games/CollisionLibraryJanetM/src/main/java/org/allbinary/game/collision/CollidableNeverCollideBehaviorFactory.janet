@@ -33,20 +33,18 @@
 (set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollidableNeverCollideBehaviorFactory" :f_instance nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableNeverCollideBehaviorFactory" :jname "org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory" :f_instance nil} jproto))
+    (JR/initReceiver this CollidableBaseBehaviorFactory/jproto CollidableBaseBehaviorFactory/jnew_0)
     (put this :f_instance (CollidableNeverCollideBehavior/jnew_1 false))
-    (JR/superInit this (CollidableBaseBehaviorFactory/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instanceC)))))
+        (jstatic_instanceC)))
     
 (set jm_createBehavior (fn jm_createBehavior [this]
-    (label jreturn
-        (return jreturn (this :f_instance)))))
+        (this :f_instance)))
 
-(set jproto (table/setproto @{:jm_createBehavior jm_createBehavior} CollidableBaseBehaviorFactory/jproto))
+(set jproto (table/setproto @{:java-type "CollidableNeverCollideBehaviorFactory" :java-interfaces [] :jm_createBehavior jm_createBehavior :jm_createBehavior_0 jm_createBehavior} CollidableBaseBehaviorFactory/jproto))
 
 

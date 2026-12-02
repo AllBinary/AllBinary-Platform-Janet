@@ -26,18 +26,17 @@
 
     
 (set jnew_1 (fn jnew_1 [_anyType]
-    (var this (table/setproto @{:jclass "ColorChangeEvent" :f_basicColor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ColorChangeEvent" :jname "org.allbinary.graphics.color.ColorChangeEvent" :f_basicColor nil} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _anyType)
     (put this :f_basicColor ((BasicColorFactory/jm_getInstance) :f_WHITE))
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
     this))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
         (set (this :f_basicColor) _basicColor)))
     
 (set jm_getBasicColorP (fn jm_getBasicColorP [this]
-    (label jreturn
-        (return jreturn (this :f_basicColor)))))
+        (this :f_basicColor)))
 
-(set jproto (table/setproto @{:jm_setBasicColorP jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "ColorChangeEvent" :java-interfaces [] :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_getBasicColorP_0 jm_getBasicColorP} AllBinaryEventObject/jproto))
 
 

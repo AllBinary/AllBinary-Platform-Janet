@@ -33,11 +33,10 @@
 
     
 (set jm_getInstance_0 (fn jm_getInstance_0 []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HardwareFactory" :f_SINGLETON nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HardwareFactory" :jname "org.allbinary.logic.system.hardware.HardwareFactory" :f_SINGLETON nil} jproto))
     (put this :f_SINGLETON (NoHardware/jm_getInstance_0))
     this))
     
@@ -46,9 +45,9 @@
         (try
             (do
             (return jreturn (this :f_SINGLETON)))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error _e)))))))
 
-(set jproto @{:jm_getInstance_1 jm_getInstance_1})
+(set jproto @{:java-type "HardwareFactory" :java-interfaces [] :jm_getInstance_1 jm_getInstance_1 :types_jm_getInstance_1 ["Any" "OperatingSystemInterface" ] })
 
 

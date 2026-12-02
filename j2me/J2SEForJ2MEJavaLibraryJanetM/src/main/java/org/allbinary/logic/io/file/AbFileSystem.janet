@@ -46,54 +46,49 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AbFileSystem" :f_logUtil nil :f_commonStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AbFileSystem" :jname "org.allbinary.logic.io.file.AbFileSystem" :f_logUtil nil :f_commonStrings nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_isDirectoryOrFile (fn jm_isDirectoryOrFile [this _path]
-    (label jreturn
         (var _file (File/jnew_1 _path))
-        (return jreturn (or (:jm_isDirectory _file) (:jm_isFile _file))))))
+        (or (JR/invoke _file :jm_isDirectory) (JR/invoke _file :jm_isFile))))
     
 (set jm_isDirectory (fn jm_isDirectory [this _path]
-    (label jreturn
-        (return jreturn (:jm_isDirectory (File/jnew_1 _path))))))
+        (JR/invoke (File/jnew_1 _path) :jm_isDirectory)))
     
 (set jm_getFilesAsStringArrayForPath (fn jm_getFilesAsStringArrayForPath [this _currentDirPath]
-    (label jreturn
         (var _file (File/jnew_1 _currentDirPath))
-        (if (:jm_exists _file)
+        (if (JR/invoke _file :jm_exists)
             (do
-            (return jreturn (:jm_list _file)))
+            (break (JR/invoke _file :jm_list)))
             (do
-            (return jreturn (:jm_getArrayInstance (StringUtil/jm_getInstance))))))))
+            (break (JR/invoke (StringUtil/jm_getInstance) :jm_getArrayInstance))))))
     
 (set jm_readAsString_1 (fn jm_readAsString_1 [this _fileName]
-    (label jreturn
-        (var _bytes (array/new-filled 1000000 0))
-        (return jreturn (:jm_readAsString_2 this _fileName _bytes)))))
+        (var _bytes (JR/tagArray "B" (array/new-filled 1000000 0)))
+        (JR/invoke this :jm_readAsString _fileName _bytes)))
     
 (set jm_readAsString_2 (fn jm_readAsString_2 [this _fileName _bytes]
     (label jreturn
         (var _closeable ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
         (defer (do
-            (:jm_close this _closeable))
+            (JR/invoke this :jm_close _closeable))
             (try
             (do
             (var _idFile (FileInputStream/jnew_1 _fileName))
             (set _closeable _idFile)
-            (var _size (:jm_read _idFile _bytes))
+            (var _size (JR/invoke _idFile :jm_read _bytes))
             (if (> _size 0)
                 (do
                 (return jreturn (JR/fromChars _bytes 0 _size)))))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this "readAsString" _e)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "readAsString" _e)))))
         (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
     
 (set jm_close (fn jm_close [this _closeable]
@@ -103,16 +98,16 @@
             (if (not (nil? _closeable))
                 (do
                 (var _inputStream _closeable)
-                (:jm_close _inputStream)))
+                (JR/invoke _inputStream :jm_close)))
             (return jreturn true))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CLOSE) _e)
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CLOSE) _e)
             (return jreturn false)))))))
     
 (set jm_main (fn jm_main [_args]
-        (var _isDirectory (:jm_isDirectory (jm_getInstance) "c:"))
+        (var _isDirectory (JR/invoke (jm_getInstance) :jm_isDirectory "c:"))
         (print (string "isDirectory: " (JR/str _isDirectory)))))
 
-(set jproto @{:jm_isDirectoryOrFile jm_isDirectoryOrFile :jm_isDirectory jm_isDirectory :jm_getFilesAsStringArrayForPath jm_getFilesAsStringArrayForPath :jm_readAsString_1 jm_readAsString_1 :jm_readAsString_2 jm_readAsString_2 :jm_close jm_close})
+(set jproto @{:java-type "AbFileSystem" :java-interfaces [] :jm_isDirectoryOrFile jm_isDirectoryOrFile :types_jm_isDirectoryOrFile_1 ["Any" "String" ]  :jm_isDirectoryOrFile_1 jm_isDirectoryOrFile :jm_isDirectory jm_isDirectory :types_jm_isDirectory_1 ["Any" "String" ]  :jm_isDirectory_1 jm_isDirectory :jm_getFilesAsStringArrayForPath jm_getFilesAsStringArrayForPath :types_jm_getFilesAsStringArrayForPath_1 ["Any" "String" ]  :jm_getFilesAsStringArrayForPath_1 jm_getFilesAsStringArrayForPath :jm_readAsString_1 jm_readAsString_1 :types_jm_readAsString_1 ["Any" "String" ]  :jm_readAsString_2 jm_readAsString_2 :types_jm_readAsString_2 ["Any" "String" "[B" ]  :jm_close jm_close :types_jm_close_1 ["Any" "Any" ]  :jm_close_1 jm_close})
 
 

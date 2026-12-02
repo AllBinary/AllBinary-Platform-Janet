@@ -34,25 +34,21 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DisplayPointScalar"} jproto))
+    (var this (JR/constructorTable @{:jclass "DisplayPointScalar" :jname "org.allbinary.graphics.displayable.screen.DisplayPointScalar"} jproto))
     this))
     
 (set jm_processX (fn jm_processX [this _value]
-    (label jreturn
-        (return jreturn _value))))
+        _value))
     
 (set jm_processY (fn jm_processY [this _value]
-    (label jreturn
-        (return jreturn _value))))
+        _value))
     
 (set jm_process (fn jm_process [this _point]
-    (label jreturn
-        (return jreturn _point))))
+        _point))
 
-(set jproto @{:jm_processX jm_processX :jm_processY jm_processY :jm_process jm_process})
+(set jproto @{:java-type "DisplayPointScalar" :java-interfaces [] :jm_processX jm_processX :jm_processX_1 jm_processX :jm_processY jm_processY :jm_processY_1 jm_processY :jm_process jm_process :types_jm_process_1 ["Any" "GPoint" ]  :jm_process_1 jm_process})
 
 

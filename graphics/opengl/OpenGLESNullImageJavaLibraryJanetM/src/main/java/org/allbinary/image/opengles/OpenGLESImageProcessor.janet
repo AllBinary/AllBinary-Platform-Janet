@@ -34,13 +34,12 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLESImageProcessor"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESImageProcessor" :jname "org.allbinary.image.opengles.OpenGLESImageProcessor"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_translate (fn jm_translate [this _gl _translateX _translateY]
     nil))
@@ -54,6 +53,6 @@
 (set jm_colorMask (fn jm_colorMask [this _gl _red _green _blue _alpha]
     nil))
 
-(set jproto @{:jm_translate jm_translate :jm_rotate jm_rotate :jm_scale jm_scale :jm_colorMask jm_colorMask})
+(set jproto @{:java-type "OpenGLESImageProcessor" :java-interfaces [] :jm_translate jm_translate :types_jm_translate_3 ["Any" "GL10" "FLOAT" "FLOAT" ]  :jm_translate_3 jm_translate :jm_rotate jm_rotate :types_jm_rotate_2 ["Any" "GL10" "FLOAT" ]  :jm_rotate_2 jm_rotate :jm_scale jm_scale :types_jm_scale_3 ["Any" "GL10" "FLOAT" "FLOAT" ]  :jm_scale_3 jm_scale :jm_colorMask jm_colorMask :types_jm_colorMask_5 ["Any" "GL10" "FLOAT" "FLOAT" "FLOAT" "FLOAT" ]  :jm_colorMask_5 jm_colorMask})
 
 

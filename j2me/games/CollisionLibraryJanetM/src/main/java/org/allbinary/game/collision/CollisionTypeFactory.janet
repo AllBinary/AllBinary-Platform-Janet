@@ -31,7 +31,7 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollisionTypeFactory" :f_NONE nil :f_DAMAGE nil :f_PICKUP nil :f_COLLISION nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CollisionTypeFactory" :jname "org.allbinary.game.collision.CollisionTypeFactory" :f_NONE nil :f_DAMAGE nil :f_PICKUP nil :f_COLLISION nil} jproto))
     (put this :f_NONE (CollisionType/jnew_1 "None"))
     (put this :f_DAMAGE (CollisionType/jnew_1 "Damage"))
     (put this :f_PICKUP (CollisionType/jnew_1 "Pickup"))
@@ -40,9 +40,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "CollisionTypeFactory" :java-interfaces [] })
 
 

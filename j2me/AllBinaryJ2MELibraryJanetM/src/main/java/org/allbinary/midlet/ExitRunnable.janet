@@ -27,7 +27,7 @@
 
     
 (set jnew_3 (fn jnew_3 [_midlet _processor _isProgress]
-    (var this (table/setproto @{:jclass "ExitRunnable" :f_logUtil nil :f_commonStrings nil :f_midlet nil :f_processor nil :f_isProgress false} jproto))
+    (var this (JR/constructorTable @{:jclass "ExitRunnable" :jname "org.allbinary.midlet.ExitRunnable" :f_logUtil nil :f_commonStrings nil :f_midlet nil :f_processor nil :f_isProgress false} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -41,20 +41,20 @@
 (set jm_run (fn jm_run [this]
         (try
             (do
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START_RUNNABLE) this ((this :f_commonStrings) :f_RUN))
-            (:jm_destroyAppInRunnable (this :f_midlet) false (this :f_isProgress))
-            (:jm_setDisplay (this :f_midlet) (NullCanvas/jstatic_NULL_CANVAS))
-            (:jm_notifyDestroyed (this :f_midlet))
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_END_RUNNABLE) this ((this :f_commonStrings) :f_RUN))
-            (:jm_process (this :f_processor)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e)
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START_RUNNABLE) this ((this :f_commonStrings) :f_RUN))
+            (JR/invoke (this :f_midlet) :jm_destroyAppInRunnable false (this :f_isProgress))
+            (JR/invoke (this :f_midlet) :jm_setDisplay (NullCanvas/jstatic_NULL_CANVAS))
+            (JR/invoke (this :f_midlet) :jm_notifyDestroyed)
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_END_RUNNABLE) this ((this :f_commonStrings) :f_RUN))
+            (JR/invoke (this :f_processor) :jm_process))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e)
             (try
                 (do
-                (:jm_process (this :f_processor)))
-                ([_e2] (do
-                (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e)))))))))
+                (JR/invoke (this :f_processor) :jm_process))
+                ([_e2 jfiber] (do (unless (and (table? _e2) (get _e2 :jclass)) (propagate _e2 jfiber))
+                (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e)))))))))
 
-(set jproto @{:jm_run jm_run})
+(set jproto @{:java-type "ExitRunnable" :java-interfaces ["Runnable" ] :jm_run jm_run :jm_run_0 jm_run})
 
 

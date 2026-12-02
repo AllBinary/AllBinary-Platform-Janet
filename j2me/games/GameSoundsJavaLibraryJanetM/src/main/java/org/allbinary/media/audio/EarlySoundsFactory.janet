@@ -34,23 +34,21 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "EarlySoundsFactory"} jproto))
-    (JR/superInit this (BaseSoundsFactory/jnew_0))
+    (var this (JR/constructorTable @{:jclass "EarlySoundsFactory" :jname "org.allbinary.media.audio.EarlySoundsFactory"} jproto))
+    (JR/initReceiver this BaseSoundsFactory/jproto BaseSoundsFactory/jnew_0)
     this))
 
     
 (set jm_getSoundInterfaceArray (fn jm_getSoundInterfaceArray [this]
-    (label jreturn
         (var _soundInterfaceArray (array/new-filled 2 nil))
         (var _index 0)
         (set (_soundInterfaceArray (do (def jold _index) (set _index (JR/i32 (+ _index 1))) jold)) (SelectSound/jm_getInstance))
         (set (_soundInterfaceArray (do (def jold _index) (set _index (JR/i32 (+ _index 1))) jold)) (ErrorSound/jm_getInstance))
-        (return jreturn _soundInterfaceArray))))
+        _soundInterfaceArray))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto (table/setproto @{:jm_getSoundInterfaceArray jm_getSoundInterfaceArray} BaseSoundsFactory/jproto))
+(set jproto (table/setproto @{:java-type "EarlySoundsFactory" :java-interfaces [] :jm_getSoundInterfaceArray jm_getSoundInterfaceArray :jm_getSoundInterfaceArray_0 jm_getSoundInterfaceArray} BaseSoundsFactory/jproto))
 
 

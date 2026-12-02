@@ -40,11 +40,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CellPositionFactory" :f_logUtil nil :f_NONE nil :f_cellPositionArray nil :f_columns 0 :f_rows 0} jproto))
+    (var this (JR/constructorTable @{:jclass "CellPositionFactory" :jname "org.allbinary.graphics.CellPositionFactory" :f_logUtil nil :f_NONE nil :f_cellPositionArray nil :f_columns 0 :f_rows 0} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_NONE (CellPosition/jnew_4 (JR/i32 (- 1)) (JR/i32 (- 1)) (JR/i32 (- 1)) (JR/i32 (- 1))))
     (put this :f_cellPositionArray (seq [jindex1 :range [0 0]] (array/new-filled 0 nil)))
@@ -55,11 +54,11 @@
 (set jm_init (fn jm_init [this _columns _rows]
         (var _commonStrings (CommonStrings/jm_getInstance))
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "Init: columns: ")
-        (:jm_appendint _stringBuffer _columns)
-        (:jm_append _stringBuffer " rows: ")
-        (:jm_appendint _stringBuffer _rows)
-        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this (_commonStrings :f_INIT))
+        (JR/invoke _stringBuffer :jm_append "Init: columns: ")
+        (JR/invoke _stringBuffer :jm_appendint _columns)
+        (JR/invoke _stringBuffer :jm_append " rows: ")
+        (JR/invoke _stringBuffer :jm_appendint _rows)
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _stringBuffer :jm_toString) this (_commonStrings :f_INIT))
         (set (this :f_cellPositionArray) (seq [jindex1 :range [0 _columns]] (array/new-filled _rows nil)))
         (set (this :f_columns) _columns)
         (set (this :f_rows) _rows)
@@ -71,7 +70,7 @@
                 (var _row 0)
                 (while (< _row _rows)
                     (do
-                (:jm_createInstance this _column _row))
+                (JR/invoke this :jm_createInstance _column _row))
                     (do (set _row (JR/i32 (+ _row 1)))))))
                 (do (set _column (JR/i32 (+ _column 1))))))))
     
@@ -80,28 +79,25 @@
         (try
             (do
             (return jreturn (((this :f_cellPositionArray) _i_column) _i_row)))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append (StringMaker/jnew_0) "columns: ") (:jm_getColumns this)) " rows: ") (:jm_getRows this)) " col: ") _i_column) " row: ") _i_row)) this (_commonStrings :f_GET_INSTANCE) _e)
+            (JR/invoke (this :f_logUtil) :jm_put (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "columns: ") :jm_appendint (JR/invoke this :jm_getColumns)) :jm_append " rows: ") :jm_appendint (JR/invoke this :jm_getRows)) :jm_append " col: ") :jm_appendint _i_column) :jm_append " row: ") :jm_appendint _i_row) :jm_toString) this (_commonStrings :f_GET_INSTANCE) _e)
             (return jreturn (this :f_NONE))))))))
     
 (set jm_createInstance (fn jm_createInstance [this _i_column _i_row]
-    (label jreturn
         (var _cellPositionCanBeNull (((this :f_cellPositionArray) _i_column) _i_row))
         (if (nil? _cellPositionCanBeNull)
             (do
             (set _cellPositionCanBeNull (CellPosition/jnew_4 _i_column _i_row (this :f_columns) (this :f_rows)))
             (set (((this :f_cellPositionArray) _i_column) _i_row) _cellPositionCanBeNull)))
-        (return jreturn _cellPositionCanBeNull))))
+        _cellPositionCanBeNull))
     
 (set jm_getColumns (fn jm_getColumns [this]
-    (label jreturn
-        (return jreturn (this :f_columns)))))
+        (this :f_columns)))
     
 (set jm_getRows (fn jm_getRows [this]
-    (label jreturn
-        (return jreturn (this :f_rows)))))
+        (this :f_rows)))
 
-(set jproto @{:jm_init jm_init :jm_getInstanceColRow jm_getInstanceColRow :jm_createInstance jm_createInstance :jm_getColumns jm_getColumns :jm_getRows jm_getRows})
+(set jproto @{:java-type "CellPositionFactory" :java-interfaces [] :jm_init jm_init :jm_init_2 jm_init :jm_getInstanceColRow jm_getInstanceColRow :jm_getInstanceColRow_2 jm_getInstanceColRow :jm_createInstance jm_createInstance :jm_createInstance_2 jm_createInstance :jm_getColumns jm_getColumns :jm_getColumns_0 jm_getColumns :jm_getRows jm_getRows :jm_getRows_0 jm_getRows})
 
 

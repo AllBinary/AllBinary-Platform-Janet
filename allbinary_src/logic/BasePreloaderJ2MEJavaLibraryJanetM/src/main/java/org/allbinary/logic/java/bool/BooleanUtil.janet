@@ -38,52 +38,48 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BooleanUtil" :f_tsUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BooleanUtil" :jname "org.allbinary.logic.java.bool.BooleanUtil" :f_tsUtil nil} jproto))
     (put this :f_tsUtil (TsUtil/jm_getInstance))
     this))
     
 (set jm_getFromString (fn jm_getFromString [this _booleanString]
-    (label jreturn
         (var _stringValidationUtil (StringValidationUtil/jm_getInstance))
         (var _booleanFactory (BooleanFactory/jm_getInstance))
-        (if (:jm_isEmpty _stringValidationUtil _booleanString)
+        (if (JR/invoke _stringValidationUtil :jm_isEmpty _booleanString)
             (do
-            (return jreturn false)))
+            (break false)))
         (var _booleanStringLowerCase (JR/toLowerCase _booleanString))
-        (if (= (:jm_compareTo (this :f_tsUtil) _booleanStringLowerCase (_booleanFactory :f_TRUE_STRING)) 0)
+        (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _booleanStringLowerCase (_booleanFactory :f_TRUE_STRING)) 0)
             (do
-            (return jreturn true))
-            (if (= (:jm_compareTo (this :f_tsUtil) _booleanStringLowerCase (_booleanFactory :f_FALSE_STRING)) 0)
+            (break true))
+            (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo _booleanStringLowerCase (_booleanFactory :f_FALSE_STRING)) 0)
             (do
-            (return jreturn false))
+            (break false))
             (do
-            (error (JR/newException "Exception" "Invalid booleanString - Must be true or false"))))))))
+            (error (JR/newException "Exception" "Invalid booleanString - Must be true or false")))))))
     
 (set jm_isStringBoolean (fn jm_isStringBoolean [this _booleanString]
-    (label jreturn
         (var _booleanFactory (BooleanFactory/jm_getInstance))
         (var _booleanStringLowerCase (JR/toLowerCase _booleanString))
         (if (or (= (JR/compareTo _booleanStringLowerCase (_booleanFactory :f_TRUE_STRING)) 0) (= (JR/compareTo _booleanStringLowerCase (_booleanFactory :f_FALSE_STRING)) 0))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_toStringFromBooleanArray (fn jm_toStringFromBooleanArray [this _booleanArray]
-    (label jreturn
         (var _stringMaker (StringMaker/jnew_0))
         (var _size (length _booleanArray))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (:jm_appendboolean _stringMaker (_booleanArray _index)))
+            (JR/invoke _stringMaker :jm_appendboolean (_booleanArray _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_toString _stringMaker)))))
+        (JR/invoke _stringMaker :jm_toString)))
 
-(set jproto @{:jm_getFromString jm_getFromString :jm_isStringBoolean jm_isStringBoolean :jm_toStringFromBooleanArray jm_toStringFromBooleanArray})
+(set jproto @{:java-type "BooleanUtil" :java-interfaces [] :jm_getFromString jm_getFromString :types_jm_getFromString_1 ["Any" "String" ]  :jm_getFromString_1 jm_getFromString :jm_isStringBoolean jm_isStringBoolean :types_jm_isStringBoolean_1 ["Any" "String" ]  :jm_isStringBoolean_1 jm_isStringBoolean :jm_toStringFromBooleanArray jm_toStringFromBooleanArray :jm_toStringFromBooleanArray_1 jm_toStringFromBooleanArray})
 
 

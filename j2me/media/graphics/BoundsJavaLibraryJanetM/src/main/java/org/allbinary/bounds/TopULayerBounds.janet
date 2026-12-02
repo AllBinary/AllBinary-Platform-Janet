@@ -29,13 +29,13 @@
     this))
     
 (set jm_visit (fn jm_visit [this _boundsVisitorInterface]
-        (if (> (:jm_getX _boundsVisitorInterface) (:jm_getMaxX (this :f_rectangle)))
+        (if (> (:jm_getX _boundsVisitorInterface) (JR/className (this :f_rectangle)))
             (do
             (:jm_maxX _boundsVisitorInterface)))
-        (if (< (:jm_getX _boundsVisitorInterface) (JR/className (:jm_getPoint (this :f_rectangle))))
+        (if (< (:jm_getX _boundsVisitorInterface) (JR/className (JR/className (this :f_rectangle))))
             (do
             (:jm_minX _boundsVisitorInterface)))
-        (if (< (:jm_getY _boundsVisitorInterface) (JR/className (:jm_getPoint (this :f_rectangle))))
+        (if (< (:jm_getY _boundsVisitorInterface) (JR/className (JR/className (this :f_rectangle))))
             (do
             (:jm_minY _boundsVisitorInterface)))))
 

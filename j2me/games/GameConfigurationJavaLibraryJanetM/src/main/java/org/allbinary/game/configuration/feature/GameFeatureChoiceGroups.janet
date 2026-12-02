@@ -43,25 +43,22 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameFeatureChoiceGroups" :f_hashtable nil} jproto))
-    (put this :f_hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "GameFeatureChoiceGroups" :jname "org.allbinary.game.configuration.feature.GameFeatureChoiceGroups" :f_hashtable nil} jproto))
+    (put this :f_hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
     this))
     
 (set jm_getExclusiveInstance (fn jm_getExclusiveInstance []
-    (label jreturn
-        (return jreturn (jstatic_gameFeatureChoiceGroupsExclusive)))))
+        (jstatic_gameFeatureChoiceGroupsExclusive)))
     
 (set jm_getMultipleInstance (fn jm_getMultipleInstance []
-    (label jreturn
-        (return jreturn (jstatic_gameFeatureChoiceGroupsMultiple)))))
+        (jstatic_gameFeatureChoiceGroupsMultiple)))
     
 (set jm_get (fn jm_get [this]
-    (label jreturn
-        (return jreturn (this :f_hashtable)))))
+        (this :f_hashtable)))
     
 (set jm_add (fn jm_add [this _name _list]
-        (:jm_put (this :f_hashtable) _name _list)))
+        (JR/invoke (this :f_hashtable) :jm_put _name _list)))
 
-(set jproto @{:jm_get jm_get :jm_add jm_add})
+(set jproto @{:java-type "GameFeatureChoiceGroups" :java-interfaces [] :jm_get jm_get :jm_get_0 jm_get :jm_add jm_add :types_jm_add_2 ["Any" "String" "BasicArrayList" ]  :jm_add_2 jm_add})
 
 

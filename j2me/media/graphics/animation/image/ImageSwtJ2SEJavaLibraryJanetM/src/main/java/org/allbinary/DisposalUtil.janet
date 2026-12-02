@@ -34,33 +34,31 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DisposalUtil" :f_commonStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DisposalUtil" :jname "org.allbinary.DisposalUtil" :f_commonStrings nil} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_disposeImage (fn jm_disposeImage [this _image]
-    (label jreturn
         (if (nil? _image)
             (do
-            (return jreturn)))
-        (if (:jm_isMutable _image)
+            (break)))
+        (if (JR/invoke _image :jm_isMutable)
             (do
             (var _mutableImage _image)
-            (:jm_disposeResource this (:jm_getImage _mutableImage)))
+            (JR/invoke this :jm_disposeResource (JR/invoke _mutableImage :jm_getImage)))
             (do
-            nil)))))
+            nil))))
     
 (set jm_disposeResource (fn jm_disposeResource [this _resource]
-        (if (not (:jm_isDisposed _resource))
+        (if (not (JR/invoke _resource :jm_isDisposed))
             (do
-            (print (JR/str ((this :f_commonStrings) :f_CLOSE)))
-            (:jm_dispose _resource)))))
+            (print ((this :f_commonStrings) :f_CLOSE))
+            (JR/invoke _resource :jm_dispose)))))
 
-(set jproto @{:jm_disposeImage jm_disposeImage :jm_disposeResource jm_disposeResource})
+(set jproto @{:java-type "DisposalUtil" :java-interfaces [] :jm_disposeImage jm_disposeImage :types_jm_disposeImage_1 ["Any" "Image" ]  :jm_disposeImage_1 jm_disposeImage :jm_disposeResource jm_disposeResource :types_jm_disposeResource_1 ["Any" "Resource" ]  :jm_disposeResource_1 jm_disposeResource})
 
 

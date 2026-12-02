@@ -23,6 +23,7 @@
 (defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
 (import ../../../../java/lang/Integer :as Integer)
 (import ../../../../java/lang/Thread :as Thread)
+(import ../../../../java/lang/ClassLoader :as ClassLoader)
 
 #J2SE - J2ME
 # Java class ResourceUtil
@@ -53,55 +54,52 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResourceUtil" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ResourceUtil" :jname "org.allbinary.data.resource.ResourceUtil" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
     
 (set jm_setLoadingPaths (fn jm_setLoadingPaths [this _path _ext]
-        (:jm_putF (this :f_logUtil) ((CommonStrings/jm_getInstance) :f_NOT_IMPLEMENTED) this "setLoadingPaths")))
+        (JR/invoke (this :f_logUtil) :jm_putF ((CommonStrings/jm_getInstance) :f_NOT_IMPLEMENTED) this "setLoadingPaths")))
     
 (set jm_setClassLoader (fn jm_setClassLoader [this _classLoader]
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Resource Loader: ") (JR/className _classLoader))) this "setClassLoader")
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Resource Loader: ") :jm_append (JR/invoke (JR/classOf _classLoader) :jm_getName)) :jm_toString) this "setClassLoader")
         (set jcell_classLoader _classLoader)))
     
 (set jm_getResourceAsStream (fn jm_getResourceAsStream [this _resource]
-    (label jreturn
-        (var _inputStream (:jm_getResourceAsStreamAtStart this _resource 2))
+        (var _inputStream (JR/invoke this :jm_getResourceAsStreamAtStart _resource 2))
         (if (nil? _inputStream)
             (do
-            (set _inputStream (:jm_getResourceAsStreamAtStart this _resource 1))
+            (set _inputStream (JR/invoke this :jm_getResourceAsStreamAtStart _resource 1))
             (if (nil? _inputStream)
                 (do
-                (error (JR/newException "Exception" (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Unable to obtain: ") _resource))))))))
-        (return jreturn _inputStream))))
+                (error (JR/newException "Exception" (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Unable to obtain: ") :jm_append _resource) :jm_toString)))))))
+        _inputStream))
     
 (set jm_getResourceAsStreamAtStart (fn jm_getResourceAsStreamAtStart [this _resource _startIndex]
-    (label jreturn
         (var _commonSeps (CommonSeps/jm_getInstance))
         (var _index (JR/indexOf _resource (_commonSeps :f_COLON)))
         (var _resourcePath (JR/substring _resource (JR/i32 (+ _index _startIndex))))
-        (var _inputStream (JR/className (JR/className _resource)))
+        (var _inputStream (JR/invoke (JR/classOf _resource) :jm_getResourceAsStream _resourcePath))
         (if (not (nil? _inputStream))
             (do
-            (return jreturn _inputStream)))
+            (break _inputStream)))
         (var _classLoader (jstatic_classLoader))
-        (set _inputStream (:jm_getResourceAsStream _classLoader _resourcePath))
+        (set _inputStream (JR/invoke _classLoader :jm_getResourceAsStream _resourcePath))
         (if (not (nil? _inputStream))
             (do
-            (return jreturn _inputStream)))
-        (set _inputStream (JR/className (JR/className (Thread/jm_currentThread))))
+            (break _inputStream)))
+        (set _inputStream (JR/invoke (JR/invoke (Thread/jm_currentThread) :jm_getContextClassLoader) :jm_getResourceAsStream _resourcePath))
         (if (not (nil? _inputStream))
             (do
-            (return jreturn _inputStream)))
-        (return jreturn _inputStream))))
+            (break _inputStream)))
+        (break _inputStream)))
     
 (set jm_addResource (fn jm_addResource [this _resource _value]
     nil))
 
-(set jproto @{:jm_setLoadingPaths jm_setLoadingPaths :jm_setClassLoader jm_setClassLoader :jm_getResourceAsStream jm_getResourceAsStream :jm_getResourceAsStreamAtStart jm_getResourceAsStreamAtStart :jm_addResource jm_addResource})
+(set jproto @{:java-type "ResourceUtil" :java-interfaces [] :jm_setLoadingPaths jm_setLoadingPaths :types_jm_setLoadingPaths_2 ["Any" "String" "String" ]  :jm_setLoadingPaths_2 jm_setLoadingPaths :jm_setClassLoader jm_setClassLoader :types_jm_setClassLoader_1 ["Any" "ClassLoader" ]  :jm_setClassLoader_1 jm_setClassLoader :jm_getResourceAsStream jm_getResourceAsStream :types_jm_getResourceAsStream_1 ["Any" "String" ]  :jm_getResourceAsStream_1 jm_getResourceAsStream :jm_getResourceAsStreamAtStart jm_getResourceAsStreamAtStart :types_jm_getResourceAsStreamAtStart_2 ["Any" "String" "INT" ]  :jm_getResourceAsStreamAtStart_2 jm_getResourceAsStreamAtStart :jm_addResource jm_addResource :types_jm_addResource_2 ["Any" "String" "Integer" ]  :jm_addResource_2 jm_addResource})
 
 

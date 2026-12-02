@@ -27,22 +27,22 @@
 
     
 (set jnew_1 (fn jnew_1 [_canvas]
-    (var this (table/setproto @{:jclass "RepaintRunnable" :f_canvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RepaintRunnable" :jname "org.allbinary.game.displayable.RepaintRunnable" :f_canvas nil} jproto))
+    (JR/initReceiver this ARunnable/jproto ARunnable/jnew_0)
     
-    (JR/superInit this (ARunnable/jnew_0))
         (set (this :f_canvas) _canvas)
     this))
     
 (set jm_run (fn jm_run [this]
         (try
             (do
-            (:jm_repaint (this :f_canvas))
-            (:jm_process (DisplayInfoSingleton/jm_getInstance)))
-            ([_e] (do
+            (JR/invoke (this :f_canvas) :jm_repaint)
+            (JR/invoke (DisplayInfoSingleton/jm_getInstance) :jm_process))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
             (var _logUtil (LogUtil/jm_getInstance))
-            (:jm_put _logUtil (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
+            (JR/invoke _logUtil :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
 
-(set jproto (table/setproto @{:jm_run jm_run} ARunnable/jproto))
+(set jproto (table/setproto @{:java-type "RepaintRunnable" :java-interfaces [] :jm_run jm_run :jm_run_0 jm_run} ARunnable/jproto))
 
 

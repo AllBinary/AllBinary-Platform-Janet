@@ -40,14 +40,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinarySensorManager" :f_logUtil nil :f_commonStrings nil :f_ORIENTATION_SENSOR_INPUT nil :f_ORIENTATION_TYPE nil :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinarySensorManager" :jname "org.allbinary.input.AllBinarySensorManager" :f_logUtil nil :f_commonStrings nil :f_ORIENTATION_SENSOR_INPUT nil :f_ORIENTATION_TYPE nil :f_list nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_ORIENTATION_SENSOR_INPUT "Orientation Sensor Input")
@@ -57,20 +56,19 @@
             (do
             (GyroSensorFactory/jm_init)
             (AccelerometerSensorFactory/jm_init))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
     this))
     
 (set jm_init (fn jm_init [this]
     nil))
     
 (set jm_getSensorNamesList (fn jm_getSensorNamesList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
     
 (set jm_shutdown (fn jm_shutdown [this]
     nil))
 
-(set jproto @{:jm_init jm_init :jm_getSensorNamesList jm_getSensorNamesList :jm_shutdown jm_shutdown})
+(set jproto @{:java-type "AllBinarySensorManager" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_getSensorNamesList jm_getSensorNamesList :jm_getSensorNamesList_0 jm_getSensorNamesList :jm_shutdown jm_shutdown :jm_shutdown_0 jm_shutdown})
 
 

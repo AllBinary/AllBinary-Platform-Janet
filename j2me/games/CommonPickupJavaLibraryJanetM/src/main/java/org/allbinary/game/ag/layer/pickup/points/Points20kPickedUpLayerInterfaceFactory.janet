@@ -46,22 +46,20 @@
         (set jcell_pickedUpLayerInterfaceFactoryInterface (jnew_0))))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Points20kPickedUpLayerInterfaceFactory" :f_pool nil} jproto))
-    (put this :f_pool (PointsLayerCircularStaticPool/jnew_2 (PointsLayerFactory/jnew_1 (JR/i32 (* (:jm_getCompetitionValue (GameConfigurationUtil/jm_getInstance)) 20000))) 1))
-        (JR/superInit this (PickedUpLayerInterfaceFactory/jnew_3 ((PickedUpLayerTypeFactory/jm_getInstance) :f_POINTS) (IconLayerFactory/jm_getInstance (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) ((PointsResources/jm_getInstance) :f_RESOURCE_2))) 10 10) (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) ((PointsResources/jm_getInstance) :f_RESOURCE_2)))))
+    (var this (JR/constructorTable @{:jclass "Points20kPickedUpLayerInterfaceFactory" :jname "org.allbinary.game.ag.layer.pickup.points.Points20kPickedUpLayerInterfaceFactory" :f_pool nil} jproto))
+        (JR/initReceiver this PickedUpLayerInterfaceFactory/jproto PickedUpLayerInterfaceFactory/jnew_3 ((PickedUpLayerTypeFactory/jm_getInstance) :f_POINTS) (IconLayerFactory/jm_getInstance (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get ((PointsResources/jm_getInstance) :f_RESOURCE_2)) :jm_getInstance 0) 10 10) (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get ((PointsResources/jm_getInstance) :f_RESOURCE_2)) :jm_getInstance 0))
+    (put this :f_pool (PointsLayerCircularStaticPool/jnew_2 (PointsLayerFactory/jnew_1 (JR/i32 (* (JR/invoke (GameConfigurationUtil/jm_getInstance) :jm_getCompetitionValue) 20000))) 1))
     this))
     
 (set jm_getTotal (fn jm_getTotal [this]
-    (label jreturn
-        (return jreturn 1))))
+        1))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_pickedUpLayerInterfaceFactoryInterface)))))
+        (jstatic_pickedUpLayerInterfaceFactoryInterface)))
     
 (set jm_process (fn jm_process [this _sourceLayerInterface]
-        (:jm_visit (this :f_pool) _sourceLayerInterface)))
+        (JR/invoke (this :f_pool) :jm_visit _sourceLayerInterface)))
 
-(set jproto (table/setproto @{:jm_getTotal jm_getTotal :jm_process jm_process} PickedUpLayerInterfaceFactory/jproto))
+(set jproto (table/setproto @{:java-type "Points20kPickedUpLayerInterfaceFactory" :java-interfaces ["PickupProcessorInterface" ] :jm_getTotal jm_getTotal :jm_getTotal_0 jm_getTotal :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryLayer" ]  :jm_process_1 jm_process} PickedUpLayerInterfaceFactory/jproto))
 
 

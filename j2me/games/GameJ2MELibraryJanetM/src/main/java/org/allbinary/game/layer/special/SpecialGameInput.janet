@@ -35,7 +35,7 @@
 (var jm_paintThreed nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SpecialGameInput"} jproto))
+    (var this (JR/constructorTable @{:jclass "SpecialGameInput" :jname "org.allbinary.game.layer.special.SpecialGameInput"} jproto))
     this))
 
     
@@ -81,6 +81,6 @@
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
     nil))
 
-(set jproto @{:jm_up jm_up :jm_down jm_down :jm_right jm_right :jm_left jm_left :jm_strafeLeft jm_strafeLeft :jm_strafeRight jm_strafeRight :jm_fire jm_fire :jm_special1 jm_special1 :jm_special2 jm_special2 :jm_special3 jm_special3 :jm_special4 jm_special4 :jm_special5 jm_special5 :jm_paint jm_paint :jm_paintThreed jm_paintThreed})
+(set jproto @{:java-type "SpecialGameInput" :java-interfaces ["SpecialGameInputInterface" ] :jm_up jm_up :jm_up_0 jm_up :jm_down jm_down :jm_down_0 jm_down :jm_right jm_right :jm_right_0 jm_right :jm_left jm_left :jm_left_0 jm_left :jm_strafeLeft jm_strafeLeft :jm_strafeLeft_0 jm_strafeLeft :jm_strafeRight jm_strafeRight :jm_strafeRight_0 jm_strafeRight :jm_fire jm_fire :types_jm_fire_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_fire_2 jm_fire :jm_special1 jm_special1 :types_jm_special1_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special1_2 jm_special1 :jm_special2 jm_special2 :types_jm_special2_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special2_2 jm_special2 :jm_special3 jm_special3 :types_jm_special3_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special3_2 jm_special3 :jm_special4 jm_special4 :types_jm_special4_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special4_2 jm_special4 :jm_special5 jm_special5 :types_jm_special5_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_special5_2 jm_special5 :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed})
 
 

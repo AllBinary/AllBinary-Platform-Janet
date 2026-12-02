@@ -32,13 +32,13 @@
 (set jsetstatic_NULL_CLOSEABLE (fn jsetstatic_NULL_CLOSEABLE [value] (set jcell_NULL_CLOSEABLE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullCloseable"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullCloseable" :jname "org.allbinary.logic.io.NullCloseable"} jproto))
     this))
 
     
 (set jm_close (fn jm_close [this]
     nil))
 
-(set jproto @{:jm_close jm_close})
+(set jproto @{:java-type "NullCloseable" :java-interfaces ["Closeable" ] :jm_close jm_close :jm_close_0 jm_close})
 
 

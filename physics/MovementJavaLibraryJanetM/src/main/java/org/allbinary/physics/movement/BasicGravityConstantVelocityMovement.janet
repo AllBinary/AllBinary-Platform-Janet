@@ -26,15 +26,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_speedBasicDecimal]
-    (var this (table/setproto @{:jclass "BasicGravityConstantVelocityMovement" :f_gravityUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicGravityConstantVelocityMovement" :jname "org.allbinary.physics.movement.BasicGravityConstantVelocityMovement" :f_gravityUtil nil} jproto))
+        (JR/initReceiver this BasicConstantVelocityMovement/jproto BasicConstantVelocityMovement/jnew_2 _speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke _speedBasicDecimal :jm_getUnscaled)) (JR/i32 (JR/invoke _speedBasicDecimal :jm_getUnscaled))))
     (put this :f_gravityUtil (GravityUtil/jm_getInstance))
-        (JR/superInit this (BasicConstantVelocityMovement/jnew_2 _speedBasicDecimal (VelocityProperties/jnew_2 (:jm_getUnscaled _speedBasicDecimal) (:jm_getUnscaled _speedBasicDecimal))))
     this))
     
 (set jm_process (fn jm_process [this _layer]
-        ((get BasicConstantVelocityMovement/jproto :jm_process) this _layer)
-        (:jm_process (this :f_gravityUtil) (:jm_getVelocityProperties this) ((this :f_gravityUtil) :f_GAME_GRAVITY_VELOCITY))))
+        (JR/invokeFrom BasicConstantVelocityMovement/jproto this :jm_process _layer)
+        (JR/invoke (this :f_gravityUtil) :jm_process (JR/invoke this :jm_getVelocityProperties) ((this :f_gravityUtil) :f_GAME_GRAVITY_VELOCITY))))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicConstantVelocityMovement/jproto))
+(set jproto (table/setproto @{:java-type "BasicGravityConstantVelocityMovement" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryGameLayer" ]  :jm_process_1 jm_process} BasicConstantVelocityMovement/jproto))
 
 

@@ -33,17 +33,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationFactoryImageScaleUtil" :f_imageScaleUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationFactoryImageScaleUtil" :jname "org.allbinary.image.AnimationFactoryImageScaleUtil" :f_imageScaleUtil nil} jproto))
     (put this :f_imageScaleUtil (ImageJ2MEScaleUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_createImage (fn jm_createImage [this _image _width _height _scaleWidth _scaleHeight]
-    (label jreturn
         (var _scaledImage nil)
         (if (and (not= _scaleWidth 0) (not= _scaleHeight 0))
             (do
@@ -55,27 +53,27 @@
                 (do
                 (var _scaledWidth (JR/d2i (* _scaleX _width)))
                 (var _scaledHeight (JR/d2i (* _scaleY _height)))
-                (set _scaledImage (:jm_scale (this :f_imageScaleUtil) _image _scaledWidth _scaledHeight)))))
+                (set _scaledImage (JR/invoke (this :f_imageScaleUtil) :jm_scale _image _scaledWidth _scaledHeight)))))
             (do
             (set _scaledImage _image)))
-        (return jreturn _scaledImage))))
+        _scaledImage))
     
 (set jm_processAdjust (fn jm_processAdjust [this _baseImageAnimationFactory]
-        (var _scaleProperties (:jm_getScalePropertiesP _baseImageAnimationFactory))
+        (var _scaleProperties (JR/invoke _baseImageAnimationFactory :jm_getScalePropertiesP))
         (if (and (not= (_scaleProperties :f_scaleWidth) 0) (not= (_scaleProperties :f_scaleHeight) 0))
             (do
-            (var _animationFactoryInitializationVisitor (:jm_getAnimationFactoryInitializationVisitorP _baseImageAnimationFactory))
+            (var _animationFactoryInitializationVisitor (JR/invoke _baseImageAnimationFactory :jm_getAnimationFactoryInitializationVisitorP))
             (var _scaleX (/ (_scaleProperties :f_scaleWidth) (_animationFactoryInitializationVisitor :f_width)))
             (var _scaleY (/ (_scaleProperties :f_scaleHeight) (_animationFactoryInitializationVisitor :f_height)))
             (if (or (and (= _scaleX 1.0) (= _scaleY 1.0)) (or (= _scaleX 0.0) (= _scaleY 0.0)))
                 (do
                 nil)
                 (do
-                (set (_animationFactoryInitializationVisitor :f_dx) (* (_animationFactoryInitializationVisitor :f_originalDx) _scaleX))
-                (set (_animationFactoryInitializationVisitor :f_dy) (* (_animationFactoryInitializationVisitor :f_originalDy) _scaleY)))))
+                (set (_animationFactoryInitializationVisitor :f_dx) (JR/d2i (* (_animationFactoryInitializationVisitor :f_originalDx) _scaleX)))
+                (set (_animationFactoryInitializationVisitor :f_dy) (JR/d2i (* (_animationFactoryInitializationVisitor :f_originalDy) _scaleY))))))
             (do
             nil))))
 
-(set jproto @{:jm_createImage jm_createImage :jm_processAdjust jm_processAdjust})
+(set jproto @{:java-type "AnimationFactoryImageScaleUtil" :java-interfaces [] :jm_createImage jm_createImage :types_jm_createImage_5 ["Any" "Image" "INT" "INT" "INT" "INT" ]  :jm_createImage_5 jm_createImage :jm_processAdjust jm_processAdjust :types_jm_processAdjust_1 ["Any" "BaseImageAnimationFactory" ]  :jm_processAdjust_1 jm_processAdjust})
 
 

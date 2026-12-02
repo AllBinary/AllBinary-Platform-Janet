@@ -22,13 +22,13 @@
 (var jm_getNextInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerInterfaceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerInterfaceFactoryInterface" :jname "org.allbinary.layer.LayerInterfaceFactoryInterface"} jproto))
     this))
 
     
 (set jm_getNextInstance (fn jm_getNextInstance [this _hashtable _x _y _z]
     (error (JR/newException "AbstractMethodError" "getNextInstance"))))
 
-(set jproto @{:jm_getNextInstance jm_getNextInstance})
+(set jproto @{:java-type "LayerInterfaceFactoryInterface" :java-interfaces [] :jm_getNextInstance jm_getNextInstance :types_jm_getNextInstance_4 ["Any" "ABHashtable" "INT" "INT" "INT" ]  :jm_getNextInstance_4 jm_getNextInstance})
 
 

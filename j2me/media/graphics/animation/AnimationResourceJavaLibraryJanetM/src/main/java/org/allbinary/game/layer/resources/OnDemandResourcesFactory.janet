@@ -24,18 +24,16 @@
 (var jm_remove nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OnDemandResourcesFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "OnDemandResourcesFactory" :jname "org.allbinary.game.layer.resources.OnDemandResourcesFactory"} jproto))
     this))
 
     
 (set jm_size (fn jm_size [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_remove (fn jm_remove [this _layerId]
-    (label jreturn
-        (return jreturn (OnDemandResources/jstatic_NULL_ON_DEMAND_RESOURCES)))))
+        (OnDemandResources/jstatic_NULL_ON_DEMAND_RESOURCES)))
 
-(set jproto @{:jm_size jm_size :jm_remove jm_remove})
+(set jproto @{:java-type "OnDemandResourcesFactory" :java-interfaces [] :jm_size jm_size :jm_size_0 jm_size :jm_remove jm_remove :jm_remove_1 jm_remove})
 
 

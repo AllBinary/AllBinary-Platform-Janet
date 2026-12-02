@@ -23,10 +23,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_anyType]
-    (var this (table/setproto @{:jclass "AnalogControllerConfigurationEvent"} jproto))
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
+    (var this (JR/constructorTable @{:jclass "AnalogControllerConfigurationEvent" :jname "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent"} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _anyType)
     this))
 
-(set jproto (table/setproto @{} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "AnalogControllerConfigurationEvent" :java-interfaces [] } AllBinaryEventObject/jproto))
 
 

@@ -25,15 +25,14 @@
 
     
 (set jnew_3 (fn jnew_3 [_image _sequenceArray _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "TopToBottomImageAnimationFactory"} jproto))
-        (JR/superInit this (BaseImageAnimationFactory/jnew_7 _image _sequenceArray (:jm_getWidth _image) (:jm_getHeight _image) 0 0 _animationBehaviorFactory))
+    (var this (JR/constructorTable @{:jclass "TopToBottomImageAnimationFactory" :jname "org.allbinary.animation.image.TopToBottomImageAnimationFactory"} jproto))
+        (JR/initReceiver this BaseImageAnimationFactory/jproto BaseImageAnimationFactory/jnew_7 _image _sequenceArray (JR/invoke _image :jm_getWidth) (JR/invoke _image :jm_getHeight) 0 0 _animationBehaviorFactory)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (var _scaledImage (JR/className (this :f_animationFactoryImageScaleUtil)))
-        (return jreturn (TopToBottomImageAnimation/jnew_3 _scaledImage (:jm_getSequenceArray this) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))
+        (var _scaledImage (JR/invoke (this :f_animationFactoryImageScaleUtil) :jm_createImage (JR/invoke this :jm_getImage) ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleWidth) ((this :f_scaleProperties) :f_scaleHeight)))
+        (TopToBottomImageAnimation/jnew_3 _scaledImage (JR/invoke this :jm_getSequenceArray) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
 
-(set jproto (table/setproto @{:jm_getInstance jm_getInstance} BaseImageAnimationFactory/jproto))
+(set jproto (table/setproto @{:java-type "TopToBottomImageAnimationFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance} BaseImageAnimationFactory/jproto))
 
 

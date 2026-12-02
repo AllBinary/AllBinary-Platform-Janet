@@ -32,19 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ItemPaintableFactory"} jproto))
-    (JR/superInit this (ItemPaintable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ItemPaintableFactory" :jname "org.allbinary.graphics.form.ItemPaintableFactory"} jproto))
+    (JR/initReceiver this ItemPaintable/jproto ItemPaintable/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInstanceItemPaintable (fn jm_getInstanceItemPaintable [this _paintableForm]
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto (table/setproto @{:jm_getInstanceItemPaintable jm_getInstanceItemPaintable} ItemPaintable/jproto))
+(set jproto (table/setproto @{:java-type "ItemPaintableFactory" :java-interfaces [] :jm_getInstanceItemPaintable jm_getInstanceItemPaintable :types_jm_getInstanceItemPaintable_1 ["Any" "PaintableForm" ]  :jm_getInstanceItemPaintable_1 jm_getInstanceItemPaintable} ItemPaintable/jproto))
 
 

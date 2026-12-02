@@ -23,13 +23,13 @@
 (var jm_onMovement nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TrackingEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "TrackingEventListenerInterface" :jname "org.allbinary.game.tracking.TrackingEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onMovement (fn jm_onMovement [this _trackingEvent]
     (error (JR/newException "AbstractMethodError" "onMovement"))))
 
-(set jproto @{:jm_onMovement jm_onMovement})
+(set jproto @{:java-type "TrackingEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onMovement jm_onMovement :types_jm_onMovement_1 ["Any" "TrackingEvent" ]  :jm_onMovement_1 jm_onMovement})
 
 

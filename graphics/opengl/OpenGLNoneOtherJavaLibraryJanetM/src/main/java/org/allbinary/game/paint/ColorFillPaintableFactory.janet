@@ -34,23 +34,21 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ColorFillPaintableFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ColorFillPaintableFactory" :jname "org.allbinary.game.paint.ColorFillPaintableFactory"} jproto))
     this))
 
     
 (set jm_getInstance_0 (fn jm_getInstance_0 []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInstance_2 (fn jm_getInstance_2 [this _basicColor _forThreedCanvas]
-    (label jreturn
-        (var _operatingSystem (:jm_getOperatingSystemInstance (OperatingSystemFactory/jm_getInstance_0)))
-        (if (:jm_isOverScan _operatingSystem)
+        (var _operatingSystem (JR/invoke (OperatingSystemFactory/jm_getInstance_0) :jm_getOperatingSystemInstance))
+        (if (JR/invoke _operatingSystem :jm_isOverScan)
             (do
-            (return jreturn (OverScanColorFillPaintable/jnew_1 _basicColor)))
+            (break (OverScanColorFillPaintable/jnew_1 _basicColor)))
             (do
-            (return jreturn (ColorFillPaintable/jnew_1 _basicColor)))))))
+            (break (ColorFillPaintable/jnew_1 _basicColor))))))
 
-(set jproto @{:jm_getInstance_2 jm_getInstance_2})
+(set jproto @{:java-type "ColorFillPaintableFactory" :java-interfaces [] :jm_getInstance_2 jm_getInstance_2 :types_jm_getInstance_2 ["Any" "BasicColor" "BOOLEAN" ] })
 
 

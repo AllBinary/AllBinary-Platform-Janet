@@ -22,13 +22,13 @@
 (var jm_accelerate nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AccelerateableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AccelerateableInterface" :jname "org.allbinary.game.physics.acceleration.AccelerateableInterface"} jproto))
     this))
 
     
 (set jm_accelerate (fn jm_accelerate [this _accelerate]
     (error (JR/newException "AbstractMethodError" "accelerate"))))
 
-(set jproto @{:jm_accelerate jm_accelerate})
+(set jproto @{:java-type "AccelerateableInterface" :java-interfaces [] :jm_accelerate jm_accelerate :types_jm_accelerate_1 ["Any" "BasicDecimal" ]  :jm_accelerate_1 jm_accelerate})
 
 

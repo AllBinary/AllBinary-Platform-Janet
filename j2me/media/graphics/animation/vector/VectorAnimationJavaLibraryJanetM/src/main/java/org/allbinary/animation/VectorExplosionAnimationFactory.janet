@@ -28,29 +28,27 @@
 
     
 (set jnew_2 (fn jnew_2 [_basicColor _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "VectorExplosionAnimationFactory" :f_vectorExplosionGenerator nil :f_basicColor nil :f_animationBehaviorFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorExplosionAnimationFactory" :jname "org.allbinary.animation.VectorExplosionAnimationFactory" :f_vectorExplosionGenerator nil :f_basicColor nil :f_animationBehaviorFactory nil} jproto))
     (put this :f_vectorExplosionGenerator (VectorExplosionGenerator/jm_getInstance))
     (put this :f_basicColor ((BasicColorFactory/jm_getInstance) :f_WHITE))
     
         (set (this :f_animationBehaviorFactory) _animationBehaviorFactory)
-        (:jm_setBasicColorP this _basicColor)
+        (JR/invoke this :jm_setBasicColorP _basicColor)
     this))
     
 (set jm_getInstanceAnimation (fn jm_getInstanceAnimation [this _animationInterface]
-    (label jreturn
         (var _vectorRotationAnimationInterface _animationInterface)
-        (var _frame (:jm_getFrame _vectorRotationAnimationInterface))
-        (var _framePoints (:jm_getPoints _vectorRotationAnimationInterface _frame))
-        (var _points (:jm_getInstance (this :f_vectorExplosionGenerator) _framePoints 6 ((this :f_vectorExplosionGenerator) :f_ROTATION)))
-        (return jreturn (VectorRotationAnimation/jnew_3 _points (:jm_getBasicColorP this) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))
+        (var _frame (JR/invoke _vectorRotationAnimationInterface :jm_getFrame))
+        (var _framePoints (JR/invoke _vectorRotationAnimationInterface :jm_getPoints _frame))
+        (var _points (JR/invoke (this :f_vectorExplosionGenerator) :jm_getInstance _framePoints 6 ((this :f_vectorExplosionGenerator) :f_ROTATION)))
+        (VectorRotationAnimation/jnew_3 _points (JR/invoke this :jm_getBasicColorP) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
         (set (this :f_basicColor) _basicColor)))
     
 (set jm_getBasicColorP (fn jm_getBasicColorP [this]
-    (label jreturn
-        (return jreturn (this :f_basicColor)))))
+        (this :f_basicColor)))
 
-(set jproto @{:jm_getInstanceAnimation jm_getInstanceAnimation :jm_setBasicColorP jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP})
+(set jproto @{:java-type "VectorExplosionAnimationFactory" :java-interfaces ["ProceduralAnimationInterfaceFactoryInterface" ] :jm_getInstanceAnimation jm_getInstanceAnimation :types_jm_getInstanceAnimation_1 ["Any" "Animation" ]  :jm_getInstanceAnimation_1 jm_getInstanceAnimation :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_getBasicColorP_0 jm_getBasicColorP})
 
 

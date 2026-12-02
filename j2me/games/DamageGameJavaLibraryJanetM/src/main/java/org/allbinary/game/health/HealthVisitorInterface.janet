@@ -22,13 +22,13 @@
 (var jm_visit nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HealthVisitorInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HealthVisitorInterface" :jname "org.allbinary.game.health.HealthVisitorInterface"} jproto))
     this))
 
     
 (set jm_visit (fn jm_visit [this _healthInterface]
     (error (JR/newException "AbstractMethodError" "visit"))))
 
-(set jproto @{:jm_visit jm_visit})
+(set jproto @{:java-type "HealthVisitorInterface" :java-interfaces [] :jm_visit jm_visit :types_jm_visit_1 ["Any" "HealthInterface" ]  :jm_visit_1 jm_visit})
 
 

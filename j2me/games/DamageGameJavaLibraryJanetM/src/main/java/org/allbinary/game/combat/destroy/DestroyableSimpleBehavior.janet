@@ -26,23 +26,22 @@
 
     
 (set jnew_1 (fn jnew_1 [_ownerLayer]
-    (var this (table/setproto @{:jclass "DestroyableSimpleBehavior" :f_ownerLayer nil :f_destroyed false} jproto))
+    (var this (JR/constructorTable @{:jclass "DestroyableSimpleBehavior" :jname "org.allbinary.game.combat.destroy.DestroyableSimpleBehavior" :f_ownerLayer nil :f_destroyed false} jproto))
+    (JR/initReceiver this DestroyableBaseBehavior/jproto DestroyableBaseBehavior/jnew_0)
     
     (put this :f_destroyed false)
-    (JR/superInit this (DestroyableBaseBehavior/jnew_0))
         (set (this :f_ownerLayer) _ownerLayer)
     this))
     
 (set jm_isDestroyed (fn jm_isDestroyed [this]
-    (label jreturn
-        (return jreturn (this :f_destroyed)))))
+        (this :f_destroyed)))
     
 (set jm_setDestroyed (fn jm_setDestroyed [this _destroyed]
         (set (this :f_destroyed) _destroyed)
-        (if (:jm_isDestroyed this)
+        (if (JR/invoke this :jm_isDestroyed)
             (do
-            (:jm_add (DestroyedLayerProcessor/jm_getInstance) (this :f_ownerLayer))))))
+            (JR/invoke (DestroyedLayerProcessor/jm_getInstance) :jm_add (this :f_ownerLayer))))))
 
-(set jproto (table/setproto @{:jm_isDestroyed jm_isDestroyed :jm_setDestroyed jm_setDestroyed} DestroyableBaseBehavior/jproto))
+(set jproto (table/setproto @{:java-type "DestroyableSimpleBehavior" :java-interfaces [] :jm_isDestroyed jm_isDestroyed :jm_isDestroyed_0 jm_isDestroyed :jm_setDestroyed jm_setDestroyed :jm_setDestroyed_1 jm_setDestroyed} DestroyableBaseBehavior/jproto))
 
 

@@ -26,7 +26,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_name _value]
-    (var this (table/setproto @{:jclass "PlayerType" :f_id 0 :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlayerType" :jname "org.allbinary.game.PlayerType" :f_id 0 :f_name nil} jproto))
     
     (put this :f_name ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
         (set (this :f_name) _name)
@@ -34,17 +34,14 @@
     this))
     
 (set jm_getId (fn jm_getId [this]
-    (label jreturn
-        (return jreturn (this :f_id)))))
+        (this :f_id)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_getName this)))))
+        (JR/invoke this :jm_getName)))
 
-(set jproto @{:jm_getId jm_getId :jm_getName jm_getName :jm_toString jm_toString})
+(set jproto @{:java-type "PlayerType" :java-interfaces [] :jm_getId jm_getId :jm_getId_0 jm_getId :jm_getName jm_getName :jm_getName_0 jm_getName :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

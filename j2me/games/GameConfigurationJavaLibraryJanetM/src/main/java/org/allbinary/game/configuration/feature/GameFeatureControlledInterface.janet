@@ -24,7 +24,7 @@
 (var jm_isLoadingLevel nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameFeatureControlledInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFeatureControlledInterface" :jname "org.allbinary.game.configuration.feature.GameFeatureControlledInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_isLoadingLevel (fn jm_isLoadingLevel [this _level]
     (error (JR/newException "AbstractMethodError" "isLoadingLevel"))))
 
-(set jproto @{:jm_init jm_init :jm_isFeature jm_isFeature :jm_isLoadingLevel jm_isLoadingLevel})
+(set jproto @{:java-type "GameFeatureControlledInterface" :java-interfaces [] :jm_init jm_init :jm_init_1 jm_init :jm_isFeature jm_isFeature :jm_isFeature_0 jm_isFeature :jm_isLoadingLevel jm_isLoadingLevel :jm_isLoadingLevel_1 jm_isLoadingLevel})
 
 

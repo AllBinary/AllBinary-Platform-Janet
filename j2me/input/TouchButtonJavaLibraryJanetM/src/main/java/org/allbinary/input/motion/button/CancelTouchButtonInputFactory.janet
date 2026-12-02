@@ -35,14 +35,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CancelTouchButtonInputFactory" :f_cancelInputArray nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CancelTouchButtonInputFactory" :jname "org.allbinary.input.motion.button.CancelTouchButtonInputFactory" :f_cancelInputArray nil} jproto))
     (put this :f_cancelInputArray (array/new-filled ((InputFactory/jm_getInstance) :f_MAX) nil))
         (var _basicTouchInputFactory (BasicTouchInputFactory/jm_getInstance))
         (do
@@ -51,16 +50,15 @@
                 (do
             (set ((this :f_cancelInputArray) _index) (_basicTouchInputFactory :f_NONE)))
                 (do (set _index (JR/i32 (- _index 1))))))
-        (set ((this :f_cancelInputArray) (JR/className (_basicTouchInputFactory :f_UP))) (_basicTouchInputFactory :f_DOWN))
-        (set ((this :f_cancelInputArray) (JR/className (_basicTouchInputFactory :f_DOWN))) (_basicTouchInputFactory :f_UP))
-        (set ((this :f_cancelInputArray) (JR/className (_basicTouchInputFactory :f_LEFT))) (_basicTouchInputFactory :f_RIGHT))
-        (set ((this :f_cancelInputArray) (JR/className (_basicTouchInputFactory :f_RIGHT))) (_basicTouchInputFactory :f_LEFT))
+        (set ((this :f_cancelInputArray) (JR/invoke (_basicTouchInputFactory :f_UP) :jm_getSourceId)) (_basicTouchInputFactory :f_DOWN))
+        (set ((this :f_cancelInputArray) (JR/invoke (_basicTouchInputFactory :f_DOWN) :jm_getSourceId)) (_basicTouchInputFactory :f_UP))
+        (set ((this :f_cancelInputArray) (JR/invoke (_basicTouchInputFactory :f_LEFT) :jm_getSourceId)) (_basicTouchInputFactory :f_RIGHT))
+        (set ((this :f_cancelInputArray) (JR/invoke (_basicTouchInputFactory :f_RIGHT) :jm_getSourceId)) (_basicTouchInputFactory :f_LEFT))
     this))
     
 (set jm_getCancel (fn jm_getCancel [this _touchButtonInput]
-    (label jreturn
-        (return jreturn ((this :f_cancelInputArray) (:jm_getSourceId _touchButtonInput))))))
+        ((this :f_cancelInputArray) (JR/invoke _touchButtonInput :jm_getSourceId))))
 
-(set jproto @{:jm_getCancel jm_getCancel})
+(set jproto @{:java-type "CancelTouchButtonInputFactory" :java-interfaces [] :jm_getCancel jm_getCancel :types_jm_getCancel_1 ["Any" "TouchButtonInput" ]  :jm_getCancel_1 jm_getCancel})
 
 

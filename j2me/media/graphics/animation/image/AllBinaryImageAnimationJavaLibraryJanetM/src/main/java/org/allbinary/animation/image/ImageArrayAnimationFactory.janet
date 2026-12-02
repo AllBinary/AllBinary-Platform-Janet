@@ -27,7 +27,7 @@
 
     
 (set jnew_4 (fn jnew_4 [_imageArray _dx _dy _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "ImageArrayAnimationFactory" :f_dx 0 :f_dy 0 :f_imageArray nil :f_animationBehaviorFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageArrayAnimationFactory" :jname "org.allbinary.animation.image.ImageArrayAnimationFactory" :f_dx 0 :f_dy 0 :f_imageArray nil :f_animationBehaviorFactory nil} jproto))
     (put this :f_dx 0)
     (put this :f_dy 0)
     
@@ -39,16 +39,15 @@
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
         (if (or (not= (this :f_dx) 0) (not= (this :f_dy) 0))
             (do
-            (return jreturn (AdjustedImageArrayAnimation/jnew_4 (this :f_imageArray) (this :f_dx) (this :f_dy) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))
+            (break (AdjustedImageArrayAnimation/jnew_4 (this :f_imageArray) (this :f_dx) (this :f_dy) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
             (do
-            (return jreturn (ImageArrayAnimation/jnew_2 (this :f_imageArray) (AnimationBehavior/jm_getInstance))))))))
+            (break (ImageArrayAnimation/jnew_2 (this :f_imageArray) (AnimationBehavior/jm_getInstance)))))))
     
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
     nil))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_setInitialScale jm_setInitialScale})
+(set jproto @{:java-type "ImageArrayAnimationFactory" :java-interfaces ["AnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale})
 
 

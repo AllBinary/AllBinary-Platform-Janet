@@ -33,18 +33,17 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LogConfigTypeFactory" :f_NO_DESCRIPTION nil :f_OS nil :f_FACTORYERROR nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LogConfigTypeFactory" :jname "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory" :f_NO_DESCRIPTION nil :f_OS nil :f_FACTORYERROR nil} jproto))
     (put this :f_NO_DESCRIPTION "No Description")
     (put this :f_OS (LogConfigType/jnew_2 "Operating System" (this :f_NO_DESCRIPTION)))
     (put this :f_FACTORYERROR (LogConfigType/jnew_2 "Factory Error" (this :f_NO_DESCRIPTION)))
-        (JR/className (LogConfigTypes/jstatic_LOGGING))
-        (JR/className (LogConfigTypes/jstatic_LOGGING))
+        (JR/invoke (LogConfigTypes/jstatic_LOGGING) :jm_add (this :f_OS))
+        (JR/invoke (LogConfigTypes/jstatic_LOGGING) :jm_add (this :f_FACTORYERROR))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "LogConfigTypeFactory" :java-interfaces [] })
 
 

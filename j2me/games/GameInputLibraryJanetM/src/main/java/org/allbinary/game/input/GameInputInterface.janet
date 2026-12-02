@@ -24,7 +24,7 @@
 (var jm_initInputProcessors nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInputInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInputInterface" :jname "org.allbinary.game.input.GameInputInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_initInputProcessors (fn jm_initInputProcessors [this]
     (error (JR/newException "AbstractMethodError" "initInputProcessors"))))
 
-(set jproto @{:jm_processInput jm_processInput :jm_initInputProcessors jm_initInputProcessors})
+(set jproto @{:java-type "GameInputInterface" :java-interfaces ["NamedInterface" ] :jm_processInput jm_processInput :types_jm_processInput_1 ["Any" "AllBinaryLayerManager" ]  :jm_processInput_1 jm_processInput :jm_initInputProcessors jm_initInputProcessors :jm_initInputProcessors_0 jm_initInputProcessors})
 
 

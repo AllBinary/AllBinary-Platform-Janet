@@ -31,11 +31,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AbeClientInformationData" :f_KEY nil :f_NAME nil :f_VERSION nil :f_SPECIALNAME nil :f_LICENSEID nil :f_LICENSE_TYPE nil :f_PREVIOUSLICENSEID nil :f_OSNAME nil :f_OSARCH nil :f_OSVERSION nil :f_OS nil :f_HARDWARE nil :f_LICENSESERVERS nil :f_NEWLICENSE nil :f_ISNEW nil :f_SPECIAL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AbeClientInformationData" :jname "org.allbinary.logic.system.security.licensing.AbeClientInformationData" :f_KEY nil :f_NAME nil :f_VERSION nil :f_SPECIALNAME nil :f_LICENSEID nil :f_LICENSE_TYPE nil :f_PREVIOUSLICENSEID nil :f_OSNAME nil :f_OSARCH nil :f_OSVERSION nil :f_OS nil :f_HARDWARE nil :f_LICENSESERVERS nil :f_NEWLICENSE nil :f_ISNEW nil :f_SPECIAL nil} jproto))
     (put this :f_KEY "KEY")
     (put this :f_NAME "NAME")
     (put this :f_VERSION "VERSION")
@@ -54,6 +53,6 @@
     (put this :f_SPECIAL "SPECIAL")
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "AbeClientInformationData" :java-interfaces [] })
 
 

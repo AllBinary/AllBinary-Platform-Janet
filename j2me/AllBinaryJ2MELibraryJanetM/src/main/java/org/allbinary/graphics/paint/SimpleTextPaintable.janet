@@ -33,7 +33,8 @@
 
     
 (set jnew_2 (fn jnew_2 [_text _basicColor]
-    (var this (table/setproto @{:jclass "SimpleTextPaintable" :f_displayInfoSingleton nil :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_text nil :f_basicColor nil :f_topScoresWidth 0 :f_fontHeight 0 :f_anchor 0} jproto))
+    (var this (JR/constructorTable @{:jclass "SimpleTextPaintable" :jname "org.allbinary.graphics.paint.SimpleTextPaintable" :f_displayInfoSingleton nil :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_text nil :f_basicColor nil :f_topScoresWidth 0 :f_fontHeight 0 :f_anchor 0} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     (put this :f_displayInfoSingleton (DisplayInfoSingleton/jm_getInstance))
     (put this :f_updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (put this :f_myFontProcessor (this :f_updateMyFontProcessor))
@@ -42,38 +43,35 @@
     (put this :f_topScoresWidth 0)
     (put this :f_fontHeight 0)
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_text) _text)
         (set (this :f_basicColor) _basicColor)
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
-        (set (this :f_topScoresWidth) (brshift (:jm_stringWidth _font (this :f_text)) 1))
-        (set (this :f_fontHeight) (:jm_getHeight _font))
+        (var _font (JR/invoke _graphics :jm_getFont))
+        (set (this :f_topScoresWidth) (brshift (JR/invoke _font :jm_stringWidth (this :f_text)) 1))
+        (set (this :f_fontHeight) (JR/invoke _font :jm_getHeight))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_process (this :f_myFontProcessor) _graphics)
-        (var _width ((:jm_getLast (this :f_displayInfoSingleton)) ((this :f_displayInfoSingleton) :f_WIDTH)))
-        (:jm_setColor _graphics (:jm_intValue (:jm_getBasicColorP this)))
-        (:jm_drawString _graphics (this :f_text) (JR/i32 (- (brshift _width 1) (this :f_topScoresWidth))) (this :f_fontHeight) (this :f_anchor))))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (var _width ((JR/invoke (this :f_displayInfoSingleton) :jm_getLast) ((this :f_displayInfoSingleton) :f_WIDTH)))
+        (JR/invoke _graphics :jm_setColor (JR/invoke (JR/invoke this :jm_getBasicColorP) :jm_intValue))
+        (JR/invoke _graphics :jm_drawString (this :f_text) (JR/i32 (- (brshift _width 1) (this :f_topScoresWidth))) (this :f_fontHeight) (this :f_anchor))))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
         (set (this :f_basicColor) _basicColor)))
     
 (set jm_getBasicColorP (fn jm_getBasicColorP [this]
-    (label jreturn
-        (return jreturn (this :f_basicColor)))))
+        (this :f_basicColor)))
     
 (set jm_setText (fn jm_setText [this _text]
         (set (this :f_text) _text)
         (set (this :f_myFontProcessor) (this :f_updateMyFontProcessor))))
     
 (set jm_getText (fn jm_getText [this]
-    (label jreturn
-        (return jreturn (this :f_text)))))
+        (this :f_text)))
 
-(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_paint jm_paint :jm_setBasicColorP jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_setText jm_setText :jm_getText jm_getText} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "SimpleTextPaintable" :java-interfaces ["UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_getBasicColorP_0 jm_getBasicColorP :jm_setText jm_setText :types_jm_setText_1 ["Any" "String" ]  :jm_setText_1 jm_setText :jm_getText jm_getText :jm_getText_0 jm_getText} Paintable/jproto))
 
 

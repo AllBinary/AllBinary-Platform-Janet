@@ -34,14 +34,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TrackballMotionGestureFactory" :f_LEFT nil :f_RIGHT nil :f_UP nil :f_DOWN nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TrackballMotionGestureFactory" :jname "org.allbinary.input.motion.gesture.TrackballMotionGestureFactory" :f_LEFT nil :f_RIGHT nil :f_UP nil :f_DOWN nil} jproto))
     
     
     
@@ -53,6 +52,6 @@
         (set (this :f_DOWN) (MotionGestureInput/jnew_2 (JR/i32 (- _MAX 29)) "D Trackball"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "TrackballMotionGestureFactory" :java-interfaces [] })
 
 

@@ -23,7 +23,7 @@
 (var jm_getGameState nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameStateCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameStateCompositeInterface" :jname "org.allbinary.game.state.GameStateCompositeInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_getGameState (fn jm_getGameState [this]
     (error (JR/newException "AbstractMethodError" "getGameState"))))
 
-(set jproto @{:jm_setGameState jm_setGameState :jm_getGameState jm_getGameState})
+(set jproto @{:java-type "GameStateCompositeInterface" :java-interfaces [] :jm_setGameState jm_setGameState :types_jm_setGameState_1 ["Any" "GameState" ]  :jm_setGameState_1 jm_setGameState :jm_getGameState jm_getGameState :jm_getGameState_0 jm_getGameState})
 
 

@@ -27,21 +27,20 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FilePathUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "FilePathUtil" :jname "org.allbinary.logic.io.file.FilePathUtil"} jproto))
     this))
     
 (set jm_adjust (fn jm_adjust [_path]
     (var _path _path)
-    (label jreturn
         (var _abPathData (AbPathData/jm_getInstance))
         (var _stringValidationUtil (StringValidationUtil/jm_getInstance))
         (var _filePathData (FilePathData/jm_getInstance))
-        (if (:jm_isEmpty _stringValidationUtil _path)
+        (if (JR/invoke _stringValidationUtil :jm_isEmpty _path)
             (do
-            (return jreturn (_filePathData :f_PATH_START))))
+            (break (_filePathData :f_PATH_START))))
         (set _path (JR/replace _path (_abPathData :f_SEPARATORCHAR) (_filePathData :f_SEPARATORCHAR)))
-        (return jreturn _path))))
+        (break _path)))
 
-(set jproto @{})
+(set jproto @{:java-type "FilePathUtil" :java-interfaces [] })
 
 

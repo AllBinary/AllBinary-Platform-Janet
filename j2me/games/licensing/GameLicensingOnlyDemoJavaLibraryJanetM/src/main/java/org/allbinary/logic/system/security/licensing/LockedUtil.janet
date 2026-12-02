@@ -32,22 +32,19 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LockedUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "LockedUtil" :jname "org.allbinary.logic.system.security.licensing.LockedUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_isLocked (fn jm_isLocked [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_isLockedFeature (fn jm_isLockedFeature [this _lockableFeatrue]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto @{:jm_isLocked jm_isLocked :jm_isLockedFeature jm_isLockedFeature})
+(set jproto @{:java-type "LockedUtil" :java-interfaces ["LockedUtilInterface" ] :jm_isLocked jm_isLocked :jm_isLocked_0 jm_isLocked :jm_isLockedFeature jm_isLockedFeature :types_jm_isLockedFeature_1 ["Any" "LockableFeature" ]  :jm_isLockedFeature_1 jm_isLockedFeature})
 
 

@@ -44,11 +44,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoDecimalTrigTable" :f_mathUtil nil :f_noDecimalSin nil :f_noDecimalCos nil :f_noDecimalTan nil :f_SCALE 0} jproto))
+    (var this (JR/constructorTable @{:jclass "NoDecimalTrigTable" :jname "org.allbinary.math.NoDecimalTrigTable" :f_mathUtil nil :f_noDecimalSin nil :f_noDecimalCos nil :f_noDecimalTan nil :f_SCALE 0} jproto))
     (put this :f_mathUtil (MathUtil/jm_getInstance))
     
     
@@ -56,9 +55,9 @@
     (put this :f_SCALE 10000)
         (var _TOTAL_ANGLE ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE))
         (var _MAX_VALUE (Integer/jstatic_MAX_VALUE))
-        (set (this :f_noDecimalSin) (array/new-filled _TOTAL_ANGLE 0))
-        (set (this :f_noDecimalCos) (array/new-filled _TOTAL_ANGLE 0))
-        (set (this :f_noDecimalTan) (array/new-filled (JR/i32 (+ _TOTAL_ANGLE 1)) 0))
+        (set (this :f_noDecimalSin) (JR/tagArray "J" (array/new-filled _TOTAL_ANGLE 0)))
+        (set (this :f_noDecimalCos) (JR/tagArray "J" (array/new-filled _TOTAL_ANGLE 0)))
+        (set (this :f_noDecimalTan) (JR/tagArray "J" (array/new-filled (JR/i32 (+ _TOTAL_ANGLE 1)) 0)))
         (set ((this :f_noDecimalSin) 0) 0)
         (set ((this :f_noDecimalSin) 1) 174)
         (set ((this :f_noDecimalSin) 2) 348)
@@ -1143,16 +1142,13 @@
     this))
     
 (set jm_sin (fn jm_sin [this _angle]
-    (label jreturn
-        (return jreturn ((this :f_noDecimalSin) _angle)))))
+        ((this :f_noDecimalSin) _angle)))
     
 (set jm_cos (fn jm_cos [this _angle]
-    (label jreturn
-        (return jreturn ((this :f_noDecimalCos) _angle)))))
+        ((this :f_noDecimalCos) _angle)))
     
 (set jm_tan (fn jm_tan [this _angle]
-    (label jreturn
-        (return jreturn ((this :f_noDecimalTan) _angle)))))
+        ((this :f_noDecimalTan) _angle)))
     
 (set jm_antiTan (fn jm_antiTan [this _dx _dy]
     (label jreturn
@@ -1165,7 +1161,7 @@
             (set _ratio (JR/ldiv (* (this :f_SCALE) _dxl) _dy))
             (if (and (<= _dx 0) (< _dy 0))
                 (do
-                (set _ratio (:jm_abslong (this :f_mathUtil) _ratio))))))
+                (set _ratio (JR/invoke (this :f_mathUtil) :jm_abslong _ratio))))))
         (if (and (>= _dx 0) (< _dy 0))
             (do
             (do
@@ -1217,32 +1213,31 @@
                     (return jreturn (JR/i16 _index)))))
                     (do (set _index (JR/i32 (- _index 1)))))))))))
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "Invalid Ratio: ")
-        (:jm_appendlong _stringBuffer _ratio)
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer ((PositionStrings/jm_getInstance) :f_DX_LABEL))
-        (:jm_appendint _stringBuffer _dx)
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer ((PositionStrings/jm_getInstance) :f_DX_LABEL))
-        (:jm_appendint _stringBuffer _dy)
-        (error (JR/newException "Exception" (:jm_toString _stringBuffer))))))
+        (JR/invoke _stringBuffer :jm_append "Invalid Ratio: ")
+        (JR/invoke _stringBuffer :jm_appendlong _ratio)
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append ((PositionStrings/jm_getInstance) :f_DX_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint _dx)
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append ((PositionStrings/jm_getInstance) :f_DX_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint _dy)
+        (error (JR/newException "Exception" (JR/invoke _stringBuffer :jm_toString))))))
     
 (set jm_antiTanDebug (fn jm_antiTanDebug [this _screenX _screenY _targetX _targetY]
-    (label jreturn
         (var _METHOD_NAME "antiTanDebug")
         (var _TARGET_ANGLE " Targeting angle: ")
         (var _stringMaker (StringMaker/jnew_0))
-        (PreLogUtil/jm_put (:jm_toString (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append _stringMaker "screenX: ") _screenX) " screenY: ") _screenY) " targetX: ") _targetX) " targetY: ") _targetY)) this _METHOD_NAME)
+        (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append "screenX: ") :jm_appendint _screenX) :jm_append " screenY: ") :jm_appendint _screenY) :jm_append " targetX: ") :jm_appendint _targetX) :jm_append " targetY: ") :jm_appendint _targetY) :jm_toString) this _METHOD_NAME)
         (var _targetX2 (JR/i32 (- _targetX)))
         (var _targetY2 (JR/i32 (- _targetY)))
         (var _screenX2 (JR/i32 (- _screenX)))
         (var _screenY2 (JR/i32 (- _screenY)))
-        (var _dx (array/new-filled 4 0))
+        (var _dx (JR/tagArray "I" (array/new-filled 4 0)))
         (set (_dx 0) (JR/i32 (- _screenX _targetX)))
         (set (_dx 1) (JR/i32 (- _screenX _targetX2)))
         (set (_dx 2) (JR/i32 (- _screenX2 _targetX)))
         (set (_dx 3) (JR/i32 (- _screenX2 _targetX2)))
-        (var _dy (array/new-filled 4 0))
+        (var _dy (JR/tagArray "I" (array/new-filled 4 0)))
         (set (_dy 0) (JR/i32 (- _screenY _targetY)))
         (set (_dy 1) (JR/i32 (- _screenY _targetY2)))
         (set (_dy 2) (JR/i32 (- _screenY2 _targetY)))
@@ -1258,15 +1253,15 @@
                 (var _index2 0)
                 (while (< _index2 (length _dy))
                     (do
-                (set _angleOfTarget (:jm_antiTan this (_dx _index) (_dy _index2)))
-                (set _angle (:jm_getAt _angleFactory _angleOfTarget))
-                (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                (PreLogUtil/jm_put (:jm_toString (:jm_appendshort (:jm_append (:jm_appendshort (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append _stringMaker ((CommonLabels/jm_getInstance) :f_INDEX_LABEL)) _index) " index2: ") _index2) ((PositionStrings/jm_getInstance) :f_DX_LABEL)) (_dx _index)) ((PositionStrings/jm_getInstance) :f_DY_LABEL)) (_dy _index2)) _TARGET_ANGLE) _angleOfTarget) ((CommonSeps/jm_getInstance) :f_EQUALS)) (JR/i16 (:jm_getValue _angle)))) this _METHOD_NAME))
+                (set _angleOfTarget (JR/invoke this :jm_antiTan (_dx _index) (_dy _index2)))
+                (set _angle (JR/invoke _angleFactory :jm_getAt _angleOfTarget))
+                (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append ((CommonLabels/jm_getInstance) :f_INDEX_LABEL)) :jm_appendint _index) :jm_append " index2: ") :jm_appendint _index2) :jm_append ((PositionStrings/jm_getInstance) :f_DX_LABEL)) :jm_appendint (_dx _index)) :jm_append ((PositionStrings/jm_getInstance) :f_DY_LABEL)) :jm_appendint (_dy _index2)) :jm_append _TARGET_ANGLE) :jm_appendshort _angleOfTarget) :jm_append ((CommonSeps/jm_getInstance) :f_EQUALS)) :jm_appendshort (JR/invoke _angle :jm_getValue)) :jm_toString) this _METHOD_NAME))
                     (do (set _index2 (JR/i32 (+ _index2 1)))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (set _angleOfTarget (:jm_antiTan this (_dx 0) (_dy 0)))
-        (return jreturn _angleOfTarget))))
+        (set _angleOfTarget (JR/invoke this :jm_antiTan (_dx 0) (_dy 0)))
+        _angleOfTarget))
 
-(set jproto @{:jm_sin jm_sin :jm_cos jm_cos :jm_tan jm_tan :jm_antiTan jm_antiTan :jm_antiTanDebug jm_antiTanDebug})
+(set jproto @{:java-type "NoDecimalTrigTable" :java-interfaces [] :jm_sin jm_sin :jm_sin_1 jm_sin :jm_cos jm_cos :jm_cos_1 jm_cos :jm_tan jm_tan :jm_tan_1 jm_tan :jm_antiTan jm_antiTan :jm_antiTan_2 jm_antiTan :jm_antiTanDebug jm_antiTanDebug :jm_antiTanDebug_4 jm_antiTanDebug})
 
 

@@ -14,18 +14,18 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ARectangleFilledAnimation" :f_x 0 :f_y 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ARectangleFilledAnimation" :jname "org.allbinary.animation.vector.ARectangleFilledAnimation" :f_x 0 :f_y 0} jproto))
+        (JR/initReceiver this RectangleFilledAnimation/jproto RectangleFilledAnimation/jnew_3 0 0 ((BasicColorFactory/jm_getInstance) :f_BLACK))
     
     
-        (JR/superInit this (RectangleFilledAnimation/jnew_3 0 0 ((BasicColorFactory/jm_getInstance) :f_BLACK)))
     this))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
     nil))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _unusedX _unusedY]
-        ((get RectangleFilledAnimation/jproto :jm_paintXY) this _graphics (this :f_x) (this :f_y))))
+        (JR/invokeFrom RectangleFilledAnimation/jproto this :jm_paintXY _graphics (this :f_x) (this :f_y))))
 
-(set jproto (table/setproto @{:jm_nextFrame jm_nextFrame :jm_paintXY jm_paintXY} RectangleFilledAnimation/jproto))
+(set jproto (table/setproto @{:java-type "ARectangleFilledAnimation" :java-interfaces [] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} RectangleFilledAnimation/jproto))
 
 

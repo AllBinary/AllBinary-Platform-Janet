@@ -32,21 +32,19 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DistanceUtil" :f_mathUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DistanceUtil" :jname "org.allbinary.math.DistanceUtil" :f_mathUtil nil} jproto))
     (put this :f_mathUtil (MathUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getDistance (fn jm_getDistance [this _x1 _y1 _x2 _y2]
-    (label jreturn
         (var _dx (JR/i32 (- _x1 _x2)))
         (var _dy (JR/i32 (- _y1 _y2)))
-        (return jreturn (:jm_sqrt (this :f_mathUtil) (JR/i32 (+ (JR/i32 (* _dx _dx)) (JR/i32 (* _dy _dy)))))))))
+        (JR/invoke (this :f_mathUtil) :jm_sqrt (JR/i32 (+ (JR/i32 (* _dx _dx)) (JR/i32 (* _dy _dy)))))))
 
-(set jproto @{:jm_getDistance jm_getDistance})
+(set jproto @{:java-type "DistanceUtil" :java-interfaces [] :jm_getDistance jm_getDistance :jm_getDistance_4 jm_getDistance})
 
 

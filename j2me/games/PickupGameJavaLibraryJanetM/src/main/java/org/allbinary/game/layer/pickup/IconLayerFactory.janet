@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "IconLayerFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "IconLayerFactory" :jname "org.allbinary.game.layer.pickup.IconLayerFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [_animationInterface _width _height]
-    (label jreturn
-        (return jreturn (IconLayer/jnew_3 _animationInterface _width _height)))))
+        (IconLayer/jnew_3 _animationInterface _width _height)))
 
-(set jproto @{})
+(set jproto @{:java-type "IconLayerFactory" :java-interfaces [] })
 
 

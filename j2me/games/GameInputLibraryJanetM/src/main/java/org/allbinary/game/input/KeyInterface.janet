@@ -25,7 +25,7 @@
 (var jm_keyReleasedByDevice nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "KeyInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "KeyInterface" :jname "org.allbinary.game.input.KeyInterface"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_keyReleasedByDevice (fn jm_keyReleasedByDevice [this _keyCode _deviceId]
     (error (JR/newException "AbstractMethodError" "keyReleasedByDevice"))))
 
-(set jproto @{:jm_keyPressed jm_keyPressed :jm_keyReleased jm_keyReleased :jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice})
+(set jproto @{:java-type "KeyInterface" :java-interfaces [] :jm_keyPressed jm_keyPressed :jm_keyPressed_1 jm_keyPressed :jm_keyReleased jm_keyReleased :jm_keyReleased_1 jm_keyReleased :jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyPressedByDevice_2 jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice :jm_keyReleasedByDevice_2 jm_keyReleasedByDevice})
 
 

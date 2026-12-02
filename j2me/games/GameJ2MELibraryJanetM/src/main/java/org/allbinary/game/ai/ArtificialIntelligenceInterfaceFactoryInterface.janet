@@ -22,13 +22,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligenceInterfaceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligenceInterfaceFactoryInterface" :jname "org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _hashtable _ownerLayerInterface _gameInput]
     (error (JR/newException "AbstractMethodError" "getInstance"))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "ArtificialIntelligenceInterfaceFactoryInterface" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_3 ["Any" "ABHashtable" "AllBinaryLayer" "GameInput" ]  :jm_getInstance_3 jm_getInstance})
 
 

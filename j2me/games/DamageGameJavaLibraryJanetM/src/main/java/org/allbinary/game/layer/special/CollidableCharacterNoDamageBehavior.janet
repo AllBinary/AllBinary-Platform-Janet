@@ -27,23 +27,23 @@
 
     
 (set jnew_1 (fn jnew_1 [_collidable]
-    (var this (table/setproto @{:jclass "CollidableCharacterNoDamageBehavior"} jproto))
-        (JR/superInit this (CollidableDestroyableDamageableBehavior/jnew_1 _collidable))
+    (var this (JR/constructorTable @{:jclass "CollidableCharacterNoDamageBehavior" :jname "org.allbinary.game.layer.special.CollidableCharacterNoDamageBehavior"} jproto))
+        (JR/initReceiver this CollidableDestroyableDamageableBehavior/jproto CollidableDestroyableDamageableBehavior/jnew_1 _collidable)
     this))
     
 (set jm_collide (fn jm_collide [this _ownerLayer _collidableInterfaceCompositeInterface]
         (var _collisionTypeFactory (CollisionTypeFactory/jm_getInstance))
-        (var _collisionType (JR/className (:jm_getCollidableInferface _collidableInterfaceCompositeInterface)))
+        (var _collisionType (JR/invoke (JR/invoke _collidableInterfaceCompositeInterface :jm_getCollidableInferface) :jm_getCollisionTypeWith _ownerLayer))
         (if (= _collisionType (_collisionTypeFactory :f_PICKUP))
             (do
             (var _collidableDestroyableDamageableLayer _ownerLayer)
-            (JR/className (:jm_getPickupBehavior _collidableDestroyableDamageableLayer)))
+            (JR/invoke (JR/invoke _collidableDestroyableDamageableLayer :jm_getPickupBehavior) :jm_doPickupLayer _collidableInterfaceCompositeInterface))
             (do
             nil))))
     
 (set jm_collideInterface (fn jm_collideInterface [this _ownerLayer _collidableInterfaceCompositeInterface]
         (ForcedLogUtil/jm_log ((this :f_commonStrings) :f_NOT_IMPLEMENTED) this)))
 
-(set jproto (table/setproto @{:jm_collide jm_collide :jm_collideInterface jm_collideInterface} CollidableDestroyableDamageableBehavior/jproto))
+(set jproto (table/setproto @{:java-type "CollidableCharacterNoDamageBehavior" :java-interfaces [] :jm_collide jm_collide :types_jm_collide_2 ["Any" "CollidableCompositeLayer" "CollidableCompositeLayer" ]  :jm_collide_2 jm_collide :jm_collideInterface jm_collideInterface :types_jm_collideInterface_2 ["Any" "CollidableCompositeLayer" "CollidableInterfaceCompositeInterface" ]  :jm_collideInterface_2 jm_collideInterface} CollidableDestroyableDamageableBehavior/jproto))
 
 

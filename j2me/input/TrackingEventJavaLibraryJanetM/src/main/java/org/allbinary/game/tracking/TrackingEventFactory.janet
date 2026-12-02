@@ -25,13 +25,12 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TrackingEventFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "TrackingEventFactory" :jname "org.allbinary.game.tracking.TrackingEventFactory"} jproto))
     this))
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (TrackingEvent/jnew_1 (TrackingEventHandler/jm_getInstance))))))
+        (TrackingEvent/jnew_1 (TrackingEventHandler/jm_getInstance))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "TrackingEventFactory" :java-interfaces ["AllBinaryEventObjectFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

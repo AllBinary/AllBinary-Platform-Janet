@@ -40,40 +40,38 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "StreamUtil" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "StreamUtil" :jname "org.allbinary.logic.io.StreamUtil" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
     
 (set jm_get (fn jm_get [this _inputStream _outputStream _buffer]
-    (label jreturn
         (var _len 0)
         (do
             (var jbreak false)
             (while (and (not jbreak) true)
                 (label jcontinue
-            (set _len (:jm_read _inputStream _buffer 0 (length _buffer)))
+            (set _len (JR/invoke _inputStream :jm_read _buffer 0 (length _buffer)))
             (if (not= _len (JR/i32 (- 1)))
                 (do
                 nil)
                 (do
                 (do (set jbreak true) (return jcontinue))))
-            (:jm_write _outputStream _buffer 0 _len))))
-        (return jreturn _outputStream))))
+            (JR/invoke _outputStream :jm_write _buffer 0 _len))))
+        _outputStream))
     
 (set jm_getByteArray (fn jm_getByteArray [this _inputStream _outputStream2 _byteArray]
     (label jreturn
         (var _outputStream _outputStream2)
         (defer (do
-            (:jm_close this _outputStream))
+            (JR/invoke this :jm_close _outputStream))
             (try
             (do
-            (:jm_get this _inputStream _outputStream _byteArray)
-            (return jreturn (:jm_toByteArray _outputStream)))
-            ([_e] (do
+            (JR/invoke this :jm_get _inputStream _outputStream _byteArray)
+            (return jreturn (JR/invoke _outputStream :jm_toByteArray)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error _e))))))))
     
 (set jm_close (fn jm_close [this _closeable]
@@ -82,13 +80,13 @@
             (do
             (if (not (nil? _closeable))
                 (do
-                (:jm_close _closeable)))
+                (JR/invoke _closeable :jm_close)))
             (return jreturn true))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CLOSE) _e)
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CLOSE) _e)
             (return jreturn false)))))))
 
-(set jproto @{:jm_get jm_get :jm_getByteArray jm_getByteArray :jm_close jm_close})
+(set jproto @{:java-type "StreamUtil" :java-interfaces [] :jm_get jm_get :types_jm_get_3 ["Any" "InputStream" "OutputStream" "[B" ]  :jm_get_3 jm_get :jm_getByteArray jm_getByteArray :types_jm_getByteArray_3 ["Any" "InputStream" "ByteArrayOutputStream" "[B" ]  :jm_getByteArray_3 jm_getByteArray :jm_close jm_close :types_jm_close_1 ["Any" "Closeable" ]  :jm_close_1 jm_close})
 
 

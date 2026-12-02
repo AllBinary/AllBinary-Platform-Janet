@@ -42,11 +42,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance [_point]
-    (label jreturn
-        (return jreturn (jnew_3 (:jm_getX _point) (:jm_getY _point) (:jm_getZ _point))))))
+        (jnew_3 (JR/invoke _point :jm_getX) (JR/invoke _point :jm_getY) (JR/invoke _point :jm_getZ))))
     
 (set jnew_3 (fn jnew_3 [_x _y _z]
-    (var this (table/setproto @{:jclass "GPoint" :f_x 0 :f_y 0 :f_z 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GPoint" :jname "org.allbinary.graphics.GPoint" :f_x 0 :f_y 0 :f_z 0} jproto))
     
     
     
@@ -56,48 +55,40 @@
     this))
     
 (set jm_getX (fn jm_getX [this]
-    (label jreturn
-        (return jreturn (this :f_x)))))
+        (this :f_x)))
     
 (set jm_getY (fn jm_getY [this]
-    (label jreturn
-        (return jreturn (this :f_y)))))
+        (this :f_y)))
     
 (set jm_getZ (fn jm_getZ [this]
-    (label jreturn
-        (return jreturn (this :f_z)))))
+        (this :f_z)))
     
 (set jm_getRawX (fn jm_getRawX [this]
-    (label jreturn
-        (return jreturn (this :f_x)))))
+        (this :f_x)))
     
 (set jm_getRawY (fn jm_getRawY [this]
-    (label jreturn
-        (return jreturn (this :f_y)))))
+        (this :f_y)))
     
 (set jm_getRawZ (fn jm_getRawZ [this]
-    (label jreturn
-        (return jreturn (this :f_z)))))
+        (this :f_z)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (jm_toStringStatic (:jm_getX this) (:jm_getY this) (:jm_getZ this))))))
+        (jm_toStringStatic (JR/invoke this :jm_getX) (JR/invoke this :jm_getY) (JR/invoke this :jm_getZ))))
     
 (set jm_toStringStatic (fn jm_toStringStatic [_x _y _z]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (var _positionStrings (PositionStrings/jm_getInstance))
-        (:jm_append _stringBuffer (jstatic_POINT_LABEL))
-        (:jm_append _stringBuffer (_positionStrings :f_X_LABEL))
-        (:jm_appendint _stringBuffer _x)
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_Y_LABEL))
-        (:jm_appendint _stringBuffer _y)
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_Z_LABEL))
-        (:jm_appendint _stringBuffer _z)
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append (jstatic_POINT_LABEL))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_X_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint _x)
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Y_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint _y)
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Z_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint _z)
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_getX jm_getX :jm_getY jm_getY :jm_getZ jm_getZ :jm_getRawX jm_getRawX :jm_getRawY jm_getRawY :jm_getRawZ jm_getRawZ :jm_toString jm_toString})
+(set jproto @{:java-type "GPoint" :java-interfaces [] :jm_getX jm_getX :jm_getX_0 jm_getX :jm_getY jm_getY :jm_getY_0 jm_getY :jm_getZ jm_getZ :jm_getZ_0 jm_getZ :jm_getRawX jm_getRawX :jm_getRawX_0 jm_getRawX :jm_getRawY jm_getRawY :jm_getRawY_0 jm_getRawY :jm_getRawZ jm_getRawZ :jm_getRawZ_0 jm_getRawZ :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

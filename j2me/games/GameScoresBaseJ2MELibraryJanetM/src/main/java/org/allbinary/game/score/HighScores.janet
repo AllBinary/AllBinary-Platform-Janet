@@ -36,7 +36,7 @@
 
     
 (set jnew_3 (fn jnew_3 [_name _heading _columnTwoHeading]
-    (var this (table/setproto @{:jclass "HighScores" :f_orderedHighScoresList nil :f_name nil :f_heading nil :f_columnOneHeading nil :f_columnTwoHeading nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScores" :jname "org.allbinary.game.score.HighScores" :f_orderedHighScoresList nil :f_name nil :f_heading nil :f_columnOneHeading nil :f_columnTwoHeading nil} jproto))
     (put this :f_orderedHighScoresList (BasicArrayListD/jnew_0))
     
     
@@ -51,46 +51,38 @@
         (set (this :f_orderedHighScoresList) _orderedHighScoresList)))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (this :f_orderedHighScoresList)))))
+        (this :f_orderedHighScoresList)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_getTotal (fn jm_getTotal [this]
-    (label jreturn
-        (return jreturn (:jm_size (:jm_getList this))))))
+        (JR/invoke (JR/invoke this :jm_getList) :jm_size)))
     
 (set jm_addHighScore (fn jm_addHighScore [this _newHighScore]
-        (:jm_add (this :f_orderedHighScoresList) _newHighScore)))
+        (JR/invoke (this :f_orderedHighScoresList) :jm_add _newHighScore)))
     
 (set jm_getHeading (fn jm_getHeading [this]
-    (label jreturn
-        (return jreturn (this :f_heading)))))
+        (this :f_heading)))
     
 (set jm_getColumnOneHeading (fn jm_getColumnOneHeading [this]
-    (label jreturn
-        (return jreturn (this :f_columnOneHeading)))))
+        (this :f_columnOneHeading)))
     
 (set jm_getColumnTwoHeading (fn jm_getColumnTwoHeading [this]
-    (label jreturn
-        (return jreturn (this :f_columnTwoHeading)))))
+        (this :f_columnTwoHeading)))
     
 (set jm_isBestScore (fn jm_isBestScore [this _newHighScore]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "HighScores: ")
-        (:jm_append _stringBuffer (this :f_heading))
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer ((CommonLabels/jm_getInstance) :f_TOTAL_LABEL))
-        (:jm_appendint _stringBuffer (:jm_size (this :f_orderedHighScoresList)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "HighScores: ")
+        (JR/invoke _stringBuffer :jm_append (this :f_heading))
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append ((CommonLabels/jm_getInstance) :f_TOTAL_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke (this :f_orderedHighScoresList) :jm_size))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_setList jm_setList :jm_getList jm_getList :jm_getName jm_getName :jm_getTotal jm_getTotal :jm_addHighScore jm_addHighScore :jm_getHeading jm_getHeading :jm_getColumnOneHeading jm_getColumnOneHeading :jm_getColumnTwoHeading jm_getColumnTwoHeading :jm_isBestScore jm_isBestScore :jm_toString jm_toString})
+(set jproto @{:java-type "HighScores" :java-interfaces ["HighScoresInterface" ] :jm_setList jm_setList :types_jm_setList_1 ["Any" "BasicArrayList" ]  :jm_setList_1 jm_setList :jm_getList jm_getList :jm_getList_0 jm_getList :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getTotal jm_getTotal :jm_getTotal_0 jm_getTotal :jm_addHighScore jm_addHighScore :types_jm_addHighScore_1 ["Any" "HighScore" ]  :jm_addHighScore_1 jm_addHighScore :jm_getHeading jm_getHeading :jm_getHeading_0 jm_getHeading :jm_getColumnOneHeading jm_getColumnOneHeading :jm_getColumnOneHeading_0 jm_getColumnOneHeading :jm_getColumnTwoHeading jm_getColumnTwoHeading :jm_getColumnTwoHeading_0 jm_getColumnTwoHeading :jm_isBestScore jm_isBestScore :types_jm_isBestScore_1 ["Any" "HighScore" ]  :jm_isBestScore_1 jm_isBestScore :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

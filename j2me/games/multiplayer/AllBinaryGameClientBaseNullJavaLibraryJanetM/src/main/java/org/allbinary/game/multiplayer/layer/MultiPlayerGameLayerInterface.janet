@@ -22,13 +22,13 @@
 (var jm_getMultiplayerBehavior nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MultiPlayerGameLayerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "MultiPlayerGameLayerInterface" :jname "org.allbinary.game.multiplayer.layer.MultiPlayerGameLayerInterface"} jproto))
     this))
 
     
 (set jm_getMultiplayerBehavior (fn jm_getMultiplayerBehavior [this]
     (error (JR/newException "AbstractMethodError" "getMultiplayerBehavior"))))
 
-(set jproto @{:jm_getMultiplayerBehavior jm_getMultiplayerBehavior})
+(set jproto @{:java-type "MultiPlayerGameLayerInterface" :java-interfaces [] :jm_getMultiplayerBehavior jm_getMultiplayerBehavior :jm_getMultiplayerBehavior_0 jm_getMultiplayerBehavior})
 
 

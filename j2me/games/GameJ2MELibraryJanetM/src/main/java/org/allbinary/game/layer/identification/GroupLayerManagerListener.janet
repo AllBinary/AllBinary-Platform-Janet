@@ -54,75 +54,69 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GroupLayerManagerListener" :f_logUtil nil :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GroupLayerManagerListener" :jname "org.allbinary.game.layer.identification.GroupLayerManagerListener" :f_logUtil nil :f_list nil} jproto))
+    (JR/initReceiver this LayerManagerEventListener/jproto LayerManagerEventListener/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_list (BasicArrayListD/jnew_0))
-    (JR/superInit this (LayerManagerEventListener/jnew_0))
-        (:jm_addListener (LayerManagerEventHandler/jm_getInstance) this)
+        (JR/invoke (LayerManagerEventHandler/jm_getInstance) :jm_addListener this)
     this))
     
 (set jm_clear (fn jm_clear [this]
         (var _groupList nil)
-        (var _size (:jm_size (this :f_list)))
+        (var _size (JR/invoke (this :f_list) :jm_size))
         (do
             (var _index (JR/i32 (- _size 1)))
             (while (>= _index 0)
                 (do
             (set _groupList (((this :f_list) :f_objectArray) _index))
-            (:jm_clear _groupList))
+            (JR/invoke _groupList :jm_clear))
                 (do (set _index (JR/i32 (- _index 1))))))))
     
 (set jm_getGroupSizeFromInterface (fn jm_getGroupSizeFromInterface [this _groupInterfaceCompositeInterface]
-    (label jreturn
-        (var _groupInterfaceArray (:jm_getGroupInterface _groupInterfaceCompositeInterface))
-        (return jreturn (:jm_getGroupSize this (_groupInterfaceArray 0))))))
+        (var _groupInterfaceArray (JR/invoke _groupInterfaceCompositeInterface :jm_getGroupInterface))
+        (JR/invoke this :jm_getGroupSize (_groupInterfaceArray 0))))
     
 (set jm_getGroupSize (fn jm_getGroupSize [this _groupInterface]
-    (label jreturn
-        (var _id (:jm_getGroupId _groupInterface))
-        (return jreturn (:jm_getGroupSizeById this _id)))))
+        (var _id (JR/invoke _groupInterface :jm_getGroupId))
+        (JR/invoke this :jm_getGroupSizeById _id)))
     
 (set jm_getList (fn jm_getList [this _groupInterface]
-    (label jreturn
-        (var _id (:jm_getGroupId _groupInterface))
-        (return jreturn (:jm_getListById this _id)))))
+        (var _id (JR/invoke _groupInterface :jm_getGroupId))
+        (JR/invoke this :jm_getListById _id)))
     
 (set jm_getListById (fn jm_getListById [this _groupId]
-    (label jreturn
         (var _groupList (((this :f_list) :f_objectArray) _groupId))
-        (return jreturn _groupList))))
+        _groupList))
     
 (set jm_getGroupSizeById (fn jm_getGroupSizeById [this _groupId]
-    (label jreturn
         (var _groupList (((this :f_list) :f_objectArray) _groupId))
-        (var _size (:jm_size _groupList))
-        (return jreturn _size))))
+        (var _size (JR/invoke _groupList :jm_size))
+        _size))
     
 (set jm_areAllOtherGroupsEmpty (fn jm_areAllOtherGroupsEmpty [this _groupInterface]
     (label jreturn
-        (var _id (:jm_getGroupId _groupInterface))
-        (var _size (:jm_size (this :f_list)))
+        (var _id (JR/invoke _groupInterface :jm_getGroupId))
+        (var _size (JR/invoke (this :f_list) :jm_size))
         (do
             (var _index (JR/i32 (- _size 1)))
             (while (>= _index 0)
                 (do
             (if (not= _id _index)
                 (do
-                (var _groupSize (:jm_getGroupSizeById this _index))
+                (var _groupSize (JR/invoke this :jm_getGroupSizeById _index))
                 (if (not= _groupSize 0)
                     (do
-                    (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "Group Size: ") _groupSize)) this "areAllOtherGroupsEmpty")
+                    (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Group Size: ") :jm_appendint _groupSize) :jm_toString) this "areAllOtherGroupsEmpty")
                     (return jreturn false))))))
                 (do (set _index (JR/i32 (- _index 1))))))
         (return jreturn true))))
     
 (set jm_isIdInList (fn jm_isIdInList [this _id _excludeGroupList]
     (label jreturn
-        (var _size (:jm_size _excludeGroupList))
+        (var _size (JR/invoke _excludeGroupList :jm_size))
         (var _groupInterfaceArray nil)
         (var _groupInterface nil)
         (var _groupId 0)
@@ -137,7 +131,7 @@
                 (while (< _index2 _size2)
                     (do
                 (set _groupInterface (_groupInterfaceArray _index2))
-                (set _groupId (:jm_getGroupId _groupInterface))
+                (set _groupId (JR/invoke _groupInterface :jm_getGroupId))
                 (if (= _groupId _id)
                     (do
                     (return jreturn true))))
@@ -147,14 +141,14 @@
     
 (set jm_areAllOtherGroupsLessThan (fn jm_areAllOtherGroupsLessThan [this _excludeGroupList _maxSize]
     (label jreturn
-        (var _size (:jm_size (this :f_list)))
+        (var _size (JR/invoke (this :f_list) :jm_size))
         (do
             (var _index (JR/i32 (- _size 1)))
             (while (>= _index 0)
                 (do
-            (if (not (:jm_isIdInList this _index _excludeGroupList))
+            (if (not (JR/invoke this :jm_isIdInList _index _excludeGroupList))
                 (do
-                (var _groupSize (:jm_getGroupSizeById this _index))
+                (var _groupSize (JR/invoke this :jm_getGroupSizeById _index))
                 (if (>= _groupSize _maxSize)
                     (do
                     (return jreturn false))))))
@@ -163,16 +157,16 @@
     
 (set jm_init (fn jm_init [this _total]
         (do
-            (while (<= (:jm_size (this :f_list)) (JR/i32 (+ _total 1)))
+            (while (<= (JR/invoke (this :f_list) :jm_size) (JR/i32 (+ _total 1)))
                 (do
-            (:jm_add (this :f_list) (BasicArrayListD/jnew_0)))))))
+            (JR/invoke (this :f_list) :jm_add (BasicArrayListD/jnew_0)))))))
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
         (ForcedLogUtil/jm_log ((EventStrings/jm_getInstance) :f_PERFORMANCE_MESSAGE) this)))
     
 (set jm_onCreateLayerManagerEvent (fn jm_onCreateLayerManagerEvent [this _layerManagerEvent]
-        (var _layerInterface (:jm_getLayerInterface _layerManagerEvent))
-        (var _groupInterfaceArray (:jm_getGroupInterface _layerInterface))
+        (var _layerInterface (JR/invoke _layerManagerEvent :jm_getLayerInterface))
+        (var _groupInterfaceArray (JR/invoke _layerInterface :jm_getGroupInterface))
         (var _size (length _groupInterfaceArray))
         (var _id 0)
         (var _groupList nil)
@@ -180,21 +174,21 @@
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set _id (JR/className (_groupInterfaceArray _index)))
+            (set _id (JR/invoke (_groupInterfaceArray _index) :jm_getGroupId))
             (set _groupList (((this :f_list) :f_objectArray) _id))
             (if (nil? _groupList)
                 (do
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "id: ") _id)) this "onCreateLayerManagerEvent")))
-            (if (not (:jm_contains _groupList _layerInterface))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "id: ") :jm_appendint _id) :jm_toString) this "onCreateLayerManagerEvent")))
+            (if (not (JR/invoke _groupList :jm_contains _layerInterface))
                 (do
-                (:jm_add _groupList _layerInterface))
+                (JR/invoke _groupList :jm_add _layerInterface))
                 (do
                 nil)))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_onDeleteLayerManagerEvent (fn jm_onDeleteLayerManagerEvent [this _layerManagerEvent]
-        (var _layerInterface (:jm_getLayerInterface _layerManagerEvent))
-        (var _groupInterfaceArray (:jm_getGroupInterface _layerInterface))
+        (var _layerInterface (JR/invoke _layerManagerEvent :jm_getLayerInterface))
+        (var _groupInterfaceArray (JR/invoke _layerInterface :jm_getGroupInterface))
         (var _size (length _groupInterfaceArray))
         (var _id 0)
         (var _groupList nil)
@@ -202,9 +196,9 @@
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set _id (JR/className (_groupInterfaceArray _index)))
+            (set _id (JR/invoke (_groupInterfaceArray _index) :jm_getGroupId))
             (set _groupList (((this :f_list) :f_objectArray) _id))
-            (:jm_remove _groupList _layerInterface))
+            (JR/invoke _groupList :jm_remove _layerInterface))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_log (fn jm_log [this]
@@ -212,21 +206,21 @@
         (var _GROUP "Group: ")
         (var _SPACE ((CommonSeps/jm_getInstance) :f_SPACE))
         (var _TOTAL_LABEL ((CommonLabels/jm_getInstance) :f_TOTAL_LABEL))
-        (var _size (:jm_size (this :f_list)))
+        (var _size (JR/invoke (this :f_list) :jm_size))
         (do
             (var _index (JR/i32 (- _size 1)))
             (while (>= _index 0)
                 (do
             (var _groupList (((this :f_list) :f_objectArray) _index))
-            (:jm_append _stringBuffer _GROUP)
-            (:jm_appendint _stringBuffer _index)
-            (:jm_append _stringBuffer _SPACE)
-            (:jm_append _stringBuffer _TOTAL_LABEL)
-            (:jm_appendint _stringBuffer (:jm_size _groupList))
-            (:jm_append _stringBuffer _SPACE))
+            (JR/invoke _stringBuffer :jm_append _GROUP)
+            (JR/invoke _stringBuffer :jm_appendint _index)
+            (JR/invoke _stringBuffer :jm_append _SPACE)
+            (JR/invoke _stringBuffer :jm_append _TOTAL_LABEL)
+            (JR/invoke _stringBuffer :jm_appendint (JR/invoke _groupList :jm_size))
+            (JR/invoke _stringBuffer :jm_append _SPACE))
                 (do (set _index (JR/i32 (- _index 1))))))
-        (:jm_putF (this :f_logUtil) (:jm_toString _stringBuffer) this "log")))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _stringBuffer :jm_toString) this "log")))
 
-(set jproto (table/setproto @{:jm_clear jm_clear :jm_getGroupSizeFromInterface jm_getGroupSizeFromInterface :jm_getGroupSize jm_getGroupSize :jm_getList jm_getList :jm_getListById jm_getListById :jm_getGroupSizeById jm_getGroupSizeById :jm_areAllOtherGroupsEmpty jm_areAllOtherGroupsEmpty :jm_isIdInList jm_isIdInList :jm_areAllOtherGroupsLessThan jm_areAllOtherGroupsLessThan :jm_init jm_init :jm_onEvent jm_onEvent :jm_onCreateLayerManagerEvent jm_onCreateLayerManagerEvent :jm_onDeleteLayerManagerEvent jm_onDeleteLayerManagerEvent :jm_log jm_log} LayerManagerEventListener/jproto))
+(set jproto (table/setproto @{:java-type "GroupLayerManagerListener" :java-interfaces [] :jm_clear jm_clear :jm_clear_0 jm_clear :jm_getGroupSizeFromInterface jm_getGroupSizeFromInterface :types_jm_getGroupSizeFromInterface_1 ["Any" "GroupInterfaceCompositeInterface" ]  :jm_getGroupSizeFromInterface_1 jm_getGroupSizeFromInterface :jm_getGroupSize jm_getGroupSize :types_jm_getGroupSize_1 ["Any" "Group" ]  :jm_getGroupSize_1 jm_getGroupSize :jm_getList jm_getList :types_jm_getList_1 ["Any" "Group" ]  :jm_getList_1 jm_getList :jm_getListById jm_getListById :jm_getListById_1 jm_getListById :jm_getGroupSizeById jm_getGroupSizeById :jm_getGroupSizeById_1 jm_getGroupSizeById :jm_areAllOtherGroupsEmpty jm_areAllOtherGroupsEmpty :types_jm_areAllOtherGroupsEmpty_1 ["Any" "Group" ]  :jm_areAllOtherGroupsEmpty_1 jm_areAllOtherGroupsEmpty :jm_isIdInList jm_isIdInList :types_jm_isIdInList_2 ["Any" "INT" "BasicArrayList" ]  :jm_isIdInList_2 jm_isIdInList :jm_areAllOtherGroupsLessThan jm_areAllOtherGroupsLessThan :types_jm_areAllOtherGroupsLessThan_2 ["Any" "BasicArrayList" "INT" ]  :jm_areAllOtherGroupsLessThan_2 jm_areAllOtherGroupsLessThan :jm_init jm_init :jm_init_1 jm_init :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onCreateLayerManagerEvent jm_onCreateLayerManagerEvent :types_jm_onCreateLayerManagerEvent_1 ["Any" "LayerManagerEvent" ]  :jm_onCreateLayerManagerEvent_1 jm_onCreateLayerManagerEvent :jm_onDeleteLayerManagerEvent jm_onDeleteLayerManagerEvent :types_jm_onDeleteLayerManagerEvent_1 ["Any" "LayerManagerEvent" ]  :jm_onDeleteLayerManagerEvent_1 jm_onDeleteLayerManagerEvent :jm_log jm_log :jm_log_0 jm_log} LayerManagerEventListener/jproto))
 
 

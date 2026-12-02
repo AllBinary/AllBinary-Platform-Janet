@@ -26,7 +26,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_name _description]
-    (var this (table/setproto @{:jclass "LogConfigType" :f_name nil :f_description nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LogConfigType" :jname "org.allbinary.logic.communication.log.config.type.LogConfigType" :f_name nil :f_description nil} jproto))
     
     
         (set (this :f_name) _name)
@@ -34,12 +34,10 @@
     this))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_getDescription (fn jm_getDescription [this]
-    (label jreturn
-        (return jreturn (this :f_description)))))
+        (this :f_description)))
     
 (set jm_setName (fn jm_setName [this _value]
         (set (this :f_name) _value)))
@@ -47,6 +45,6 @@
 (set jm_setDescription (fn jm_setDescription [this _value]
         (set (this :f_description) _value)))
 
-(set jproto @{:jm_getName jm_getName :jm_getDescription jm_getDescription :jm_setName jm_setName :jm_setDescription jm_setDescription})
+(set jproto @{:java-type "LogConfigType" :java-interfaces [] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getDescription jm_getDescription :jm_getDescription_0 jm_getDescription :jm_setName jm_setName :types_jm_setName_1 ["Any" "String" ]  :jm_setName_1 jm_setName :jm_setDescription jm_setDescription :types_jm_setDescription_1 ["Any" "String" ]  :jm_setDescription_1 jm_setDescription})
 
 

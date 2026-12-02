@@ -22,13 +22,13 @@
 (var jm_createBehavior nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollidableBaseBehaviorFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableBaseBehaviorFactory" :jname "org.allbinary.game.collision.CollidableBaseBehaviorFactory"} jproto))
     this))
 
     
 (set jm_createBehavior (fn jm_createBehavior [this]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto @{:jm_createBehavior jm_createBehavior})
+(set jproto @{:java-type "CollidableBaseBehaviorFactory" :java-interfaces ["CollidableBaseBehaviorFactoryInterface" ] :jm_createBehavior jm_createBehavior :jm_createBehavior_0 jm_createBehavior})
 
 

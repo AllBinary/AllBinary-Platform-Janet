@@ -10,13 +10,13 @@
 (var jm_execute nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "XmlRpcHandler"} jproto))
+    (var this (JR/constructorTable @{:jclass "XmlRpcHandler" :jname "org.apache.xmlrpc.XmlRpcHandler"} jproto))
     this))
 
     
 (set jm_execute (fn jm_execute [this _method _params]
     (error (JR/newException "AbstractMethodError" "execute"))))
 
-(set jproto @{:jm_execute jm_execute})
+(set jproto @{:java-type "XmlRpcHandler" :java-interfaces [] :jm_execute jm_execute :types_jm_execute_2 ["Any" "String" "BasicArrayList" ]  :jm_execute_2 jm_execute})
 
 

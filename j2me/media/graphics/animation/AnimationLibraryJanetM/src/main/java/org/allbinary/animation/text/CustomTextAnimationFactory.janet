@@ -35,14 +35,13 @@
 
     
 (set jm_createDXY (fn jm_createDXY [_text _fontSize _dx _dy _animationBehaviorFactory]
-    (label jreturn
         (var _customTextAnimationFactory (jnew_3 _text _fontSize _animationBehaviorFactory))
         (set (_customTextAnimationFactory :f_dx) _dx)
         (set (_customTextAnimationFactory :f_dy) _dy)
-        (return jreturn _customTextAnimationFactory))))
+        _customTextAnimationFactory))
     
 (set jnew_3 (fn jnew_3 [_text _fontSize _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "CustomTextAnimationFactory" :f_logUtil nil :f_animationBehaviorFactory nil :f_basicColor nil :f_text nil :f_initScaleHeight 0 :f_dx 0 :f_dy 0 :f_font nil :f_scaleProperties nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CustomTextAnimationFactory" :jname "org.allbinary.animation.text.CustomTextAnimationFactory" :f_logUtil nil :f_animationBehaviorFactory nil :f_basicColor nil :f_text nil :f_initScaleHeight 0 :f_dx 0 :f_dy 0 :f_font nil :f_scaleProperties nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     (put this :f_basicColor ((BasicColorFactory/jm_getInstance) :f_BLACK))
@@ -61,27 +60,24 @@
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
         (var _customTextAnimation nil)
         (if (or (not= (this :f_dx) 0) (not= (this :f_dy) 0))
             (do
-            (set _customTextAnimation (AdjustCustomTextAnimation/jnew_5 (this :f_text) ((this :f_scaleProperties) :f_scaleHeight) (this :f_dx) (this :f_dy) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))
+            (set _customTextAnimation (AdjustCustomTextAnimation/jnew_5 (this :f_text) ((this :f_scaleProperties) :f_scaleHeight) (this :f_dx) (this :f_dy) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
             (do
-            (set _customTextAnimation (CustomTextAnimation/jnew_3 (this :f_text) ((this :f_scaleProperties) :f_scaleHeight) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory))))))
-        (:jm_setBasicColorP _customTextAnimation (this :f_basicColor))
-        (return jreturn _customTextAnimation))))
+            (set _customTextAnimation (CustomTextAnimation/jnew_3 (this :f_text) ((this :f_scaleProperties) :f_scaleHeight) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance)))))
+        (JR/invoke _customTextAnimation :jm_setBasicColorP (this :f_basicColor))
+        _customTextAnimation))
     
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
     nil))
     
 (set jm_getWidth (fn jm_getWidth [this]
-    (label jreturn
-        (return jreturn (:jm_stringWidth (this :f_font) (this :f_text))))))
+        (JR/invoke (this :f_font) :jm_stringWidth (this :f_text))))
     
 (set jm_getHeight (fn jm_getHeight [this]
-    (label jreturn
-        (return jreturn (:jm_getHeight (this :f_font))))))
+        (JR/invoke (this :f_font) :jm_getHeight)))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_setInitialScale jm_setInitialScale :jm_getWidth jm_getWidth :jm_getHeight jm_getHeight})
+(set jproto @{:java-type "CustomTextAnimationFactory" :java-interfaces ["AnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth :jm_getHeight jm_getHeight :jm_getHeight_0 jm_getHeight})
 
 

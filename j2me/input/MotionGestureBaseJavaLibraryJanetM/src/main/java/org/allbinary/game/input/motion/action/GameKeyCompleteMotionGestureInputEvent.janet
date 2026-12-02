@@ -34,45 +34,42 @@
 
     
 (set jnew_3 (fn jnew_3 [_name _motionGestureInput _inputToGameKeyMapping]
-    (var this (table/setproto @{:jclass "GameKeyCompleteMotionGestureInputEvent" :f_gameKeyEventFactory nil :f_SOURCE_ID 0 :f_gameKey nil :f_gameKeyEvent nil :f_inputToGameKeyMapping nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyCompleteMotionGestureInputEvent" :jname "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent" :f_gameKeyEventFactory nil :f_SOURCE_ID 0 :f_gameKey nil :f_gameKeyEvent nil :f_inputToGameKeyMapping nil} jproto))
+        (JR/initReceiver this CompleteMotionGestureInputEvent/jproto CompleteMotionGestureInputEvent/jnew_2 _name _motionGestureInput)
     (put this :f_gameKeyEventFactory (GameKeyEventFactory/jm_getInstance))
     (put this :f_SOURCE_ID ((this :f_gameKeyEventFactory) :f_MOTION_GESTURE_SOURCE_ID))
     (put this :f_gameKey (GameKey/jstatic_NULL_GAME_KEY))
     (put this :f_gameKeyEvent (GameKeyEvent/jstatic_NONE))
     
-        (JR/superInit this (CompleteMotionGestureInputEvent/jnew_2 _name _motionGestureInput))
         (set (this :f_inputToGameKeyMapping) _inputToGameKeyMapping)
-        (:jm_add (GameKeyCompleteMotionGestureInputEventFactory/jm_getInstance) this)
-        (:jm_update this)
+        (JR/invoke (GameKeyCompleteMotionGestureInputEventFactory/jm_getInstance) :jm_add this)
+        (JR/invoke this :jm_update)
     this))
     
 (set jm_getSourceId (fn jm_getSourceId [this]
-    (label jreturn
-        (return jreturn (this :f_SOURCE_ID)))))
+        (this :f_SOURCE_ID)))
     
 (set jm_update (fn jm_update [this]
         (try
             (do
-            (:jm_setGameKey this (:jm_getInstance (this :f_inputToGameKeyMapping) (JR/className (:jm_getMotionGestureInput this))))
-            (:jm_setGameKeyEvent this (:jm_getInstanceForInput (this :f_gameKeyEventFactory) this (:jm_getGameKey this))))
-            ([_e] (do
+            (JR/invoke this :jm_setGameKey (JR/invoke (this :f_inputToGameKeyMapping) :jm_getInstance (JR/invoke (JR/invoke this :jm_getMotionGestureInput) :jm_getId)))
+            (JR/invoke this :jm_setGameKeyEvent (JR/invoke (this :f_gameKeyEventFactory) :jm_getInstanceForInput this (JR/invoke this :jm_getGameKey))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (JR/className (this :f_logUtil)))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_UPDATE) _e))))))
     
 (set jm_setGameKeyEvent (fn jm_setGameKeyEvent [this _gameKeyEvent]
         (set (this :f_gameKeyEvent) _gameKeyEvent)))
     
 (set jm_getGameKeyEvent (fn jm_getGameKeyEvent [this]
-    (label jreturn
-        (return jreturn (this :f_gameKeyEvent)))))
+        (this :f_gameKeyEvent)))
     
 (set jm_setGameKey (fn jm_setGameKey [this _gameKey]
         (set (this :f_gameKey) _gameKey)))
     
 (set jm_getGameKey (fn jm_getGameKey [this]
-    (label jreturn
-        (return jreturn (this :f_gameKey)))))
+        (this :f_gameKey)))
 
-(set jproto (table/setproto @{:jm_getSourceId jm_getSourceId :jm_update jm_update :jm_setGameKeyEvent jm_setGameKeyEvent :jm_getGameKeyEvent jm_getGameKeyEvent :jm_setGameKey jm_setGameKey :jm_getGameKey jm_getGameKey} CompleteMotionGestureInputEvent/jproto))
+(set jproto (table/setproto @{:java-type "GameKeyCompleteMotionGestureInputEvent" :java-interfaces ["GameKeyEventSourceInterface" ] :jm_getSourceId jm_getSourceId :jm_getSourceId_0 jm_getSourceId :jm_update jm_update :jm_update_0 jm_update :jm_setGameKeyEvent jm_setGameKeyEvent :types_jm_setGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_setGameKeyEvent_1 jm_setGameKeyEvent :jm_getGameKeyEvent jm_getGameKeyEvent :jm_getGameKeyEvent_0 jm_getGameKeyEvent :jm_setGameKey jm_setGameKey :types_jm_setGameKey_1 ["Any" "GameKey" ]  :jm_setGameKey_1 jm_setGameKey :jm_getGameKey jm_getGameKey :jm_getGameKey_0 jm_getGameKey} CompleteMotionGestureInputEvent/jproto))
 
 

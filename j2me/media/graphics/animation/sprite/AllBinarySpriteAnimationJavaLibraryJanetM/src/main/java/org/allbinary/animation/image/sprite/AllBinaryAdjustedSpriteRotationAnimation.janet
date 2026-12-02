@@ -24,18 +24,18 @@
 
     
 (set jnew_5 (fn jnew_5 [_sprite _image _dx _dy _animationBehavior]
-    (var this (table/setproto @{:jclass "AllBinaryAdjustedSpriteRotationAnimation" :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryAdjustedSpriteRotationAnimation" :jname "org.allbinary.animation.image.sprite.AllBinaryAdjustedSpriteRotationAnimation" :f_dx 0 :f_dy 0} jproto))
+        (JR/initReceiver this AllBinarySpriteRotationAnimation/jproto AllBinarySpriteRotationAnimation/jnew_3 _sprite _image _animationBehavior)
     
     
-        (JR/superInit this (AllBinarySpriteRotationAnimation/jnew_3 _sprite _image _animationBehavior))
         (set (this :f_dx) _dx)
         (set (this :f_dy) _dy)
     this))
     
 (set jm_paintXY (fn jm_paintXY [this _g _x _y]
-        (:jm_setPosition (this :f_sprite) (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))
-        (:jm_paint this _g)))
+        (JR/invoke (this :f_sprite) :jm_setPosition (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))
+        (JR/invoke this :jm_paint _g)))
 
-(set jproto (table/setproto @{:jm_paintXY jm_paintXY} AllBinarySpriteRotationAnimation/jproto))
+(set jproto (table/setproto @{:java-type "AllBinaryAdjustedSpriteRotationAnimation" :java-interfaces [] :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} AllBinarySpriteRotationAnimation/jproto))
 
 

@@ -24,7 +24,7 @@
 (var jm_setInitialScale nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationInterfaceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationInterfaceFactoryInterface" :jname "org.allbinary.animation.AnimationInterfaceFactoryInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
     (error (JR/newException "AbstractMethodError" "setInitialScale"))))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_setInitialScale jm_setInitialScale})
+(set jproto @{:java-type "AnimationInterfaceFactoryInterface" :java-interfaces ["BasicAnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale})
 
 

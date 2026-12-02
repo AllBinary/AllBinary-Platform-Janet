@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "EventStrings" :f_PERFORMANCE_MESSAGE nil :f_TOTAL_LISTENERS nil :f_LISTENER_LABEL nil :f_FIRE_EVENT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "EventStrings" :jname "org.allbinary.logic.util.event.EventStrings" :f_PERFORMANCE_MESSAGE nil :f_TOTAL_LISTENERS nil :f_LISTENER_LABEL nil :f_FIRE_EVENT nil} jproto))
     (put this :f_PERFORMANCE_MESSAGE "Use Custom onEvent Methods for needed optimization")
     (put this :f_TOTAL_LISTENERS "Total Listeners: ")
     (put this :f_LISTENER_LABEL " Listener: ")
@@ -39,9 +39,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "EventStrings" :java-interfaces [] })
 
 

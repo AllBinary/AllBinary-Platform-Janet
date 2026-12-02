@@ -41,11 +41,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance [_angleIncrement]
-    (label jreturn
-        (return jreturn (jnew_1 (:jm_getAt (AngleIncrementInfoFactory/jm_getInstance) _angleIncrement))))))
+        (jnew_1 (JR/invoke (AngleIncrementInfoFactory/jm_getInstance) :jm_getAt _angleIncrement))))
     
 (set jnew_1 (fn jnew_1 [_angleIncrementInfo]
-    (var this (table/setproto @{:jclass "AngleInfo" :f_angleIncrementInfo nil :f_angle 0 :f_frameUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AngleInfo" :jname "org.allbinary.math.AngleInfo" :f_angleIncrementInfo nil :f_angle 0 :f_frameUtil nil} jproto))
     
     (put this :f_angle 0)
     (put this :f_frameUtil (FrameUtil/jm_getInstance))
@@ -53,29 +52,26 @@
     this))
     
 (set jm_adjustAngle (fn jm_adjustAngle [this _frame]
-        (var _newAngle (JR/i32 (- (JR/i32 (* (:jm_getAngleIncrement (this :f_angleIncrementInfo)) _frame)) 90)))
-        (:jm_setAngle this (JR/i16 (:jm_adjustAngleToFrameAngle (this :f_frameUtil) _newAngle)))))
+        (var _newAngle (JR/i32 (- (JR/i32 (* (JR/invoke (this :f_angleIncrementInfo) :jm_getAngleIncrement) _frame)) 90)))
+        (JR/invoke this :jm_setAngle (JR/i16 (JR/invoke (this :f_frameUtil) :jm_adjustAngleToFrameAngle _newAngle)))))
     
 (set jm_getAngle (fn jm_getAngle [this]
-    (label jreturn
-        (return jreturn (this :f_angle)))))
+        (this :f_angle)))
     
 (set jm_setAngle (fn jm_setAngle [this _angle]
         (set (this :f_angle) _angle)))
     
 (set jm_getAngleIncrementInfo (fn jm_getAngleIncrementInfo [this]
-    (label jreturn
-        (return jreturn (this :f_angleIncrementInfo)))))
+        (this :f_angleIncrementInfo)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer (jstatic_ANGLE))
-        (:jm_appendshort _stringBuffer (this :f_angle))
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer (:jm_toString_1 (StringUtil/jm_getInstance) (:jm_getAngleIncrementInfo this)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append (jstatic_ANGLE))
+        (JR/invoke _stringBuffer :jm_appendshort (this :f_angle))
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (JR/invoke this :jm_getAngleIncrementInfo)))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_adjustAngle jm_adjustAngle :jm_getAngle jm_getAngle :jm_setAngle jm_setAngle :jm_getAngleIncrementInfo jm_getAngleIncrementInfo :jm_toString jm_toString})
+(set jproto @{:java-type "AngleInfo" :java-interfaces [] :jm_adjustAngle jm_adjustAngle :jm_adjustAngle_1 jm_adjustAngle :jm_getAngle jm_getAngle :jm_getAngle_0 jm_getAngle :jm_setAngle jm_setAngle :jm_setAngle_1 jm_setAngle :jm_getAngleIncrementInfo jm_getAngleIncrementInfo :jm_getAngleIncrementInfo_0 jm_getAngleIncrementInfo :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

@@ -23,6 +23,7 @@
 (defn- ForcedLogUtil/jm_log [& args] (JR/call jfile "../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" "jm_log" args))
 (defn- EventStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/logic/util/event/EventStrings" "jm_getInstance" args))
 (defn- BasicArrayListD/jnew_0 [& args] (JR/call jfile "../../../../../../org/allbinary/util/BasicArrayListD" "jnew_0" args))
+(import ../../../../../../java/lang/Math :as Math)
 (import ./BasePatrolAI :as BasePatrolAI)
 
 # Java class PacePatrolAI

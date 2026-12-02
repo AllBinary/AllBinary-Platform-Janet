@@ -25,8 +25,8 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InitUpdatePaintable"} jproto))
-    (JR/superInit this (Paintable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "InitUpdatePaintable" :jname "org.allbinary.graphics.paint.InitUpdatePaintable"} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     this))
     
 (set jm_init (fn jm_init [this]
@@ -35,6 +35,6 @@
 (set jm_update (fn jm_update [this]
     nil))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_update jm_update} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "InitUpdatePaintable" :java-interfaces ["InitUpdatePaintableInterface" ] :jm_init jm_init :jm_init_0 jm_init :jm_update jm_update :jm_update_0 jm_update} Paintable/jproto))
 
 

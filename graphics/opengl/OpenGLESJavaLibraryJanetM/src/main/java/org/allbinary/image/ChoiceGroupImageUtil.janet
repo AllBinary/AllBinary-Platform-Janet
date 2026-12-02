@@ -37,19 +37,18 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ChoiceGroupImageUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "ChoiceGroupImageUtil" :jname "org.allbinary.image.ChoiceGroupImageUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this]
         (var _features (Features/jm_getInstance))
         (var _choiceGroupFactory (ChoiceGroupImageFactory/jm_getInstance))
-        (var _imageArray (:jm_getImageArray _choiceGroupFactory))
-        (if (:jm_isDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
+        (var _imageArray (JR/invoke _choiceGroupFactory :jm_getImageArray))
+        (if (JR/invoke _features :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
             (do
             (var _preResourceImageUtil (PreResourceImageUtil/jm_getInstance))
             (var _size (length _imageArray))
@@ -57,15 +56,15 @@
                 (var _index 0)
                 (while (< _index _size)
                     (do
-                (set (_imageArray _index) (:jm_encapsulate _preResourceImageUtil (_imageArray _index))))
+                (set (_imageArray _index) (JR/invoke _preResourceImageUtil :jm_encapsulate (_imageArray _index))))
                     (do (set _index (JR/i32 (+ _index 1))))))
-            (:jm_init _choiceGroupFactory _imageArray)))))
+            (JR/invoke _choiceGroupFactory :jm_init _imageArray)))))
     
-(set jm_update_1 (fn jm_update_1 [this _gl]
+(set jm_update_1 (JR/overload jm_update_1 ["Any" "GL" ] (fn  [this _gl]
         (var _features (Features/jm_getInstance))
         (var _choiceGroupFactory (ChoiceGroupImageFactory/jm_getInstance))
-        (var _imageArray (:jm_getImageArray _choiceGroupFactory))
-        (if (:jm_isDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
+        (var _imageArray (JR/invoke _choiceGroupFactory :jm_getImageArray))
+        (if (JR/invoke _features :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
             (do
             (var _preResourceImageUtil (PreResourceImageUtil/jm_getInstance))
             (var _size (length _imageArray))
@@ -73,15 +72,15 @@
                 (var _index 0)
                 (while (< _index _size)
                     (do
-                (:jm_updateGL _preResourceImageUtil _gl (_imageArray _index)))
+                (JR/invoke _preResourceImageUtil :jm_updateGL _gl (_imageArray _index)))
                     (do (set _index (JR/i32 (+ _index 1))))))))
-        (:jm_init _choiceGroupFactory _imageArray)))
+        (JR/invoke _choiceGroupFactory :jm_init _imageArray))))
     
-(set jm_update_1 (fn jm_update_1 [this _graphics]
+(set jm_update_1 (JR/overload jm_update_1 ["Any" "Graphics" ] (fn  [this _graphics]
         (var _features (Features/jm_getInstance))
         (var _choiceGroupFactory (ChoiceGroupImageFactory/jm_getInstance))
-        (var _imageArray (:jm_getImageArray _choiceGroupFactory))
-        (if (:jm_isDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
+        (var _imageArray (JR/invoke _choiceGroupFactory :jm_getImageArray))
+        (if (JR/invoke _features :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
             (do
             (var _preResourceImageUtil (PreResourceImageUtil/jm_getInstance))
             (var _size (length _imageArray))
@@ -89,10 +88,10 @@
                 (var _index 0)
                 (while (< _index _size)
                     (do
-                (:jm_update_2 _preResourceImageUtil _graphics (_imageArray _index)))
+                (JR/invoke _preResourceImageUtil :jm_update _graphics (_imageArray _index)))
                     (do (set _index (JR/i32 (+ _index 1))))))))
-        (:jm_init _choiceGroupFactory _imageArray)))
+        (JR/invoke _choiceGroupFactory :jm_init _imageArray))))
 
-(set jproto @{:jm_init jm_init :jm_update_1 jm_update_1 :jm_update_1 jm_update_1})
+(set jproto @{:java-type "ChoiceGroupImageUtil" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_update_1 jm_update_1 :jm_update_1 jm_update_1})
 
 

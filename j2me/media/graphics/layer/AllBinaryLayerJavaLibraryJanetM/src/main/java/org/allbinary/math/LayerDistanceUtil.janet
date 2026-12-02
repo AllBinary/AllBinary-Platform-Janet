@@ -34,34 +34,30 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerDistanceUtil" :f_mathUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerDistanceUtil" :jname "org.allbinary.math.LayerDistanceUtil" :f_mathUtil nil} jproto))
     (put this :f_mathUtil (MathUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getDistance (fn jm_getDistance [this _layerInterface _layerInterface2]
-    (label jreturn
-        (var _dx (JR/i32 (- (JR/i32 (+ (:jm_getXP _layerInterface) (:jm_getHalfWidth _layerInterface))) (JR/i32 (+ (:jm_getXP _layerInterface2) (:jm_getHalfWidth _layerInterface2))))))
-        (var _dy (JR/i32 (- (JR/i32 (+ (:jm_getYP _layerInterface) (:jm_getHalfHeight _layerInterface))) (JR/i32 (+ (:jm_getYP _layerInterface2) (:jm_getHalfHeight _layerInterface2))))))
-        (return jreturn (:jm_sqrt (this :f_mathUtil) (JR/i32 (+ (JR/i32 (* _dx _dx)) (JR/i32 (* _dy _dy)))))))))
+        (var _dx (JR/i32 (- (JR/i32 (+ (JR/invoke _layerInterface :jm_getXP) (JR/invoke _layerInterface :jm_getHalfWidth))) (JR/i32 (+ (JR/invoke _layerInterface2 :jm_getXP) (JR/invoke _layerInterface2 :jm_getHalfWidth))))))
+        (var _dy (JR/i32 (- (JR/i32 (+ (JR/invoke _layerInterface :jm_getYP) (JR/invoke _layerInterface :jm_getHalfHeight))) (JR/i32 (+ (JR/invoke _layerInterface2 :jm_getYP) (JR/invoke _layerInterface2 :jm_getHalfHeight))))))
+        (JR/invoke (this :f_mathUtil) :jm_sqrt (JR/i32 (+ (JR/i32 (* _dx _dx)) (JR/i32 (* _dy _dy)))))))
     
 (set jm_getDistance3D (fn jm_getDistance3D [this _layerInterface _layerInterface2]
-    (label jreturn
-        (var _dx (JR/i32 (- (JR/i32 (+ (:jm_getXP _layerInterface) (:jm_getHalfWidth _layerInterface))) (JR/i32 (+ (:jm_getXP _layerInterface2) (:jm_getHalfWidth _layerInterface2))))))
-        (var _dy (JR/i32 (- (JR/i32 (+ (:jm_getYP _layerInterface) (:jm_getHalfHeight _layerInterface))) (JR/i32 (+ (:jm_getYP _layerInterface2) (:jm_getHalfHeight _layerInterface2))))))
-        (var _dz (JR/i32 (- (JR/i32 (+ (:jm_getZP _layerInterface) (:jm_getHalfDepth _layerInterface))) (JR/i32 (+ (:jm_getZP _layerInterface2) (:jm_getHalfDepth _layerInterface2))))))
-        (return jreturn (:jm_sqrt (this :f_mathUtil) (JR/i32 (+ (JR/i32 (+ (JR/i32 (* _dx _dx)) (JR/i32 (* _dy _dy)))) (JR/i32 (* _dz _dz)))))))))
+        (var _dx (JR/i32 (- (JR/i32 (+ (JR/invoke _layerInterface :jm_getXP) (JR/invoke _layerInterface :jm_getHalfWidth))) (JR/i32 (+ (JR/invoke _layerInterface2 :jm_getXP) (JR/invoke _layerInterface2 :jm_getHalfWidth))))))
+        (var _dy (JR/i32 (- (JR/i32 (+ (JR/invoke _layerInterface :jm_getYP) (JR/invoke _layerInterface :jm_getHalfHeight))) (JR/i32 (+ (JR/invoke _layerInterface2 :jm_getYP) (JR/invoke _layerInterface2 :jm_getHalfHeight))))))
+        (var _dz (JR/i32 (- (JR/i32 (+ (JR/invoke _layerInterface :jm_getZP) (JR/invoke _layerInterface :jm_getHalfDepth))) (JR/i32 (+ (JR/invoke _layerInterface2 :jm_getZP) (JR/invoke _layerInterface2 :jm_getHalfDepth))))))
+        (JR/invoke (this :f_mathUtil) :jm_sqrt (JR/i32 (+ (JR/i32 (+ (JR/i32 (* _dx _dx)) (JR/i32 (* _dy _dy)))) (JR/i32 (* _dz _dz)))))))
     
 (set jm_getDistanceAt (fn jm_getDistanceAt [this _layerInterface _point]
-    (label jreturn
-        (var _dx (JR/i32 (- (:jm_getXP _layerInterface) (:jm_getX _point))))
-        (var _dy (JR/i32 (- (:jm_getYP _layerInterface) (:jm_getY _point))))
-        (return jreturn (:jm_sqrt (this :f_mathUtil) (JR/i32 (+ (JR/i32 (* _dx _dx)) (JR/i32 (* _dy _dy)))))))))
+        (var _dx (JR/i32 (- (JR/invoke _layerInterface :jm_getXP) (JR/invoke _point :jm_getX))))
+        (var _dy (JR/i32 (- (JR/invoke _layerInterface :jm_getYP) (JR/invoke _point :jm_getY))))
+        (JR/invoke (this :f_mathUtil) :jm_sqrt (JR/i32 (+ (JR/i32 (* _dx _dx)) (JR/i32 (* _dy _dy)))))))
 
-(set jproto @{:jm_getDistance jm_getDistance :jm_getDistance3D jm_getDistance3D :jm_getDistanceAt jm_getDistanceAt})
+(set jproto @{:java-type "LayerDistanceUtil" :java-interfaces [] :jm_getDistance jm_getDistance :types_jm_getDistance_2 ["Any" "AllBinaryLayer" "AllBinaryLayer" ]  :jm_getDistance_2 jm_getDistance :jm_getDistance3D jm_getDistance3D :types_jm_getDistance3D_2 ["Any" "AllBinaryLayer" "AllBinaryLayer" ]  :jm_getDistance3D_2 jm_getDistance3D :jm_getDistanceAt jm_getDistanceAt :types_jm_getDistanceAt_2 ["Any" "AllBinaryLayer" "GPoint" ]  :jm_getDistanceAt_2 jm_getDistanceAt})
 
 

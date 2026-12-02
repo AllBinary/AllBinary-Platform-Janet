@@ -31,17 +31,16 @@
 (set jsetstatic_threedResources (fn jsetstatic_threedResources [value] (set jcell_threedResources value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ThreedResources"} jproto))
+    (var this (JR/constructorTable @{:jclass "ThreedResources" :jname "org.allbinary.ThreedResources"} jproto))
     this))
 
     
 (set jm_getThreedResources (fn jm_getThreedResources []
-    (label jreturn
-        (return jreturn (jstatic_threedResources)))))
+        (jstatic_threedResources)))
     
 (set jm_add (fn jm_add [this]
     nil))
 
-(set jproto @{:jm_add jm_add})
+(set jproto @{:java-type "ThreedResources" :java-interfaces [] :jm_add jm_add :jm_add_0 jm_add})
 
 

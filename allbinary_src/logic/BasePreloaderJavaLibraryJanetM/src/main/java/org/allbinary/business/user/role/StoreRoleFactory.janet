@@ -36,34 +36,30 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "StoreRoleFactory" :f_roles nil :f_subscriberRoles nil :f_wholesaleRoles nil} jproto))
+    (var this (JR/constructorTable @{:jclass "StoreRoleFactory" :jname "org.allbinary.business.user.role.StoreRoleFactory" :f_roles nil :f_subscriberRoles nil :f_wholesaleRoles nil} jproto))
     (put this :f_roles (BasicArrayListD/jnew_0))
     (put this :f_subscriberRoles (BasicArrayListD/jnew_0))
     (put this :f_wholesaleRoles (BasicArrayListD/jnew_0))
         (var _basicUserRoleFactory (BasicUserRoleFactory/jm_getInstance))
-        (:jm_add (this :f_roles) (_basicUserRoleFactory :f_CUSTOMER))
-        (:jm_add (this :f_roles) (_basicUserRoleFactory :f_SUBSCRIBERCUSTOMER))
-        (:jm_add (this :f_roles) (_basicUserRoleFactory :f_WHOLESALECUSTOMER))
-        (:jm_add (this :f_subscriberRoles) (_basicUserRoleFactory :f_SUBSCRIBERCUSTOMER))
-        (:jm_add (this :f_wholesaleRoles) (_basicUserRoleFactory :f_WHOLESALECUSTOMER))
+        (JR/invoke (this :f_roles) :jm_add (_basicUserRoleFactory :f_CUSTOMER))
+        (JR/invoke (this :f_roles) :jm_add (_basicUserRoleFactory :f_SUBSCRIBERCUSTOMER))
+        (JR/invoke (this :f_roles) :jm_add (_basicUserRoleFactory :f_WHOLESALECUSTOMER))
+        (JR/invoke (this :f_subscriberRoles) :jm_add (_basicUserRoleFactory :f_SUBSCRIBERCUSTOMER))
+        (JR/invoke (this :f_wholesaleRoles) :jm_add (_basicUserRoleFactory :f_WHOLESALECUSTOMER))
     this))
     
 (set jm_getRoles (fn jm_getRoles [this]
-    (label jreturn
-        (return jreturn (this :f_roles)))))
+        (this :f_roles)))
     
 (set jm_getSubscriberRoles (fn jm_getSubscriberRoles [this]
-    (label jreturn
-        (return jreturn (this :f_subscriberRoles)))))
+        (this :f_subscriberRoles)))
     
 (set jm_getWholesaleRoles (fn jm_getWholesaleRoles [this]
-    (label jreturn
-        (return jreturn (this :f_wholesaleRoles)))))
+        (this :f_wholesaleRoles)))
 
-(set jproto @{:jm_getRoles jm_getRoles :jm_getSubscriberRoles jm_getSubscriberRoles :jm_getWholesaleRoles jm_getWholesaleRoles})
+(set jproto @{:java-type "StoreRoleFactory" :java-interfaces [] :jm_getRoles jm_getRoles :jm_getRoles_0 jm_getRoles :jm_getSubscriberRoles jm_getSubscriberRoles :jm_getSubscriberRoles_0 jm_getSubscriberRoles :jm_getWholesaleRoles jm_getWholesaleRoles :jm_getWholesaleRoles_0 jm_getWholesaleRoles})
 
 

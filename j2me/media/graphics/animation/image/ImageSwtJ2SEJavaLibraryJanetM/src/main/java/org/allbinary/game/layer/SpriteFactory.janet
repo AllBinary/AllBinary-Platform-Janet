@@ -33,19 +33,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SpriteFactory" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SpriteFactory" :jname "org.allbinary.game.layer.SpriteFactory" :f_logUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_createSprite (fn jm_createSprite [this _image _frameWidth _frameHeight]
-    (label jreturn
-        (return jreturn (Sprite/jnew_3 _image _frameWidth _frameHeight)))))
+        (Sprite/jnew_3 _image _frameWidth _frameHeight)))
 
-(set jproto @{:jm_createSprite jm_createSprite})
+(set jproto @{:java-type "SpriteFactory" :java-interfaces ["SpriteFactoryInterface" ] :jm_createSprite jm_createSprite :types_jm_createSprite_3 ["Any" "Image" "INT" "INT" ]  :jm_createSprite_3 jm_createSprite})
 
 

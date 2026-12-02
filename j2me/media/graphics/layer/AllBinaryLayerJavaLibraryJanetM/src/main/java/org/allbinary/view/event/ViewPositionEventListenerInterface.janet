@@ -23,13 +23,13 @@
 (var jm_onChangeEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ViewPositionEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ViewPositionEventListenerInterface" :jname "org.allbinary.view.event.ViewPositionEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onChangeEvent (fn jm_onChangeEvent [this _layerManagerEvent]
     (error (JR/newException "AbstractMethodError" "onChangeEvent"))))
 
-(set jproto @{:jm_onChangeEvent jm_onChangeEvent})
+(set jproto @{:java-type "ViewPositionEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onChangeEvent jm_onChangeEvent :types_jm_onChangeEvent_1 ["Any" "ViewPositionEvent" ]  :jm_onChangeEvent_1 jm_onChangeEvent})
 
 

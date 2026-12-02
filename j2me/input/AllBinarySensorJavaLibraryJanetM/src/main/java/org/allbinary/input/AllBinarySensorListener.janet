@@ -22,13 +22,13 @@
 (var jm_onSensorChange nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinarySensorListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinarySensorListener" :jname "org.allbinary.input.AllBinarySensorListener"} jproto))
     this))
 
     
 (set jm_onSensorChange (fn jm_onSensorChange [this]
     (error (JR/newException "AbstractMethodError" "onSensorChange"))))
 
-(set jproto @{:jm_onSensorChange jm_onSensorChange})
+(set jproto @{:java-type "AllBinarySensorListener" :java-interfaces [] :jm_onSensorChange jm_onSensorChange :jm_onSensorChange_0 jm_onSensorChange})
 
 

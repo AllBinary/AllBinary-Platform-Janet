@@ -33,17 +33,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PreResourceImageUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "PreResourceImageUtil" :jname "org.allbinary.image.PreResourceImageUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_encapsulate (fn jm_encapsulate [this _image]
-    (label jreturn
-        (return jreturn _image))))
+        _image))
     
 (set jm_updateGL (fn jm_updateGL [this _gl _image]
     nil))
@@ -51,6 +49,6 @@
 (set jm_update (fn jm_update [this _graphics _image]
     nil))
 
-(set jproto @{:jm_encapsulate jm_encapsulate :jm_updateGL jm_updateGL :jm_update jm_update})
+(set jproto @{:java-type "PreResourceImageUtil" :java-interfaces [] :jm_encapsulate jm_encapsulate :types_jm_encapsulate_1 ["Any" "Image" ]  :jm_encapsulate_1 jm_encapsulate :jm_updateGL jm_updateGL :types_jm_updateGL_2 ["Any" "GL" "Image" ]  :jm_updateGL_2 jm_updateGL :jm_update jm_update :types_jm_update_2 ["Any" "Graphics" "Image" ]  :jm_update_2 jm_update})
 
 

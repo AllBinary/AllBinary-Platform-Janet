@@ -33,25 +33,22 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DamageableBaseBehavior"} jproto))
+    (var this (JR/constructorTable @{:jclass "DamageableBaseBehavior" :jname "org.allbinary.game.combat.damage.DamageableBaseBehavior"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (JR/className this)))))
+        (JR/invoke (JR/classOf this) :jm_getName)))
     
 (set jm_damage (fn jm_damage [this _damage _damageType]
     nil))
     
 (set jm_getDamage (fn jm_getDamage [this _damageType]
-    (label jreturn
-        (return jreturn 6000))))
+        6000))
 
-(set jproto @{:jm_getName jm_getName :jm_damage jm_damage :jm_getDamage jm_getDamage})
+(set jproto @{:java-type "DamageableBaseBehavior" :java-interfaces ["DamageableInterface" ] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_damage jm_damage :jm_damage_2 jm_damage :jm_getDamage jm_getDamage :jm_getDamage_1 jm_getDamage})
 
 

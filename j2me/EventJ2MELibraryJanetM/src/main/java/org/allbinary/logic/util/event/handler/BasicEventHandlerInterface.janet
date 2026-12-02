@@ -26,7 +26,7 @@
 (var jm_removeListener nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicEventHandlerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicEventHandlerInterface" :jname "org.allbinary.logic.util.event.handler.BasicEventHandlerInterface"} jproto))
     this))
 
     
@@ -45,6 +45,6 @@
 (set jm_removeListener (fn jm_removeListener [this _eventListenerInterface]
     (error (JR/newException "AbstractMethodError" "removeListener"))))
 
-(set jproto @{:jm_addListenerInterface jm_addListenerInterface :jm_addListeners jm_addListeners :jm_fireEvent jm_fireEvent :jm_removeAllListeners jm_removeAllListeners :jm_removeListener jm_removeListener})
+(set jproto @{:java-type "BasicEventHandlerInterface" :java-interfaces [] :jm_addListenerInterface jm_addListenerInterface :types_jm_addListenerInterface_1 ["Any" "EventListenerInterface" ]  :jm_addListenerInterface_1 jm_addListenerInterface :jm_addListeners jm_addListeners :types_jm_addListeners_1 ["Any" "BasicArrayList" ]  :jm_addListeners_1 jm_addListeners :jm_fireEvent jm_fireEvent :types_jm_fireEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_fireEvent_1 jm_fireEvent :jm_removeAllListeners jm_removeAllListeners :jm_removeAllListeners_0 jm_removeAllListeners :jm_removeListener jm_removeListener :types_jm_removeListener_1 ["Any" "EventListenerInterface" ]  :jm_removeListener_1 jm_removeListener})
 
 

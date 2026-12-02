@@ -34,7 +34,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DatabaseEncoder"} jproto))
+    (var this (JR/constructorTable @{:jclass "DatabaseEncoder" :jname "org.allbinary.logic.system.security.crypt.DatabaseEncoder"} jproto))
     this))
     
 (set jm_encode (fn jm_encode [_value]
@@ -47,13 +47,13 @@
                 (var _index 0)
                 (while (< _index (length _array))
                     (do
-                (:jm_append _stringBuffer (:jm_toString (_array _index)))
+                (JR/invoke _stringBuffer :jm_append (JR/invoke (_array _index) :jm_toString))
                 (if (< _index (JR/i32 (- (length _array) 1)))
                     (do
-                    (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE)))))
+                    (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE)))))
                     (do (set _index (JR/i32 (+ _index 1))))))
-            (return jreturn (:jm_toString _stringBuffer)))
-            ([_e] (do
+            (return jreturn (JR/invoke _stringBuffer :jm_toString)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
             (PreLogUtil/jm_putOE (_commonStrings :f_EXCEPTION) "DatabaseEncoder" "decode" _e)
             (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))))))
@@ -63,9 +63,9 @@
         (try
             (do
             (var _tokenizer (Tokenizer/jnew_1 ((CommonSeps/jm_getInstance) :f_SPACE)))
-            (var _vector (:jm_getTokensFromString _tokenizer _value (BasicArrayListD/jnew_0)))
-            (var _size (:jm_size _vector))
-            (var _decode (array/new-filled _size 0))
+            (var _vector (JR/invoke _tokenizer :jm_getTokensFromString _value (BasicArrayListD/jnew_0)))
+            (var _size (JR/invoke _vector :jm_size))
+            (var _decode (JR/tagArray "B" (array/new-filled _size 0)))
             (var _byteOfData nil)
             (do
                 (var _index 0)
@@ -75,11 +75,11 @@
                 (set (_decode _index) (Byte/jm_parseByte _byteOfData)))
                     (do (set _index (JR/i32 (+ _index 1))))))
             (return jreturn _decode))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
             (PreLogUtil/jm_putSE (_commonStrings :f_EXCEPTION) "DatabaseEncoder" "decode" _e)
             (return jreturn ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY))))))))
 
-(set jproto @{})
+(set jproto @{:java-type "DatabaseEncoder" :java-interfaces [] })
 
 

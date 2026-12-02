@@ -30,7 +30,7 @@
 (var jm_setMaxReverseVelocity nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VelocityInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "VelocityInterface" :jname "org.allbinary.game.physics.velocity.VelocityInterface"} jproto))
     this))
 
     
@@ -58,6 +58,6 @@
 (set jm_setMaxReverseVelocity (fn jm_setMaxReverseVelocity [this _maxReverseVelocity]
     (error (JR/newException "AbstractMethodError" "setMaxReverseVelocity"))))
 
-(set jproto @{:jm_getMaxForwardVelocity jm_getMaxForwardVelocity :jm_getMaxReverseVelocity jm_getMaxReverseVelocity :jm_limitMaxXYForwardVelocity jm_limitMaxXYForwardVelocity :jm_limitMaxXYReverseVelocity jm_limitMaxXYReverseVelocity :jm_limitXYToForwardAndReverseMaxVelocity jm_limitXYToForwardAndReverseMaxVelocity :jm_limitMaxXYVelocity jm_limitMaxXYVelocity :jm_setMaxForwardVelocity jm_setMaxForwardVelocity :jm_setMaxReverseVelocity jm_setMaxReverseVelocity})
+(set jproto @{:java-type "VelocityInterface" :java-interfaces ["BasicVelocityInterface" ] :jm_getMaxForwardVelocity jm_getMaxForwardVelocity :jm_getMaxForwardVelocity_0 jm_getMaxForwardVelocity :jm_getMaxReverseVelocity jm_getMaxReverseVelocity :jm_getMaxReverseVelocity_0 jm_getMaxReverseVelocity :jm_limitMaxXYForwardVelocity jm_limitMaxXYForwardVelocity :jm_limitMaxXYForwardVelocity_0 jm_limitMaxXYForwardVelocity :jm_limitMaxXYReverseVelocity jm_limitMaxXYReverseVelocity :jm_limitMaxXYReverseVelocity_0 jm_limitMaxXYReverseVelocity :jm_limitXYToForwardAndReverseMaxVelocity jm_limitXYToForwardAndReverseMaxVelocity :jm_limitXYToForwardAndReverseMaxVelocity_0 jm_limitXYToForwardAndReverseMaxVelocity :jm_limitMaxXYVelocity jm_limitMaxXYVelocity :jm_limitMaxXYVelocity_1 jm_limitMaxXYVelocity :jm_setMaxForwardVelocity jm_setMaxForwardVelocity :jm_setMaxForwardVelocity_1 jm_setMaxForwardVelocity :jm_setMaxReverseVelocity jm_setMaxReverseVelocity :jm_setMaxReverseVelocity_1 jm_setMaxReverseVelocity})
 
 

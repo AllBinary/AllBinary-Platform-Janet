@@ -31,15 +31,14 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HudResources" :f_RESOURCE_LIFE nil :f_RESOURCE_HEALTH nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HudResources" :jname "org.allbinary.game.ag.layer.hud.basic.HudResources" :f_RESOURCE_LIFE nil :f_RESOURCE_HEALTH nil} jproto))
     (put this :f_RESOURCE_LIFE "/hud_life_10_by_10.png")
     (put this :f_RESOURCE_HEALTH "/hud_health_10_by_10.png")
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "HudResources" :java-interfaces [] })
 
 

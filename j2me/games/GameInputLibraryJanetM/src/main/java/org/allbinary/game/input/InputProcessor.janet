@@ -24,7 +24,7 @@
 (var jm_keyReleasedByDevice nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InputProcessor" :f_gameInputStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InputProcessor" :jname "org.allbinary.game.input.InputProcessor" :f_gameInputStrings nil} jproto))
     (put this :f_gameInputStrings (GameInputStrings/jm_getInstance))
     this))
 
@@ -35,6 +35,6 @@
 (set jm_keyReleasedByDevice (fn jm_keyReleasedByDevice [this _canvas _keyCode _deviceId]
     nil))
 
-(set jproto @{:jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice})
+(set jproto @{:java-type "InputProcessor" :java-interfaces [] :jm_keyPressedByDevice jm_keyPressedByDevice :jm_keyPressedByDevice_2 jm_keyPressedByDevice :jm_keyReleasedByDevice jm_keyReleasedByDevice :types_jm_keyReleasedByDevice_3 ["Any" "Canvas" "INT" "INT" ]  :jm_keyReleasedByDevice_3 jm_keyReleasedByDevice})
 
 

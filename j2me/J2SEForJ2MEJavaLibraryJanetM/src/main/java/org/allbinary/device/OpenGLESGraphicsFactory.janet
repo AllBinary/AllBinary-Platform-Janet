@@ -11,14 +11,13 @@
 (var jm_getOpenGLESGraphicsInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLESGraphicsFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESGraphicsFactory" :jname "org.allbinary.device.OpenGLESGraphicsFactory"} jproto))
     this))
 
     
 (set jm_getOpenGLESGraphicsInstance (fn jm_getOpenGLESGraphicsInstance [this]
-    (label jreturn
-        (return jreturn (OpenGLESNullGraphicsFactory/jm_getInstance)))))
+        (OpenGLESNullGraphicsFactory/jm_getInstance)))
 
-(set jproto @{:jm_getOpenGLESGraphicsInstance jm_getOpenGLESGraphicsInstance})
+(set jproto @{:java-type "OpenGLESGraphicsFactory" :java-interfaces [] :jm_getOpenGLESGraphicsInstance jm_getOpenGLESGraphicsInstance :jm_getOpenGLESGraphicsInstance_0 jm_getOpenGLESGraphicsInstance})
 
 

@@ -32,13 +32,12 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ThirdPartyStoreFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ThirdPartyStoreFactory" :jname "org.allbinary.thirdparty.store.ThirdPartyStoreFactory"} jproto))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "ThirdPartyStoreFactory" :java-interfaces [] })
 
 

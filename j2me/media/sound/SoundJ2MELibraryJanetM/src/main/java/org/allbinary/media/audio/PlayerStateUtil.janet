@@ -37,7 +37,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlayerStateUtil" :f_commonStrings nil :f_UNREALIZED nil :f_REALIZED nil :f_PREFETCHED nil :f_STARTED nil :f_CLOSED nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PlayerStateUtil" :jname "org.allbinary.media.audio.PlayerStateUtil" :f_commonStrings nil :f_UNREALIZED nil :f_REALIZED nil :f_PREFETCHED nil :f_STARTED nil :f_CLOSED nil} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_UNREALIZED "UNREALIZED")
     (put this :f_REALIZED "REALIZED")
@@ -48,28 +48,26 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_convert (fn jm_convert [this _state]
-    (label jreturn
         (if (= _state (Player/jstatic_UNREALIZED))
             (do
-            (return jreturn (this :f_UNREALIZED)))
+            (break (this :f_UNREALIZED)))
             (if (= _state (Player/jstatic_REALIZED))
             (do
-            (return jreturn (this :f_REALIZED)))
+            (break (this :f_REALIZED)))
             (if (= _state (Player/jstatic_PREFETCHED))
             (do
-            (return jreturn (this :f_PREFETCHED)))
+            (break (this :f_PREFETCHED)))
             (if (= _state (Player/jstatic_STARTED))
             (do
-            (return jreturn (this :f_STARTED)))
+            (break (this :f_STARTED)))
             (if (= _state (Player/jstatic_CLOSED))
             (do
-            (return jreturn (this :f_CLOSED))))))))
-        (return jreturn ((this :f_commonStrings) :f_UNKNOWN)))))
+            (break (this :f_CLOSED))))))))
+        (break ((this :f_commonStrings) :f_UNKNOWN))))
 
-(set jproto @{:jm_convert jm_convert})
+(set jproto @{:java-type "PlayerStateUtil" :java-interfaces [] :jm_convert jm_convert :jm_convert_1 jm_convert})
 
 

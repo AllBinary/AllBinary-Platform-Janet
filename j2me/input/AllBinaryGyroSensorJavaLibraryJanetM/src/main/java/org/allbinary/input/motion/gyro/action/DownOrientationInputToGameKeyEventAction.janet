@@ -35,17 +35,16 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DownOrientationInputToGameKeyEventAction"} jproto))
-        (JR/superInit this (GameKeyCompleteMotionGestureInputEvent/jnew_3 "Down Action" ((OrientationMotionGestureFactory/jm_getInstance) :f_DOWN) (JR/className (:jm_getPersistentInputMappingInstance (PlatformInputMappingFactory/jm_getInstance)))))
+    (var this (JR/constructorTable @{:jclass "DownOrientationInputToGameKeyEventAction" :jname "org.allbinary.input.motion.gyro.action.DownOrientationInputToGameKeyEventAction"} jproto))
+        (JR/initReceiver this GameKeyCompleteMotionGestureInputEvent/jproto GameKeyCompleteMotionGestureInputEvent/jnew_3 "Down Action" ((OrientationMotionGestureFactory/jm_getInstance) :f_DOWN) (JR/invoke (JR/invoke (PlatformInputMappingFactory/jm_getInstance) :jm_getPersistentInputMappingInstance) :jm_getInputMapping))
     this))
 
-(set jproto (table/setproto @{} GameKeyCompleteMotionGestureInputEvent/jproto))
+(set jproto (table/setproto @{:java-type "DownOrientationInputToGameKeyEventAction" :java-interfaces [] } GameKeyCompleteMotionGestureInputEvent/jproto))
 
 

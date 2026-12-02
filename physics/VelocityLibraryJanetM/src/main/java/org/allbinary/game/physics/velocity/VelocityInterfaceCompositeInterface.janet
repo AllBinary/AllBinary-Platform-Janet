@@ -22,13 +22,13 @@
 (var jm_getVelocityProperties nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VelocityInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "VelocityInterfaceCompositeInterface" :jname "org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface"} jproto))
     this))
 
     
 (set jm_getVelocityProperties (fn jm_getVelocityProperties [this]
     (error (JR/newException "AbstractMethodError" "getVelocityProperties"))))
 
-(set jproto @{:jm_getVelocityProperties jm_getVelocityProperties})
+(set jproto @{:java-type "VelocityInterfaceCompositeInterface" :java-interfaces [] :jm_getVelocityProperties jm_getVelocityProperties :jm_getVelocityProperties_0 jm_getVelocityProperties})
 
 

@@ -37,19 +37,18 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BaseMenuBehavior"} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseMenuBehavior" :jname "org.allbinary.game.displayable.canvas.BaseMenuBehavior"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_onDisplayChangeEvent (fn jm_onDisplayChangeEvent [this _allBinaryGameCanvas _displayChangeEvent]
     nil))
     
 (set jm_initSpecialPaint (fn jm_initSpecialPaint [this _allBinaryGameCanvas]
-        (:jm_setNonBotPaintableP _allBinaryGameCanvas (NullPaintable/jm_getInstance))))
+        (JR/invoke _allBinaryGameCanvas :jm_setNonBotPaintableP (NullPaintable/jm_getInstance))))
     
 (set jm_initMenu (fn jm_initMenu [this _allBinaryGameCanvas]
     nil))
@@ -63,6 +62,6 @@
 (set jm_closeMenu (fn jm_closeMenu [this _allBinaryGameCanvas]
     nil))
 
-(set jproto @{:jm_onDisplayChangeEvent jm_onDisplayChangeEvent :jm_initSpecialPaint jm_initSpecialPaint :jm_initMenu jm_initMenu :jm_updateMenu jm_updateMenu :jm_popupMenu jm_popupMenu :jm_closeMenu jm_closeMenu})
+(set jproto @{:java-type "BaseMenuBehavior" :java-interfaces [] :jm_onDisplayChangeEvent jm_onDisplayChangeEvent :types_jm_onDisplayChangeEvent_2 ["Any" "AllBinaryGameCanvas" "DisplayChangeEvent" ]  :jm_onDisplayChangeEvent_2 jm_onDisplayChangeEvent :jm_initSpecialPaint jm_initSpecialPaint :types_jm_initSpecialPaint_1 ["Any" "AllBinaryGameCanvas" ]  :jm_initSpecialPaint_1 jm_initSpecialPaint :jm_initMenu jm_initMenu :types_jm_initMenu_1 ["Any" "AllBinaryGameCanvas" ]  :jm_initMenu_1 jm_initMenu :jm_updateMenu jm_updateMenu :types_jm_updateMenu_1 ["Any" "AllBinaryGameCanvas" ]  :jm_updateMenu_1 jm_updateMenu :jm_popupMenu jm_popupMenu :types_jm_popupMenu_1 ["Any" "AllBinaryGameCanvas" ]  :jm_popupMenu_1 jm_popupMenu :jm_closeMenu jm_closeMenu :types_jm_closeMenu_1 ["Any" "AllBinaryGameCanvas" ]  :jm_closeMenu_1 jm_closeMenu})
 
 

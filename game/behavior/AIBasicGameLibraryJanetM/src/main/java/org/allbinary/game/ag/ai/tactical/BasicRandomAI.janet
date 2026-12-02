@@ -34,30 +34,30 @@
 
     
 (set jnew_4 (fn jnew_4 [_ownerLayerInterface _gameInput _inputProbability _visitor]
-    (var this (table/setproto @{:jclass "BasicRandomAI" :f_i_random 0 :f_inputProbability nil :f_visitor nil :f_keyArray nil :f_myRandomFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicRandomAI" :jname "org.allbinary.game.ag.ai.tactical.BasicRandomAI" :f_i_random 0 :f_inputProbability nil :f_visitor nil :f_keyArray nil :f_myRandomFactory nil} jproto))
+        (JR/initReceiver this BasicAI/jproto BasicAI/jnew_2 _ownerLayerInterface _gameInput)
     (put this :f_i_random 0)
     
     
     (put this :f_keyArray @[(Canvas/jstatic_UP) (Canvas/jstatic_DOWN) (Canvas/jstatic_LEFT) (Canvas/jstatic_RIGHT) (Canvas/jstatic_KEY_NUM1) (Canvas/jstatic_KEY_NUM7) (Canvas/jstatic_KEY_NUM9)])
     (put this :f_myRandomFactory (MyRandomFactory/jm_getInstance))
-        (JR/superInit this (BasicAI/jnew_2 _ownerLayerInterface _gameInput))
         (set (this :f_inputProbability) _inputProbability)
         (set (this :f_visitor) _visitor)
     this))
     
 (set jm_processAI (fn jm_processAI [this _allBinaryLayerManager]
-        (if (JR/className (:jm_getTimeDelayHelper (this :f_inputProbability)))
+        (if (JR/invoke (JR/invoke (this :f_inputProbability) :jm_getTimeDelayHelper) :jm_isTime ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
             (do
-            (set (this :f_i_random) (:jm_getAbsoluteNextInt (this :f_myRandomFactory) (:jm_getMax (this :f_inputProbability))))
+            (set (this :f_i_random) (JR/invoke (this :f_myRandomFactory) :jm_getAbsoluteNextInt (JR/invoke (this :f_inputProbability) :jm_getMax)))
             (var _repeat false)
-            (var _repeatLikelyhoodIntegerArray (:jm_getRepeatLikelyhoodIntegerArray (this :f_inputProbability)))
-            (if (and (not= (:jm_getLastKey this) (JR/i32 (- 1))) (>= (JR/className (_repeatLikelyhoodIntegerArray (:jm_getLastKey this))) (this :f_i_random)))
+            (var _repeatLikelyhoodIntegerArray (JR/invoke (this :f_inputProbability) :jm_getRepeatLikelyhoodIntegerArray))
+            (if (and (not= (JR/invoke this :jm_getLastKey) (JR/i32 (- 1))) (>= (JR/invoke (_repeatLikelyhoodIntegerArray (JR/invoke this :jm_getLastKey)) :jm_intValue) (this :f_i_random)))
                 (do
                 (set _repeat true)))
             (if (not _repeat)
                 (do
-                (var _likelyhoodIntegerArray (:jm_getLikelyhoodIntegerArray (this :f_inputProbability)))
-                (set (this :f_i_random) (:jm_getAbsoluteNextInt (this :f_myRandomFactory) (:jm_getMax (this :f_inputProbability))))
+                (var _likelyhoodIntegerArray (JR/invoke (this :f_inputProbability) :jm_getLikelyhoodIntegerArray))
+                (set (this :f_i_random) (JR/invoke (this :f_myRandomFactory) :jm_getAbsoluteNextInt (JR/invoke (this :f_inputProbability) :jm_getMax)))
                 (var _size (length (this :f_keyArray)))
                 (var _likelyhoodIntegerKeyArray nil)
                 (do
@@ -69,13 +69,13 @@
                     (set _likelyhoodIntegerKeyArray (_likelyhoodIntegerArray _key))
                     (if (and (>= (length _likelyhoodIntegerArray) _key) (not (nil? (_likelyhoodIntegerKeyArray 0))))
                         (do
-                        (if (and (>= (this :f_i_random) (JR/className (_likelyhoodIntegerKeyArray 0))) (< (this :f_i_random) (JR/className (_likelyhoodIntegerKeyArray 1))))
+                        (if (and (>= (this :f_i_random) (JR/invoke (_likelyhoodIntegerKeyArray 0) :jm_intValue)) (< (this :f_i_random) (JR/invoke (_likelyhoodIntegerKeyArray 1) :jm_intValue)))
                             (do
-                            (:jm_setLastKey this _key)
+                            (JR/invoke this :jm_setLastKey _key)
                             (do (set jbreak true) (return jcontinue)))))))
                         (unless jbreak (set _index (JR/i32 (+ _index 1))))))))
-            (:jm_visit (this :f_visitor) this)))))
+            (JR/invoke (this :f_visitor) :jm_visit this)))))
 
-(set jproto (table/setproto @{:jm_processAI jm_processAI} BasicAI/jproto))
+(set jproto (table/setproto @{:java-type "BasicRandomAI" :java-interfaces [] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI} BasicAI/jproto))
 
 

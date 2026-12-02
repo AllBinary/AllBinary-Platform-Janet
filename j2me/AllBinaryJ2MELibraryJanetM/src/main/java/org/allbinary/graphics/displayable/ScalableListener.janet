@@ -25,7 +25,7 @@
 (var jm_scale nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScalableListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScalableListener" :jname "org.allbinary.graphics.displayable.ScalableListener"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_scale (fn jm_scale [this _ratio]
     (error (JR/newException "AbstractMethodError" "scale"))))
 
-(set jproto @{:jm_getRatio jm_getRatio :jm_getLeft jm_getLeft :jm_getTop jm_getTop :jm_scale jm_scale})
+(set jproto @{:java-type "ScalableListener" :java-interfaces [] :jm_getRatio jm_getRatio :jm_getRatio_1 jm_getRatio :jm_getLeft jm_getLeft :jm_getLeft_1 jm_getLeft :jm_getTop jm_getTop :jm_getTop_1 jm_getTop :jm_scale jm_scale :jm_scale_1 jm_scale})
 
 

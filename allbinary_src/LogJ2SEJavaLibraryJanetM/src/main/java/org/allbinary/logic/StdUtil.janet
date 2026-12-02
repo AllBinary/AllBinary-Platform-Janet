@@ -39,33 +39,28 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "StdUtil" :f_EMPTY_VECTOR nil :f_NULL_TABLE nil :f_NULL_MAP nil} jproto))
-    (put this :f_EMPTY_VECTOR (:jm_createVector this))
-    (put this :f_NULL_TABLE (:jm_createHashtable this))
-    (put this :f_NULL_MAP (:jm_createHashMap this))
+    (var this (JR/constructorTable @{:jclass "StdUtil" :jname "org.allbinary.logic.StdUtil" :f_EMPTY_VECTOR nil :f_NULL_TABLE nil :f_NULL_MAP nil} jproto))
+    (put this :f_EMPTY_VECTOR (JR/invoke this :jm_createVector))
+    (put this :f_NULL_TABLE (JR/invoke this :jm_createHashtable))
+    (put this :f_NULL_MAP (JR/invoke this :jm_createHashMap))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_createStack (fn jm_createStack [this]
-    (label jreturn
-        (return jreturn (ABStack/jnew_0)))))
+        (ABStack/jnew_0)))
     
 (set jm_createVector (fn jm_createVector [this]
-    (label jreturn
-        (return jreturn (ABVector/jnew_0)))))
+        (ABVector/jnew_0)))
     
 (set jm_createHashtable (fn jm_createHashtable [this]
-    (label jreturn
-        (return jreturn (ABHashtable/jnew_0)))))
+        (ABHashtable/jnew_0)))
     
 (set jm_createHashMap (fn jm_createHashMap [this]
-    (label jreturn
-        (return jreturn (ABHashMap/jnew_0)))))
+        (ABHashMap/jnew_0)))
 
-(set jproto @{:jm_createStack jm_createStack :jm_createVector jm_createVector :jm_createHashtable jm_createHashtable :jm_createHashMap jm_createHashMap})
+(set jproto @{:java-type "StdUtil" :java-interfaces [] :jm_createStack jm_createStack :jm_createStack_0 jm_createStack :jm_createVector jm_createVector :jm_createVector_0 jm_createVector :jm_createHashtable jm_createHashtable :jm_createHashtable_0 jm_createHashtable :jm_createHashMap jm_createHashMap :jm_createHashMap_0 jm_createHashMap})
 
 

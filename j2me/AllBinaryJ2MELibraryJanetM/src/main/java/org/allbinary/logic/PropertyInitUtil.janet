@@ -33,17 +33,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PropertyInitUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "PropertyInitUtil" :jname "org.allbinary.logic.PropertyInitUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [_value]
-    (label jreturn
         (var _commonStrings (CommonStrings/jm_getInstance))
         (var _logUtil (LogUtil/jm_getInstance))
-        (:jm_putF _logUtil (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "PropertyInitUtil: ") _value)) _logUtil (_commonStrings :f_CONSTRUCTOR))
-        (return jreturn (jstatic_instance)))))
+        (JR/invoke _logUtil :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "PropertyInitUtil: ") :jm_appendint _value) :jm_toString) _logUtil (_commonStrings :f_CONSTRUCTOR))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "PropertyInitUtil" :java-interfaces [] })
 
 

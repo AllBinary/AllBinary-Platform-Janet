@@ -23,13 +23,13 @@
 (var jm_getInstanceAnimation nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ProceduralAnimationInterfaceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ProceduralAnimationInterfaceFactoryInterface" :jname "org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface"} jproto))
     this))
 
     
 (set jm_getInstanceAnimation (fn jm_getInstanceAnimation [this _animationInterface]
     (error (JR/newException "AbstractMethodError" "getInstanceAnimation"))))
 
-(set jproto @{:jm_getInstanceAnimation jm_getInstanceAnimation})
+(set jproto @{:java-type "ProceduralAnimationInterfaceFactoryInterface" :java-interfaces ["BasicAnimationInterfaceFactoryInterface" ] :jm_getInstanceAnimation jm_getInstanceAnimation :types_jm_getInstanceAnimation_1 ["Any" "Animation" ]  :jm_getInstanceAnimation_1 jm_getInstanceAnimation})
 
 

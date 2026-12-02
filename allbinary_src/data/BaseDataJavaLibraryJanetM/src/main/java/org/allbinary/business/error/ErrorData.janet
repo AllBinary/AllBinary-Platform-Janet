@@ -31,15 +31,14 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ErrorData" :f_NAME nil :f_TEXT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ErrorData" :jname "org.allbinary.business.error.ErrorData" :f_NAME nil :f_TEXT nil} jproto))
     (put this :f_NAME "ERROR_NAME")
     (put this :f_TEXT "ERROR_TEXT")
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "ErrorData" :java-interfaces [] })
 
 

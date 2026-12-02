@@ -27,7 +27,7 @@
 (var jm_onInputMappingEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MotionInputMappingEventListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "MotionInputMappingEventListener" :jname "org.allbinary.game.input.mapping.MotionInputMappingEventListener"} jproto))
     this))
 
     
@@ -35,9 +35,9 @@
         (ForcedLogUtil/jm_log ((EventStrings/jm_getInstance) :f_PERFORMANCE_MESSAGE) this)))
     
 (set jm_onInputMappingEvent (fn jm_onInputMappingEvent [this _inputMappingEvent]
-        (:jm_updateAll (GameKeyCompleteMotionGestureInputEventFactory/jm_getInstance))
-        (:jm_updateAll (BasicTouchInputFactory/jm_getInstance) (:jm_getInputToGameKeyMapping _inputMappingEvent))))
+        (JR/invoke (GameKeyCompleteMotionGestureInputEventFactory/jm_getInstance) :jm_updateAll)
+        (JR/invoke (BasicTouchInputFactory/jm_getInstance) :jm_updateAll (JR/invoke _inputMappingEvent :jm_getInputToGameKeyMapping))))
 
-(set jproto @{:jm_onEvent jm_onEvent :jm_onInputMappingEvent jm_onInputMappingEvent})
+(set jproto @{:java-type "MotionInputMappingEventListener" :java-interfaces ["InputMappingEventListenerInterface" ] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onInputMappingEvent jm_onInputMappingEvent :types_jm_onInputMappingEvent_1 ["Any" "InputMappingEvent" ]  :jm_onInputMappingEvent_1 jm_onInputMappingEvent})
 
 

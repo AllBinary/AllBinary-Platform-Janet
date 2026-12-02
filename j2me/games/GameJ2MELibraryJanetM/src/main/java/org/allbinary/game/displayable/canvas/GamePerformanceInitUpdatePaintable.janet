@@ -32,19 +32,19 @@
 (var jm_paint nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GamePerformanceInitUpdatePaintable" :f_halfHeight 0 :f_yArray nil :f_myFontProcessor nil :f_baseRefreshHelperCharArray nil :f_defaultStringWidth 0 :f_RED 0} jproto))
-    (put this :f_halfHeight (:jm_getLastHalfHeight (DisplayInfoSingleton/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "GamePerformanceInitUpdatePaintable" :jname "org.allbinary.game.displayable.canvas.GamePerformanceInitUpdatePaintable" :f_halfHeight 0 :f_yArray nil :f_myFontProcessor nil :f_baseRefreshHelperCharArray nil :f_defaultStringWidth 0 :f_RED 0} jproto))
+    (JR/initReceiver this InitUpdatePaintable/jproto InitUpdatePaintable/jnew_0)
+    (put this :f_halfHeight (JR/invoke (DisplayInfoSingleton/jm_getInstance) :jm_getLastHalfHeight))
     (put this :f_yArray @[(JR/i32 (+ (this :f_halfHeight) 30)) (JR/i32 (+ (this :f_halfHeight) 30)) (JR/i32 (+ (JR/i32 (+ (this :f_halfHeight) 30)) 15)) (JR/i32 (+ (JR/i32 (+ (this :f_halfHeight) 30)) 15)) (JR/i32 (+ (JR/i32 (+ (this :f_halfHeight) 30)) 30)) (JR/i32 (+ (JR/i32 (+ (this :f_halfHeight) 30)) 30)) (JR/i32 (+ (JR/i32 (+ (this :f_halfHeight) 30)) 45)) (JR/i32 (+ (JR/i32 (+ (this :f_halfHeight) 30)) 45))])
     (put this :f_myFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (put this :f_baseRefreshHelperCharArray (seq [jindex1 :range [0 0]] (array/new-filled 0 0)))
     
-    (put this :f_RED (JR/className ((BasicColorFactory/jm_getInstance) :f_RED)))
-    (JR/superInit this (InitUpdatePaintable/jnew_0))
+    (put this :f_RED (JR/invoke ((BasicColorFactory/jm_getInstance) :f_RED) :jm_intValue))
     this))
 
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
+        (var _font (JR/invoke _graphics :jm_getFont))
         (set (this :f_defaultStringWidth) (MyFontProcessor/jm_defaultStringWidth _font 2))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
@@ -52,11 +52,11 @@
     nil))
     
 (set jm_update (fn jm_update [this]
-        (set (this :f_baseRefreshHelperCharArray) (:jm_to2DCharArray (GameStatisticsFactory/jm_getInstance)))))
+        (set (this :f_baseRefreshHelperCharArray) (JR/invoke (GameStatisticsFactory/jm_getInstance) :jm_to2DCharArray))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_process (this :f_myFontProcessor) _graphics)
-        (:jm_setColor _graphics (this :f_RED))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (JR/invoke _graphics :jm_setColor (this :f_RED))
         (var _charArray nil)
         (var _charArray2 nil)
         (var _size2 0)
@@ -70,10 +70,10 @@
             (set _charArray2 ((this :f_baseRefreshHelperCharArray) (JR/i32 (+ _index 1))))
             (set _size2 (length _charArray))
             (set _size3 (length _charArray2))
-            (:jm_drawChars _graphics _charArray 0 _size2 0 ((this :f_yArray) _index) 0)
-            (:jm_drawChars _graphics _charArray2 0 _size3 (JR/i32 (* _size2 (this :f_defaultStringWidth))) ((this :f_yArray) (JR/i32 (+ _index 1))) 0))
+            (JR/invoke _graphics :jm_drawChars _charArray 0 _size2 0 ((this :f_yArray) _index) 0)
+            (JR/invoke _graphics :jm_drawChars _charArray2 0 _size3 (JR/i32 (* _size2 (this :f_defaultStringWidth))) ((this :f_yArray) (JR/i32 (+ _index 1))) 0))
                 (do (set _index (JR/i32 (- _index 2))))))))
 
-(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement :jm_init jm_init :jm_update jm_update :jm_paint jm_paint} InitUpdatePaintable/jproto))
+(set jproto (table/setproto @{:java-type "GamePerformanceInitUpdatePaintable" :java-interfaces ["UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_init jm_init :jm_init_0 jm_init :jm_update jm_update :jm_update_0 jm_update :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} InitUpdatePaintable/jproto))
 
 

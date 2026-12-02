@@ -31,14 +31,13 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScreenCaptureNoneFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScreenCaptureNoneFactory" :jname "org.allbinary.graphics.ScreenCaptureNoneFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "ScreenCaptureNoneFactory" :java-interfaces [] })
 
 

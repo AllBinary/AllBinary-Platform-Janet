@@ -30,15 +30,15 @@
 
     
 (set jnew_3 (fn jnew_3 [_gameKeyEventList _playerInputId _gameCanvas]
-    (var this (table/setproto @{:jclass "BasicMenuInputProcessor" :f_motionGestureEventList nil :f_canvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicMenuInputProcessor" :jname "org.allbinary.game.displayable.canvas.BasicMenuInputProcessor" :f_motionGestureEventList nil :f_canvas nil} jproto))
+        (JR/initReceiver this PlayerGameInput/jproto PlayerGameInput/jnew_3 _gameKeyEventList (BasicArrayListD/jnew_0) _playerInputId)
     (put this :f_motionGestureEventList (BasicArrayListD/jnew_0))
     (put this :f_canvas (NullCanvas/jstatic_NULL_CANVAS))
-        (JR/superInit this (PlayerGameInput/jnew_3 _gameKeyEventList (BasicArrayListD/jnew_0) _playerInputId))
         (set (this :f_canvas) _gameCanvas)
     this))
     
 (set jm_onMotionGestureEvent (fn jm_onMotionGestureEvent [this _motionGestureEvent]
-        (:jm_add (this :f_motionGestureEventList) _motionGestureEvent)))
+        (JR/invoke (this :f_motionGestureEventList) :jm_add _motionGestureEvent)))
     
 (set jm_onScrolledMotionGestureEvent (fn jm_onScrolledMotionGestureEvent [this _motionGestureEvent]
     nil))
@@ -47,13 +47,11 @@
         (set (this :f_canvas) _canvas)))
     
 (set jm_getCanvas (fn jm_getCanvas [this]
-    (label jreturn
-        (return jreturn (this :f_canvas)))))
+        (this :f_canvas)))
     
 (set jm_processInputList (fn jm_processInputList [this]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
 
-(set jproto (table/setproto @{:jm_onMotionGestureEvent jm_onMotionGestureEvent :jm_onScrolledMotionGestureEvent jm_onScrolledMotionGestureEvent :jm_setCanvas jm_setCanvas :jm_getCanvas jm_getCanvas :jm_processInputList jm_processInputList} PlayerGameInput/jproto))
+(set jproto (table/setproto @{:java-type "BasicMenuInputProcessor" :java-interfaces ["BaseMotionGestureEventListener" ] :jm_onMotionGestureEvent jm_onMotionGestureEvent :types_jm_onMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onMotionGestureEvent_1 jm_onMotionGestureEvent :jm_onScrolledMotionGestureEvent jm_onScrolledMotionGestureEvent :types_jm_onScrolledMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onScrolledMotionGestureEvent_1 jm_onScrolledMotionGestureEvent :jm_setCanvas jm_setCanvas :types_jm_setCanvas_1 ["Any" "MyCanvas" ]  :jm_setCanvas_1 jm_setCanvas :jm_getCanvas jm_getCanvas :jm_getCanvas_0 jm_getCanvas :jm_processInputList jm_processInputList :jm_processInputList_0 jm_processInputList} PlayerGameInput/jproto))
 
 

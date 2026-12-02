@@ -23,13 +23,13 @@
 (var jm_getDroppedLayer nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DropLayerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DropLayerInterface" :jname "org.allbinary.game.layer.drop.DropLayerInterface"} jproto))
     this))
 
     
 (set jm_getDroppedLayer (fn jm_getDroppedLayer [this]
     (error (JR/newException "AbstractMethodError" "getDroppedLayer"))))
 
-(set jproto @{:jm_getDroppedLayer jm_getDroppedLayer})
+(set jproto @{:java-type "DropLayerInterface" :java-interfaces ["LayerInterface" ] :jm_getDroppedLayer jm_getDroppedLayer :jm_getDroppedLayer_0 jm_getDroppedLayer})
 
 

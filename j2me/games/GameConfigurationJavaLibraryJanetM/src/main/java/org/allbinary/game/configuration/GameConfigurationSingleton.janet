@@ -37,32 +37,28 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameConfigurationSingleton" :f_list nil :f_hashtable nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameConfigurationSingleton" :jname "org.allbinary.game.configuration.GameConfigurationSingleton" :f_list nil :f_hashtable nil} jproto))
     
     
         (set (this :f_list) (BasicArrayListD/jnew_0))
-        (set (this :f_hashtable) (:jm_createHashtable (StdUtil/jm_getInstance)))
+        (set (this :f_hashtable) (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
     this))
     
 (set jm_getInstanceByName (fn jm_getInstanceByName [this _name]
-    (label jreturn
-        (return jreturn (:jm_get (this :f_hashtable) _name)))))
+        (JR/invoke (this :f_hashtable) :jm_get _name)))
     
 (set jm_getOptionsBasicArrayList (fn jm_getOptionsBasicArrayList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
     
 (set jm_add (fn jm_add [this _gameConfiguration]
-        (:jm_add (this :f_list) _gameConfiguration)))
+        (JR/invoke (this :f_list) :jm_add _gameConfiguration)))
     
 (set jm_getHashtable (fn jm_getHashtable [this]
-    (label jreturn
-        (return jreturn (this :f_hashtable)))))
+        (this :f_hashtable)))
 
-(set jproto @{:jm_getInstanceByName jm_getInstanceByName :jm_getOptionsBasicArrayList jm_getOptionsBasicArrayList :jm_add jm_add :jm_getHashtable jm_getHashtable})
+(set jproto @{:java-type "GameConfigurationSingleton" :java-interfaces [] :jm_getInstanceByName jm_getInstanceByName :types_jm_getInstanceByName_1 ["Any" "String" ]  :jm_getInstanceByName_1 jm_getInstanceByName :jm_getOptionsBasicArrayList jm_getOptionsBasicArrayList :jm_getOptionsBasicArrayList_0 jm_getOptionsBasicArrayList :jm_add jm_add :types_jm_add_1 ["Any" "GameConfiguration" ]  :jm_add_1 jm_add :jm_getHashtable jm_getHashtable :jm_getHashtable_0 jm_getHashtable})
 
 

@@ -34,15 +34,14 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoSound"} jproto))
-        (JR/superInit this (Sound/jnew_1 ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
-        (:jm_setPlayerP this (NoPlayer/jstatic_NO_PLAYER))
+    (var this (JR/constructorTable @{:jclass "NoSound" :jname "org.allbinary.media.audio.NoSound"} jproto))
+        (JR/initReceiver this Sound/jproto Sound/jnew_1 ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
+        (JR/invoke this :jm_setPlayerP (NoPlayer/jstatic_NO_PLAYER))
     this))
 
-(set jproto (table/setproto @{} Sound/jproto))
+(set jproto (table/setproto @{:java-type "NoSound" :java-interfaces [] } Sound/jproto))
 
 

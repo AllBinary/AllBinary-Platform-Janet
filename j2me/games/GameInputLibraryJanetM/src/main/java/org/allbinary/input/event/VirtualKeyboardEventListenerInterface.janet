@@ -23,13 +23,13 @@
 (var jm_onVirtualKeyboardEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VirtualKeyboardEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "VirtualKeyboardEventListenerInterface" :jname "org.allbinary.input.event.VirtualKeyboardEventListenerInterface"} jproto))
     this))
 
     
 (set jm_onVirtualKeyboardEvent (fn jm_onVirtualKeyboardEvent [this _virtualKeyboardEvent]
     (error (JR/newException "AbstractMethodError" "onVirtualKeyboardEvent"))))
 
-(set jproto @{:jm_onVirtualKeyboardEvent jm_onVirtualKeyboardEvent})
+(set jproto @{:java-type "VirtualKeyboardEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onVirtualKeyboardEvent jm_onVirtualKeyboardEvent :types_jm_onVirtualKeyboardEvent_1 ["Any" "VirtualKeyboardEvent" ]  :jm_onVirtualKeyboardEvent_1 jm_onVirtualKeyboardEvent})
 
 

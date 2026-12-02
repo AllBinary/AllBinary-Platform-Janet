@@ -28,7 +28,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_advertIdArray]
-    (var this (table/setproto @{:jclass "AdConfiguration" :f_INNERACTIVE nil :f_LEADBOLT nil :f_ADMOB nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AdConfiguration" :jname "org.allbinary.business.advertisement.AdConfiguration" :f_INNERACTIVE nil :f_LEADBOLT nil :f_ADMOB nil} jproto))
     
     
     
@@ -38,8 +38,7 @@
     this))
     
 (set jm_getValidAdSpots (fn jm_getValidAdSpots [this]
-    (label jreturn
-        (return jreturn (array/new-filled 0 nil)))))
+        (array/new-filled 0 nil)))
     
 (set jm_process (fn jm_process [this _gameState]
     nil))
@@ -54,9 +53,8 @@
     nil))
     
 (set jm_isShowAds (fn jm_isShowAds [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto @{:jm_getValidAdSpots jm_getValidAdSpots :jm_process jm_process :jm_processDemo jm_processDemo :jm_setShowAds jm_setShowAds :jm_setToggleAds jm_setToggleAds :jm_isShowAds jm_isShowAds})
+(set jproto @{:java-type "AdConfiguration" :java-interfaces [] :jm_getValidAdSpots jm_getValidAdSpots :jm_getValidAdSpots_0 jm_getValidAdSpots :jm_process jm_process :types_jm_process_1 ["Any" "GameState" ]  :jm_process_1 jm_process :jm_processDemo jm_processDemo :jm_processDemo_1 jm_processDemo :jm_setShowAds jm_setShowAds :jm_setShowAds_0 jm_setShowAds :jm_setToggleAds jm_setToggleAds :jm_setToggleAds_1 jm_setToggleAds :jm_isShowAds jm_isShowAds :jm_isShowAds_0 jm_isShowAds})
 
 

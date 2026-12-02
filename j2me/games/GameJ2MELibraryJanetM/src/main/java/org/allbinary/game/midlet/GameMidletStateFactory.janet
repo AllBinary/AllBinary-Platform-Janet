@@ -26,23 +26,21 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameMidletStateFactory" :f_logUtil nil :f_currentGameState nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameMidletStateFactory" :jname "org.allbinary.game.midlet.GameMidletStateFactory" :f_logUtil nil :f_currentGameState nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_currentGameState ((GameStateFactory/jm_getInstance) :f_NO_GAME_STATE))
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_INSTANCE)))))
+        (jstatic_INSTANCE)))
     
 (set jm_getCurrentGameState (fn jm_getCurrentGameState [this]
-    (label jreturn
-        (return jreturn (this :f_currentGameState)))))
+        (this :f_currentGameState)))
     
 (set jm_setCurrentGameState (fn jm_setCurrentGameState [this _currentGameState]
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_CURRENT)) " GameState: ") (:jm_toString_1 (StringUtil/jm_getInstance) _currentGameState))) this "setCurrentGameState")
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_CURRENT)) :jm_append " GameState: ") :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _currentGameState)) :jm_toString) this "setCurrentGameState")
         (set (this :f_currentGameState) _currentGameState)))
 
-(set jproto @{:jm_getCurrentGameState jm_getCurrentGameState :jm_setCurrentGameState jm_setCurrentGameState})
+(set jproto @{:java-type "GameMidletStateFactory" :java-interfaces [] :jm_getCurrentGameState jm_getCurrentGameState :jm_getCurrentGameState_0 jm_getCurrentGameState :jm_setCurrentGameState jm_setCurrentGameState :types_jm_setCurrentGameState_1 ["Any" "GameState" ]  :jm_setCurrentGameState_1 jm_setCurrentGameState})
 
 

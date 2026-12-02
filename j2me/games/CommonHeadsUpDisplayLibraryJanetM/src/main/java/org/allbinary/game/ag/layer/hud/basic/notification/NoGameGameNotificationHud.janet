@@ -25,12 +25,12 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoGameGameNotificationHud"} jproto))
-        (JR/superInit this (GameNotificationHud/jnew_4 ((BasicHudFactory/jm_getInstance) :f_TOPCENTER) ((BasicHudFactory/jm_getInstance) :f_HORIZONTAL) 2 ((BasicColorFactory/jm_getInstance) :f_RED)))
+    (var this (JR/constructorTable @{:jclass "NoGameGameNotificationHud" :jname "org.allbinary.game.ag.layer.hud.basic.notification.NoGameGameNotificationHud"} jproto))
+        (JR/initReceiver this GameNotificationHud/jproto GameNotificationHud/jnew_4 ((BasicHudFactory/jm_getInstance) :f_TOPCENTER) ((BasicHudFactory/jm_getInstance) :f_HORIZONTAL) 2 ((BasicColorFactory/jm_getInstance) :f_RED))
         (set (this :f_updateMaxWidth) 40)
         (set (this :f_updateMaxHeight) 14)
     this))
 
-(set jproto (table/setproto @{} GameNotificationHud/jproto))
+(set jproto (table/setproto @{:java-type "NoGameGameNotificationHud" :java-interfaces [] } GameNotificationHud/jproto))
 
 

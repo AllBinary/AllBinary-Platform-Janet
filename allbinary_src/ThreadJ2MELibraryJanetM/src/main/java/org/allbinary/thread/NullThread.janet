@@ -30,10 +30,10 @@
 (set jsetstatic_NULL_THREAD (fn jsetstatic_NULL_THREAD [value] (set jcell_NULL_THREAD value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullThread"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullThread" :jname "org.allbinary.thread.NullThread"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "NullThread" :java-interfaces [] })
 
 

@@ -37,7 +37,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationFactorySpriteScaleUtil" :f_imageCache nil :f_imageScaleUtil nil :f_openGLUtil nil :f_j2seMath nil :f_openGLESImageExclusionUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationFactorySpriteScaleUtil" :jname "org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil" :f_imageCache nil :f_imageScaleUtil nil :f_openGLUtil nil :f_j2seMath nil :f_openGLESImageExclusionUtil nil} jproto))
     (put this :f_imageCache (ImageCacheFactory/jm_getInstance))
     (put this :f_imageScaleUtil (ImageScaleUtil/jm_getInstance))
     (put this :f_openGLUtil (OpenGLUtil/jm_getInstance))
@@ -47,11 +47,9 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_createImage (fn jm_createImage [this _image _width _height _scaleWidth _scaleHeight]
-    (label jreturn
         (var _spriteFactory (SpriteFactory/jm_getInstance))
         (var _sprite nil)
         (var _scaledImage nil)
@@ -61,13 +59,13 @@
             (var _scaleY (/ _scaleHeight _height))
             (if (or (and (= _scaleX 1.0) (= _scaleY 1.0)) (or (= _scaleX 0.0) (= _scaleY 0.0)))
                 (do
-                (set _scaledImage (:jm_addImage (this :f_openGLUtil) _image))
-                (set _sprite (:jm_createSprite _spriteFactory _scaledImage _width _height)))
+                (set _scaledImage (JR/invoke (this :f_openGLUtil) :jm_addImage _image))
+                (set _sprite (JR/invoke _spriteFactory :jm_createSprite _scaledImage _width _height)))
                 (do
-                (if (:jm_isCustomScaling (this :f_openGLESImageExclusionUtil) _image)
+                (if (JR/invoke (this :f_openGLESImageExclusionUtil) :jm_isCustomScaling _image)
                     (do
-                    (var _width2 (:jm_round (this :f_j2seMath) (- _scaleWidth 0.5)))
-                    (var _height2 (:jm_round (this :f_j2seMath) (- _scaleHeight 0.5)))
+                    (var _width2 (JR/invoke (this :f_j2seMath) :jm_round (- _scaleWidth 0.5)))
+                    (var _height2 (JR/invoke (this :f_j2seMath) :jm_round (- _scaleHeight 0.5)))
                     (var _multiplesOf16Width (JR/idiv _width2 16))
                     (var _by16Width (JR/i32 (* _multiplesOf16Width 16)))
                     (set _scaleX (/ _by16Width _width))
@@ -80,13 +78,13 @@
                     (if (< _scaleHeight _height)
                         (do
                         (set _scaleY (* _scaleY 2.35))))))
-                (set _scaledImage (:jm_createImage2 (this :f_imageScaleUtil) (this :f_imageCache) _image _scaleX 1.0 _scaleY 1.0 true))
-                (set _sprite (:jm_createSprite _spriteFactory _scaledImage (JR/d2i (* _width _scaleX)) (JR/d2i (* _height _scaleY)))))))
+                (set _scaledImage (JR/invoke (this :f_imageScaleUtil) :jm_createImage2 (this :f_imageCache) _image _scaleX 1.0 _scaleY 1.0 true))
+                (set _sprite (JR/invoke _spriteFactory :jm_createSprite _scaledImage (JR/d2i (* _width _scaleX)) (JR/d2i (* _height _scaleY)))))))
             (do
-            (set _scaledImage (:jm_addImage (this :f_openGLUtil) _image))
-            (set _sprite (:jm_createSprite _spriteFactory _scaledImage _width _height))))
-        (return jreturn _sprite))))
+            (set _scaledImage (JR/invoke (this :f_openGLUtil) :jm_addImage _image))
+            (set _sprite (JR/invoke _spriteFactory :jm_createSprite _scaledImage _width _height))))
+        _sprite))
 
-(set jproto @{:jm_createImage jm_createImage})
+(set jproto @{:java-type "AnimationFactorySpriteScaleUtil" :java-interfaces [] :jm_createImage jm_createImage :types_jm_createImage_5 ["Any" "Image" "INT" "INT" "INT" "INT" ]  :jm_createImage_5 jm_createImage})
 
 

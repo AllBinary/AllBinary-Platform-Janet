@@ -32,22 +32,20 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InitEmulatorFactory" :f_initEmulator false} jproto))
+    (var this (JR/constructorTable @{:jclass "InitEmulatorFactory" :jname "org.allbinary.emulator.InitEmulatorFactory" :f_initEmulator false} jproto))
     (put this :f_initEmulator false)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setInitEmulator (fn jm_setInitEmulator [this _initEmulator]
         (set (this :f_initEmulator) _initEmulator)))
     
 (set jm_isInitEmulator (fn jm_isInitEmulator [this]
-    (label jreturn
-        (return jreturn (this :f_initEmulator)))))
+        (this :f_initEmulator)))
 
-(set jproto @{:jm_setInitEmulator jm_setInitEmulator :jm_isInitEmulator jm_isInitEmulator})
+(set jproto @{:java-type "InitEmulatorFactory" :java-interfaces [] :jm_setInitEmulator jm_setInitEmulator :jm_setInitEmulator_1 jm_setInitEmulator :jm_isInitEmulator jm_isInitEmulator :jm_isInitEmulator_0 jm_isInitEmulator})
 
 

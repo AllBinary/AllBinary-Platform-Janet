@@ -35,26 +35,22 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoTimeDelayHelper"} jproto))
-        (JR/superInit this (TimeDelayHelper/jnew_1 0))
+    (var this (JR/constructorTable @{:jclass "NoTimeDelayHelper" :jname "org.allbinary.time.NoTimeDelayHelper"} jproto))
+        (JR/initReceiver this TimeDelayHelper/jproto TimeDelayHelper/jnew_1 0)
     this))
     
 (set jm_isTimeTNT (fn jm_isTimeTNT [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_isTimeSinceTNT (fn jm_isTimeSinceTNT [this _delay]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_isTime (fn jm_isTime [this _currentTime]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_isTimeSince (fn jm_isTimeSince [this _delay _currentTime]
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto (table/setproto @{:jm_isTimeTNT jm_isTimeTNT :jm_isTimeSinceTNT jm_isTimeSinceTNT :jm_isTime jm_isTime :jm_isTimeSince jm_isTimeSince} TimeDelayHelper/jproto))
+(set jproto (table/setproto @{:java-type "NoTimeDelayHelper" :java-interfaces [] :jm_isTimeTNT jm_isTimeTNT :jm_isTimeTNT_0 jm_isTimeTNT :jm_isTimeSinceTNT jm_isTimeSinceTNT :jm_isTimeSinceTNT_1 jm_isTimeSinceTNT :jm_isTime jm_isTime :jm_isTime_1 jm_isTime :jm_isTimeSince jm_isTimeSince :jm_isTimeSince_2 jm_isTimeSince} TimeDelayHelper/jproto))
 
 

@@ -23,13 +23,12 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PrimitiveFloatUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "PrimitiveFloatUtil" :jname "org.allbinary.logic.math.PrimitiveFloatUtil"} jproto))
     this))
     
 (set jm_getArrayInstance (fn jm_getArrayInstance []
-    (label jreturn
-        (return jreturn (array/new-filled 0 0.0)))))
+        (JR/tagArray "F" (array/new-filled 0 0.0))))
 
-(set jproto @{})
+(set jproto @{:java-type "PrimitiveFloatUtil" :java-interfaces [] })
 
 

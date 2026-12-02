@@ -47,56 +47,54 @@
 
     
 (set jm_getNullCommandForm (fn jm_getNullCommandForm []
-    (label jreturn
         (if (= (jstatic_NULL_COMMAND_FORM) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_NULL_COMMAND_FORM (jnew_4 (NullCommandListener/jstatic_NULL_COMMAND_LISTENER) ((StringUtil/jm_getInstance) :f_EMPTY_STRING) ((BasicColorFactory/jm_getInstance) :f_BLACK) ((BasicColorFactory/jm_getInstance) :f_WHITE)))))
-        (return jreturn (jstatic_NULL_COMMAND_FORM)))))
+        (jstatic_NULL_COMMAND_FORM)))
     
 (set jnew_4 (fn jnew_4 [_commandListener _formTitle _backgrounBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "CommandForm" :f_logUtil nil :f_commonStrings nil :f_repaintProcessor nil :f_commandStack nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommandForm" :jname "org.allbinary.graphics.displayable.screen.CommandForm" :f_logUtil nil :f_commonStrings nil :f_repaintProcessor nil :f_commandStack nil} jproto))
+        (JR/initReceiver this Form/jproto Form/jnew_1 _formTitle)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
-    (put this :f_repaintProcessor (:jm_create (ScreenRepaintProcessorFactory/jm_getInstance) this))
+    (put this :f_repaintProcessor (JR/invoke (ScreenRepaintProcessorFactory/jm_getInstance) :jm_create this))
     
-        (JR/superInit this (Form/jnew_1 _formTitle))
-        (set (this :f_commandStack) (:jm_createStack (StdUtil/jm_getInstance)))
+        (set (this :f_commandStack) (JR/invoke (StdUtil/jm_getInstance) :jm_createStack))
         (try
             (do
-            (:jm_process (this :f_repaintProcessor)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
+            (JR/invoke (this :f_repaintProcessor) :jm_process))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CONSTRUCTOR) _e))))
     this))
     
 (set jm_initCommands (fn jm_initCommands [this _cmdListener]
     nil))
     
 (set jm_open (fn jm_open [this]
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this "open")))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this "open")))
     
 (set jm_close (fn jm_close [this]
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CLOSE))))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CLOSE))))
     
 (set jm_update (fn jm_update [this]
-        (:jm_process (this :f_repaintProcessor))))
+        (JR/invoke (this :f_repaintProcessor) :jm_process)))
     
 (set jm_getSourceId (fn jm_getSourceId [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_addCommand (fn jm_addCommand [this _command]
-        (:jm_push (this :f_commandStack) _command)
-        ((get Form/jproto :jm_addCommand) this _command)))
+        (JR/invoke (this :f_commandStack) :jm_push _command)
+        (JR/invokeFrom Form/jproto this :jm_addCommand _command)))
     
 (set jm_removeAllCommands (fn jm_removeAllCommands [this]
-        (var _size (:jm_size (this :f_commandStack)))
+        (var _size (JR/invoke (this :f_commandStack) :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            ((get Form/jproto :jm_removeCommand) this (:jm_pop (this :f_commandStack))))
+            (JR/invokeFrom Form/jproto this :jm_removeCommand (JR/invoke (this :f_commandStack) :jm_pop)))
                 (do (set _index (JR/i32 (+ _index 1))))))))
 
-(set jproto (table/setproto @{:jm_initCommands jm_initCommands :jm_open jm_open :jm_close jm_close :jm_update jm_update :jm_getSourceId jm_getSourceId :jm_addCommand jm_addCommand :jm_removeAllCommands jm_removeAllCommands} Form/jproto))
+(set jproto (table/setproto @{:java-type "CommandForm" :java-interfaces ["MyCommandInterface" "MenuListener" ] :jm_initCommands jm_initCommands :types_jm_initCommands_1 ["Any" "CommandListener" ]  :jm_initCommands_1 jm_initCommands :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close :jm_update jm_update :jm_update_0 jm_update :jm_getSourceId jm_getSourceId :jm_getSourceId_0 jm_getSourceId :jm_addCommand jm_addCommand :types_jm_addCommand_1 ["Any" "Command" ]  :jm_addCommand_1 jm_addCommand :jm_removeAllCommands jm_removeAllCommands :jm_removeAllCommands_0 jm_removeAllCommands} Form/jproto))
 
 

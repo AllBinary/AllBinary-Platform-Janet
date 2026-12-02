@@ -38,27 +38,27 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameCanvas]
-    (var this (table/setproto @{:jclass "BufferedGameCanvasPaintHelper" :f_gameCanvas nil :f_offScreenImage nil :f_previousImage nil :f_circularIndexUtil nil :f_drawCircularIndexUtil nil :f_anchor 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BufferedGameCanvasPaintHelper" :jname "org.allbinary.game.displayable.canvas.BufferedGameCanvasPaintHelper" :f_gameCanvas nil :f_offScreenImage nil :f_previousImage nil :f_circularIndexUtil nil :f_drawCircularIndexUtil nil :f_anchor 0} jproto))
+    (JR/initReceiver this ProcessPaintable/jproto ProcessPaintable/jnew_0)
     (put this :f_gameCanvas (NullCanvas/jstatic_NULL_CANVAS))
     (put this :f_offScreenImage (array/new-filled (jstatic_MAX_IMAGES) nil))
     (put this :f_previousImage (NullImage/jstatic_NULL_IMAGE))
     (put this :f_circularIndexUtil (CircularIndexUtil/jm_createInstance (jstatic_MAX_IMAGES)))
     (put this :f_drawCircularIndexUtil (CircularIndexUtil/jm_createInstanceAt (JR/i32 (- (jstatic_MAX_IMAGES) 1)) (jstatic_MAX_IMAGES)))
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
-    (JR/superInit this (ProcessPaintable/jnew_0))
         (error (JR/newException "Exception" "No Longer Used"))
     this))
     
 (set jm_process (fn jm_process [this]
         (var _myCanvas (this :f_gameCanvas))
-        (:jm_draw _myCanvas (JR/className ((this :f_offScreenImage) (:jm_getIndex (this :f_circularIndexUtil)))))
-        (:jm_next (this :f_circularIndexUtil))
-        (:jm_next (this :f_drawCircularIndexUtil))))
+        (JR/invoke _myCanvas :jm_draw (JR/invoke ((this :f_offScreenImage) (JR/invoke (this :f_circularIndexUtil) :jm_getIndex)) :jm_getGraphics))
+        (JR/invoke (this :f_circularIndexUtil) :jm_next)
+        (JR/invoke (this :f_drawCircularIndexUtil) :jm_next)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (set (this :f_previousImage) ((this :f_offScreenImage) (:jm_getIndex (this :f_drawCircularIndexUtil))))
-        (:jm_drawImage _graphics (this :f_previousImage) 0 0 (this :f_anchor))))
+        (set (this :f_previousImage) ((this :f_offScreenImage) (JR/invoke (this :f_drawCircularIndexUtil) :jm_getIndex)))
+        (JR/invoke _graphics :jm_drawImage (this :f_previousImage) 0 0 (this :f_anchor))))
 
-(set jproto (table/setproto @{:jm_process jm_process :jm_paint jm_paint} ProcessPaintable/jproto))
+(set jproto (table/setproto @{:java-type "BufferedGameCanvasPaintHelper" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} ProcessPaintable/jproto))
 
 

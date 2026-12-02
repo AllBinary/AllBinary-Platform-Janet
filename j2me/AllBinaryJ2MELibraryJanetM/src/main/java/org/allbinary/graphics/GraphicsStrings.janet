@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GraphicsStrings" :f_ANIMATION nil :f_ANGLE nil :f_MOVEMENT_ANGLE nil :f_ROTATION nil :f_OPACITY nil :f_HTML nil :f_WIDTH nil :f_HEIGHT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GraphicsStrings" :jname "org.allbinary.graphics.GraphicsStrings" :f_ANIMATION nil :f_ANGLE nil :f_MOVEMENT_ANGLE nil :f_ROTATION nil :f_OPACITY nil :f_HTML nil :f_WIDTH nil :f_HEIGHT nil} jproto))
     (put this :f_ANIMATION "animation")
     (put this :f_ANGLE "angle")
     (put this :f_MOVEMENT_ANGLE "movement_angle")
@@ -43,9 +43,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GraphicsStrings" :java-interfaces [] })
 
 

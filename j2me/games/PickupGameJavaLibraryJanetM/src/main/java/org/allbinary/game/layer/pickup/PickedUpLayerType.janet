@@ -23,15 +23,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "PickedUpLayerType" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PickedUpLayerType" :jname "org.allbinary.game.layer.pickup.PickedUpLayerType" :f_name nil} jproto))
     
         (set (this :f_name) _name)
     this))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
 
-(set jproto @{:jm_toString jm_toString})
+(set jproto @{:java-type "PickedUpLayerType" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

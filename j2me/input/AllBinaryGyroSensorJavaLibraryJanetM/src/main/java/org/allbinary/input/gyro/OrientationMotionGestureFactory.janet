@@ -34,14 +34,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OrientationMotionGestureFactory" :f_LEFT nil :f_RIGHT nil :f_UP nil :f_DOWN nil :f_ROLL_LEFT nil :f_ROLL_RIGHT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OrientationMotionGestureFactory" :jname "org.allbinary.input.gyro.OrientationMotionGestureFactory" :f_LEFT nil :f_RIGHT nil :f_UP nil :f_DOWN nil :f_ROLL_LEFT nil :f_ROLL_RIGHT nil} jproto))
     
     
     
@@ -57,6 +56,6 @@
         (set (this :f_ROLL_RIGHT) (MotionGestureInput/jnew_2 (JR/i32 (- _MAX 25)) "Roll Right"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "OrientationMotionGestureFactory" :java-interfaces [] })
 
 

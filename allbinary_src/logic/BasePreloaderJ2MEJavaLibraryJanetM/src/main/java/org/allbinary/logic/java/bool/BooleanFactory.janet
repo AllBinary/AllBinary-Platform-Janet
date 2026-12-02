@@ -32,28 +32,26 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BooleanFactory" :f_TRUE nil :f_FALSE nil :f_TRUE_STRING nil :f_FALSE_STRING nil :f_YES nil :f_NO nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BooleanFactory" :jname "org.allbinary.logic.java.bool.BooleanFactory" :f_TRUE nil :f_FALSE nil :f_TRUE_STRING nil :f_FALSE_STRING nil :f_YES nil :f_NO nil} jproto))
     (put this :f_TRUE true)
     (put this :f_FALSE false)
-    (put this :f_TRUE_STRING (:jm_toString (this :f_TRUE)))
-    (put this :f_FALSE_STRING (:jm_toString (this :f_FALSE)))
+    (put this :f_TRUE_STRING (JR/invoke (this :f_TRUE) :jm_toString))
+    (put this :f_FALSE_STRING (JR/invoke (this :f_FALSE) :jm_toString))
     (put this :f_YES "yes")
     (put this :f_NO "no")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_toStringb (fn jm_toStringb [this _bool]
-    (label jreturn
         (if _bool
             (do
-            (return jreturn (this :f_TRUE_STRING)))
+            (break (this :f_TRUE_STRING)))
             (do
-            (return jreturn (this :f_FALSE_STRING)))))))
+            (break (this :f_FALSE_STRING))))))
 
-(set jproto @{:jm_toStringb jm_toStringb})
+(set jproto @{:java-type "BooleanFactory" :java-interfaces [] :jm_toStringb jm_toStringb :jm_toStringb_1 jm_toStringb})
 
 

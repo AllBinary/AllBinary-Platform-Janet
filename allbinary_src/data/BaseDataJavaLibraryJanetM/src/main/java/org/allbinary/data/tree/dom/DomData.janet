@@ -62,9 +62,9 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DomData"} jproto))
+    (var this (JR/constructorTable @{:jclass "DomData" :jname "org.allbinary.data.tree.dom.DomData"} jproto))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "DomData" :java-interfaces [] })
 
 

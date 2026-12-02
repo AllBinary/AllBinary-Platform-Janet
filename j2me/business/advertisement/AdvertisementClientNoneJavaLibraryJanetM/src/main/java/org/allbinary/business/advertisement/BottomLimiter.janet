@@ -37,11 +37,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BottomLimiter" :f_bottom 0 :f_deltaY 0 :f_lower 0 :f_higher 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BottomLimiter" :jname "org.allbinary.business.advertisement.BottomLimiter" :f_bottom 0 :f_deltaY 0 :f_lower 0 :f_higher 0} jproto))
     
     
     
@@ -54,22 +53,20 @@
     
 (set jm_update (fn jm_update [this]
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
-        (var _gameAdState (:jm_getCurrentInstance (GameAdStateFactory/jm_getInstance)))
-        (if (:jm_isShowingAt _gameAdState)
+        (var _gameAdState (JR/invoke (GameAdStateFactory/jm_getInstance) :jm_getCurrentInstance))
+        (if (JR/invoke _gameAdState :jm_isShowingAt)
             (do
             (set (this :f_deltaY) (this :f_higher)))
             (do
             (set (this :f_deltaY) (this :f_lower))))
-        (set (this :f_bottom) (JR/i32 (- (:jm_getLastHeight _displayInfo) (this :f_deltaY))))))
+        (set (this :f_bottom) (JR/i32 (- (JR/invoke _displayInfo :jm_getLastHeight) (this :f_deltaY))))))
     
 (set jm_getDeltaY (fn jm_getDeltaY [this]
-    (label jreturn
-        (return jreturn (this :f_deltaY)))))
+        (this :f_deltaY)))
     
 (set jm_getBottom (fn jm_getBottom [this]
-    (label jreturn
-        (return jreturn (this :f_bottom)))))
+        (this :f_bottom)))
 
-(set jproto @{:jm_init jm_init :jm_update jm_update :jm_getDeltaY jm_getDeltaY :jm_getBottom jm_getBottom})
+(set jproto @{:java-type "BottomLimiter" :java-interfaces [] :jm_init jm_init :jm_init_2 jm_init :jm_update jm_update :jm_update_0 jm_update :jm_getDeltaY jm_getDeltaY :jm_getDeltaY_0 jm_getDeltaY :jm_getBottom jm_getBottom :jm_getBottom_0 jm_getBottom})
 
 

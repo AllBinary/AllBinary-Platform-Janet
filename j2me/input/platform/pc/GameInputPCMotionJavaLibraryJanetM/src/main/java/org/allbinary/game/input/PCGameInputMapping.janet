@@ -31,34 +31,32 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PCGameInputMapping"} jproto))
-        (JR/superInit this (PersistentInputMapping/jnew_1 ((GamePersistanceStrings/jm_getInstance) :f_SAVED_INPUT_CONFIGURATION_RECORD_ID)))
+    (var this (JR/constructorTable @{:jclass "PCGameInputMapping" :jname "org.allbinary.game.input.PCGameInputMapping"} jproto))
+        (JR/initReceiver this PersistentInputMapping/jproto PersistentInputMapping/jnew_1 ((GamePersistanceStrings/jm_getInstance) :f_SAVED_INPUT_CONFIGURATION_RECORD_ID))
     this))
     
 (set jm_init (fn jm_init [this _abeClientInformation]
-        (JR/className (this :f_logUtil))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_INIT))
         (PCKeyFactory/jm_getInstance)
         (TouchMotionGestureFactory/jm_getInstance)
         (TrackballMotionGestureFactory/jm_getInstance)
         (BasicTouchInputFactory/jm_getInstance)
-        ((get PersistentInputMapping/jproto :jm_init) this _abeClientInformation)
-        (if (or (= (:jm_getTotalMapped this) 0) (:jm_isDefaultNew this))
+        (JR/invokeFrom PersistentInputMapping/jproto this :jm_init _abeClientInformation)
+        (if (or (= (JR/invoke this :jm_getTotalMapped) 0) (JR/invoke this :jm_isDefaultNew))
             (do
-            (JR/className (:jm_getInputMapping this))
-            (:jm_save this _abeClientInformation)))))
+            (JR/invoke (JR/invoke this :jm_getInputMapping) :jm_addMapping (JR/invoke this :jm_getDefault))
+            (JR/invoke this :jm_save _abeClientInformation)))))
     
 (set jm_isDelete (fn jm_isDelete [this _input]
-    (label jreturn
         (if (= _input ((PCKeyFactory/jm_getInstance) :f_DEL))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_isSystemInput (fn jm_isSystemInput [this _input]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_isDelete jm_isDelete :jm_isSystemInput jm_isSystemInput} PersistentInputMapping/jproto))
+(set jproto (table/setproto @{:java-type "PCGameInputMapping" :java-interfaces [] :jm_init jm_init :types_jm_init_1 ["Any" "AbeClientInformationInterface" ]  :jm_init_1 jm_init :jm_isDelete jm_isDelete :types_jm_isDelete_1 ["Any" "Input" ]  :jm_isDelete_1 jm_isDelete :jm_isSystemInput jm_isSystemInput :types_jm_isSystemInput_1 ["Any" "Input" ]  :jm_isSystemInput_1 jm_isSystemInput} PersistentInputMapping/jproto))
 
 

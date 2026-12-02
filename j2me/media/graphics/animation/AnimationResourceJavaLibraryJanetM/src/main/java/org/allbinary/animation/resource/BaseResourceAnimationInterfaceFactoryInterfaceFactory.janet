@@ -47,7 +47,7 @@
 
     
 (set jnew_4 (fn jnew_4 [_name _hashtable _rectangleHashtable _rectangleArrayHashtable]
-    (var this (table/setproto @{:jclass "BaseResourceAnimationInterfaceFactoryInterfaceFactory" :f_logUtil nil :f_commonStrings nil :f_hashtable nil :f_rectangleHashtable nil :f_rectangleArrayOfArraysHashtable nil :f_name nil :f_initialized false} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseResourceAnimationInterfaceFactoryInterfaceFactory" :jname "org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory" :f_logUtil nil :f_commonStrings nil :f_hashtable nil :f_rectangleHashtable nil :f_rectangleArrayOfArraysHashtable nil :f_name nil :f_initialized false} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -62,91 +62,80 @@
     this))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_init (fn jm_init [this _level]
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Available List of Animations: ") (:jm_toString (this :f_hashtable)))) this (_commonStrings :f_INIT))
-        (:jm_setInitialized this true)))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Available List of Animations: ") :jm_append (JR/invoke (this :f_hashtable) :jm_toString)) :jm_toString) this (_commonStrings :f_INIT))
+        (JR/invoke this :jm_setInitialized true)))
     
 (set jm_initImageCache (fn jm_initImageCache [this _imageCache _level]
     nil))
     
 (set jm_add (fn jm_add [this _resource _animationInterfaceFactoryInterface]
-        (if (:jm_containsKey (this :f_hashtable) _resource)
+        (if (JR/invoke (this :f_hashtable) :jm_containsKey _resource)
             (do
-            (error (JR/newException "Exception" (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Resource Already Created: ") _resource))))))
-        (:jm_put (this :f_hashtable) _resource _animationInterfaceFactoryInterface)))
+            (error (JR/newException "Exception" (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Resource Already Created: ") :jm_append _resource) :jm_toString)))))
+        (JR/invoke (this :f_hashtable) :jm_put _resource _animationInterfaceFactoryInterface)))
     
 (set jm_getBasicAnimationInterfaceFactoryInstance (fn jm_getBasicAnimationInterfaceFactoryInstance [this _resource]
-    (label jreturn
-        (var _basicAnimationInterfaceFactoryInterfaceCanBeNull (:jm_get (this :f_hashtable) _resource))
+        (var _basicAnimationInterfaceFactoryInterfaceCanBeNull (JR/invoke (this :f_hashtable) :jm_get _resource))
         (if (nil? _basicAnimationInterfaceFactoryInterfaceCanBeNull)
             (do
-            (return jreturn (NullAnimationFactory/jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY))))
-        (return jreturn _basicAnimationInterfaceFactoryInterfaceCanBeNull))))
+            (break (NullAnimationFactory/jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY))))
+        (break _basicAnimationInterfaceFactoryInterfaceCanBeNull)))
     
 (set jm_getRectangle (fn jm_getRectangle [this _resource]
-    (label jreturn
-        (var _rectangleCanBeNull (:jm_get (this :f_rectangleHashtable) _resource))
+        (var _rectangleCanBeNull (JR/invoke (this :f_rectangleHashtable) :jm_get _resource))
         (if (nil? _rectangleCanBeNull)
             (do
-            (return jreturn (RectangleFactory/jstatic_SINGLETON))))
-        (return jreturn _rectangleCanBeNull))))
+            (break (RectangleFactory/jstatic_SINGLETON))))
+        (break _rectangleCanBeNull)))
     
 (set jm_addRectangle (fn jm_addRectangle [this _resource _rectangle]
-        (:jm_put (this :f_rectangleHashtable) _resource _rectangle)))
+        (JR/invoke (this :f_rectangleHashtable) :jm_put _resource _rectangle)))
     
 (set jm_getRectangleArrayOfArrays (fn jm_getRectangleArrayOfArrays [this _resource]
-    (label jreturn
-        (var _valueCanBeNull (:jm_get (this :f_rectangleArrayOfArraysHashtable) _resource))
+        (var _valueCanBeNull (JR/invoke (this :f_rectangleArrayOfArraysHashtable) :jm_get _resource))
         (if (not (nil? _valueCanBeNull))
             (do
             (var _rectangleArrayOfArrays _valueCanBeNull)
-            (return jreturn _rectangleArrayOfArrays))
+            (break _rectangleArrayOfArrays))
             (do
-            (return jreturn (RectangleFactory/jstatic_ARRAY_OF_ARRAYS)))))))
+            (break (RectangleFactory/jstatic_ARRAY_OF_ARRAYS))))))
     
 (set jm_addRectangleArrayOfArrays (fn jm_addRectangleArrayOfArrays [this _resource _rectangleArrayOfArrays]
-        (:jm_put (this :f_rectangleArrayOfArraysHashtable) _resource _rectangleArrayOfArrays)))
+        (JR/invoke (this :f_rectangleArrayOfArraysHashtable) :jm_put _resource _rectangleArrayOfArrays)))
     
 (set jm_isFeature (fn jm_isFeature [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_isLoadingLevel (fn jm_isLoadingLevel [this _level]
-    (label jreturn
         (var _resourceLoadingLevelFactory (ResourceLoadingLevelFactory/jm_getInstance))
-        (if (= _level (JR/className (_resourceLoadingLevelFactory :f_LOAD_ALL)))
+        (if (= _level (JR/invoke (_resourceLoadingLevelFactory :f_LOAD_ALL) :jm_getLevel))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_append (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) (JR/className this)) ((CommonSeps/jm_getInstance) :f_SEMICOLON)) ((CommonSeps/jm_getInstance) :f_SPACE)) (this :f_name)))))))
+        (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/invoke (JR/classOf this) :jm_getName)) :jm_append ((CommonSeps/jm_getInstance) :f_SEMICOLON)) :jm_append ((CommonSeps/jm_getInstance) :f_SPACE)) :jm_append (this :f_name)) :jm_toString)))
     
 (set jm_getHashtable (fn jm_getHashtable [this]
-    (label jreturn
-        (return jreturn (this :f_hashtable)))))
+        (this :f_hashtable)))
     
 (set jm_getRectangleHashtable (fn jm_getRectangleHashtable [this]
-    (label jreturn
-        (return jreturn (this :f_rectangleHashtable)))))
+        (this :f_rectangleHashtable)))
     
 (set jm_getRectangleArrayOfArraysHashtable (fn jm_getRectangleArrayOfArraysHashtable [this]
-    (label jreturn
-        (return jreturn (this :f_rectangleArrayOfArraysHashtable)))))
+        (this :f_rectangleArrayOfArraysHashtable)))
     
 (set jm_setInitialized (fn jm_setInitialized [this _initialized]
         (set (this :f_initialized) _initialized)))
     
 (set jm_isInitialized (fn jm_isInitialized [this]
-    (label jreturn
-        (return jreturn (this :f_initialized)))))
+        (this :f_initialized)))
 
-(set jproto @{:jm_getName jm_getName :jm_init jm_init :jm_initImageCache jm_initImageCache :jm_add jm_add :jm_getBasicAnimationInterfaceFactoryInstance jm_getBasicAnimationInterfaceFactoryInstance :jm_getRectangle jm_getRectangle :jm_addRectangle jm_addRectangle :jm_getRectangleArrayOfArrays jm_getRectangleArrayOfArrays :jm_addRectangleArrayOfArrays jm_addRectangleArrayOfArrays :jm_isFeature jm_isFeature :jm_isLoadingLevel jm_isLoadingLevel :jm_toString jm_toString :jm_getHashtable jm_getHashtable :jm_getRectangleHashtable jm_getRectangleHashtable :jm_getRectangleArrayOfArraysHashtable jm_getRectangleArrayOfArraysHashtable :jm_setInitialized jm_setInitialized :jm_isInitialized jm_isInitialized})
+(set jproto @{:java-type "BaseResourceAnimationInterfaceFactoryInterfaceFactory" :java-interfaces ["FeatureResourceAnimationInterfaceFactoryInterface" ] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_init jm_init :jm_init_1 jm_init :jm_initImageCache jm_initImageCache :types_jm_initImageCache_2 ["Any" "ImageCache" "INT" ]  :jm_initImageCache_2 jm_initImageCache :jm_add jm_add :types_jm_add_2 ["Any" "String" "BasicAnimationInterfaceFactoryInterface" ]  :jm_add_2 jm_add :jm_getBasicAnimationInterfaceFactoryInstance jm_getBasicAnimationInterfaceFactoryInstance :types_jm_getBasicAnimationInterfaceFactoryInstance_1 ["Any" "String" ]  :jm_getBasicAnimationInterfaceFactoryInstance_1 jm_getBasicAnimationInterfaceFactoryInstance :jm_getRectangle jm_getRectangle :types_jm_getRectangle_1 ["Any" "String" ]  :jm_getRectangle_1 jm_getRectangle :jm_addRectangle jm_addRectangle :types_jm_addRectangle_2 ["Any" "String" "Rectangle" ]  :jm_addRectangle_2 jm_addRectangle :jm_getRectangleArrayOfArrays jm_getRectangleArrayOfArrays :types_jm_getRectangleArrayOfArrays_1 ["Any" "String" ]  :jm_getRectangleArrayOfArrays_1 jm_getRectangleArrayOfArrays :jm_addRectangleArrayOfArrays jm_addRectangleArrayOfArrays :types_jm_addRectangleArrayOfArrays_2 ["Any" "String" "[" ]  :jm_addRectangleArrayOfArrays_2 jm_addRectangleArrayOfArrays :jm_isFeature jm_isFeature :jm_isFeature_0 jm_isFeature :jm_isLoadingLevel jm_isLoadingLevel :jm_isLoadingLevel_1 jm_isLoadingLevel :jm_toString jm_toString :jm_toString_0 jm_toString :jm_getHashtable jm_getHashtable :jm_getHashtable_0 jm_getHashtable :jm_getRectangleHashtable jm_getRectangleHashtable :jm_getRectangleHashtable_0 jm_getRectangleHashtable :jm_getRectangleArrayOfArraysHashtable jm_getRectangleArrayOfArraysHashtable :jm_getRectangleArrayOfArraysHashtable_0 jm_getRectangleArrayOfArraysHashtable :jm_setInitialized jm_setInitialized :jm_setInitialized_1 jm_setInitialized :jm_isInitialized jm_isInitialized :jm_isInitialized_0 jm_isInitialized})
 
 

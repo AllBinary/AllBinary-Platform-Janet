@@ -33,20 +33,18 @@
 (set jsetstatic_instanceC (fn jsetstatic_instanceC [value] (set jcell_instanceC value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollidableAlwaysPickupNeverCollideBehaviorFactory" :f_instance nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableAlwaysPickupNeverCollideBehaviorFactory" :jname "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory" :f_instance nil} jproto))
+    (JR/initReceiver this CollidableBaseBehaviorFactory/jproto CollidableBaseBehaviorFactory/jnew_0)
     (put this :f_instance (CollidableAlwaysPickupNeverCollideBehavior/jnew_0))
-    (JR/superInit this (CollidableBaseBehaviorFactory/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instanceC)))))
+        (jstatic_instanceC)))
     
 (set jm_createBehavior (fn jm_createBehavior [this]
-    (label jreturn
-        (return jreturn (this :f_instance)))))
+        (this :f_instance)))
 
-(set jproto (table/setproto @{:jm_createBehavior jm_createBehavior} CollidableBaseBehaviorFactory/jproto))
+(set jproto (table/setproto @{:java-type "CollidableAlwaysPickupNeverCollideBehaviorFactory" :java-interfaces [] :jm_createBehavior jm_createBehavior :jm_createBehavior_0 jm_createBehavior} CollidableBaseBehaviorFactory/jproto))
 
 

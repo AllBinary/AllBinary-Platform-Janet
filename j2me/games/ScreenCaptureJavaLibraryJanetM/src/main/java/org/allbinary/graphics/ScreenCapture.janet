@@ -24,7 +24,7 @@
 (var jm_endRecording nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScreenCapture"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScreenCapture" :jname "org.allbinary.graphics.ScreenCapture"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_endRecording (fn jm_endRecording [this]
     nil))
 
-(set jproto @{:jm_saveFrame jm_saveFrame :jm_startRecording jm_startRecording :jm_endRecording jm_endRecording})
+(set jproto @{:java-type "ScreenCapture" :java-interfaces [] :jm_saveFrame jm_saveFrame :jm_saveFrame_0 jm_saveFrame :jm_startRecording jm_startRecording :jm_startRecording_0 jm_startRecording :jm_endRecording jm_endRecording :jm_endRecording_0 jm_endRecording})
 
 

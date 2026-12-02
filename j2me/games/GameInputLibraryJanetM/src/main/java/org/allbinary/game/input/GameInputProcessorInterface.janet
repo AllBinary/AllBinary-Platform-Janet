@@ -22,13 +22,13 @@
 (var jm_onInput nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInputProcessorInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInputProcessorInterface" :jname "org.allbinary.game.input.GameInputProcessorInterface"} jproto))
     this))
 
     
 (set jm_onInput (fn jm_onInput [this _list]
     (error (JR/newException "AbstractMethodError" "onInput"))))
 
-(set jproto @{:jm_onInput jm_onInput})
+(set jproto @{:java-type "GameInputProcessorInterface" :java-interfaces [] :jm_onInput jm_onInput :types_jm_onInput_1 ["Any" "BasicArrayList" ]  :jm_onInput_1 jm_onInput})
 
 

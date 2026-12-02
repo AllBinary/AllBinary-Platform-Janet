@@ -30,14 +30,13 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PartInterfaceUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "PartInterfaceUtil" :jname "org.allbinary.game.part.PartInterfaceUtil"} jproto))
     this))
 
     
 (set jm_getZeroArray (fn jm_getZeroArray []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "PartInterfaceUtil" :java-interfaces [] })
 
 

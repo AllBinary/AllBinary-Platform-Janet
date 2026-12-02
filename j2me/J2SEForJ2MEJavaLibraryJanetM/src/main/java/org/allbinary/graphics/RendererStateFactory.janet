@@ -34,30 +34,27 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RendererStateFactory" :f_loaded false :f_surfaceChanged false} jproto))
+    (var this (JR/constructorTable @{:jclass "RendererStateFactory" :jname "org.allbinary.graphics.RendererStateFactory" :f_loaded false :f_surfaceChanged false} jproto))
     (put this :f_loaded false)
     (put this :f_surfaceChanged false)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setLoaded (fn jm_setLoaded [this _loaded]
         (set (this :f_loaded) _loaded)))
     
 (set jm_isLoaded (fn jm_isLoaded [this]
-    (label jreturn
-        (return jreturn (this :f_loaded)))))
+        (this :f_loaded)))
     
 (set jm_setSurfaceChanged (fn jm_setSurfaceChanged [this _initialized]
         (set (this :f_surfaceChanged) _initialized)))
     
 (set jm_isSurfaceChanged (fn jm_isSurfaceChanged [this]
-    (label jreturn
-        (return jreturn (this :f_surfaceChanged)))))
+        (this :f_surfaceChanged)))
 
-(set jproto @{:jm_setLoaded jm_setLoaded :jm_isLoaded jm_isLoaded :jm_setSurfaceChanged jm_setSurfaceChanged :jm_isSurfaceChanged jm_isSurfaceChanged})
+(set jproto @{:java-type "RendererStateFactory" :java-interfaces [] :jm_setLoaded jm_setLoaded :jm_setLoaded_1 jm_setLoaded :jm_isLoaded jm_isLoaded :jm_isLoaded_0 jm_isLoaded :jm_setSurfaceChanged jm_setSurfaceChanged :jm_setSurfaceChanged_1 jm_setSurfaceChanged :jm_isSurfaceChanged jm_isSurfaceChanged :jm_isSurfaceChanged_0 jm_isSurfaceChanged})
 
 

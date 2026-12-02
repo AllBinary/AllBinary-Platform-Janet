@@ -50,77 +50,71 @@
 
     
 (set jnew_2 (fn jnew_2 [_total _countedPickedUpLayerInterfaceFactory]
-    (var this (table/setproto @{:jclass "CountedLayerInterfaceFactoryPart" :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_animationInterface nil :f_total 0 :f_totalString nil :f_xOffset 0 :f_countedPickedUpLayerInterfaceFactory nil :f_primitiveLongUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CountedLayerInterfaceFactoryPart" :jname "org.allbinary.game.part.CountedLayerInterfaceFactoryPart" :f_updateMyFontProcessor nil :f_myFontProcessor nil :f_animationInterface nil :f_total 0 :f_totalString nil :f_xOffset 0 :f_countedPickedUpLayerInterfaceFactory nil :f_primitiveLongUtil nil} jproto))
     (put this :f_updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (put this :f_myFontProcessor (this :f_updateMyFontProcessor))
-    (put this :f_animationInterface (JR/className (NullAnimationFactory/jm_getFactoryInstance)))
+    (put this :f_animationInterface (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0))
     
     (put this :f_totalString ((NullUtil/jm_getInstance) :f_NULL_CHAR_ARRAY))
     
     (put this :f_countedPickedUpLayerInterfaceFactory (CountedPickedUpLayerInterfaceFactory/jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
     
         (set (this :f_primitiveLongUtil) (PrimitiveLongUtil/jm_createPowerOfTen 1000))
-        (:jm_init this _total _countedPickedUpLayerInterfaceFactory)
+        (JR/invoke this :jm_init _total _countedPickedUpLayerInterfaceFactory)
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
-        (:jm_setXOffset this (JR/i32 (+ (:jm_charsWidth _font (this :f_totalString) 0 (:jm_getCurrentTotalDigits (this :f_primitiveLongUtil))) (brshift (:jm_getSize _font) 1))))
+        (var _font (JR/invoke _graphics :jm_getFont))
+        (JR/invoke this :jm_setXOffset (JR/i32 (+ (JR/invoke _font :jm_charsWidth (this :f_totalString) 0 (JR/invoke (this :f_primitiveLongUtil) :jm_getCurrentTotalDigits)) (brshift (JR/invoke _font :jm_getSize) 1))))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
 (set jm_init (fn jm_init [this _total _countedPickedUpLayerInterfaceFactory]
-        (:jm_setCountedPickedUpLayerInterfaceFactory this _countedPickedUpLayerInterfaceFactory)
+        (JR/invoke this :jm_setCountedPickedUpLayerInterfaceFactory _countedPickedUpLayerInterfaceFactory)
         (set (this :f_total) _total)))
     
 (set jm_getInstance (fn jm_getInstance [this _hashtable _x _y _z]
-    (label jreturn
         (if (> (this :f_total) 0)
             (do
-            (:jm_setTotal this (JR/i32 (- (this :f_total) 1)))
-            (return jreturn (:jm_getNextInstance (:jm_getCountedPickedUpLayerInterfaceFactory this) _hashtable _x _y _z)))
+            (JR/invoke this :jm_setTotal (JR/i32 (- (this :f_total) 1)))
+            (break (JR/invoke (JR/invoke this :jm_getCountedPickedUpLayerInterfaceFactory) :jm_getNextInstance _hashtable _x _y _z)))
             (do
-            (error (JR/newException "Exception" "No more left. Could use a listener to automatically remove")))))))
+            (error (JR/newException "Exception" "No more left. Could use a listener to automatically remove"))))))
     
 (set jm_getTotal (fn jm_getTotal [this]
-    (label jreturn
-        (return jreturn (this :f_total)))))
+        (this :f_total)))
     
 (set jm_setTotal (fn jm_setTotal [this _total]
         (set (this :f_total) _total)
-        (set (this :f_totalString) (:jm_getCharArray (this :f_primitiveLongUtil) _total))
+        (set (this :f_totalString) (JR/invoke (this :f_primitiveLongUtil) :jm_getCharArray _total))
         (set (this :f_myFontProcessor) (this :f_updateMyFontProcessor))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_process (this :f_myFontProcessor) _graphics)))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)))
     
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
     nil))
     
 (set jm_getAnimationInterface (fn jm_getAnimationInterface [this]
-    (label jreturn
-        (return jreturn (this :f_animationInterface)))))
+        (this :f_animationInterface)))
     
 (set jm_setAnimationInterface (fn jm_setAnimationInterface [this _animationInterface]
         (set (this :f_animationInterface) _animationInterface)))
     
 (set jm_getXOffset (fn jm_getXOffset [this]
-    (label jreturn
-        (return jreturn (this :f_xOffset)))))
+        (this :f_xOffset)))
     
 (set jm_setXOffset (fn jm_setXOffset [this _totalStringWidth]
         (set (this :f_xOffset) _totalStringWidth)))
     
 (set jm_getTotalString (fn jm_getTotalString [this]
-    (label jreturn
-        (return jreturn (this :f_totalString)))))
+        (this :f_totalString)))
     
 (set jm_getCountedPickedUpLayerInterfaceFactory (fn jm_getCountedPickedUpLayerInterfaceFactory [this]
-    (label jreturn
-        (return jreturn (this :f_countedPickedUpLayerInterfaceFactory)))))
+        (this :f_countedPickedUpLayerInterfaceFactory)))
     
 (set jm_setCountedPickedUpLayerInterfaceFactory (fn jm_setCountedPickedUpLayerInterfaceFactory [this _countedPickedUpLayerInterfaceFactory]
         (set (this :f_countedPickedUpLayerInterfaceFactory) _countedPickedUpLayerInterfaceFactory)))
 
-(set jproto @{:jm_updateMeasurement jm_updateMeasurement :jm_init jm_init :jm_getInstance jm_getInstance :jm_getTotal jm_getTotal :jm_setTotal jm_setTotal :jm_paint jm_paint :jm_paintThreed jm_paintThreed :jm_getAnimationInterface jm_getAnimationInterface :jm_setAnimationInterface jm_setAnimationInterface :jm_getXOffset jm_getXOffset :jm_setXOffset jm_setXOffset :jm_getTotalString jm_getTotalString :jm_getCountedPickedUpLayerInterfaceFactory jm_getCountedPickedUpLayerInterfaceFactory :jm_setCountedPickedUpLayerInterfaceFactory jm_setCountedPickedUpLayerInterfaceFactory})
+(set jproto @{:java-type "CountedLayerInterfaceFactoryPart" :java-interfaces ["PartInterface" "UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_init jm_init :types_jm_init_2 ["Any" "INT" "CountedPickedUpLayerInterfaceFactory" ]  :jm_init_2 jm_init :jm_getInstance jm_getInstance :types_jm_getInstance_4 ["Any" "ABHashtable" "INT" "INT" "INT" ]  :jm_getInstance_4 jm_getInstance :jm_getTotal jm_getTotal :jm_getTotal_0 jm_getTotal :jm_setTotal jm_setTotal :jm_setTotal_1 jm_setTotal :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed :jm_getAnimationInterface jm_getAnimationInterface :jm_getAnimationInterface_0 jm_getAnimationInterface :jm_setAnimationInterface jm_setAnimationInterface :types_jm_setAnimationInterface_1 ["Any" "Animation" ]  :jm_setAnimationInterface_1 jm_setAnimationInterface :jm_getXOffset jm_getXOffset :jm_getXOffset_0 jm_getXOffset :jm_setXOffset jm_setXOffset :jm_setXOffset_1 jm_setXOffset :jm_getTotalString jm_getTotalString :jm_getTotalString_0 jm_getTotalString :jm_getCountedPickedUpLayerInterfaceFactory jm_getCountedPickedUpLayerInterfaceFactory :jm_getCountedPickedUpLayerInterfaceFactory_0 jm_getCountedPickedUpLayerInterfaceFactory :jm_setCountedPickedUpLayerInterfaceFactory jm_setCountedPickedUpLayerInterfaceFactory :types_jm_setCountedPickedUpLayerInterfaceFactory_1 ["Any" "CountedPickedUpLayerInterfaceFactory" ]  :jm_setCountedPickedUpLayerInterfaceFactory_1 jm_setCountedPickedUpLayerInterfaceFactory})
 
 

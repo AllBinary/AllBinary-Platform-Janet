@@ -28,7 +28,7 @@
 (var jm_copy nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BufferedIOUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "BufferedIOUtil" :jname "org.allbinary.logic.io.BufferedIOUtil"} jproto))
     this))
 
     
@@ -37,13 +37,13 @@
         (var _tmpOut (BufferedWriter/jnew_1 (FileWriter/jnew_1 (AbFileNativeUtil/jm_get _backupFileBak))))
         (var _tmpIn (BufferedReader/jnew_1 (FileReader/jnew_1 (AbFileNativeUtil/jm_get _backupFile))))
         (do
-            (while (:jm_ready _tmpIn)
+            (while (JR/invoke _tmpIn :jm_ready)
                 (do
-            (set _line (:jm_readLine _tmpIn))
-            (:jm_write _tmpOut _line 0 (length _line))
-            (:jm_newLine _tmpOut))))
-        (:jm_flush _tmpOut)))
+            (set _line (JR/invoke _tmpIn :jm_readLine))
+            (JR/invoke _tmpOut :jm_write _line 0 (length _line))
+            (JR/invoke _tmpOut :jm_newLine))))
+        (JR/invoke _tmpOut :jm_flush)))
 
-(set jproto @{})
+(set jproto @{:java-type "BufferedIOUtil" :java-interfaces [] })
 
 

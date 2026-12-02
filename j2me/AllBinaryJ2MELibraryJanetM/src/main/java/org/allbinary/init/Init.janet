@@ -23,7 +23,7 @@
 (var jm_init nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Init" :f_commonStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Init" :jname "org.allbinary.init.Init" :f_commonStrings nil} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     this))
 
@@ -31,6 +31,6 @@
 (set jm_init (fn jm_init [this]
     nil))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "Init" :java-interfaces ["InitInterface" ] :jm_init jm_init :jm_init_0 jm_init})
 
 

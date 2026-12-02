@@ -61,8 +61,9 @@
 
     
 (set jnew_8 (fn jnew_8 [_name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition]
-    (var this (table/setproto @{:jclass "WeaponLayer" :f_animationInterface nil :f_initAnimationInterface nil :f_destroyedAnimationInterface nil :f_sourceLayerInterface nil :f_totalDamage 0 :f_initDamage 0 :f_destroyed false :f_scoreableInterface nil :f_movement nil :f_weaponProperties nil :f_multiPlayerType 0 :f_collidableWeaponBehavior nil} jproto))
-    (put this :f_animationInterface (JR/className (NullAnimationFactory/jm_getFactoryInstance)))
+    (var this (JR/constructorTable @{:jclass "WeaponLayer" :jname "org.allbinary.game.layer.weapon.WeaponLayer" :f_animationInterface nil :f_initAnimationInterface nil :f_destroyedAnimationInterface nil :f_sourceLayerInterface nil :f_totalDamage 0 :f_initDamage 0 :f_destroyed false :f_scoreableInterface nil :f_movement nil :f_weaponProperties nil :f_multiPlayerType 0 :f_collidableWeaponBehavior nil} jproto))
+        (JR/initReceiver this MultiPlayerGameLayer/jproto MultiPlayerGameLayer/jnew_5 _remoteInfo ((BasicGroupFactory/jm_getInstance) :f_NONE_ARRAY) _name _rectangle _viewPosition)
+    (put this :f_animationInterface (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0))
     
     
     (put this :f_sourceLayerInterface (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER))
@@ -74,17 +75,16 @@
     (put this :f_weaponProperties (WeaponProperties/jstatic_NULL_WEAPON_PROPERTIES))
     
     (put this :f_collidableWeaponBehavior (CollidableWeaponBehavior/jm_getNullInstance))
-        (JR/superInit this (MultiPlayerGameLayer/jnew_5 _remoteInfo ((BasicGroupFactory/jm_getInstance) :f_NONE_ARRAY) _name _rectangle _viewPosition))
         (set (this :f_initAnimationInterface) _animationInterface)
-        (:jm_setAnimationInterface this _animationInterface)
+        (JR/invoke this :jm_setAnimationInterface _animationInterface)
         (set (this :f_destroyedAnimationInterface) _destroyedAnimationInterface)
         (set (this :f_movement) _movement)
         (set (this :f_multiPlayerType) _multiPlayerType)
     this))
     
 (set jm_setCollidableInferface (fn jm_setCollidableInferface [this _collidableInferface]
-        ((get MultiPlayerGameLayer/jproto :jm_setCollidableInferface) this _collidableInferface)
-        (set (this :f_collidableWeaponBehavior) (:jm_getCollidableInferface this))))
+        (JR/invokeFrom MultiPlayerGameLayer/jproto this :jm_setCollidableInferface _collidableInferface)
+        (set (this :f_collidableWeaponBehavior) (JR/invoke this :jm_getCollidableInferface))))
     
 (set jm_initXYZ (fn jm_initXYZ [this _x _y _z]
         (set (this :f_x) _x)
@@ -92,156 +92,142 @@
         (set (this :f_z) _z)))
     
 (set jm_init (fn jm_init [this _sourceLayerInterface _angle _otherAngle _weaponProperties _scoreable]
-        (:jm_setWeaponPropertiesP this _weaponProperties)
-        (:jm_setReadyForExplosion this false)
-        (:jm_setAnimationInterface this (:jm_getInitAnimationInterfaceP this))
-        (:jm_setOwnerLayerInterface this _sourceLayerInterface)
-        (:jm_init (this :f_collidableWeaponBehavior) _sourceLayerInterface)
-        (:jm_setGroupInterfaces this)
+        (JR/invoke this :jm_setWeaponPropertiesP _weaponProperties)
+        (JR/invoke this :jm_setReadyForExplosion false)
+        (JR/invoke this :jm_setAnimationInterface (JR/invoke this :jm_getInitAnimationInterfaceP))
+        (JR/invoke this :jm_setOwnerLayerInterface _sourceLayerInterface)
+        (JR/invoke (this :f_collidableWeaponBehavior) :jm_init _sourceLayerInterface)
+        (JR/invoke this :jm_setGroupInterfaces)
         (if (not (nil? _scoreable))
             (do
             (set (this :f_scoreableInterface) _scoreable)))
         (set (this :f_totalDamage) 0)
-        (set (this :f_initDamage) (:jm_getDamage _weaponProperties))
-        (:jm_setDestroyed this false)
-        (:jm_init (this :f_movement) (:jm_getSpeed _weaponProperties) _angle _otherAngle)))
+        (set (this :f_initDamage) (JR/invoke _weaponProperties :jm_getDamage))
+        (JR/invoke this :jm_setDestroyed false)
+        (JR/invoke (this :f_movement) :jm_init (JR/invoke _weaponProperties :jm_getSpeed) _angle _otherAngle)))
     
 (set jm_setGroupInterfaces (fn jm_setGroupInterfaces [this]
         (var _basicGroupFactory (BasicGroupFactory/jm_getInstance))
-        (if (= ((:jm_getGroupInterface (this :f_sourceLayerInterface)) 0) (_basicGroupFactory :f_ENEMY))
+        (if (= ((JR/invoke (this :f_sourceLayerInterface) :jm_getGroupInterface) 0) (_basicGroupFactory :f_ENEMY))
             (do
-            (:jm_setGroupInterface this (_basicGroupFactory :f_ENEMY_ARRAY)))
+            (JR/invoke this :jm_setGroupInterface (_basicGroupFactory :f_ENEMY_ARRAY)))
             (do
-            (:jm_setGroupInterface this (:jm_getGroupInterface (this :f_sourceLayerInterface)))))))
+            (JR/invoke this :jm_setGroupInterface (JR/invoke (this :f_sourceLayerInterface) :jm_getGroupInterface))))))
     
 (set jm_processTick (fn jm_processTick [this _allBinaryLayerManager]
-        (if (and (:jm_isExhausted this) (not (:jm_isDestroyed this)))
+        (if (and (JR/invoke this :jm_isExhausted) (not (JR/invoke this :jm_isDestroyed)))
             (do
-            (if (:jm_isReadyForExplosion this)
+            (if (JR/invoke this :jm_isReadyForExplosion)
                 (do
-                (var _indexedAnimationInterface (:jm_getAnimationInterface this))
-                (var _currentFrame (:jm_getFrame _indexedAnimationInterface))
-                (if (< _currentFrame (JR/i32 (- (:jm_getAnimationSize _indexedAnimationInterface) 1)))
+                (var _indexedAnimationInterface (JR/invoke this :jm_getAnimationInterface))
+                (var _currentFrame (JR/invoke _indexedAnimationInterface :jm_getFrame))
+                (if (< _currentFrame (JR/i32 (- (JR/invoke _indexedAnimationInterface :jm_getAnimationSize) 1)))
                     (do
-                    (:jm_nextFrame _indexedAnimationInterface))
+                    (JR/invoke _indexedAnimationInterface :jm_nextFrame))
                     (do
-                    (:jm_setDestroyed this true))))
+                    (JR/invoke this :jm_setDestroyed true))))
                 (do
-                (var _collidableWeaponBehavior (:jm_getCollidableInferface this))
-                (if (:jm_isCollided _collidableWeaponBehavior)
+                (var _collidableWeaponBehavior (JR/invoke this :jm_getCollidableInferface))
+                (if (JR/invoke _collidableWeaponBehavior :jm_isCollided)
                     (do
-                    (:jm_setAnimationInterface this (this :f_destroyedAnimationInterface))
-                    (:jm_stop (:jm_getMovement this))
-                    (:jm_setReadyForExplosion this true))
+                    (JR/invoke this :jm_setAnimationInterface (this :f_destroyedAnimationInterface))
+                    (JR/invoke (JR/invoke this :jm_getMovement) :jm_stop)
+                    (JR/invoke this :jm_setReadyForExplosion true))
                     (do
-                    (:jm_setDestroyed this true)))))))
-        (:jm_process (this :f_movement) this)
-        (set (this :f_totalDamage) (JR/i32 (+ (this :f_totalDamage) (:jm_getDissipation (this :f_weaponProperties)))))))
+                    (JR/invoke this :jm_setDestroyed true)))))))
+        (JR/invoke (this :f_movement) :jm_process this)
+        (set (this :f_totalDamage) (JR/i32 (+ (this :f_totalDamage) (JR/invoke (this :f_weaponProperties) :jm_getDissipation))))))
     
 (set jm_isDestroyed (fn jm_isDestroyed [this]
-    (label jreturn
-        (return jreturn (this :f_destroyed)))))
+        (this :f_destroyed)))
     
 (set jm_damage (fn jm_damage [this _damage _damageType]
         (set (this :f_totalDamage) (JR/i32 (+ (this :f_totalDamage) (JR/i32 (* _damage _damage)))))))
     
 (set jm_givePoints (fn jm_givePoints [this _total]
-        (:jm_addPoints (this :f_scoreableInterface) (JR/i32 (* (:jm_getCompetitionValue (GameConfigurationUtil/jm_getInstance)) _total)))))
+        (JR/invoke (this :f_scoreableInterface) :jm_addPoints (JR/i32 (* (JR/invoke (GameConfigurationUtil/jm_getInstance) :jm_getCompetitionValue) _total)))))
     
 (set jm_isExhausted (fn jm_isExhausted [this]
-    (label jreturn
-        (if (or (> (this :f_totalDamage) (:jm_getInitDamage this)) (< (this :f_totalDamage) 0))
+        (if (or (> (this :f_totalDamage) (JR/invoke this :jm_getInitDamage)) (< (this :f_totalDamage) 0))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_getDamage (fn jm_getDamage [this _damageType]
-    (label jreturn
-        (if (not (:jm_isExhausted this))
+        (if (not (JR/invoke this :jm_isExhausted))
             (do
-            (var _total (JR/i32 (- (:jm_getInitDamage this) (this :f_totalDamage))))
-            (:jm_givePoints this _total)
-            (return jreturn _total)))
-        (return jreturn 0))))
+            (var _total (JR/i32 (- (JR/invoke this :jm_getInitDamage) (this :f_totalDamage))))
+            (JR/invoke this :jm_givePoints _total)
+            (break _total)))
+        (break 0)))
     
 (set jm_setDestroyed (fn jm_setDestroyed [this _destroyed]
         (set (this :f_destroyed) _destroyed)
-        (if (:jm_isDestroyed this)
+        (if (JR/invoke this :jm_isDestroyed)
             (do
             (set (this :f_scoreableInterface) (NoScoreable/jm_getInstance))
-            (:jm_add (DestroyedLayerProcessor/jm_getInstance) this)))))
+            (JR/invoke (DestroyedLayerProcessor/jm_getInstance) :jm_add this)))))
     
 (set jm_getInitDamage (fn jm_getInitDamage [this]
-    (label jreturn
-        (return jreturn (this :f_initDamage)))))
+        (this :f_initDamage)))
     
 (set jm_setAnimationInterface (fn jm_setAnimationInterface [this _animationInterface]
         (set (this :f_animationInterface) _animationInterface)))
     
 (set jm_getAnimationInterface (fn jm_getAnimationInterface [this]
-    (label jreturn
-        (return jreturn (this :f_animationInterface)))))
+        (this :f_animationInterface)))
     
 (set jm_getInitAnimationInterfaceP (fn jm_getInitAnimationInterfaceP [this]
-    (label jreturn
-        (return jreturn (this :f_initAnimationInterface)))))
+        (this :f_initAnimationInterface)))
     
 (set jm_setInitAnimationInterfaceP (fn jm_setInitAnimationInterfaceP [this _initAnimationInterface]
         (set (this :f_initAnimationInterface) _initAnimationInterface)))
     
 (set jm_getDestroyedAnimationInterface (fn jm_getDestroyedAnimationInterface [this]
-    (label jreturn
-        (return jreturn (this :f_destroyedAnimationInterface)))))
+        (this :f_destroyedAnimationInterface)))
     
 (set jm_getOwnerLayerInterface (fn jm_getOwnerLayerInterface [this]
-    (label jreturn
-        (return jreturn (this :f_sourceLayerInterface)))))
+        (this :f_sourceLayerInterface)))
     
 (set jm_setOwnerLayerInterface (fn jm_setOwnerLayerInterface [this _sourceLayerInterface]
         (set (this :f_sourceLayerInterface) _sourceLayerInterface)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (var _viewPosition (:jm_getViewPosition this))
-        (:jm_paintXY (this :f_animationInterface) _graphics (JR/i32 (- (:jm_getX _viewPosition) (:jm_getHalfWidth this))) (JR/i32 (- (:jm_getY _viewPosition) (:jm_getHalfHeight this))))))
+        (var _viewPosition (JR/invoke this :jm_getViewPosition))
+        (JR/invoke (this :f_animationInterface) :jm_paintXY _graphics (JR/i32 (- (JR/invoke _viewPosition :jm_getX) (JR/invoke this :jm_getHalfWidth))) (JR/i32 (- (JR/invoke _viewPosition :jm_getY) (JR/invoke this :jm_getHalfHeight))))))
     
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
-        (var _viewPosition (:jm_getViewPosition this))
-        (:jm_paintThreedXYZ (this :f_animationInterface) _graphics (JR/i32 (- (:jm_getX _viewPosition) (:jm_getHalfWidth this))) (JR/i32 (- (:jm_getY _viewPosition) (:jm_getHalfHeight this))) (JR/i32 (- (:jm_getZ _viewPosition) (:jm_getHalfDepth this))))))
+        (var _viewPosition (JR/invoke this :jm_getViewPosition))
+        (JR/invoke (this :f_animationInterface) :jm_paintThreedXYZ _graphics (JR/i32 (- (JR/invoke _viewPosition :jm_getX) (JR/invoke this :jm_getHalfWidth))) (JR/i32 (- (JR/invoke _viewPosition :jm_getY) (JR/invoke this :jm_getHalfHeight))) (JR/i32 (- (JR/invoke _viewPosition :jm_getZ) (JR/invoke this :jm_getHalfDepth))))))
     
 (set jm_getMovement (fn jm_getMovement [this]
-    (label jreturn
-        (return jreturn (this :f_movement)))))
+        (this :f_movement)))
     
 (set jm_setMovement (fn jm_setMovement [this _movement]
         (set (this :f_movement) _movement)))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn (jm_getStaticType)))))
+        (jm_getStaticType)))
     
 (set jm_getStaticType (fn jm_getStaticType []
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getMultiPlayerType (fn jm_getMultiPlayerType [this]
-    (label jreturn
-        (return jreturn (this :f_multiPlayerType)))))
+        (this :f_multiPlayerType)))
     
 (set jm_setWeaponPropertiesP (fn jm_setWeaponPropertiesP [this _weaponProperties]
         (set (this :f_weaponProperties) _weaponProperties)))
     
 (set jm_getWeaponPropertiesP (fn jm_getWeaponPropertiesP [this]
-    (label jreturn
-        (return jreturn (this :f_weaponProperties)))))
+        (this :f_weaponProperties)))
     
 (set jm_implmentsTickableInterface (fn jm_implmentsTickableInterface [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_set (fn jm_set [this _gl]
-        (:jm_set (this :f_initAnimationInterface) _gl)))
+        (JR/invoke (this :f_initAnimationInterface) :jm_set _gl)))
 
-(set jproto (table/setproto @{:jm_setCollidableInferface jm_setCollidableInferface :jm_initXYZ jm_initXYZ :jm_init jm_init :jm_setGroupInterfaces jm_setGroupInterfaces :jm_processTick jm_processTick :jm_isDestroyed jm_isDestroyed :jm_damage jm_damage :jm_givePoints jm_givePoints :jm_isExhausted jm_isExhausted :jm_getDamage jm_getDamage :jm_setDestroyed jm_setDestroyed :jm_getInitDamage jm_getInitDamage :jm_setAnimationInterface jm_setAnimationInterface :jm_getAnimationInterface jm_getAnimationInterface :jm_getInitAnimationInterfaceP jm_getInitAnimationInterfaceP :jm_setInitAnimationInterfaceP jm_setInitAnimationInterfaceP :jm_getDestroyedAnimationInterface jm_getDestroyedAnimationInterface :jm_getOwnerLayerInterface jm_getOwnerLayerInterface :jm_setOwnerLayerInterface jm_setOwnerLayerInterface :jm_paint jm_paint :jm_paintThreed jm_paintThreed :jm_getMovement jm_getMovement :jm_setMovement jm_setMovement :jm_getType jm_getType :jm_getMultiPlayerType jm_getMultiPlayerType :jm_setWeaponPropertiesP jm_setWeaponPropertiesP :jm_getWeaponPropertiesP jm_getWeaponPropertiesP :jm_implmentsTickableInterface jm_implmentsTickableInterface :jm_set jm_set} MultiPlayerGameLayer/jproto))
+(set jproto (table/setproto @{:java-type "WeaponLayer" :java-interfaces ["TickableInterface" ] :jm_setCollidableInferface jm_setCollidableInferface :types_jm_setCollidableInferface_1 ["Any" "CollidableBaseBehavior" ]  :jm_setCollidableInferface_1 jm_setCollidableInferface :jm_initXYZ jm_initXYZ :jm_initXYZ_3 jm_initXYZ :jm_init jm_init :types_jm_init_5 ["Any" "AllBinaryLayer" "INT" "INT" "WeaponProperties" "ScoreableInterface" ]  :jm_init_5 jm_init :jm_setGroupInterfaces jm_setGroupInterfaces :jm_setGroupInterfaces_0 jm_setGroupInterfaces :jm_processTick jm_processTick :types_jm_processTick_1 ["Any" "AllBinaryLayerManager" ]  :jm_processTick_1 jm_processTick :jm_isDestroyed jm_isDestroyed :jm_isDestroyed_0 jm_isDestroyed :jm_damage jm_damage :jm_damage_2 jm_damage :jm_givePoints jm_givePoints :jm_givePoints_1 jm_givePoints :jm_isExhausted jm_isExhausted :jm_isExhausted_0 jm_isExhausted :jm_getDamage jm_getDamage :jm_getDamage_1 jm_getDamage :jm_setDestroyed jm_setDestroyed :jm_setDestroyed_1 jm_setDestroyed :jm_getInitDamage jm_getInitDamage :jm_getInitDamage_0 jm_getInitDamage :jm_setAnimationInterface jm_setAnimationInterface :types_jm_setAnimationInterface_1 ["Any" "Animation" ]  :jm_setAnimationInterface_1 jm_setAnimationInterface :jm_getAnimationInterface jm_getAnimationInterface :jm_getAnimationInterface_0 jm_getAnimationInterface :jm_getInitAnimationInterfaceP jm_getInitAnimationInterfaceP :jm_getInitAnimationInterfaceP_0 jm_getInitAnimationInterfaceP :jm_setInitAnimationInterfaceP jm_setInitAnimationInterfaceP :types_jm_setInitAnimationInterfaceP_1 ["Any" "Animation" ]  :jm_setInitAnimationInterfaceP_1 jm_setInitAnimationInterfaceP :jm_getDestroyedAnimationInterface jm_getDestroyedAnimationInterface :jm_getDestroyedAnimationInterface_0 jm_getDestroyedAnimationInterface :jm_getOwnerLayerInterface jm_getOwnerLayerInterface :jm_getOwnerLayerInterface_0 jm_getOwnerLayerInterface :jm_setOwnerLayerInterface jm_setOwnerLayerInterface :types_jm_setOwnerLayerInterface_1 ["Any" "AllBinaryLayer" ]  :jm_setOwnerLayerInterface_1 jm_setOwnerLayerInterface :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed :jm_getMovement jm_getMovement :jm_getMovement_0 jm_getMovement :jm_setMovement jm_setMovement :types_jm_setMovement_1 ["Any" "Movement" ]  :jm_setMovement_1 jm_setMovement :jm_getType jm_getType :jm_getType_0 jm_getType :jm_getMultiPlayerType jm_getMultiPlayerType :jm_getMultiPlayerType_0 jm_getMultiPlayerType :jm_setWeaponPropertiesP jm_setWeaponPropertiesP :types_jm_setWeaponPropertiesP_1 ["Any" "WeaponProperties" ]  :jm_setWeaponPropertiesP_1 jm_setWeaponPropertiesP :jm_getWeaponPropertiesP jm_getWeaponPropertiesP :jm_getWeaponPropertiesP_0 jm_getWeaponPropertiesP :jm_implmentsTickableInterface jm_implmentsTickableInterface :jm_implmentsTickableInterface_0 jm_implmentsTickableInterface :jm_set jm_set :types_jm_set_1 ["Any" "GL" ]  :jm_set_1 jm_set} MultiPlayerGameLayer/jproto))
 
 

@@ -44,46 +44,44 @@
 (set jsetstatic_calendar (fn jsetstatic_calendar [value] (set jcell_calendar value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TimeUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "TimeUtil" :jname "org.allbinary.time.TimeUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setCalendar (fn jm_setCalendar [this _calendar _yearString _monthString _dayString _hourString]
-        (var _year (:jm_intValue _yearString))
-        (var _month (:jm_intValue _monthString))
-        (var _day (:jm_intValue _dayString))
-        (var _hour (:jm_intValue _hourString))
-        (:jm_set _calendar _year _month _day _hour 0)))
+        (var _year (JR/invoke _yearString :jm_intValue))
+        (var _month (JR/invoke _monthString :jm_intValue))
+        (var _day (JR/invoke _dayString :jm_intValue))
+        (var _hour (JR/invoke _hourString :jm_intValue))
+        (JR/invoke _calendar :jm_set _year _month _day _hour 0)))
     
 (set jm_setCalendarWithTime (fn jm_setCalendarWithTime [this _calendar _yearString _monthString _dayString _hourString _minuteString _secondString]
-        (var _year (:jm_intValue _yearString))
-        (var _month (:jm_intValue _monthString))
-        (var _day (:jm_intValue _dayString))
-        (var _hour (:jm_intValue _hourString))
-        (var _minute (:jm_intValue _minuteString))
-        (var _second (:jm_intValue _secondString))
-        (:jm_set _calendar _year _month _day _hour _minute _second)))
+        (var _year (JR/invoke _yearString :jm_intValue))
+        (var _month (JR/invoke _monthString :jm_intValue))
+        (var _day (JR/invoke _dayString :jm_intValue))
+        (var _hour (JR/invoke _hourString :jm_intValue))
+        (var _minute (JR/invoke _minuteString :jm_intValue))
+        (var _second (JR/invoke _secondString :jm_intValue))
+        (JR/invoke _calendar :jm_set _year _month _day _hour _minute _second)))
     
 (set jm_setExpirationCalendar (fn jm_setExpirationCalendar [this _calendar _yearsString _monthsString _daysString _hoursString _minutesString _secondsString]
-        (var _year (JR/i32 (+ (:jm_get _calendar (Calendar/jstatic_YEAR)) (:jm_intValue _yearsString))))
-        (var _month (JR/i32 (+ (:jm_get _calendar (Calendar/jstatic_MONTH)) (:jm_intValue _monthsString))))
-        (var _day (JR/i32 (+ (:jm_get _calendar (Calendar/jstatic_DAY_OF_MONTH)) (:jm_intValue _daysString))))
-        (var _hour (JR/i32 (+ (:jm_get _calendar (Calendar/jstatic_HOUR)) (:jm_intValue _hoursString))))
-        (var _minute (JR/i32 (+ (:jm_get _calendar (Calendar/jstatic_MINUTE)) (:jm_intValue _minutesString))))
-        (var _second (JR/i32 (+ (:jm_get _calendar (Calendar/jstatic_SECOND)) (:jm_intValue _secondsString))))
-        (:jm_set _calendar _year _month _day _hour _minute _second)))
+        (var _year (JR/add (JR/invoke _calendar :jm_get (Calendar/jstatic_YEAR)) (JR/invoke _yearsString :jm_intValue) true))
+        (var _month (JR/add (JR/invoke _calendar :jm_get (Calendar/jstatic_MONTH)) (JR/invoke _monthsString :jm_intValue) true))
+        (var _day (JR/add (JR/invoke _calendar :jm_get (Calendar/jstatic_DAY_OF_MONTH)) (JR/invoke _daysString :jm_intValue) true))
+        (var _hour (JR/add (JR/invoke _calendar :jm_get (Calendar/jstatic_HOUR)) (JR/invoke _hoursString :jm_intValue) true))
+        (var _minute (JR/add (JR/invoke _calendar :jm_get (Calendar/jstatic_MINUTE)) (JR/invoke _minutesString :jm_intValue) true))
+        (var _second (JR/add (JR/invoke _calendar :jm_get (Calendar/jstatic_SECOND)) (JR/invoke _secondsString :jm_intValue) true))
+        (JR/invoke _calendar :jm_set _year _month _day _hour _minute _second)))
     
 (set jm_getTotalTime (fn jm_getTotalTime [this _yearString _monthString _dayString _hourString _minuteString _secondString]
-    (label jreturn
-        (var _time (JR/className (jstatic_calendar)))
-        (:jm_setExpirationCalendar this (jstatic_calendar) _yearString _monthString _dayString _hourString _minuteString _secondString)
-        (var _timeDelta (JR/className (jstatic_calendar)))
-        (return jreturn (- _timeDelta _time)))))
+        (var _time (JR/invoke (jstatic_calendar) :jm_getTimeInMillis))
+        (JR/invoke this :jm_setExpirationCalendar (jstatic_calendar) _yearString _monthString _dayString _hourString _minuteString _secondString)
+        (var _timeDelta (JR/invoke (jstatic_calendar) :jm_getTimeInMillis))
+        (- _timeDelta _time)))
 
-(set jproto @{:jm_setCalendar jm_setCalendar :jm_setCalendarWithTime jm_setCalendarWithTime :jm_setExpirationCalendar jm_setExpirationCalendar :jm_getTotalTime jm_getTotalTime})
+(set jproto @{:java-type "TimeUtil" :java-interfaces [] :jm_setCalendar jm_setCalendar :types_jm_setCalendar_5 ["Any" "Calendar" "String" "String" "String" "String" ]  :jm_setCalendar_5 jm_setCalendar :jm_setCalendarWithTime jm_setCalendarWithTime :types_jm_setCalendarWithTime_7 ["Any" "Calendar" "String" "String" "String" "String" "String" "String" ]  :jm_setCalendarWithTime_7 jm_setCalendarWithTime :jm_setExpirationCalendar jm_setExpirationCalendar :types_jm_setExpirationCalendar_7 ["Any" "Calendar" "String" "String" "String" "String" "String" "String" ]  :jm_setExpirationCalendar_7 jm_setExpirationCalendar :jm_getTotalTime jm_getTotalTime :types_jm_getTotalTime_6 ["Any" "String" "String" "String" "String" "String" "String" ]  :jm_getTotalTime_6 jm_getTotalTime})
 
 

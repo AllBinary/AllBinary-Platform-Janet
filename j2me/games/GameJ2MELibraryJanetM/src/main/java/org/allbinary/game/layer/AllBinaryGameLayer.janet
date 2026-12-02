@@ -46,20 +46,19 @@
 
     
 (set jm_createPaintable (fn jm_createPaintable []
-    (label jreturn
         (if (SWTUtil/jstatic_isSWT)
             (do
-            (return jreturn (SWTBlackPaintable/jnew_0))))
-        (return jreturn (NullPaintable/jm_getInstance)))))
+            (break (SWTBlackPaintable/jnew_0))))
+        (break (NullPaintable/jm_getInstance))))
     
 (set jnew_3 (fn jnew_3 [_name _layerInfo _viewPosition]
-    (var this (table/setproto @{:jclass "AllBinaryGameLayer" :f_commonStrings nil :f_basicSetColorUtil nil :f_RED nil :f_paintable nil :f_gameKeyEventList nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryGameLayer" :jname "org.allbinary.game.layer.AllBinaryGameLayer" :f_commonStrings nil :f_basicSetColorUtil nil :f_RED nil :f_paintable nil :f_gameKeyEventList nil} jproto))
+        (JR/initReceiver this AllBinaryLayer/jproto AllBinaryLayer/jnew_3 _name _layerInfo _viewPosition)
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_basicSetColorUtil (BasicColorSetUtil/jm_getInstance))
     (put this :f_RED ((BasicColorFactory/jm_getInstance) :f_RED))
     (put this :f_paintable (jm_createPaintable))
     (put this :f_gameKeyEventList (BasicArrayListD/jnew_0))
-        (JR/superInit this (AllBinaryLayer/jnew_3 _name _layerInfo _viewPosition))
     this))
     
 (set jm_set (fn jm_set [this _gl]
@@ -69,8 +68,7 @@
     nil))
     
 (set jm_getGameKeyEventList (fn jm_getGameKeyEventList [this]
-    (label jreturn
-        (return jreturn (this :f_gameKeyEventList)))))
+        (this :f_gameKeyEventList)))
     
 (set jm_processInput (fn jm_processInput [this _allBinaryLayerManager]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
@@ -82,33 +80,33 @@
         (ForcedLogUtil/jm_log ((EventStrings/jm_getInstance) :f_PERFORMANCE_MESSAGE) this)))
     
 (set jm_onViewPositionChangeEvent (fn jm_onViewPositionChangeEvent [this]
-        (:jm_onChangeEvent this (this :f_viewPositionEvent))))
+        (JR/invoke this :jm_onChangeEvent (this :f_viewPositionEvent))))
     
 (set jm_onChangeEvent (fn jm_onChangeEvent [this _layerManagerEvent]
         (if (GameLayerUtil/jm_isOnScreen this)
             (do
-            (:jm_setVisible this true))
+            (JR/invoke this :jm_setVisible true))
             (do
-            (:jm_setVisible this false)))))
+            (JR/invoke this :jm_setVisible false)))))
     
 (set jm_paintFirst (fn jm_paintFirst [this _graphics]
-        (:jm_paint (this :f_paintable) _graphics)))
+        (JR/invoke (this :f_paintable) :jm_paint _graphics)))
     
 (set jm_paintDebug (fn jm_paintDebug [this _graphics]
-        (var _viewPosition (:jm_getViewPosition this))
-        (var _viewX (:jm_getX _viewPosition))
-        (var _viewY (:jm_getY _viewPosition))
-        (:jm_setBasicColorP (this :f_basicSetColorUtil) _graphics (this :f_RED))
-        (:jm_drawRect _graphics _viewX _viewY (:jm_getWidth this) (:jm_getHeight this))))
+        (var _viewPosition (JR/invoke this :jm_getViewPosition))
+        (var _viewX (JR/invoke _viewPosition :jm_getX))
+        (var _viewY (JR/invoke _viewPosition :jm_getY))
+        (JR/invoke (this :f_basicSetColorUtil) :jm_setBasicColorP _graphics (this :f_RED))
+        (JR/invoke _graphics :jm_drawRect _viewX _viewY (JR/invoke this :jm_getWidth) (JR/invoke this :jm_getHeight))))
     
 (set jm_setWidth (fn jm_setWidth [this _width]
-        ((get AllBinaryLayer/jproto :jm_setLayerWidth) this _width)
-        (:jm_setHalfWidth this (brshift _width 1))))
+        (JR/invokeFrom AllBinaryLayer/jproto this :jm_setLayerWidth _width)
+        (JR/invoke this :jm_setHalfWidth (brshift _width 1))))
     
 (set jm_setHeight (fn jm_setHeight [this _height]
-        ((get AllBinaryLayer/jproto :jm_setLayerHeight) this _height)
-        (:jm_setHalfHeight this (brshift _height 1))))
+        (JR/invokeFrom AllBinaryLayer/jproto this :jm_setLayerHeight _height)
+        (JR/invoke this :jm_setHalfHeight (brshift _height 1))))
 
-(set jproto (table/setproto @{:jm_set jm_set :jm_move jm_move :jm_getGameKeyEventList jm_getGameKeyEventList :jm_processInput jm_processInput :jm_processTick jm_processTick :jm_onEvent jm_onEvent :jm_onViewPositionChangeEvent jm_onViewPositionChangeEvent :jm_onChangeEvent jm_onChangeEvent :jm_paintFirst jm_paintFirst :jm_paintDebug jm_paintDebug :jm_setWidth jm_setWidth :jm_setHeight jm_setHeight} AllBinaryLayer/jproto))
+(set jproto (table/setproto @{:java-type "AllBinaryGameLayer" :java-interfaces ["ViewPositionEventListenerInterface" "OpenGLSurfaceChangedInterface" ] :jm_set jm_set :types_jm_set_1 ["Any" "GL" ]  :jm_set_1 jm_set :jm_move jm_move :jm_move_0 jm_move :jm_getGameKeyEventList jm_getGameKeyEventList :jm_getGameKeyEventList_0 jm_getGameKeyEventList :jm_processInput jm_processInput :types_jm_processInput_1 ["Any" "AllBinaryLayerManager" ]  :jm_processInput_1 jm_processInput :jm_processTick jm_processTick :types_jm_processTick_1 ["Any" "AllBinaryLayerManager" ]  :jm_processTick_1 jm_processTick :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onViewPositionChangeEvent jm_onViewPositionChangeEvent :jm_onViewPositionChangeEvent_0 jm_onViewPositionChangeEvent :jm_onChangeEvent jm_onChangeEvent :types_jm_onChangeEvent_1 ["Any" "ViewPositionEvent" ]  :jm_onChangeEvent_1 jm_onChangeEvent :jm_paintFirst jm_paintFirst :types_jm_paintFirst_1 ["Any" "Graphics" ]  :jm_paintFirst_1 jm_paintFirst :jm_paintDebug jm_paintDebug :types_jm_paintDebug_1 ["Any" "Graphics" ]  :jm_paintDebug_1 jm_paintDebug :jm_setWidth jm_setWidth :jm_setWidth_1 jm_setWidth :jm_setHeight jm_setHeight :jm_setHeight_1 jm_setHeight} AllBinaryLayer/jproto))
 
 

@@ -36,29 +36,28 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameKeyCompleteMotionGestureInputEventFactory" :f_logUtil nil :f_eventList nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameKeyCompleteMotionGestureInputEventFactory" :jname "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory" :f_logUtil nil :f_eventList nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_eventList (BasicArrayListD/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_add (fn jm_add [this _gameKeyCompleteMotionGestureInputEvent]
-        (:jm_add (this :f_eventList) _gameKeyCompleteMotionGestureInputEvent)))
+        (JR/invoke (this :f_eventList) :jm_add _gameKeyCompleteMotionGestureInputEvent)))
     
 (set jm_updateAll (fn jm_updateAll [this]
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_START_LABEL)) (:jm_size (this :f_eventList)))) this "updateAll")
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_appendint (JR/invoke (this :f_eventList) :jm_size)) :jm_toString) this "updateAll")
         (do
-            (var _index (JR/i32 (- (:jm_size (this :f_eventList)) 1)))
+            (var _index (JR/i32 (- (JR/invoke (this :f_eventList) :jm_size) 1)))
             (while (>= _index 0)
                 (do
             (var _gameKeyCompleteMotionGestureInputEvent (((this :f_eventList) :f_objectArray) _index))
-            (:jm_update _gameKeyCompleteMotionGestureInputEvent))
+            (JR/invoke _gameKeyCompleteMotionGestureInputEvent :jm_update))
                 (do (set _index (JR/i32 (- _index 1))))))))
 
-(set jproto @{:jm_add jm_add :jm_updateAll jm_updateAll})
+(set jproto @{:java-type "GameKeyCompleteMotionGestureInputEventFactory" :java-interfaces [] :jm_add jm_add :types_jm_add_1 ["Any" "GameKeyCompleteMotionGestureInputEvent" ]  :jm_add_1 jm_add :jm_updateAll jm_updateAll :jm_updateAll_0 jm_updateAll})
 
 

@@ -26,24 +26,23 @@
 
     
 (set jnew_1 (fn jnew_1 [_scoreVectorGraphic]
-    (var this (table/setproto @{:jclass "ScoreableAddOnlyForHud" :f_scoreHudWidget nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ScoreableAddOnlyForHud" :jname "org.allbinary.game.ag.layer.hud.basic.score.ScoreableAddOnlyForHud" :f_scoreHudWidget nil} jproto))
+        (JR/initReceiver this Scoreable/jproto Scoreable/jnew_1 0)
     
-        (JR/superInit this (Scoreable/jnew_1 0))
         (set (this :f_scoreHudWidget) _scoreVectorGraphic)
-        (:jm_set (:jm_getScoreHudWidget this) 0)
+        (JR/invoke (JR/invoke this :jm_getScoreHudWidget) :jm_set 0)
     this))
     
 (set jm_removePoints (fn jm_removePoints [this _points]
     nil))
     
 (set jm_addPoints (fn jm_addPoints [this _points]
-        ((get Scoreable/jproto :jm_addPoints) this _points)
-        (:jm_add (:jm_getScoreHudWidget this) _points)))
+        (JR/invokeFrom Scoreable/jproto this :jm_addPoints _points)
+        (JR/invoke (JR/invoke this :jm_getScoreHudWidget) :jm_add _points)))
     
 (set jm_getScoreHudWidget (fn jm_getScoreHudWidget [this]
-    (label jreturn
-        (return jreturn (this :f_scoreHudWidget)))))
+        (this :f_scoreHudWidget)))
 
-(set jproto (table/setproto @{:jm_removePoints jm_removePoints :jm_addPoints jm_addPoints :jm_getScoreHudWidget jm_getScoreHudWidget} Scoreable/jproto))
+(set jproto (table/setproto @{:java-type "ScoreableAddOnlyForHud" :java-interfaces [] :jm_removePoints jm_removePoints :jm_removePoints_1 jm_removePoints :jm_addPoints jm_addPoints :jm_addPoints_1 jm_addPoints :jm_getScoreHudWidget jm_getScoreHudWidget :jm_getScoreHudWidget_0 jm_getScoreHudWidget} Scoreable/jproto))
 
 

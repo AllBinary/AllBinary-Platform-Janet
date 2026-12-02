@@ -25,7 +25,7 @@
 (var jm_adjustFrame nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DirectionalInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DirectionalInterface" :jname "org.allbinary.direction.DirectionalInterface"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_adjustFrame (fn jm_adjustFrame [this _angle]
     (error (JR/newException "AbstractMethodError" "adjustFrame"))))
 
-(set jproto @{:jm_setFrameByDirection jm_setFrameByDirection :jm_setFrameToAngle jm_setFrameToAngle :jm_adjustFrameToAngle jm_adjustFrameToAngle :jm_adjustFrame jm_adjustFrame})
+(set jproto @{:java-type "DirectionalInterface" :java-interfaces [] :jm_setFrameByDirection jm_setFrameByDirection :types_jm_setFrameByDirection_1 ["Any" "Direction" ]  :jm_setFrameByDirection_1 jm_setFrameByDirection :jm_setFrameToAngle jm_setFrameToAngle :types_jm_setFrameToAngle_1 ["Any" "Angle" ]  :jm_setFrameToAngle_1 jm_setFrameToAngle :jm_adjustFrameToAngle jm_adjustFrameToAngle :types_jm_adjustFrameToAngle_1 ["Any" "Angle" ]  :jm_adjustFrameToAngle_1 jm_adjustFrameToAngle :jm_adjustFrame jm_adjustFrame :jm_adjustFrame_1 jm_adjustFrame})
 
 

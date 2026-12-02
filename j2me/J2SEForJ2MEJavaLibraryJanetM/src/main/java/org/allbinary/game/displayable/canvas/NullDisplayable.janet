@@ -23,18 +23,17 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullDisplayable" :f_baseGameStatistics nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NullDisplayable" :jname "org.allbinary.game.displayable.canvas.NullDisplayable" :f_baseGameStatistics nil} jproto))
+    (JR/initReceiver this Canvas/jproto Canvas/jnew_0)
     (put this :f_baseGameStatistics (GameStatisticsFactory/jm_getInstance))
-    (JR/superInit this (Canvas/jnew_0))
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_nextRefresh (this :f_baseGameStatistics))))
+        (JR/invoke (this :f_baseGameStatistics) :jm_nextRefresh)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint} Canvas/jproto))
+(set jproto (table/setproto @{:java-type "NullDisplayable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} Canvas/jproto))
 
 

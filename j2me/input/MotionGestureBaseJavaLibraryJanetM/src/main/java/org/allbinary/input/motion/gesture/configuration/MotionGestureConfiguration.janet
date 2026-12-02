@@ -43,7 +43,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MotionGestureConfiguration" :f_diagonalMotionGestureAllowed false :f_diagonalTolerance 0 :f_minimumMotionGesture 0 :f_button nil :f_color nil :f_executingActions false :f_mouseButtonMask 0 :f_activeCommands nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MotionGestureConfiguration" :jname "org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration" :f_diagonalMotionGestureAllowed false :f_diagonalTolerance 0 :f_minimumMotionGesture 0 :f_button nil :f_color nil :f_executingActions false :f_mouseButtonMask 0 :f_activeCommands nil} jproto))
     (put this :f_diagonalMotionGestureAllowed true)
     (put this :f_diagonalTolerance 7)
     (put this :f_minimumMotionGesture 9)
@@ -55,22 +55,19 @@
     this))
     
 (set jm_addMotionGestureAction (fn jm_addMotionGestureAction [this _list _commandAction]
-        (:jm_add (this :f_activeCommands) (MotionGestureToMotionGestureActionAssociation/jnew_2 _list _commandAction))))
+        (JR/invoke (this :f_activeCommands) :jm_add (MotionGestureToMotionGestureActionAssociation/jnew_2 _list _commandAction))))
     
 (set jm_clearMotionGestureAction (fn jm_clearMotionGestureAction [this]
-        (:jm_clear (this :f_activeCommands))))
+        (JR/invoke (this :f_activeCommands) :jm_clear)))
     
 (set jm_getAssociateCommandActionsList (fn jm_getAssociateCommandActionsList [this]
-    (label jreturn
-        (return jreturn (this :f_activeCommands)))))
+        (this :f_activeCommands)))
     
 (set jm_isDiagonalMotionGestureAllowed (fn jm_isDiagonalMotionGestureAllowed [this]
-    (label jreturn
-        (return jreturn (this :f_diagonalMotionGestureAllowed)))))
+        (this :f_diagonalMotionGestureAllowed)))
     
 (set jm_isExecutingActionsAllowed (fn jm_isExecutingActionsAllowed [this]
-    (label jreturn
-        (return jreturn (this :f_executingActions)))))
+        (this :f_executingActions)))
     
 (set jm_setExecutingActionsAllowed (fn jm_setExecutingActionsAllowed [this _executingActionAllowed]
         (set (this :f_executingActions) _executingActionAllowed)))
@@ -79,40 +76,35 @@
         (set (this :f_diagonalMotionGestureAllowed) _diagonalMotionGestureAllowed)))
     
 (set jm_getDiagonalTolerance (fn jm_getDiagonalTolerance [this]
-    (label jreturn
-        (return jreturn (this :f_diagonalTolerance)))))
+        (this :f_diagonalTolerance)))
     
 (set jm_setDiagonalTolerance (fn jm_setDiagonalTolerance [this _diagonalTolerance]
         (set (this :f_diagonalTolerance) _diagonalTolerance)))
     
 (set jm_getMinimumMotionGesture (fn jm_getMinimumMotionGesture [this]
-    (label jreturn
-        (return jreturn (this :f_minimumMotionGesture)))))
+        (this :f_minimumMotionGesture)))
     
 (set jm_setMinimumMotionGesture (fn jm_setMinimumMotionGesture [this _minimumMotionGesture]
         (set (this :f_minimumMotionGesture) _minimumMotionGesture)))
     
 (set jm_getButton (fn jm_getButton [this]
-    (label jreturn
-        (return jreturn (this :f_button)))))
+        (this :f_button)))
     
 (set jm_setButton (fn jm_setButton [this _button]
         (set (this :f_button) _button)))
     
 (set jm_getColor (fn jm_getColor [this]
-    (label jreturn
-        (return jreturn (this :f_color)))))
+        (this :f_color)))
     
 (set jm_setColor (fn jm_setColor [this _color]
         (set (this :f_color) _color)))
     
 (set jm_getMouseButtonMask (fn jm_getMouseButtonMask [this]
-    (label jreturn
-        (return jreturn (this :f_mouseButtonMask)))))
+        (this :f_mouseButtonMask)))
     
 (set jm_setMouseButtonMask (fn jm_setMouseButtonMask [this _mouseButtonMask]
         (set (this :f_mouseButtonMask) _mouseButtonMask)))
 
-(set jproto @{:jm_addMotionGestureAction jm_addMotionGestureAction :jm_clearMotionGestureAction jm_clearMotionGestureAction :jm_getAssociateCommandActionsList jm_getAssociateCommandActionsList :jm_isDiagonalMotionGestureAllowed jm_isDiagonalMotionGestureAllowed :jm_isExecutingActionsAllowed jm_isExecutingActionsAllowed :jm_setExecutingActionsAllowed jm_setExecutingActionsAllowed :jm_setDiagonalMotionGestureAllowed jm_setDiagonalMotionGestureAllowed :jm_getDiagonalTolerance jm_getDiagonalTolerance :jm_setDiagonalTolerance jm_setDiagonalTolerance :jm_getMinimumMotionGesture jm_getMinimumMotionGesture :jm_setMinimumMotionGesture jm_setMinimumMotionGesture :jm_getButton jm_getButton :jm_setButton jm_setButton :jm_getColor jm_getColor :jm_setColor jm_setColor :jm_getMouseButtonMask jm_getMouseButtonMask :jm_setMouseButtonMask jm_setMouseButtonMask})
+(set jproto @{:java-type "MotionGestureConfiguration" :java-interfaces [] :jm_addMotionGestureAction jm_addMotionGestureAction :types_jm_addMotionGestureAction_2 ["Any" "BasicArrayList" "CompleteMotionGestureInputEvent" ]  :jm_addMotionGestureAction_2 jm_addMotionGestureAction :jm_clearMotionGestureAction jm_clearMotionGestureAction :jm_clearMotionGestureAction_0 jm_clearMotionGestureAction :jm_getAssociateCommandActionsList jm_getAssociateCommandActionsList :jm_getAssociateCommandActionsList_0 jm_getAssociateCommandActionsList :jm_isDiagonalMotionGestureAllowed jm_isDiagonalMotionGestureAllowed :jm_isDiagonalMotionGestureAllowed_0 jm_isDiagonalMotionGestureAllowed :jm_isExecutingActionsAllowed jm_isExecutingActionsAllowed :jm_isExecutingActionsAllowed_0 jm_isExecutingActionsAllowed :jm_setExecutingActionsAllowed jm_setExecutingActionsAllowed :jm_setExecutingActionsAllowed_1 jm_setExecutingActionsAllowed :jm_setDiagonalMotionGestureAllowed jm_setDiagonalMotionGestureAllowed :jm_setDiagonalMotionGestureAllowed_1 jm_setDiagonalMotionGestureAllowed :jm_getDiagonalTolerance jm_getDiagonalTolerance :jm_getDiagonalTolerance_0 jm_getDiagonalTolerance :jm_setDiagonalTolerance jm_setDiagonalTolerance :jm_setDiagonalTolerance_1 jm_setDiagonalTolerance :jm_getMinimumMotionGesture jm_getMinimumMotionGesture :jm_getMinimumMotionGesture_0 jm_getMinimumMotionGesture :jm_setMinimumMotionGesture jm_setMinimumMotionGesture :jm_setMinimumMotionGesture_1 jm_setMinimumMotionGesture :jm_getButton jm_getButton :jm_getButton_0 jm_getButton :jm_setButton jm_setButton :types_jm_setButton_1 ["Any" "String" ]  :jm_setButton_1 jm_setButton :jm_getColor jm_getColor :jm_getColor_0 jm_getColor :jm_setColor jm_setColor :types_jm_setColor_1 ["Any" "BasicColor" ]  :jm_setColor_1 jm_setColor :jm_getMouseButtonMask jm_getMouseButtonMask :jm_getMouseButtonMask_0 jm_getMouseButtonMask :jm_setMouseButtonMask jm_setMouseButtonMask :jm_setMouseButtonMask_1 jm_setMouseButtonMask})
 
 

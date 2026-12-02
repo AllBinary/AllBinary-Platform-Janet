@@ -32,14 +32,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullPaintable"} jproto))
-    (JR/superInit this (Paintable/jnew_0))
+    (var this (JR/constructorTable @{:jclass "NullPaintable" :jname "org.allbinary.graphics.paint.NullPaintable"} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto (table/setproto @{} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "NullPaintable" :java-interfaces [] } Paintable/jproto))
 
 

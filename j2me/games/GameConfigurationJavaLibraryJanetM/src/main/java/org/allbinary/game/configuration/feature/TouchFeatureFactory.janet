@@ -32,17 +32,16 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchFeatureFactory" :f_TOUCH_ENABLED nil :f_SHOW_SCREEN_BUTTONS nil :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS nil :f_HIDE_SCREEN_BUTTONS nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchFeatureFactory" :jname "org.allbinary.game.configuration.feature.TouchFeatureFactory" :f_TOUCH_ENABLED nil :f_SHOW_SCREEN_BUTTONS nil :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS nil :f_HIDE_SCREEN_BUTTONS nil} jproto))
     (put this :f_TOUCH_ENABLED (TouchFeature/jnew_1 "Touch Enabled"))
     (put this :f_SHOW_SCREEN_BUTTONS (TouchFeature/jnew_1 "Show"))
     (put this :f_AUTO_HIDE_SHOW_SCREEN_BUTTONS (TouchFeature/jnew_1 "Auto Hide (One Level)"))
     (put this :f_HIDE_SCREEN_BUTTONS (TouchFeature/jnew_1 "Hide"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "TouchFeatureFactory" :java-interfaces [] })
 
 

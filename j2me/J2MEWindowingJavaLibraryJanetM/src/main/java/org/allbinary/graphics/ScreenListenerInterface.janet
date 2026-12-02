@@ -23,7 +23,7 @@
 (var jm_onFullScreenDisplay nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScreenListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScreenListenerInterface" :jname "org.allbinary.graphics.ScreenListenerInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_onFullScreenDisplay (fn jm_onFullScreenDisplay [this]
     (error (JR/newException "AbstractMethodError" "onFullScreenDisplay"))))
 
-(set jproto @{:jm_onFullScreen jm_onFullScreen :jm_onFullScreenDisplay jm_onFullScreenDisplay})
+(set jproto @{:java-type "ScreenListenerInterface" :java-interfaces [] :jm_onFullScreen jm_onFullScreen :jm_onFullScreen_1 jm_onFullScreen :jm_onFullScreenDisplay jm_onFullScreenDisplay :jm_onFullScreenDisplay_0 jm_onFullScreenDisplay})
 
 

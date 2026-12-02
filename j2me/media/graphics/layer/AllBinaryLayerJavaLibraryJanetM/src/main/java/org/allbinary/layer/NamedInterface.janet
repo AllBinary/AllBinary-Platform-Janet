@@ -22,13 +22,13 @@
 (var jm_getName nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NamedInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "NamedInterface" :jname "org.allbinary.layer.NamedInterface"} jproto))
     this))
 
     
 (set jm_getName (fn jm_getName [this]
     (error (JR/newException "AbstractMethodError" "getName"))))
 
-(set jproto @{:jm_getName jm_getName})
+(set jproto @{:java-type "NamedInterface" :java-interfaces [] :jm_getName jm_getName :jm_getName_0 jm_getName})
 
 

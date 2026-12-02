@@ -33,18 +33,17 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoGameMidletEventHandler"} jproto))
-    (JR/superInit this (BasicEventHandler/jnew_0))
+    (var this (JR/constructorTable @{:jclass "DemoGameMidletEventHandler" :jname "org.allbinary.game.midlet.DemoGameMidletEventHandler"} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_gameKeyEventHandler)))))
+        (jstatic_gameKeyEventHandler)))
     
 (set jm_process (fn jm_process [this _eventObject _eventListenerInterface]
         (var _demoGameMidletEventListener _eventListenerInterface)
-        (:jm_onDemoGameMidletEvent _demoGameMidletEventListener _eventObject)))
+        (JR/invoke _demoGameMidletEventListener :jm_onDemoGameMidletEvent _eventObject)))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "DemoGameMidletEventHandler" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryEventObject" "EventListenerInterface" ]  :jm_process_2 jm_process} BasicEventHandler/jproto))
 
 

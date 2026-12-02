@@ -22,13 +22,13 @@
 (var jm_init nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InitInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "InitInterface" :jname "org.allbinary.init.InitInterface"} jproto))
     this))
 
     
 (set jm_init (fn jm_init [this]
     (error (JR/newException "AbstractMethodError" "init"))))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "InitInterface" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init})
 
 

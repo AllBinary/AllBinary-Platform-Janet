@@ -25,18 +25,17 @@
 
     
 (set jnew_2 (fn jnew_2 [_loopTotal _frameDelayTime]
-    (var this (table/setproto @{:jclass "IndexedAnimationBehaviorFactory" :f_frameDelayTime 0 :f_loopTotal 0} jproto))
+    (var this (JR/constructorTable @{:jclass "IndexedAnimationBehaviorFactory" :jname "org.allbinary.animation.IndexedAnimationBehaviorFactory" :f_frameDelayTime 0 :f_loopTotal 0} jproto))
+    (JR/initReceiver this AnimationBehaviorFactory/jproto AnimationBehaviorFactory/jnew_0)
     
     
-    (JR/superInit this (AnimationBehaviorFactory/jnew_0))
         (set (this :f_loopTotal) _loopTotal)
         (set (this :f_frameDelayTime) _frameDelayTime)
     this))
     
 (set jm_getOrCreateInstance (fn jm_getOrCreateInstance [this]
-    (label jreturn
-        (return jreturn (IndexedAnimationBehavior/jnew_2 (this :f_loopTotal) (this :f_frameDelayTime))))))
+        (IndexedAnimationBehavior/jnew_2 (this :f_loopTotal) (this :f_frameDelayTime))))
 
-(set jproto (table/setproto @{:jm_getOrCreateInstance jm_getOrCreateInstance} AnimationBehaviorFactory/jproto))
+(set jproto (table/setproto @{:java-type "IndexedAnimationBehaviorFactory" :java-interfaces [] :jm_getOrCreateInstance jm_getOrCreateInstance :jm_getOrCreateInstance_0 jm_getOrCreateInstance} AnimationBehaviorFactory/jproto))
 
 

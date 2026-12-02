@@ -26,7 +26,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_basicColorArray]
-    (var this (table/setproto @{:jclass "BasicColorArrayIndexer" :f_basicColorArray nil :f_circularIndexUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicColorArrayIndexer" :jname "org.allbinary.graphics.color.BasicColorArrayIndexer" :f_basicColorArray nil :f_circularIndexUtil nil} jproto))
     
     
         (set (this :f_basicColorArray) _basicColorArray)
@@ -34,16 +34,14 @@
     this))
     
 (set jm_next (fn jm_next [this]
-        (:jm_next (this :f_circularIndexUtil))))
+        (JR/invoke (this :f_circularIndexUtil) :jm_next)))
     
 (set jm_get (fn jm_get [this]
-    (label jreturn
-        (return jreturn ((this :f_basicColorArray) (:jm_getIndex (this :f_circularIndexUtil)))))))
+        ((this :f_basicColorArray) (JR/invoke (this :f_circularIndexUtil) :jm_getIndex))))
     
 (set jm_getBasicColorArray (fn jm_getBasicColorArray [this]
-    (label jreturn
-        (return jreturn (this :f_basicColorArray)))))
+        (this :f_basicColorArray)))
 
-(set jproto @{:jm_next jm_next :jm_get jm_get :jm_getBasicColorArray jm_getBasicColorArray})
+(set jproto @{:java-type "BasicColorArrayIndexer" :java-interfaces [] :jm_next jm_next :jm_next_0 jm_next :jm_get jm_get :jm_get_0 jm_get :jm_getBasicColorArray jm_getBasicColorArray :jm_getBasicColorArray_0 jm_getBasicColorArray})
 
 

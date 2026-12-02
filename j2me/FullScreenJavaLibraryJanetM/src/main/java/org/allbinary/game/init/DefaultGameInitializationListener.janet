@@ -32,13 +32,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DefaultGameInitializationListener" :f_logUtil nil :f_swtJOGLProcessor nil :f_firstTime false} jproto))
+    (var this (JR/constructorTable @{:jclass "DefaultGameInitializationListener" :jname "org.allbinary.game.init.DefaultGameInitializationListener" :f_logUtil nil :f_swtJOGLProcessor nil :f_firstTime false} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_swtJOGLProcessor (SWTJOGLProcessor/jm_getInstance))
     (put this :f_firstTime true)
         (var _gameInitializedEventHandler (GameInitializedEventHandler/jm_getInstance))
-        (:jm_removeAllListeners _gameInitializedEventHandler)
-        (:jm_addListenerInterface _gameInitializedEventHandler this)
+        (JR/invoke _gameInitializedEventHandler :jm_removeAllListeners)
+        (JR/invoke _gameInitializedEventHandler :jm_addListenerInterface this)
     this))
     
 (set jm_onEvent (fn jm_onEvent [this _eventObject]
@@ -49,21 +49,21 @@
         (var _commonStrings (CommonStrings/jm_getInstance))
         (try
             (do
-            (:jm_putF (this :f_logUtil) (_commonStrings :f_START) this _ON_GAME_INITIALIZED)
+            (JR/invoke (this :f_logUtil) :jm_putF (_commonStrings :f_START) this _ON_GAME_INITIALIZED)
             (do
-                (while (not (:jm_isHolderCreated (this :f_swtJOGLProcessor)))
+                (while (not (JR/invoke (this :f_swtJOGLProcessor) :jm_isHolderCreated))
                     (do
-                (:jm_putF (this :f_logUtil) (_commonStrings :f_UPDATE) this _ON_GAME_INITIALIZED)
+                (JR/invoke (this :f_logUtil) :jm_putF (_commonStrings :f_UPDATE) this _ON_GAME_INITIALIZED)
                 (Thread/jm_sleep 20))))
-            (:jm_init (FeatureResourceInitializationUtil/jm_getInstance) (:jm_getLevel _gameInitializedEvent))
+            (JR/invoke (FeatureResourceInitializationUtil/jm_getInstance) :jm_init (JR/invoke _gameInitializedEvent :jm_getLevel))
             (if (this :f_firstTime)
                 (do
                 (set (this :f_firstTime) false))
                 (do
-                (:jm_onSurfaceChanged (this :f_swtJOGLProcessor)))))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this _ON_GAME_INITIALIZED _e))))))
+                (JR/invoke (this :f_swtJOGLProcessor) :jm_onSurfaceChanged))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this _ON_GAME_INITIALIZED _e))))))
 
-(set jproto @{:jm_onEvent jm_onEvent :jm_onGameInitialized jm_onGameInitialized})
+(set jproto @{:java-type "DefaultGameInitializationListener" :java-interfaces ["GameInitializedListenerInterface" ] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onGameInitialized jm_onGameInitialized :types_jm_onGameInitialized_1 ["Any" "GameInitializedEvent" ]  :jm_onGameInitialized_1 jm_onGameInitialized})
 
 

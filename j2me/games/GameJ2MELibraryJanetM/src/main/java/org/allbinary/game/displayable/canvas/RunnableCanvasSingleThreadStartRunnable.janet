@@ -27,24 +27,24 @@
 
     
 (set jnew_1 (fn jnew_1 [_demoCanvas]
-    (var this (table/setproto @{:jclass "RunnableCanvasSingleThreadStartRunnable" :f_logUtil nil :f_runnableCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RunnableCanvasSingleThreadStartRunnable" :jname "org.allbinary.game.displayable.canvas.RunnableCanvasSingleThreadStartRunnable" :f_logUtil nil :f_runnableCanvas nil} jproto))
+    (JR/initReceiver this GameRunnable/jproto GameRunnable/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
-    (JR/superInit this (GameRunnable/jnew_0))
         (set (this :f_runnableCanvas) _demoCanvas)
     this))
     
 (set jm_run (fn jm_run [this]
         (try
             (do
-            (:jm_run (this :f_runnableCanvas)))
-            ([_e] (do
+            (JR/invoke (this :f_runnableCanvas) :jm_run))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN) _e))))))
     
 (set jm_processLoopSleep (fn jm_processLoopSleep [this]
-        (:jm_processLoopSleep (this :f_runnableCanvas))))
+        (JR/invoke (this :f_runnableCanvas) :jm_processLoopSleep)))
 
-(set jproto (table/setproto @{:jm_run jm_run :jm_processLoopSleep jm_processLoopSleep} GameRunnable/jproto))
+(set jproto (table/setproto @{:java-type "RunnableCanvasSingleThreadStartRunnable" :java-interfaces [] :jm_run jm_run :jm_run_0 jm_run :jm_processLoopSleep jm_processLoopSleep :jm_processLoopSleep_0 jm_processLoopSleep} GameRunnable/jproto))
 
 

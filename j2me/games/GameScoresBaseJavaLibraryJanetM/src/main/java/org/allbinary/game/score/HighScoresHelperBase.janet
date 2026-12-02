@@ -33,7 +33,7 @@
 (var jm_selectHighScores nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoresHelperBase" :f_logUtil nil :f_highScoresArrayP nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresHelperBase" :jname "org.allbinary.game.score.HighScoresHelperBase" :f_logUtil nil :f_highScoresArrayP nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_highScoresArrayP ((LastFetchHighScoresFactory/jm_getInstance) :f_highScoresArray))
     this))
@@ -43,15 +43,14 @@
         (if (not (nil? _highScoresArrayP))
             (do
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) (_commonStrings :f_START)) (length _highScoresArrayP))) this "setHighScoresArray"))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (_commonStrings :f_START)) :jm_appendint (length _highScoresArrayP)) :jm_toString) this "setHighScoresArray"))
             (do
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_putF (this :f_logUtil) (_commonStrings :f_START) this "setHighScoresArray")))
+            (JR/invoke (this :f_logUtil) :jm_putF (_commonStrings :f_START) this "setHighScoresArray")))
         (set (this :f_highScoresArrayP) _highScoresArrayP)))
     
 (set jm_getNextHighScores (fn jm_getNextHighScores [this]
-    (label jreturn
-        (return jreturn (NullHighScoresSingletonFactory/jm_getInstance)))))
+        (NullHighScoresSingletonFactory/jm_getInstance)))
     
 (set jm_isAnyHighScores (fn jm_isAnyHighScores [this]
         (error (JR/newException "RuntimeException"))))
@@ -60,16 +59,14 @@
     nil))
     
 (set jm_getSelectedHighScores (fn jm_getSelectedHighScores [this]
-    (label jreturn
-        (return jreturn (NullHighScoresSingletonFactory/jm_getInstance)))))
+        (NullHighScoresSingletonFactory/jm_getInstance)))
     
 (set jm_getHighScoresArray (fn jm_getHighScoresArray [this]
-    (label jreturn
-        (return jreturn (this :f_highScoresArrayP)))))
+        (this :f_highScoresArrayP)))
     
 (set jm_selectHighScores (fn jm_selectHighScores [this]
     nil))
 
-(set jproto @{:jm_setHighScoresArray jm_setHighScoresArray :jm_getNextHighScores jm_getNextHighScores :jm_isAnyHighScores jm_isAnyHighScores :jm_setSelectedHighScores jm_setSelectedHighScores :jm_getSelectedHighScores jm_getSelectedHighScores :jm_getHighScoresArray jm_getHighScoresArray :jm_selectHighScores jm_selectHighScores})
+(set jproto @{:java-type "HighScoresHelperBase" :java-interfaces ["HighScoresHelperBaseInterface" ] :jm_setHighScoresArray jm_setHighScoresArray :jm_setHighScoresArray_1 jm_setHighScoresArray :jm_getNextHighScores jm_getNextHighScores :jm_getNextHighScores_0 jm_getNextHighScores :jm_isAnyHighScores jm_isAnyHighScores :jm_isAnyHighScores_0 jm_isAnyHighScores :jm_setSelectedHighScores jm_setSelectedHighScores :types_jm_setSelectedHighScores_1 ["Any" "HighScores" ]  :jm_setSelectedHighScores_1 jm_setSelectedHighScores :jm_getSelectedHighScores jm_getSelectedHighScores :jm_getSelectedHighScores_0 jm_getSelectedHighScores :jm_getHighScoresArray jm_getHighScoresArray :jm_getHighScoresArray_0 jm_getHighScoresArray :jm_selectHighScores jm_selectHighScores :jm_selectHighScores_0 jm_selectHighScores})
 
 

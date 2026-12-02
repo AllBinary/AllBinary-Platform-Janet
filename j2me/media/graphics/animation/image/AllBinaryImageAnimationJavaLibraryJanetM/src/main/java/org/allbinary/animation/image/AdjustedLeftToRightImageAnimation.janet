@@ -25,11 +25,11 @@
 
     
 (set jnew_5 (fn jnew_5 [_image _sequenceArray _dx _dy _animationBehavior]
-    (var this (table/setproto @{:jclass "AdjustedLeftToRightImageAnimation" :f_dx 0 :f_dy 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AdjustedLeftToRightImageAnimation" :jname "org.allbinary.animation.image.AdjustedLeftToRightImageAnimation" :f_dx 0 :f_dy 0} jproto))
+        (JR/initReceiver this LeftToRightImageAnimation/jproto LeftToRightImageAnimation/jnew_3 _image _sequenceArray _animationBehavior)
     
     
-        (JR/superInit this (LeftToRightImageAnimation/jnew_3 _image _sequenceArray _animationBehavior))
-        (:jm_init this _dx _dy)
+        (JR/invoke this :jm_init _dx _dy)
     this))
     
 (set jm_init (fn jm_init [this _dx _dy]
@@ -37,8 +37,8 @@
         (set (this :f_dy) _dy)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        ((get LeftToRightImageAnimation/jproto :jm_paintXY) this _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
+        (JR/invokeFrom LeftToRightImageAnimation/jproto this :jm_paintXY _graphics (JR/i32 (+ _x (this :f_dx))) (JR/i32 (+ _y (this :f_dy))))))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_paintXY jm_paintXY} LeftToRightImageAnimation/jproto))
+(set jproto (table/setproto @{:java-type "AdjustedLeftToRightImageAnimation" :java-interfaces [] :jm_init jm_init :jm_init_2 jm_init :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} LeftToRightImageAnimation/jproto))
 
 

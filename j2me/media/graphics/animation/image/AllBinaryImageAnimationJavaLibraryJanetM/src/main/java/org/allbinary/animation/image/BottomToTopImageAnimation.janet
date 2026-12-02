@@ -31,33 +31,33 @@
 
     
 (set jnew_2 (fn jnew_2 [_image _animationBehavior]
-    (var this (table/setproto @{:jclass "BottomToTopImageAnimation" :f_startHeight 0 :f_currentHeight 0 :f_anchor 0} jproto))
+    (var this (JR/constructorTable @{:jclass "BottomToTopImageAnimation" :jname "org.allbinary.animation.image.BottomToTopImageAnimation" :f_startHeight 0 :f_currentHeight 0 :f_anchor 0} jproto))
+        (JR/initReceiver this ImageSegmentAnimation/jproto ImageSegmentAnimation/jnew_3 _image (PrimitiveIntUtil/jm_getArrayInstance) _animationBehavior)
     
     
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
-        (JR/superInit this (ImageSegmentAnimation/jnew_3 _image (PrimitiveIntUtil/jm_getArrayInstance) _animationBehavior))
-        (:jm_setFrame this (JR/i32 (- (:jm_getSize this) 1)))
+        (JR/invoke this :jm_setFrame (JR/i32 (- (JR/invoke this :jm_getSize) 1)))
     this))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
-        ((get ImageSegmentAnimation/jproto :jm_previousFrame) this)
-        (:jm_update this)))
+        (JR/invokeFrom ImageSegmentAnimation/jproto this :jm_previousFrame)
+        (JR/invoke this :jm_update)))
     
 (set jm_previousFrame (fn jm_previousFrame [this]
-        ((get ImageSegmentAnimation/jproto :jm_nextFrame) this)
-        (:jm_update this)))
+        (JR/invokeFrom ImageSegmentAnimation/jproto this :jm_nextFrame)
+        (JR/invoke this :jm_update)))
     
 (set jm_setFrame (fn jm_setFrame [this _index]
-        ((get ImageSegmentAnimation/jproto :jm_setFrame) this _index)
-        (:jm_update this)))
+        (JR/invokeFrom ImageSegmentAnimation/jproto this :jm_setFrame _index)
+        (JR/invoke this :jm_update)))
     
 (set jm_update (fn jm_update [this]
-        (set (this :f_startHeight) (JR/idiv (JR/i32 (* (:jm_getDrawHeight this) (:jm_getFrame this))) (:jm_getSize this)))
-        (set (this :f_currentHeight) (JR/i32 (- (:jm_getDrawHeight this) (this :f_startHeight))))))
+        (set (this :f_startHeight) (JR/idiv (JR/i32 (* (JR/invoke this :jm_getDrawHeight) (JR/invoke this :jm_getFrame))) (JR/invoke this :jm_getSize)))
+        (set (this :f_currentHeight) (JR/i32 (- (JR/invoke this :jm_getDrawHeight) (this :f_startHeight))))))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_drawRegion _graphics (:jm_getImage this) (:jm_getStartX this) (this :f_startHeight) (:jm_getDrawWidth this) (this :f_currentHeight) (Sprite/jstatic_TRANS_NONE) _x (JR/i32 (+ _y (this :f_startHeight))) (this :f_anchor))))
+        (JR/invoke _graphics :jm_drawRegion (JR/invoke this :jm_getImage) (JR/invoke this :jm_getStartX) (this :f_startHeight) (JR/invoke this :jm_getDrawWidth) (this :f_currentHeight) (Sprite/jstatic_TRANS_NONE) _x (JR/i32 (+ _y (this :f_startHeight))) (this :f_anchor))))
 
-(set jproto (table/setproto @{:jm_nextFrame jm_nextFrame :jm_previousFrame jm_previousFrame :jm_setFrame jm_setFrame :jm_update jm_update :jm_paintXY jm_paintXY} ImageSegmentAnimation/jproto))
+(set jproto (table/setproto @{:java-type "BottomToTopImageAnimation" :java-interfaces [] :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_previousFrame jm_previousFrame :jm_previousFrame_0 jm_previousFrame :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_update jm_update :jm_update_0 jm_update :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} ImageSegmentAnimation/jproto))
 
 

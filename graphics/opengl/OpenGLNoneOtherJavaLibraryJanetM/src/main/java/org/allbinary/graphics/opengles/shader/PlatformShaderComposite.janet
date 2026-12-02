@@ -24,10 +24,10 @@
 
     
 (set jnew_7 (fn jnew_7 [_requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor]
-    (var this (table/setproto @{:jclass "PlatformShaderComposite"} jproto))
-        (JR/superInit this (ShaderComposite/jnew_8 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor (NullOpenGLProcessorFactory/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "PlatformShaderComposite" :jname "org.allbinary.graphics.opengles.shader.PlatformShaderComposite"} jproto))
+        (JR/initReceiver this ShaderComposite/jproto ShaderComposite/jnew_8 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor (NullOpenGLProcessorFactory/jm_getInstance))
     this))
 
-(set jproto (table/setproto @{} ShaderComposite/jproto))
+(set jproto (table/setproto @{:java-type "PlatformShaderComposite" :java-interfaces [] } ShaderComposite/jproto))
 
 

@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoresCanvasChangeLevelInputProcessorFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresCanvasChangeLevelInputProcessorFactory" :jname "org.allbinary.game.score.HighScoresCanvasChangeLevelInputProcessorFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _highScoresCanvas]
-    (label jreturn
-        (return jreturn (HighScoresCanvasLevelChangeInputProcessor/jnew_1 _highScoresCanvas)))))
+        (HighScoresCanvasLevelChangeInputProcessor/jnew_1 _highScoresCanvas)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "HighScoresCanvasChangeLevelInputProcessorFactory" :java-interfaces ["HighScoresCanvasInputProcessorFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_1 ["Any" "HighScoresCanvas" ]  :jm_getInstance_1 jm_getInstance})
 
 

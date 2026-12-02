@@ -37,8 +37,8 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligenceInterfaceFactoryInterfaceFactory" :f_list nil} jproto))
-    (put this :f_list (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligenceInterfaceFactoryInterfaceFactory" :jname "org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterfaceFactory" :f_list nil} jproto))
+    (put this :f_list (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))
     this))
 
     
@@ -46,19 +46,17 @@
         (set (this :f_list) (BasicArrayListD/jnew_0))))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_getInstanceFromCollection (fn jm_getInstanceFromCollection [this _hashtable]
-    (label jreturn
-        (var _typeInteger (:jm_get _hashtable (BasicAI/jstatic_ID)))
-        (var _type (:jm_intValue _typeInteger))
+        (var _typeInteger (JR/invoke _hashtable :jm_get (BasicAI/jstatic_ID)))
+        (var _type (JR/invoke _typeInteger :jm_intValue))
         (var _artificialIntelligenceInterfaceFactoryInterface (((this :f_list) :f_objectArray) (JR/i32 (- _type 1))))
-        (return jreturn _artificialIntelligenceInterfaceFactoryInterface))))
+        _artificialIntelligenceInterfaceFactoryInterface))
     
 (set jm_add (fn jm_add [this _artificialIntelligenceInterfaceFactoryInterface]
-        (:jm_add (this :f_list) _artificialIntelligenceInterfaceFactoryInterface)))
+        (JR/invoke (this :f_list) :jm_add _artificialIntelligenceInterfaceFactoryInterface)))
 
-(set jproto @{:jm_clear jm_clear :jm_getInstanceFromCollection jm_getInstanceFromCollection :jm_add jm_add})
+(set jproto @{:java-type "ArtificialIntelligenceInterfaceFactoryInterfaceFactory" :java-interfaces [] :jm_clear jm_clear :jm_clear_0 jm_clear :jm_getInstanceFromCollection jm_getInstanceFromCollection :types_jm_getInstanceFromCollection_1 ["Any" "ABHashtable" ]  :jm_getInstanceFromCollection_1 jm_getInstanceFromCollection :jm_add jm_add :types_jm_add_1 ["Any" "ArtificialIntelligenceInterfaceFactoryInterface" ]  :jm_add_1 jm_add})
 
 

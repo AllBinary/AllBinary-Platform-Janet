@@ -35,7 +35,7 @@
 (var jm_toShortString nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AbeClientInformationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AbeClientInformationInterface" :jname "org.allbinary.logic.system.security.licensing.AbeClientInformationInterface"} jproto))
     this))
 
     
@@ -81,6 +81,6 @@
 (set jm_toShortString (fn jm_toShortString [this]
     (error (JR/newException "AbstractMethodError" "toShortString"))))
 
-(set jproto @{:jm_init jm_init :jm_getOperatingSystemInterface jm_getOperatingSystemInterface :jm_getName jm_getName :jm_getSpecialName jm_getSpecialName :jm_getVersion jm_getVersion :jm_getLicenseId jm_getLicenseId :jm_getLicenseServers jm_getLicenseServers :jm_getLicenseServer jm_getLicenseServer :jm_getNumberOfLicenseServers jm_getNumberOfLicenseServers :jm_toHashtable jm_toHashtable :jm_isSameId jm_isSameId :jm_isLargerOrDifferentServerList jm_isLargerOrDifferentServerList :jm_isHardSale jm_isHardSale :jm_toShortString jm_toShortString})
+(set jproto @{:java-type "AbeClientInformationInterface" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_getOperatingSystemInterface jm_getOperatingSystemInterface :jm_getOperatingSystemInterface_0 jm_getOperatingSystemInterface :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getSpecialName jm_getSpecialName :jm_getSpecialName_0 jm_getSpecialName :jm_getVersion jm_getVersion :jm_getVersion_0 jm_getVersion :jm_getLicenseId jm_getLicenseId :jm_getLicenseId_0 jm_getLicenseId :jm_getLicenseServers jm_getLicenseServers :jm_getLicenseServers_0 jm_getLicenseServers :jm_getLicenseServer jm_getLicenseServer :jm_getLicenseServer_1 jm_getLicenseServer :jm_getNumberOfLicenseServers jm_getNumberOfLicenseServers :jm_getNumberOfLicenseServers_0 jm_getNumberOfLicenseServers :jm_toHashtable jm_toHashtable :jm_toHashtable_0 jm_toHashtable :jm_isSameId jm_isSameId :types_jm_isSameId_1 ["Any" "String" ]  :jm_isSameId_1 jm_isSameId :jm_isLargerOrDifferentServerList jm_isLargerOrDifferentServerList :types_jm_isLargerOrDifferentServerList_1 ["Any" "BasicArrayList" ]  :jm_isLargerOrDifferentServerList_1 jm_isLargerOrDifferentServerList :jm_isHardSale jm_isHardSale :jm_isHardSale_0 jm_isHardSale :jm_toShortString jm_toShortString :jm_toShortString_0 jm_toShortString})
 
 

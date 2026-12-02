@@ -32,14 +32,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchButtonBlankResource"} jproto))
-        (JR/superInit this (TouchButtonResource/jnew_2 "/touch_button_64_by_64.png" "/touch_button_hint_64_by_64.png"))
+    (var this (JR/constructorTable @{:jclass "TouchButtonBlankResource" :jname "org.allbinary.input.motion.button.TouchButtonBlankResource"} jproto))
+        (JR/initReceiver this TouchButtonResource/jproto TouchButtonResource/jnew_2 "/touch_button_64_by_64.png" "/touch_button_hint_64_by_64.png")
     this))
 
-(set jproto (table/setproto @{} TouchButtonResource/jproto))
+(set jproto (table/setproto @{:java-type "TouchButtonBlankResource" :java-interfaces [] } TouchButtonResource/jproto))
 
 

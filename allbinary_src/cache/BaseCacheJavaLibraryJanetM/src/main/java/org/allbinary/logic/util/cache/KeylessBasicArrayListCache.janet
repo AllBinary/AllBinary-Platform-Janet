@@ -29,53 +29,52 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "KeylessBasicArrayListCache" :f_logUtil nil :f_basicArrayListUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "KeylessBasicArrayListCache" :jname "org.allbinary.logic.util.cache.KeylessBasicArrayListCache" :f_logUtil nil :f_basicArrayListUtil nil} jproto))
+    (JR/initReceiver this IndexedBasicArrayListCache/jproto IndexedBasicArrayListCache/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_basicArrayListUtil (BasicArrayListUtil/jm_getInstance))
-    (JR/superInit this (IndexedBasicArrayListCache/jnew_0))
     this))
     
 (set jm_get (fn jm_get [this]
     (label jreturn
         (try
             (do
-            (if (>= (this :f_index) (:jm_size (this :f_list)))
+            (if (>= (this :f_index) (JR/invoke (this :f_list) :jm_size))
                 (do
-                (:jm_addDefault this)))
-            (var _list (:jm_getAt this (do (def jold (this :f_index)) (set (this :f_index) (JR/i32 (+ (this :f_index) 1))) jold)))
+                (JR/invoke this :jm_addDefault)))
+            (var _list (JR/invoke this :jm_getAt (do (def jold (this :f_index)) (set (this :f_index) (JR/i32 (+ (this :f_index) 1))) jold)))
             (return jreturn _list))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_GET) _e)
-            (return jreturn (:jm_getImmutableInstance (this :f_basicArrayListUtil)))))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_GET) _e)
+            (return jreturn (JR/invoke (this :f_basicArrayListUtil) :jm_getImmutableInstance))))))))
     
 (set jm_clear (fn jm_clear [this]
-        ((get IndexedBasicArrayListCache/jproto :jm_clear) this)
+        (JR/invokeFrom IndexedBasicArrayListCache/jproto this :jm_clear)
         (var _basicArrayList nil)
         (do
-            (var _index (JR/i32 (- (:jm_size (this :f_list)) 1)))
+            (var _index (JR/i32 (- (JR/invoke (this :f_list) :jm_size) 1)))
             (while (>= _index 0)
                 (do
             (set _basicArrayList (((this :f_list) :f_objectArray) _index))
-            (:jm_clear _basicArrayList))
+            (JR/invoke _basicArrayList :jm_clear))
                 (do (set _index (JR/i32 (- _index 1))))))))
     
 (set jm_log (fn jm_log [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "S: ")
-        (:jm_appendint _stringBuffer (:jm_size (this :f_list)))
+        (JR/invoke _stringBuffer :jm_append "S: ")
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke (this :f_list) :jm_size))
         (var _S_LABEL " s: ")
         (var _basicArrayList nil)
         (do
-            (var _index (JR/i32 (- (:jm_size (this :f_list)) 1)))
+            (var _index (JR/i32 (- (JR/invoke (this :f_list) :jm_size) 1)))
             (while (>= _index 0)
                 (do
-            (:jm_append _stringBuffer _S_LABEL)
+            (JR/invoke _stringBuffer :jm_append _S_LABEL)
             (set _basicArrayList (((this :f_list) :f_objectArray) _index))
-            (:jm_appendint _stringBuffer (:jm_size _basicArrayList)))
+            (JR/invoke _stringBuffer :jm_appendint (JR/invoke _basicArrayList :jm_size)))
                 (do (set _index (JR/i32 (- _index 1))))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_get jm_get :jm_clear jm_clear :jm_log jm_log} IndexedBasicArrayListCache/jproto))
+(set jproto (table/setproto @{:java-type "KeylessBasicArrayListCache" :java-interfaces [] :jm_get jm_get :jm_get_0 jm_get :jm_clear jm_clear :jm_clear_0 jm_clear :jm_log jm_log :jm_log_0 jm_log} IndexedBasicArrayListCache/jproto))
 
 

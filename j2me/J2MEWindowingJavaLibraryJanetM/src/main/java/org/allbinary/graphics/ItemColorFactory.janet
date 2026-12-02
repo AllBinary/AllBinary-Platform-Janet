@@ -30,17 +30,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ItemColorFactory" :f_INVERT_PAINT 0 :f_PAINT 0 :f_TEXT_FIELD_NO_FOCUS 0} jproto))
-    (put this :f_INVERT_PAINT 0xFF000000)
-    (put this :f_PAINT 0xFFe07718)
+    (var this (JR/constructorTable @{:jclass "ItemColorFactory" :jname "org.allbinary.graphics.ItemColorFactory" :f_INVERT_PAINT 0 :f_PAINT 0 :f_TEXT_FIELD_NO_FOCUS 0} jproto))
+    (put this :f_INVERT_PAINT (JR/i32 0xFF000000))
+    (put this :f_PAINT (JR/i32 0xFFe07718))
     (put this :f_TEXT_FIELD_NO_FOCUS 0x7F7F7F)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "ItemColorFactory" :java-interfaces [] })
 
 

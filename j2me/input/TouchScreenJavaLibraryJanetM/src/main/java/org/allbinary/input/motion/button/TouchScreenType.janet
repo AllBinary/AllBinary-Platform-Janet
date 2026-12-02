@@ -24,19 +24,17 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "TouchScreenType" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchScreenType" :jname "org.allbinary.input.motion.button.TouchScreenType" :f_name nil} jproto))
     
         (set (this :f_name) _name)
     this))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_getName this)))))
+        (JR/invoke this :jm_getName)))
 
-(set jproto @{:jm_getName jm_getName :jm_toString jm_toString})
+(set jproto @{:java-type "TouchScreenType" :java-interfaces [] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

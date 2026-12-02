@@ -28,7 +28,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "CompoundAnimationInterfaceFactory" :f_basicAnimationInterfaceFactoryInterfaceArrayP nil :f_animationBehaviorFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CompoundAnimationInterfaceFactory" :jname "org.allbinary.animation.compound.CompoundAnimationInterfaceFactory" :f_basicAnimationInterfaceFactoryInterfaceArrayP nil :f_animationBehaviorFactory nil} jproto))
     
     
         (set (this :f_basicAnimationInterfaceFactoryInterfaceArrayP) _basicAnimationInterfaceFactoryInterfaceArray)
@@ -36,28 +36,24 @@
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
         (var _size (length (this :f_basicAnimationInterfaceFactoryInterfaceArrayP)))
-        (var _animationInterfaceArray (:jm_createArray this _size))
+        (var _animationInterfaceArray (JR/invoke this :jm_createArray _size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set (_animationInterfaceArray _index) (JR/className ((this :f_basicAnimationInterfaceFactoryInterfaceArrayP) _index))))
+            (set (_animationInterfaceArray _index) (JR/invoke ((this :f_basicAnimationInterfaceFactoryInterfaceArrayP) _index) :jm_getInstance _instanceId)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_createAnimation this _animationInterfaceArray)))))
+        (JR/invoke this :jm_createAnimation _animationInterfaceArray)))
     
 (set jm_createArray (fn jm_createArray [this _size]
-    (label jreturn
-        (return jreturn ((NullAnimationFactory/jm_getFactoryInstance) :f_EMPTY_ARRAY)))))
+        ((NullAnimationFactory/jm_getFactoryInstance) :f_EMPTY_ARRAY)))
     
 (set jm_createAnimation (fn jm_createAnimation [this _animationInterfaceArray]
-    (label jreturn
-        (return jreturn (JR/className (NullAnimationFactory/jm_getFactoryInstance))))))
+        (JR/invoke (NullAnimationFactory/jm_getFactoryInstance) :jm_getInstance 0)))
     
 (set jm_getBasicAnimationInterfaceFactoryInterfaceArray (fn jm_getBasicAnimationInterfaceFactoryInterfaceArray [this]
-    (label jreturn
-        (return jreturn (this :f_basicAnimationInterfaceFactoryInterfaceArrayP)))))
+        (this :f_basicAnimationInterfaceFactoryInterfaceArrayP)))
     
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
         (var _size (length (this :f_basicAnimationInterfaceFactoryInterfaceArrayP)))
@@ -65,9 +61,9 @@
             (var _index 0)
             (while (< _index _size)
                 (do
-            (JR/className ((this :f_basicAnimationInterfaceFactoryInterfaceArrayP) _index)))
+            (JR/invoke ((this :f_basicAnimationInterfaceFactoryInterfaceArrayP) _index) :jm_setInitialScale _scaleProperties))
                 (do (set _index (JR/i32 (+ _index 1))))))))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_createArray jm_createArray :jm_createAnimation jm_createAnimation :jm_getBasicAnimationInterfaceFactoryInterfaceArray jm_getBasicAnimationInterfaceFactoryInterfaceArray :jm_setInitialScale jm_setInitialScale})
+(set jproto @{:java-type "CompoundAnimationInterfaceFactory" :java-interfaces ["AnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_createArray jm_createArray :jm_createArray_1 jm_createArray :jm_createAnimation jm_createAnimation :jm_createAnimation_1 jm_createAnimation :jm_getBasicAnimationInterfaceFactoryInterfaceArray jm_getBasicAnimationInterfaceFactoryInterfaceArray :jm_getBasicAnimationInterfaceFactoryInterfaceArray_0 jm_getBasicAnimationInterfaceFactoryInterfaceArray :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale})
 
 

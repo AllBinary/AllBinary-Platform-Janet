@@ -33,7 +33,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResourceLoadingLevelFactory" :f_LOAD_EARLY nil :f_LOAD_TOUCH nil :f_LOAD_GAME nil :f_LEVEL nil :f_MAX_LEVEL nil :f_LOAD_ALL nil :f_RESOURCE_LOADING_LEVEL_ARRAY nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ResourceLoadingLevelFactory" :jname "org.allbinary.game.resource.ResourceLoadingLevelFactory" :f_LOAD_EARLY nil :f_LOAD_TOUCH nil :f_LOAD_GAME nil :f_LEVEL nil :f_MAX_LEVEL nil :f_LOAD_ALL nil :f_RESOURCE_LOADING_LEVEL_ARRAY nil} jproto))
     (put this :f_LOAD_EARLY (ResourceLoadingLevel/jnew_2 "Load Early" (Integer/jstatic_MAX_VALUE)))
     (put this :f_LOAD_TOUCH (ResourceLoadingLevel/jnew_2 "Load Touch" (JR/i32 (- (Integer/jstatic_MAX_VALUE) 1))))
     (put this :f_LOAD_GAME (ResourceLoadingLevel/jnew_2 "Load Game" (JR/i32 (- (Integer/jstatic_MAX_VALUE) 2))))
@@ -45,8 +45,7 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getLevelString (fn jm_getLevelString [this _level]
     (label jreturn
@@ -54,12 +53,12 @@
             (var _index 0)
             (while (< _index (length (this :f_RESOURCE_LOADING_LEVEL_ARRAY)))
                 (do
-            (if (= _level (JR/className ((this :f_RESOURCE_LOADING_LEVEL_ARRAY) _index)))
+            (if (= _level (JR/invoke ((this :f_RESOURCE_LOADING_LEVEL_ARRAY) _index) :jm_getLevel))
                 (do
-                (return jreturn (JR/className ((this :f_RESOURCE_LOADING_LEVEL_ARRAY) _index))))))
+                (return jreturn (JR/invoke ((this :f_RESOURCE_LOADING_LEVEL_ARRAY) _index) :jm_getName)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
         (return jreturn (JR/str _level)))))
 
-(set jproto @{:jm_getLevelString jm_getLevelString})
+(set jproto @{:java-type "ResourceLoadingLevelFactory" :java-interfaces [] :jm_getLevelString jm_getLevelString :jm_getLevelString_1 jm_getLevelString})
 
 

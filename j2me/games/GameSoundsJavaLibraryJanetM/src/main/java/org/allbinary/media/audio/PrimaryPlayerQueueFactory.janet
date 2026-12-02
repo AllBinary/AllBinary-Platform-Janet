@@ -31,14 +31,13 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PrimaryPlayerQueueFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "PrimaryPlayerQueueFactory" :jname "org.allbinary.media.audio.PrimaryPlayerQueueFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "PrimaryPlayerQueueFactory" :java-interfaces [] })
 
 

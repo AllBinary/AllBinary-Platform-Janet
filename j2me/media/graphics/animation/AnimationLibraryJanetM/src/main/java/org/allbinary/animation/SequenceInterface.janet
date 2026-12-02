@@ -23,7 +23,7 @@
 (var jm_getSequence nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SequenceInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "SequenceInterface" :jname "org.allbinary.animation.SequenceInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_getSequence (fn jm_getSequence [this]
     (error (JR/newException "AbstractMethodError" "getSequence"))))
 
-(set jproto @{:jm_setSequence jm_setSequence :jm_getSequence jm_getSequence})
+(set jproto @{:java-type "SequenceInterface" :java-interfaces [] :jm_setSequence jm_setSequence :jm_setSequence_1 jm_setSequence :jm_getSequence jm_getSequence :jm_getSequence_0 jm_getSequence})
 
 

@@ -32,11 +32,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLFeatureFactory" :f_OPENGL_OPTIONS nil :f_OPENGL nil :f_OPENGL_SURFACE_VIEW nil :f_OPENGL_2D nil :f_OPENGL_3D nil :f_OPENGL_2D_AND_3D nil :f_OPENGL_AUTO_SELECT nil :f_OPENGL_MINIMUM nil :f_OPENGL_AS_GAME_THREAD nil :f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS nil :f_IMAGE_COLOR_DEPTH_4444 nil :f_IMAGE_COLOR_DEPTH_8888 nil :f_IMAGE_COLOR_DEPTH_565 nil :f_OPENGL_COLOR_DEPTH_4444 nil :f_OPENGL_COLOR_DEPTH_8888 nil :f_OPENGL_COLOR_DEPTH_565 nil :f_OPENGL_DRAW_TEXTURE nil :f_OPENGL_VERTEX_BUFFER_OBJECT nil :f_OPENGL_SIMPLE_OBJECT3D_PROCESSOR nil :f_OPENGL_COMPLEX_OBJECT3D_PROCESSOR nil :f_OPENGL_SIMPLE_TEXTURE_PROCESSOR nil :f_OPENGL_COMPLEX_TEXTURE_PROCESSOR nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLFeatureFactory" :jname "org.allbinary.graphics.opengles.OpenGLFeatureFactory" :f_OPENGL_OPTIONS nil :f_OPENGL nil :f_OPENGL_SURFACE_VIEW nil :f_OPENGL_2D nil :f_OPENGL_3D nil :f_OPENGL_2D_AND_3D nil :f_OPENGL_AUTO_SELECT nil :f_OPENGL_MINIMUM nil :f_OPENGL_AS_GAME_THREAD nil :f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS nil :f_IMAGE_COLOR_DEPTH_4444 nil :f_IMAGE_COLOR_DEPTH_8888 nil :f_IMAGE_COLOR_DEPTH_565 nil :f_OPENGL_COLOR_DEPTH_4444 nil :f_OPENGL_COLOR_DEPTH_8888 nil :f_OPENGL_COLOR_DEPTH_565 nil :f_OPENGL_DRAW_TEXTURE nil :f_OPENGL_VERTEX_BUFFER_OBJECT nil :f_OPENGL_SIMPLE_OBJECT3D_PROCESSOR nil :f_OPENGL_COMPLEX_OBJECT3D_PROCESSOR nil :f_OPENGL_SIMPLE_TEXTURE_PROCESSOR nil :f_OPENGL_COMPLEX_TEXTURE_PROCESSOR nil} jproto))
     (put this :f_OPENGL_OPTIONS (OpenGLFeature/jnew_1 "OpenGL Options"))
     (put this :f_OPENGL (OpenGLFeature/jnew_1 "OpenGL"))
     (put this :f_OPENGL_SURFACE_VIEW (OpenGLFeature/jnew_1 "GLSurfaceView"))
@@ -61,6 +60,6 @@
     (put this :f_OPENGL_COMPLEX_TEXTURE_PROCESSOR (OpenGLFeature/jnew_1 "Complex Texture Processor"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "OpenGLFeatureFactory" :java-interfaces [] })
 
 

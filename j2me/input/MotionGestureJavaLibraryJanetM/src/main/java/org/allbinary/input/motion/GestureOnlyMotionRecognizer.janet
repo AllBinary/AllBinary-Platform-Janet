@@ -44,32 +44,32 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GestureOnlyMotionRecognizer" :f_motionGestureRecognizer nil :f_id 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GestureOnlyMotionRecognizer" :jname "org.allbinary.input.motion.GestureOnlyMotionRecognizer" :f_motionGestureRecognizer nil :f_id 0} jproto))
+    (JR/initReceiver this MotionRecognizer/jproto MotionRecognizer/jnew_0)
     
     
-    (JR/superInit this (MotionRecognizer/jnew_0))
         (set (this :f_id) (do (def jold (jstatic_index)) (set jcell_index (JR/i32 (+ (jstatic_index) 1))) jold))
         (set (this :f_motionGestureRecognizer) (MotionGestureRecognizer/jnew_1 (this :f_id)))
     this))
     
 (set jm_processStartMotionEvent (fn jm_processStartMotionEvent [this _x _y _deviceId _modifiers]
-        (var _point (JR/className (jstatic_pointCircularPool)))
-        (:jm_setX _point _x)
-        (:jm_setY _point _y)
-        (:jm_processPressedMotionEvent (this :f_motionGestureRecognizer) _point _deviceId _modifiers)))
+        (var _point (JR/invoke (jstatic_pointCircularPool) :jm_getNextInstance))
+        (JR/invoke _point :jm_setX _x)
+        (JR/invoke _point :jm_setY _y)
+        (JR/invoke (this :f_motionGestureRecognizer) :jm_processPressedMotionEvent _point _deviceId _modifiers)))
     
 (set jm_processEndMotionEvent (fn jm_processEndMotionEvent [this _x _y _deviceId _modifiers]
-        (var _point (JR/className (jstatic_pointCircularPool)))
-        (:jm_setX _point _x)
-        (:jm_setY _point _y)
-        (:jm_processReleasedMotionEvent (this :f_motionGestureRecognizer) _point _deviceId _modifiers)))
+        (var _point (JR/invoke (jstatic_pointCircularPool) :jm_getNextInstance))
+        (JR/invoke _point :jm_setX _x)
+        (JR/invoke _point :jm_setY _y)
+        (JR/invoke (this :f_motionGestureRecognizer) :jm_processReleasedMotionEvent _point _deviceId _modifiers)))
     
 (set jm_processDraggedMotionEvent (fn jm_processDraggedMotionEvent [this _x _y _deviceId _modifiers]
-        (var _point (JR/className (jstatic_pointCircularPool)))
-        (:jm_setX _point _x)
-        (:jm_setY _point _y)
-        (:jm_processDraggedMotionEvent (this :f_motionGestureRecognizer) _point _deviceId _modifiers)))
+        (var _point (JR/invoke (jstatic_pointCircularPool) :jm_getNextInstance))
+        (JR/invoke _point :jm_setX _x)
+        (JR/invoke _point :jm_setY _y)
+        (JR/invoke (this :f_motionGestureRecognizer) :jm_processDraggedMotionEvent _point _deviceId _modifiers)))
 
-(set jproto (table/setproto @{:jm_processStartMotionEvent jm_processStartMotionEvent :jm_processEndMotionEvent jm_processEndMotionEvent :jm_processDraggedMotionEvent jm_processDraggedMotionEvent} MotionRecognizer/jproto))
+(set jproto (table/setproto @{:java-type "GestureOnlyMotionRecognizer" :java-interfaces [] :jm_processStartMotionEvent jm_processStartMotionEvent :jm_processStartMotionEvent_4 jm_processStartMotionEvent :jm_processEndMotionEvent jm_processEndMotionEvent :jm_processEndMotionEvent_4 jm_processEndMotionEvent :jm_processDraggedMotionEvent jm_processDraggedMotionEvent :jm_processDraggedMotionEvent_4 jm_processDraggedMotionEvent} MotionRecognizer/jproto))
 
 

@@ -30,13 +30,13 @@
 (var jm_getPoints nil)
 
 (set jstatic_ID (fn jstatic_ID []
-  (when (= jcell_ID :jnone) (set jcell_ID (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 3)))
+  (when (= jcell_ID :jnone) (set jcell_ID (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_getAt 3)))
   jcell_ID))
 (set jsetstatic_ID (fn jsetstatic_ID [value] (set jcell_ID value)))
 
     
 (set jnew_1 (fn jnew_1 [_points]
-    (var this (table/setproto @{:jclass "Scoreable" :f_points 0} jproto))
+    (var this (JR/constructorTable @{:jclass "Scoreable" :jname "org.allbinary.game.score.Scoreable" :f_points 0} jproto))
     
         (set (this :f_points) _points)
     this))
@@ -51,9 +51,8 @@
         (set (this :f_points) _points)))
     
 (set jm_getPoints (fn jm_getPoints [this]
-    (label jreturn
-        (return jreturn (this :f_points)))))
+        (this :f_points)))
 
-(set jproto @{:jm_addPoints jm_addPoints :jm_removePoints jm_removePoints :jm_setPoints jm_setPoints :jm_getPoints jm_getPoints})
+(set jproto @{:java-type "Scoreable" :java-interfaces ["ScoreableInterface" ] :jm_addPoints jm_addPoints :jm_addPoints_1 jm_addPoints :jm_removePoints jm_removePoints :jm_removePoints_1 jm_removePoints :jm_setPoints jm_setPoints :jm_setPoints_1 jm_setPoints :jm_getPoints jm_getPoints :jm_getPoints_0 jm_getPoints})
 
 

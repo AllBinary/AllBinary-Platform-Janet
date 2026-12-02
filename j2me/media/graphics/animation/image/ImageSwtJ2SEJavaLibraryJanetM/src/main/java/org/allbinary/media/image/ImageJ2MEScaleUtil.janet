@@ -34,28 +34,25 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageJ2MEScaleUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageJ2MEScaleUtil" :jname "org.allbinary.media.image.ImageJ2MEScaleUtil"} jproto))
     this))
     
 (set jm_scaleArray (fn jm_scaleArray [this _images _width _height]
-    (label jreturn
         (var _scaledImages (array/new-filled (length _images) nil))
         (do
             (var _index (length _images))
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
-            (set (_scaledImages _index) (:jm_scale this (_images _index) _width _height)))))
-        (return jreturn _scaledImages))))
+            (set (_scaledImages _index) (JR/invoke this :jm_scale (_images _index) _width _height)))))
+        _scaledImages))
     
 (set jm_scale (fn jm_scale [this _image _width _height]
-    (label jreturn
-        (var _scaledImage (:jm_createImageWH (ImageCopyUtil/jm_getInstance) _image _width _height true))
-        (return jreturn _scaledImage))))
+        (var _scaledImage (JR/invoke (ImageCopyUtil/jm_getInstance) :jm_createImageWH _image _width _height true))
+        _scaledImage))
 
-(set jproto @{:jm_scaleArray jm_scaleArray :jm_scale jm_scale})
+(set jproto @{:java-type "ImageJ2MEScaleUtil" :java-interfaces [] :jm_scaleArray jm_scaleArray :jm_scaleArray_3 jm_scaleArray :jm_scale jm_scale :types_jm_scale_3 ["Any" "Image" "INT" "INT" ]  :jm_scale_3 jm_scale})
 
 

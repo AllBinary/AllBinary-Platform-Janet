@@ -30,16 +30,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GDResources" :f_resourceStringArray nil :f_currentLayoutRequiredTotal 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GDResources" :jname "org.allbinary.game.gd.resource.GDResources" :f_resourceStringArray nil :f_currentLayoutRequiredTotal 0} jproto))
     (put this :f_resourceStringArray @[])
     
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GDResources" :java-interfaces [] })
 
 

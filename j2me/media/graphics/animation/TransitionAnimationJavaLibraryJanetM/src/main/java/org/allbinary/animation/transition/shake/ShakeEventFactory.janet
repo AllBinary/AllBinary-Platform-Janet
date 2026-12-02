@@ -32,7 +32,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShakeEventFactory" :f_MICRO nil :f_SMALL nil :f_MEDIUM nil :f_LARGE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ShakeEventFactory" :jname "org.allbinary.animation.transition.shake.ShakeEventFactory" :f_MICRO nil :f_SMALL nil :f_MEDIUM nil :f_LARGE nil} jproto))
     (put this :f_MICRO (ShakeEvent/jnew_0))
     (put this :f_SMALL (ShakeEvent/jnew_0))
     (put this :f_MEDIUM (ShakeEvent/jnew_0))
@@ -41,12 +41,11 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this]
     nil))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "ShakeEventFactory" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init})
 
 

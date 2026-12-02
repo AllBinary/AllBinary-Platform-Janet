@@ -24,15 +24,14 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLESGL11ExtImageFactory"} jproto))
-    (JR/superInit this (OpenGLImageFactory/jnew_0))
+    (var this (JR/constructorTable @{:jclass "OpenGLESGL11ExtImageFactory" :jname "org.allbinary.image.opengles.OpenGLESGL11ExtImageFactory"} jproto))
+    (JR/initReceiver this OpenGLImageFactory/jproto OpenGLImageFactory/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _image _bitmapFactory _textureFactory]
-    (label jreturn
-        (return jreturn (OpenGLESGL11ExtImage/jnew_3 _image _bitmapFactory _textureFactory)))))
+        (OpenGLESGL11ExtImage/jnew_3 _image _bitmapFactory _textureFactory)))
 
-(set jproto (table/setproto @{:jm_getInstance jm_getInstance} OpenGLImageFactory/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLESGL11ExtImageFactory" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_3 ["Any" "Image" "PlatformBitmapBaseFactory" "PlatformTextureBaseFactory" ]  :jm_getInstance_3 jm_getInstance} OpenGLImageFactory/jproto))
 
 

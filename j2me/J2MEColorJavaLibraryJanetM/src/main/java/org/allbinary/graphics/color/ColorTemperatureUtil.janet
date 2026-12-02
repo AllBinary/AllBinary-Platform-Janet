@@ -32,17 +32,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ColorTemperatureUtil" :f_basicColorFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ColorTemperatureUtil" :jname "org.allbinary.graphics.color.ColorTemperatureUtil" :f_basicColorFactory nil} jproto))
     (put this :f_basicColorFactory (BasicColorFactory/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getBasicColor (fn jm_getBasicColor [this _thirdTemp]
-    (label jreturn
         (var _basicColor ((this :f_basicColorFactory) :f_RED))
         (if (> _thirdTemp 3700)
             (do
@@ -65,8 +63,8 @@
             (if (> _thirdTemp 700)
             (do
             (set _basicColor ((this :f_basicColorFactory) :f_ORANGE))))))))))
-        (return jreturn _basicColor))))
+        _basicColor))
 
-(set jproto @{:jm_getBasicColor jm_getBasicColor})
+(set jproto @{:java-type "ColorTemperatureUtil" :java-interfaces [] :jm_getBasicColor jm_getBasicColor :jm_getBasicColor_1 jm_getBasicColor})
 
 

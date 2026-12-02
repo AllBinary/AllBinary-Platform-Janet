@@ -27,19 +27,19 @@
 
     
 (set jnew_2 (fn jnew_2 [_basicDecimal _velocityProperties]
-    (var this (table/setproto @{:jclass "DelayedConstantVelocityMovement" :f_timeDelayHelper nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DelayedConstantVelocityMovement" :jname "org.allbinary.physics.movement.DelayedConstantVelocityMovement" :f_timeDelayHelper nil} jproto))
+        (JR/initReceiver this BasicConstantVelocityMovement/jproto BasicConstantVelocityMovement/jnew_2 _basicDecimal _velocityProperties)
     (put this :f_timeDelayHelper (TimeDelayHelper/jnew_1 60))
-        (JR/superInit this (BasicConstantVelocityMovement/jnew_2 _basicDecimal _velocityProperties))
     this))
     
 (set jm_init (fn jm_init [this _speedBasicDecimal _angle _otherAngle]
     nil))
     
 (set jm_process (fn jm_process [this _layer]
-        (if (:jm_isTime (this :f_timeDelayHelper) ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
+        (if (JR/invoke (this :f_timeDelayHelper) :jm_isTime ((GameTickTimeDelayHelperFactory/jm_getInstance) :f_startTime))
             (do
-            ((get BasicConstantVelocityMovement/jproto :jm_process) this _layer)))))
+            (JR/invokeFrom BasicConstantVelocityMovement/jproto this :jm_process _layer)))))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_process jm_process} BasicConstantVelocityMovement/jproto))
+(set jproto (table/setproto @{:java-type "DelayedConstantVelocityMovement" :java-interfaces [] :jm_init jm_init :types_jm_init_3 ["Any" "BasicDecimal" "INT" "INT" ]  :jm_init_3 jm_init :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryGameLayer" ]  :jm_process_1 jm_process} BasicConstantVelocityMovement/jproto))
 
 

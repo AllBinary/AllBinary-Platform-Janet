@@ -21,13 +21,13 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MultipassState" :f_step 0 :f_iteration 0 :f_iteration2 0} jproto))
+    (var this (JR/constructorTable @{:jclass "MultipassState" :jname "org.allbinary.media.graphics.geography.pathfinding.MultipassState" :f_step 0 :f_iteration 0 :f_iteration2 0} jproto))
     
     
     
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "MultipassState" :java-interfaces [] })
 
 

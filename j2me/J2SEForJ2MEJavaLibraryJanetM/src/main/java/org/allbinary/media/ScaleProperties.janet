@@ -32,7 +32,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScaleProperties" :f_scaleX 0.0 :f_scaleY 0.0 :f_scaleWidth 0 :f_scaleHeight 0 :f_shouldScale false} jproto))
+    (var this (JR/constructorTable @{:jclass "ScaleProperties" :jname "org.allbinary.media.ScaleProperties" :f_scaleX 0.0 :f_scaleY 0.0 :f_scaleWidth 0 :f_scaleHeight 0 :f_shouldScale false} jproto))
     
     
     
@@ -42,9 +42,8 @@
 
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_appendfloat (:jm_append (:jm_appendfloat (:jm_append (:jm_appendboolean (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_COLON_SEP)) (this :f_shouldScale)) "scaleX: ") (this :f_scaleX)) "scaleY: ") (this :f_scaleY)) "scaleWidth: ") (this :f_scaleWidth)) "scaleHeight: ") (this :f_scaleHeight)))))))
+        (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_COLON_SEP)) :jm_appendboolean (this :f_shouldScale)) :jm_append "scaleX: ") :jm_appendfloat (this :f_scaleX)) :jm_append "scaleY: ") :jm_appendfloat (this :f_scaleY)) :jm_append "scaleWidth: ") :jm_appendint (this :f_scaleWidth)) :jm_append "scaleHeight: ") :jm_appendint (this :f_scaleHeight)) :jm_toString)))
 
-(set jproto @{:jm_toString jm_toString})
+(set jproto @{:java-type "ScaleProperties" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

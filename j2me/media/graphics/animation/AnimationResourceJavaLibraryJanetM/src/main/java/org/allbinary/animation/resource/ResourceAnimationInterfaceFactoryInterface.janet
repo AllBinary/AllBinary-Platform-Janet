@@ -22,13 +22,13 @@
 (var jm_getBasicAnimationInterfaceFactoryInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResourceAnimationInterfaceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ResourceAnimationInterfaceFactoryInterface" :jname "org.allbinary.animation.resource.ResourceAnimationInterfaceFactoryInterface"} jproto))
     this))
 
     
 (set jm_getBasicAnimationInterfaceFactoryInstance (fn jm_getBasicAnimationInterfaceFactoryInstance [this _resource]
     (error (JR/newException "AbstractMethodError" "getBasicAnimationInterfaceFactoryInstance"))))
 
-(set jproto @{:jm_getBasicAnimationInterfaceFactoryInstance jm_getBasicAnimationInterfaceFactoryInstance})
+(set jproto @{:java-type "ResourceAnimationInterfaceFactoryInterface" :java-interfaces [] :jm_getBasicAnimationInterfaceFactoryInstance jm_getBasicAnimationInterfaceFactoryInstance :types_jm_getBasicAnimationInterfaceFactoryInstance_1 ["Any" "String" ]  :jm_getBasicAnimationInterfaceFactoryInstance_1 jm_getBasicAnimationInterfaceFactoryInstance})
 
 

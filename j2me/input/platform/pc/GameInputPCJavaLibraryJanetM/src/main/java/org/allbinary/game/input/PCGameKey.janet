@@ -27,27 +27,25 @@
 
     
 (set jnew_2 (fn jnew_2 [_keyCode _name]
-    (var this (table/setproto @{:jclass "PCGameKey"} jproto))
-        (JR/superInit this (Input/jnew_2 _keyCode _name))
-        (var _id (:jm_getId this))
+    (var this (JR/constructorTable @{:jclass "PCGameKey" :jname "org.allbinary.game.input.PCGameKey"} jproto))
+        (JR/initReceiver this Input/jproto Input/jnew_2 _keyCode _name)
+        (var _id (JR/invoke this :jm_getId))
         (if (>= _id 0)
             (do
-            (:jm_add (InputFactory/jm_getInstance) _id this)))
+            (JR/invoke (InputFactory/jm_getInstance) :jm_add _id this)))
     this))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (string "PCGameKey: " ((get Input/jproto :jm_toString) this))))))
+        (string "PCGameKey: " (JR/invokeFrom Input/jproto this :jm_toString))))
     
 (set jm_getString (fn jm_getString [_keyCode]
-    (label jreturn
-        (var _input (:jm_getInstanceById (InputFactory/jm_getInstance) _keyCode))
+        (var _input (JR/invoke (InputFactory/jm_getInstance) :jm_getInstanceById _keyCode))
         (if (not (nil? _input))
             (do
-            (return jreturn (:jm_getName _input)))
+            (break (JR/invoke _input :jm_getName)))
             (do
-            (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))))
+            (break ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))))
 
-(set jproto (table/setproto @{:jm_toString jm_toString} Input/jproto))
+(set jproto (table/setproto @{:java-type "PCGameKey" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString} Input/jproto))
 
 

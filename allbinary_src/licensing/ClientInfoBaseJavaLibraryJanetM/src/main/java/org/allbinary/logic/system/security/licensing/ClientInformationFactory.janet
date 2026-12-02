@@ -26,18 +26,17 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ClientInformationFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ClientInformationFactory" :jname "org.allbinary.logic.system.security.licensing.ClientInformationFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
         (var _logUtil (LogUtil/jm_getInstance))
         (var _commonStrings (CommonStrings/jm_getInstance))
-        (:jm_putF _logUtil (_commonStrings :f_NOT_IMPLEMENTED) this (_commonStrings :f_GET_INSTANCE))
+        (JR/invoke _logUtil :jm_putF (_commonStrings :f_NOT_IMPLEMENTED) this (_commonStrings :f_GET_INSTANCE))
         (var _stringUtil (StringUtil/jm_getInstance))
-        (return jreturn (ClientInformation/jnew_4 (_stringUtil :f_NULL_STRING) (_stringUtil :f_NULL_STRING) (_stringUtil :f_NULL_STRING) (_stringUtil :f_NULL_STRING))))))
+        (ClientInformation/jnew_4 (_stringUtil :f_NULL_STRING) (_stringUtil :f_NULL_STRING) (_stringUtil :f_NULL_STRING) (_stringUtil :f_NULL_STRING))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "ClientInformationFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

@@ -34,30 +34,29 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameLevelDisplayChangeEventListenersFactory" :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameLevelDisplayChangeEventListenersFactory" :jname "org.allbinary.game.displayable.GameLevelDisplayChangeEventListenersFactory" :f_list nil} jproto))
     (put this :f_list (BasicArrayListD/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_add (fn jm_add [this _displayChangeEventListener]
-        (:jm_add (this :f_list) _displayChangeEventListener)
-        (:jm_addListenerInterface (DisplayChangeEventHandler/jm_getInstance) _displayChangeEventListener)))
+        (JR/invoke (this :f_list) :jm_add _displayChangeEventListener)
+        (JR/invoke (DisplayChangeEventHandler/jm_getInstance) :jm_addListenerInterface _displayChangeEventListener)))
     
 (set jm_clear (fn jm_clear [this]
         (var _displayChangeEventHandler (DisplayChangeEventHandler/jm_getInstance))
         (var _displayChangeEventListener nil)
         (do
-            (var _index (:jm_size (this :f_list)))
+            (var _index (JR/invoke (this :f_list) :jm_size))
             (while (>= (set _index (JR/i32 (- _index 1))) 0)
                 (do
             (set _displayChangeEventListener (((this :f_list) :f_objectArray) _index))
-            (:jm_removeListener _displayChangeEventHandler _displayChangeEventListener))))
-        (:jm_clear (this :f_list))))
+            (JR/invoke _displayChangeEventHandler :jm_removeListener _displayChangeEventListener))))
+        (JR/invoke (this :f_list) :jm_clear)))
 
-(set jproto @{:jm_add jm_add :jm_clear jm_clear})
+(set jproto @{:java-type "GameLevelDisplayChangeEventListenersFactory" :java-interfaces [] :jm_add jm_add :types_jm_add_1 ["Any" "DisplayChangeEventListener" ]  :jm_add_1 jm_add :jm_clear jm_clear :jm_clear_0 jm_clear})
 
 

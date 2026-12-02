@@ -32,30 +32,30 @@
 
     
 (set jnew_4 (fn jnew_4 [_name _version _specialName _shortName]
-    (var this (table/setproto @{:jclass "AbeClientInformation" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AbeClientInformation" :jname "org.allbinary.logic.system.security.licensing.AbeClientInformation" :f_logUtil nil} jproto))
+        (JR/initReceiver this ClientInformation/jproto ClientInformation/jnew_4 _name _version _specialName _shortName)
     (put this :f_logUtil (LogUtil/jm_getInstance))
-        (JR/superInit this (ClientInformation/jnew_4 _name _version _specialName _shortName))
     this))
     
 (set jm_init (fn jm_init [this]
         (try
             (do
-            (:jm_setOperatingSystemInterface this (:jm_getOperatingSystemInstance (OperatingSystemFactory/jm_getInstance)))
-            (var _licenseInitInfo (:jm_read (LicenseInitInfoUtil/jm_getInstance)))
-            (:jm_setLicenseId this (:jm_getLicenseId _licenseInitInfo))
-            (:jm_setLicenseServers this (:jm_getServerList _licenseInitInfo))
+            (JR/invoke this :jm_setOperatingSystemInterface (JR/invoke (OperatingSystemFactory/jm_getInstance) :jm_getOperatingSystemInstance))
+            (var _licenseInitInfo (JR/invoke (LicenseInitInfoUtil/jm_getInstance) :jm_read))
+            (JR/invoke this :jm_setLicenseId (JR/invoke _licenseInitInfo :jm_getLicenseId))
+            (JR/invoke this :jm_setLicenseServers (JR/invoke _licenseInitInfo :jm_getServerList))
             (var _stringValidationUtil (StringValidationUtil/jm_getInstance))
-            (if (:jm_isEmpty _stringValidationUtil (:jm_getLicenseId this))
+            (if (JR/invoke _stringValidationUtil :jm_isEmpty (JR/invoke this :jm_getLicenseId))
                 (do
                 (var _NONE "No License Id")
-                (:jm_setLicenseId this _NONE)))
+                (JR/invoke this :jm_setLicenseId _NONE)))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (PreLogUtil/jm_put (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Special Name: ") (:jm_getSpecialName this))) this (_commonStrings :f_CONSTRUCTOR)))
-            ([_e] (do
+            (PreLogUtil/jm_put (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Special Name: ") :jm_append (JR/invoke this :jm_getSpecialName)) :jm_toString) this (_commonStrings :f_CONSTRUCTOR)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _logUtil (LogUtil/jm_getInstance))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put _logUtil (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CONSTRUCTOR) _e))))))
+            (JR/invoke _logUtil :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_CONSTRUCTOR) _e))))))
 
-(set jproto (table/setproto @{:jm_init jm_init} ClientInformation/jproto))
+(set jproto (table/setproto @{:java-type "AbeClientInformation" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init} ClientInformation/jproto))
 
 

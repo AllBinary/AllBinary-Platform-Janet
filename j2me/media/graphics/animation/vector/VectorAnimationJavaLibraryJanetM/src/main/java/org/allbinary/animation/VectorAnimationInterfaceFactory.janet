@@ -28,29 +28,27 @@
 
     
 (set jnew_3 (fn jnew_3 [_currentPoints _basicColor _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "VectorAnimationInterfaceFactory" :f_currentPoints nil :f_basicColor nil :f_animationBehaviorFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorAnimationInterfaceFactory" :jname "org.allbinary.animation.VectorAnimationInterfaceFactory" :f_currentPoints nil :f_basicColor nil :f_animationBehaviorFactory nil} jproto))
     
     (put this :f_basicColor ((BasicColorFactory/jm_getInstance) :f_WHITE))
     
         (set (this :f_currentPoints) _currentPoints)
-        (:jm_setBasicColorP this _basicColor)
+        (JR/invoke this :jm_setBasicColorP _basicColor)
         (set (this :f_animationBehaviorFactory) _animationBehaviorFactory)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (return jreturn (VectorAnimation/jnew_3 (this :f_currentPoints) (:jm_getBasicColorP this) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))
+        (VectorAnimation/jnew_3 (this :f_currentPoints) (JR/invoke this :jm_getBasicColorP) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
         (set (this :f_basicColor) _basicColor)))
     
 (set jm_getBasicColorP (fn jm_getBasicColorP [this]
-    (label jreturn
-        (return jreturn (this :f_basicColor)))))
+        (this :f_basicColor)))
     
 (set jm_setInitialScale (fn jm_setInitialScale [this _scaleProperties]
     nil))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_setBasicColorP jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_setInitialScale jm_setInitialScale})
+(set jproto @{:java-type "VectorAnimationInterfaceFactory" :java-interfaces ["AnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_getBasicColorP jm_getBasicColorP :jm_getBasicColorP_0 jm_getBasicColorP :jm_setInitialScale jm_setInitialScale :types_jm_setInitialScale_1 ["Any" "ScaleProperties" ]  :jm_setInitialScale_1 jm_setInitialScale})
 
 

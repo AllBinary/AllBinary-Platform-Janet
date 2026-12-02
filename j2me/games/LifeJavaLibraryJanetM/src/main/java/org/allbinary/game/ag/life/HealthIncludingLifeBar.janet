@@ -28,33 +28,32 @@
 
     
 (set jm_createHealthIncludingLifeBar (fn jm_createHealthIncludingLifeBar [_layerInterface _life _healthInterface _location _direction]
-    (label jreturn
-        (return jreturn (jnew_5 _layerInterface _life _healthInterface (HealthBarTwodAnimation/jnew_2 _layerInterface _location) _direction)))))
+        (jnew_5 _layerInterface _life _healthInterface (HealthBarTwodAnimation/jnew_2 _layerInterface _location) _direction)))
     
 (set jnew_5 (fn jnew_5 [_layerInterface _life _healthInterface _animationInterface _direction]
-    (var this (table/setproto @{:jclass "HealthIncludingLifeBar" :f_animationInterface nil :f_life nil :f_healthInterface nil :f_allbinaryLayer nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HealthIncludingLifeBar" :jname "org.allbinary.game.ag.life.HealthIncludingLifeBar" :f_animationInterface nil :f_life nil :f_healthInterface nil :f_allbinaryLayer nil} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     
     
     
     
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_allbinaryLayer) _layerInterface)
         (set (this :f_animationInterface) _animationInterface)
         (set (this :f_life) _life)
         (set (this :f_healthInterface) _healthInterface)
-        (:jm_addListener (this :f_healthInterface) this)
-        (:jm_onHealthChange this)
+        (JR/invoke (this :f_healthInterface) :jm_addListener this)
+        (JR/invoke this :jm_onHealthChange)
     this))
     
 (set jm_onHealthChange (fn jm_onHealthChange [this]
-        (:jm_onHealthChange (this :f_animationInterface) (JR/idiv (JR/i32 (* (JR/i32 (+ (:jm_getHealth (this :f_healthInterface)) (JR/i32 (* (:jm_getMaxHealth (this :f_healthInterface)) (:jm_get (this :f_life)))))) (:jm_getWidth (this :f_allbinaryLayer)))) (JR/i32 (+ (:jm_getMaxHealth (this :f_healthInterface)) (JR/i32 (* (:jm_getMaxHealth (this :f_healthInterface)) (:jm_getStartLives (this :f_life))))))))))
+        (JR/invoke (this :f_animationInterface) :jm_onHealthChange (JR/idiv (JR/i32 (* (JR/i32 (+ (JR/invoke (this :f_healthInterface) :jm_getHealth) (JR/i32 (* (JR/invoke (this :f_healthInterface) :jm_getMaxHealth) (JR/invoke (this :f_life) :jm_get))))) (JR/invoke (this :f_allbinaryLayer) :jm_getWidth))) (JR/i32 (+ (JR/invoke (this :f_healthInterface) :jm_getMaxHealth) (JR/i32 (* (JR/invoke (this :f_healthInterface) :jm_getMaxHealth) (JR/invoke (this :f_life) :jm_getStartLives)))))))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paintXY (this :f_animationInterface) _graphics 0 0)))
+        (JR/invoke (this :f_animationInterface) :jm_paintXY _graphics 0 0)))
     
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
-        (:jm_paintThreedXYZ (this :f_animationInterface) _graphics 0 0 0)))
+        (JR/invoke (this :f_animationInterface) :jm_paintThreedXYZ _graphics 0 0 0)))
 
-(set jproto (table/setproto @{:jm_onHealthChange jm_onHealthChange :jm_paint jm_paint :jm_paintThreed jm_paintThreed} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "HealthIncludingLifeBar" :java-interfaces ["HealthListenerInterface" ] :jm_onHealthChange jm_onHealthChange :jm_onHealthChange_0 jm_onHealthChange :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed} Paintable/jproto))
 
 

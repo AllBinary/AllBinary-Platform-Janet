@@ -32,14 +32,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ColorChangeEventHandler"} jproto))
-    (JR/superInit this (BasicEventHandler/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ColorChangeEventHandler" :jname "org.allbinary.graphics.color.ColorChangeEventHandler"} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_eventHandler)))))
+        (jstatic_eventHandler)))
 
-(set jproto (table/setproto @{} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "ColorChangeEventHandler" :java-interfaces [] } BasicEventHandler/jproto))
 
 

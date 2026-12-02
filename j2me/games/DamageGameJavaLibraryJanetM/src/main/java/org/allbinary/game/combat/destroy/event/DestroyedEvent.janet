@@ -33,20 +33,18 @@
 
     
 (set jnew_1 (fn jnew_1 [_combatGameCanvas]
-    (var this (table/setproto @{:jclass "DestroyedEvent" :f_allBinaryGameCanvas nil :f_allBinaryLayerInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DestroyedEvent" :jname "org.allbinary.game.combat.destroy.event.DestroyedEvent" :f_allBinaryGameCanvas nil :f_allBinaryLayerInterface nil} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 (DestroyedEventHandler/jm_getInstance))
     (put this :f_allBinaryGameCanvas (NullGameCanvas/jm_getInstance))
     (put this :f_allBinaryLayerInterface (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER))
-        (JR/superInit this (AllBinaryEventObject/jnew_1 (DestroyedEventHandler/jm_getInstance)))
-        (:jm_setAllBinaryGameCanvas this _combatGameCanvas)
+        (JR/invoke this :jm_setAllBinaryGameCanvas _combatGameCanvas)
     this))
     
 (set jm_getAllBinaryGameCanvas (fn jm_getAllBinaryGameCanvas [this]
-    (label jreturn
-        (return jreturn (this :f_allBinaryGameCanvas)))))
+        (this :f_allBinaryGameCanvas)))
     
 (set jm_getLayerInterface (fn jm_getLayerInterface [this]
-    (label jreturn
-        (return jreturn (this :f_allBinaryLayerInterface)))))
+        (this :f_allBinaryLayerInterface)))
     
 (set jm_setAllBinaryGameCanvas (fn jm_setAllBinaryGameCanvas [this _allBinaryGameCanvas]
         (set (this :f_allBinaryGameCanvas) _allBinaryGameCanvas)))
@@ -55,15 +53,14 @@
         (set (this :f_allBinaryLayerInterface) _allBinaryLayerInterface)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer "DestroyedEvent: \n")
-        (:jm_append _stringBuffer "AllBinaryLayerInterface: ")
-        (:jm_append _stringBuffer (:jm_toString (this :f_allBinaryLayerInterface)))
-        (:jm_append _stringBuffer "\nAllBinaryGameCanvas: ")
-        (:jm_append _stringBuffer (:jm_toString_1 (StringUtil/jm_getInstance) (:jm_getAllBinaryGameCanvas this)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append "DestroyedEvent: \n")
+        (JR/invoke _stringBuffer :jm_append "AllBinaryLayerInterface: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_allBinaryLayerInterface) :jm_toString))
+        (JR/invoke _stringBuffer :jm_append "\nAllBinaryGameCanvas: ")
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (JR/invoke this :jm_getAllBinaryGameCanvas)))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto (table/setproto @{:jm_getAllBinaryGameCanvas jm_getAllBinaryGameCanvas :jm_getLayerInterface jm_getLayerInterface :jm_setAllBinaryGameCanvas jm_setAllBinaryGameCanvas :jm_setLayerInterfaceForCircularStaticPool jm_setLayerInterfaceForCircularStaticPool :jm_toString jm_toString} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "DestroyedEvent" :java-interfaces [] :jm_getAllBinaryGameCanvas jm_getAllBinaryGameCanvas :jm_getAllBinaryGameCanvas_0 jm_getAllBinaryGameCanvas :jm_getLayerInterface jm_getLayerInterface :jm_getLayerInterface_0 jm_getLayerInterface :jm_setAllBinaryGameCanvas jm_setAllBinaryGameCanvas :types_jm_setAllBinaryGameCanvas_1 ["Any" "AllBinaryGameCanvas" ]  :jm_setAllBinaryGameCanvas_1 jm_setAllBinaryGameCanvas :jm_setLayerInterfaceForCircularStaticPool jm_setLayerInterfaceForCircularStaticPool :types_jm_setLayerInterfaceForCircularStaticPool_1 ["Any" "AllBinaryLayer" ]  :jm_setLayerInterfaceForCircularStaticPool_1 jm_setLayerInterfaceForCircularStaticPool :jm_toString jm_toString :jm_toString_0 jm_toString} AllBinaryEventObject/jproto))
 
 

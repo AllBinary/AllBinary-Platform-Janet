@@ -27,13 +27,12 @@
 
     
 (set jnew_1 (fn jnew_1 [_isCollidable]
-    (var this (table/setproto @{:jclass "CollidableNeverCollideBehavior"} jproto))
-        (JR/superInit this (CollidableBaseBehavior/jnew_1 _isCollidable))
+    (var this (JR/constructorTable @{:jclass "CollidableNeverCollideBehavior" :jname "org.allbinary.game.collision.CollidableNeverCollideBehavior"} jproto))
+        (JR/initReceiver this CollidableBaseBehavior/jproto CollidableBaseBehavior/jnew_1 _isCollidable)
     this))
     
 (set jm_isCollision (fn jm_isCollision [this _ownerLayer _allbinaryCollidableLayer]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_collide (fn jm_collide [this _ownerLayer _allbinaryCollidableLayer]
     nil))
@@ -42,9 +41,8 @@
     nil))
     
 (set jm_isCollisionInterface (fn jm_isCollisionInterface [this _ownerLayer _collidableInterfaceCompositeInterface]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto (table/setproto @{:jm_isCollision jm_isCollision :jm_collide jm_collide :jm_collideInterface jm_collideInterface :jm_isCollisionInterface jm_isCollisionInterface} CollidableBaseBehavior/jproto))
+(set jproto (table/setproto @{:java-type "CollidableNeverCollideBehavior" :java-interfaces [] :jm_isCollision jm_isCollision :types_jm_isCollision_2 ["Any" "CollidableCompositeLayer" "CollidableCompositeLayer" ]  :jm_isCollision_2 jm_isCollision :jm_collide jm_collide :types_jm_collide_2 ["Any" "CollidableCompositeLayer" "CollidableCompositeLayer" ]  :jm_collide_2 jm_collide :jm_collideInterface jm_collideInterface :types_jm_collideInterface_2 ["Any" "CollidableCompositeLayer" "CollidableInterfaceCompositeInterface" ]  :jm_collideInterface_2 jm_collideInterface :jm_isCollisionInterface jm_isCollisionInterface :types_jm_isCollisionInterface_2 ["Any" "CollidableCompositeLayer" "CollidableInterfaceCompositeInterface" ]  :jm_isCollisionInterface_2 jm_isCollisionInterface} CollidableBaseBehavior/jproto))
 
 

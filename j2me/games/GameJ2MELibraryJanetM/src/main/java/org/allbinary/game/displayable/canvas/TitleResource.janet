@@ -29,10 +29,10 @@
 (set jsetstatic_RESOURCE_TITLE (fn jsetstatic_RESOURCE_TITLE [value] (set jcell_RESOURCE_TITLE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TitleResource"} jproto))
+    (var this (JR/constructorTable @{:jclass "TitleResource" :jname "org.allbinary.game.displayable.canvas.TitleResource"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "TitleResource" :java-interfaces [] })
 
 

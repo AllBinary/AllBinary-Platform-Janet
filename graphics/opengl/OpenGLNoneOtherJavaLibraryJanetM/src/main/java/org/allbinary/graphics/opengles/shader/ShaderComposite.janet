@@ -26,7 +26,7 @@
 
     
 (set jnew_8 (fn jnew_8 [_requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor]
-    (var this (table/setproto @{:jclass "ShaderComposite" :f_disableProgramShaderOpenGLProcessor nil :f_requiresOpenGLVersion nil :f_shaderArray nil :f_shaderInitializer nil :f_compositeShaderUpdater nil :f_modelViewProjection nil :f_colorOpenGLProcessor nil :f_vertexOpenGLProcessor nil :f_useProgramShaderOpenGLProcessor nil :f_shaderMatrixOpenGLProcessor nil :f_colorEnableVertexAttribArrayOpenGLProcessor nil :f_normalEnableVertexAttribArrayOpenGLProcessor nil :f_vertexEnableVertexAttribArrayOpenGLProcessor nil :f_textureEnableVertexAttribArrayOpenGLProcessor nil :f_colorDisableVertexAttribArrayOpenGLProcessor nil :f_normalDisableVertexAttribArrayOpenGLProcessor nil :f_vertexDisableVertexAttribArrayOpenGLProcessor nil :f_textureDisableVertexAttribArrayOpenGLProcessor nil :f_uniformLightPositionOpenGLProcessor nil :f_uniformLightColorOpenGLProcessor nil :f_uniformCameraPositionOpenGLProcessor nil :f_uniformTextureUnitOpenGLProcessor nil :f_programHandle 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ShaderComposite" :jname "org.allbinary.graphics.opengles.shader.ShaderComposite" :f_disableProgramShaderOpenGLProcessor nil :f_requiresOpenGLVersion nil :f_shaderArray nil :f_shaderInitializer nil :f_compositeShaderUpdater nil :f_modelViewProjection nil :f_colorOpenGLProcessor nil :f_vertexOpenGLProcessor nil :f_useProgramShaderOpenGLProcessor nil :f_shaderMatrixOpenGLProcessor nil :f_colorEnableVertexAttribArrayOpenGLProcessor nil :f_normalEnableVertexAttribArrayOpenGLProcessor nil :f_vertexEnableVertexAttribArrayOpenGLProcessor nil :f_textureEnableVertexAttribArrayOpenGLProcessor nil :f_colorDisableVertexAttribArrayOpenGLProcessor nil :f_normalDisableVertexAttribArrayOpenGLProcessor nil :f_vertexDisableVertexAttribArrayOpenGLProcessor nil :f_textureDisableVertexAttribArrayOpenGLProcessor nil :f_uniformLightPositionOpenGLProcessor nil :f_uniformLightColorOpenGLProcessor nil :f_uniformCameraPositionOpenGLProcessor nil :f_uniformTextureUnitOpenGLProcessor nil :f_programHandle 0} jproto))
     
     
     
@@ -61,8 +61,8 @@
     this))
     
 (set jm_init (fn jm_init [this _gl]
-        (set (this :f_programHandle) (:jm_init (this :f_shaderInitializer) _gl (this :f_shaderArray) (:jm_getArrayInstance (StringUtil/jm_getInstance))))))
+        (set (this :f_programHandle) (JR/invoke (this :f_shaderInitializer) :jm_init _gl (this :f_shaderArray) (JR/invoke (StringUtil/jm_getInstance) :jm_getArrayInstance)))))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "ShaderComposite" :java-interfaces [] :jm_init jm_init :types_jm_init_1 ["Any" "GL10" ]  :jm_init_1 jm_init})
 
 

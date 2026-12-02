@@ -14,9 +14,9 @@
 
     
 (set jnew_1 (fn jnew_1 [_bitmap]
-    (var this (table/setproto @{:jclass "OpenGLBitmap" :f_bitmap nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLBitmap" :jname "org.allbinary.graphics.OpenGLBitmap" :f_bitmap nil} jproto))
+    (JR/initReceiver this PlatformBitmapBase/jproto PlatformBitmapBase/jnew_0)
     
-    (JR/superInit this (PlatformBitmapBase/jnew_0))
         (set (this :f_bitmap) _bitmap)
     this))
     
@@ -29,6 +29,6 @@
 (set jm_recycle (fn jm_recycle [this]
     nil))
 
-(set jproto (table/setproto @{:jm_getPixels jm_getPixels :jm_setPixels jm_setPixels :jm_recycle jm_recycle} PlatformBitmapBase/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLBitmap" :java-interfaces [] :jm_getPixels jm_getPixels :jm_getPixels_7 jm_getPixels :jm_setPixels jm_setPixels :jm_setPixels_7 jm_setPixels :jm_recycle jm_recycle :jm_recycle_0 jm_recycle} PlatformBitmapBase/jproto))
 
 

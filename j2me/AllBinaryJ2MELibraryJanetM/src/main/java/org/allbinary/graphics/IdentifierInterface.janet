@@ -22,13 +22,13 @@
 (var jm_getId nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "IdentifierInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "IdentifierInterface" :jname "org.allbinary.graphics.IdentifierInterface"} jproto))
     this))
 
     
 (set jm_getId (fn jm_getId [this]
     (error (JR/newException "AbstractMethodError" "getId"))))
 
-(set jproto @{:jm_getId jm_getId})
+(set jproto @{:java-type "IdentifierInterface" :java-interfaces [] :jm_getId jm_getId :jm_getId_0 jm_getId})
 
 

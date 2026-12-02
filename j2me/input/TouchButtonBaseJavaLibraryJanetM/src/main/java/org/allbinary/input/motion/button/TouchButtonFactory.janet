@@ -36,12 +36,11 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchButtonFactory" :f_LIST nil :f_list nil :f_savedList nil :f_saved false} jproto))
-    (put this :f_LIST (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "TouchButtonFactory" :jname "org.allbinary.input.motion.button.TouchButtonFactory" :f_LIST nil :f_list nil :f_savedList nil :f_saved false} jproto))
+    (put this :f_LIST (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))
     (put this :f_list (this :f_LIST))
     (put this :f_savedList (this :f_LIST))
     (put this :f_saved false)
@@ -49,10 +48,10 @@
     
 (set jm_defaultList (fn jm_defaultList [this]
         (set (this :f_list) (this :f_LIST))
-        (:jm_toggle this false (this :f_LIST))))
+        (JR/invoke this :jm_toggle false (this :f_LIST))))
     
 (set jm_toggle (fn jm_toggle [this _save _list]
-        (if (not= _list (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))
+        (if (not= _list (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))
             (do
             (set (this :f_savedList) _list)
             (if (not (this :f_saved))
@@ -79,9 +78,8 @@
         (set (this :f_list) _list)))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
 
-(set jproto @{:jm_defaultList jm_defaultList :jm_toggle jm_toggle :jm_setList jm_setList :jm_getList jm_getList})
+(set jproto @{:java-type "TouchButtonFactory" :java-interfaces [] :jm_defaultList jm_defaultList :jm_defaultList_0 jm_defaultList :jm_toggle jm_toggle :types_jm_toggle_2 ["Any" "BOOLEAN" "BasicArrayList" ]  :jm_toggle_2 jm_toggle :jm_setList jm_setList :types_jm_setList_1 ["Any" "BasicArrayList" ]  :jm_setList_1 jm_setList :jm_getList jm_getList :jm_getList_0 jm_getList})
 
 

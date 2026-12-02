@@ -40,34 +40,28 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MIDPUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "MIDPUtil" :jname "org.allbinary.MIDPUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_createImageWH (fn jm_createImageWH [this _width _height]
-    (label jreturn
-        (return jreturn (Image/jm_createImage _width _height)))))
+        (Image/jm_createImage _width _height)))
     
 (set jm_createImageFromByteArray (fn jm_createImageFromByteArray [this _imageData _imageOffset _imageLength]
-    (label jreturn
-        (return jreturn (Image/jm_createImage _imageData _imageOffset _imageLength)))))
+        (Image/jm_createImage _imageData _imageOffset _imageLength)))
     
 (set jm_createImageFromInputStream (fn jm_createImageFromInputStream [this _inputStream]
-    (label jreturn
-        (return jreturn (Image/jm_createImage _inputStream)))))
+        (Image/jm_createImage _inputStream)))
     
 (set jm_createPlayerFromInputStream (fn jm_createPlayerFromInputStream [this _inputStream _type]
-    (label jreturn
-        (return jreturn (Manager/jm_createPlayer _inputStream _type)))))
+        (Manager/jm_createPlayer _inputStream _type)))
     
 (set jm_appendItem (fn jm_appendItem [this _form _item]
-    (label jreturn
-        (return jreturn (:jm_append _form _item)))))
+        (JR/invoke _form :jm_append _item)))
 
-(set jproto @{:jm_createImageWH jm_createImageWH :jm_createImageFromByteArray jm_createImageFromByteArray :jm_createImageFromInputStream jm_createImageFromInputStream :jm_createPlayerFromInputStream jm_createPlayerFromInputStream :jm_appendItem jm_appendItem})
+(set jproto @{:java-type "MIDPUtil" :java-interfaces [] :jm_createImageWH jm_createImageWH :jm_createImageWH_2 jm_createImageWH :jm_createImageFromByteArray jm_createImageFromByteArray :jm_createImageFromByteArray_3 jm_createImageFromByteArray :jm_createImageFromInputStream jm_createImageFromInputStream :types_jm_createImageFromInputStream_1 ["Any" "InputStream" ]  :jm_createImageFromInputStream_1 jm_createImageFromInputStream :jm_createPlayerFromInputStream jm_createPlayerFromInputStream :types_jm_createPlayerFromInputStream_2 ["Any" "InputStream" "String" ]  :jm_createPlayerFromInputStream_2 jm_createPlayerFromInputStream :jm_appendItem jm_appendItem :types_jm_appendItem_2 ["Any" "Form" "Item" ]  :jm_appendItem_2 jm_appendItem})
 
 

@@ -36,7 +36,7 @@
 
     
 (set jnew_5 (fn jnew_5 [_partInterfaceArray _dropSize _startIndex _countedTotalStringColor _countedPartsBorder]
-    (var this (table/setproto @{:jclass "CountedLayersHudPaintable" :f_displayInfoSingleton nil :f_partInterfaceArray nil :f_countedTotalStringColor 0 :f_countedPartsBorder 0 :f_startIndex 0 :f_dropSize 0 :f_myFontProcessor nil :f_height 0} jproto))
+    (var this (JR/constructorTable @{:jclass "CountedLayersHudPaintable" :jname "org.allbinary.game.part.CountedLayersHudPaintable" :f_displayInfoSingleton nil :f_partInterfaceArray nil :f_countedTotalStringColor 0 :f_countedPartsBorder 0 :f_startIndex 0 :f_dropSize 0 :f_myFontProcessor nil :f_height 0} jproto))
     (put this :f_displayInfoSingleton (DisplayInfoSingleton/jm_getInstance))
     
     
@@ -53,20 +53,20 @@
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
-        (set (this :f_height) (:jm_getHeight _font))
-        (if (> (this :f_dropSize) (:jm_getHeight _font))
+        (var _font (JR/invoke _graphics :jm_getFont))
+        (set (this :f_height) (JR/invoke _font :jm_getHeight))
+        (if (> (this :f_dropSize) (JR/invoke _font :jm_getHeight))
             (do
             (set (this :f_height) (this :f_dropSize))))
         (if (= (jstatic_XXStringWidth) 0)
             (do
             (var _XXString "XX")
-            (set jcell_XXStringWidth (:jm_stringWidth _font _XXString))))
+            (set jcell_XXStringWidth (JR/invoke _font :jm_stringWidth _XXString))))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_process (this :f_myFontProcessor) _graphics)
-        (var _lastWidth (:jm_getLastWidth (this :f_displayInfoSingleton)))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (var _lastWidth (JR/invoke (this :f_displayInfoSingleton) :jm_getLastWidth))
         (var _widthEdge (JR/i32 (- _lastWidth (this :f_dropSize))))
         (var _size (length (this :f_partInterfaceArray)))
         (var _count 0)
@@ -80,27 +80,27 @@
             (while (< _index _size)
                 (do
             (set _countedLayerInterfaceFactory ((this :f_partInterfaceArray) _index))
-            (if (> (:jm_getTotal _countedLayerInterfaceFactory) 0)
+            (if (> (JR/invoke _countedLayerInterfaceFactory :jm_getTotal) 0)
                 (do
-                (set _pickedUpLayerInterfaceFactoryInterface (:jm_getCountedPickedUpLayerInterfaceFactory _countedLayerInterfaceFactory))
-                (set _layerInterface (:jm_getIconLayer _pickedUpLayerInterfaceFactoryInterface))
+                (set _pickedUpLayerInterfaceFactoryInterface (JR/invoke _countedLayerInterfaceFactory :jm_getCountedPickedUpLayerInterfaceFactory))
+                (set _layerInterface (JR/invoke _pickedUpLayerInterfaceFactoryInterface :jm_getIconLayer))
                 (set _y (JR/i32 (+ 40 (JR/i32 (* _count (this :f_height))))))
-                (:jm_setPosition _layerInterface _widthEdge _y (:jm_getZP _layerInterface))
-                (:jm_paint _layerInterface _graphics)
-                (:jm_setColor _graphics (this :f_countedTotalStringColor))
-                (:jm_paint _countedLayerInterfaceFactory _graphics)
-                (set _charArray (:jm_getTotalString _countedLayerInterfaceFactory))
-                (:jm_drawChars _graphics _charArray 0 (length _charArray) (JR/i32 (- _widthEdge (:jm_getXOffset _countedLayerInterfaceFactory))) _y 0)
+                (JR/invoke _layerInterface :jm_setPosition _widthEdge _y (JR/invoke _layerInterface :jm_getZP))
+                (JR/invoke _layerInterface :jm_paint _graphics)
+                (JR/invoke _graphics :jm_setColor (this :f_countedTotalStringColor))
+                (JR/invoke _countedLayerInterfaceFactory :jm_paint _graphics)
+                (set _charArray (JR/invoke _countedLayerInterfaceFactory :jm_getTotalString))
+                (JR/invoke _graphics :jm_drawChars _charArray 0 (length _charArray) (JR/i32 (- _widthEdge (JR/invoke _countedLayerInterfaceFactory :jm_getXOffset))) _y 0)
                 (set _count (JR/i32 (+ _count 1))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
         (if (> _count 0)
             (do
-            (:jm_setColor _graphics (this :f_countedPartsBorder))
-            (:jm_drawRect _graphics (JR/i32 (- _lastWidth (JR/i32 (+ (jstatic_XXStringWidth) (this :f_dropSize))))) 40 (JR/i32 (+ (jstatic_XXStringWidth) (this :f_dropSize))) (JR/i32 (+ (JR/i32 (* _count (this :f_height))) 3)))))))
+            (JR/invoke _graphics :jm_setColor (this :f_countedPartsBorder))
+            (JR/invoke _graphics :jm_drawRect (JR/i32 (- _lastWidth (JR/i32 (+ (jstatic_XXStringWidth) (this :f_dropSize))))) 40 (JR/i32 (+ (jstatic_XXStringWidth) (this :f_dropSize))) (JR/i32 (+ (JR/i32 (* _count (this :f_height))) 3)))))))
     
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
     nil))
 
-(set jproto @{:jm_updateMeasurement jm_updateMeasurement :jm_paint jm_paint :jm_paintThreed jm_paintThreed})
+(set jproto @{:java-type "CountedLayersHudPaintable" :java-interfaces ["PaintableInterface" "UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed})
 
 

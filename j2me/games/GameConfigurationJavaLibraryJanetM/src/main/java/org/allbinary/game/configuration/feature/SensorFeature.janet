@@ -23,10 +23,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "SensorFeature"} jproto))
-        (JR/superInit this (Feature/jnew_1 _name))
+    (var this (JR/constructorTable @{:jclass "SensorFeature" :jname "org.allbinary.game.configuration.feature.SensorFeature"} jproto))
+        (JR/initReceiver this Feature/jproto Feature/jnew_1 _name)
     this))
 
-(set jproto (table/setproto @{} Feature/jproto))
+(set jproto (table/setproto @{:java-type "SensorFeature" :java-interfaces [] } Feature/jproto))
 
 

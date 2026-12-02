@@ -43,47 +43,46 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LogUtil" :f_logFormatUtil nil :f_LOG_SUCCESS nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LogUtil" :jname "org.allbinary.logic.communication.log.LogUtil" :f_logFormatUtil nil :f_LOG_SUCCESS nil} jproto))
     (put this :f_logFormatUtil (LogFormatUtil/jm_getInstance))
     (put this :f_LOG_SUCCESS "org.allbinary: ")
     this))
     
 (set jm_putL (fn jm_putL [this _log]
-        (var _specialMessage (:jm_getSpecialMessage _log))
-        (var _anyType (:jm_getObject _log))
-        (var _functionName (:jm_getFunctionName _log))
-        (var _exception (:jm_getThrowable _log))
-        (:jm_put this _specialMessage _anyType _functionName _exception)))
+        (var _specialMessage (JR/invoke _log :jm_getSpecialMessage))
+        (var _anyType (JR/invoke _log :jm_getObject))
+        (var _functionName (JR/invoke _log :jm_getFunctionName))
+        (var _exception (JR/invoke _log :jm_getThrowable))
+        (JR/invoke this :jm_put _specialMessage _anyType _functionName _exception)))
     
 (set jm_putF (fn jm_putF [this _specialMessage _anyType _functionName]
         (var _className ((CommonStrings/jm_getInstance) :f_EMPTY))
-        (if (not (nil? (JR/className _anyType)))
+        (if (not (nil? (JR/invoke (JR/classOf _anyType) :jm_getName)))
             (do
-            (set _className (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) (JR/className _anyType)) ((CommonSeps/jm_getInstance) :f_COLON)) (Integer/jm_toHexString (:jm_hashCode_1 (TsUtil/jm_getInstance) _anyType)))))))
-        (var _message (:jm_getS (this :f_logFormatUtil) _className _functionName _specialMessage))
+            (set _className (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/invoke (JR/classOf _anyType) :jm_getName)) :jm_append ((CommonSeps/jm_getInstance) :f_COLON)) :jm_append (Integer/jm_toHexString (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode _anyType))) :jm_toString))))
+        (var _message (JR/invoke (this :f_logFormatUtil) :jm_getS _className _functionName _specialMessage))
         (prin (this :f_LOG_SUCCESS))
         (print _message)))
     
 (set jm_putFS (fn jm_putFS [this _specialMessage _className _functionName]
-        (var _message (:jm_getS (this :f_logFormatUtil) _className _functionName _specialMessage))
+        (var _message (JR/invoke (this :f_logFormatUtil) :jm_getS _className _functionName _specialMessage))
         (prin (this :f_LOG_SUCCESS))
         (print _message)))
     
 (set jm_put (fn jm_put [this _specialMessage _anyType _functionName _exception]
         (var _className ((CommonStrings/jm_getInstance) :f_EMPTY))
-        (if (not (nil? (JR/className _anyType)))
+        (if (not (nil? (JR/invoke (JR/classOf _anyType) :jm_getName)))
             (do
-            (var _hashCodeValue (:jm_hashCode_1 (TsUtil/jm_getInstance) _anyType))
+            (var _hashCodeValue (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode _anyType))
             (var _hexString (Integer/jm_toHexString _hashCodeValue))
-            (set _className (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) (JR/className _anyType)) ((CommonSeps/jm_getInstance) :f_COLON)) _hexString)))))
-        (var _message (:jm_get (this :f_logFormatUtil) _className _functionName _specialMessage _exception))
+            (set _className (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/invoke (JR/classOf _anyType) :jm_getName)) :jm_append ((CommonSeps/jm_getInstance) :f_COLON)) :jm_append _hexString) :jm_toString))))
+        (var _message (JR/invoke (this :f_logFormatUtil) :jm_get _className _functionName _specialMessage _exception))
         (prin (this :f_LOG_SUCCESS))
         (print _message)))
 
-(set jproto @{:jm_putL jm_putL :jm_putF jm_putF :jm_putFS jm_putFS :jm_put jm_put})
+(set jproto @{:java-type "LogUtil" :java-interfaces [] :jm_putL jm_putL :types_jm_putL_1 ["Any" "Log" ]  :jm_putL_1 jm_putL :jm_putF jm_putF :types_jm_putF_3 ["Any" "String" "Any" "String" ]  :jm_putF_3 jm_putF :jm_putFS jm_putFS :types_jm_putFS_3 ["Any" "String" "String" "String" ]  :jm_putFS_3 jm_putFS :jm_put jm_put :types_jm_put_4 ["Any" "String" "Any" "String" "Any" ]  :jm_put_4 jm_put})
 
 

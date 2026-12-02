@@ -32,7 +32,7 @@
 (set jsetstatic_NULL_EMULATOR_VIEW (fn jsetstatic_NULL_EMULATOR_VIEW [value] (set jcell_NULL_EMULATOR_VIEW value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullEmulatorView"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullEmulatorView" :jname "org.allbinary.view.NullEmulatorView"} jproto))
     this))
 
     
@@ -45,6 +45,6 @@
 (set jm_onSetDisplayable (fn jm_onSetDisplayable [this _displayable]
     nil))
 
-(set jproto @{:jm_setMidlet jm_setMidlet :jm_onEmulatorInitComplete jm_onEmulatorInitComplete :jm_onSetDisplayable jm_onSetDisplayable})
+(set jproto @{:java-type "NullEmulatorView" :java-interfaces ["EmulatorViewInterface" ] :jm_setMidlet jm_setMidlet :types_jm_setMidlet_1 ["Any" "MIDlet" ]  :jm_setMidlet_1 jm_setMidlet :jm_onEmulatorInitComplete jm_onEmulatorInitComplete :types_jm_onEmulatorInitComplete_1 ["Any" "Any" ]  :jm_onEmulatorInitComplete_1 jm_onEmulatorInitComplete :jm_onSetDisplayable jm_onSetDisplayable :types_jm_onSetDisplayable_1 ["Any" "Displayable" ]  :jm_onSetDisplayable_1 jm_onSetDisplayable})
 
 

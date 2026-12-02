@@ -24,13 +24,13 @@
 
     
 (set jnew_1 (fn jnew_1 [_collidableDestroyableDamageableLayer]
-    (var this (table/setproto @{:jclass "SpecialAnalogUpGameInputProcessor"} jproto))
-        (JR/superInit this (SpecialGameInputProcessor/jnew_1 _collidableDestroyableDamageableLayer))
+    (var this (JR/constructorTable @{:jclass "SpecialAnalogUpGameInputProcessor" :jname "org.allbinary.game.layer.special.SpecialAnalogUpGameInputProcessor"} jproto))
+        (JR/initReceiver this SpecialGameInputProcessor/jproto SpecialGameInputProcessor/jnew_1 _collidableDestroyableDamageableLayer)
     this))
     
 (set jm_processAnalog (fn jm_processAnalog [this _allbinaryLayerManager _gameKeyEvent _yAnalogValue]
-        (:jm_upAnalog (this :f_collidableDestroyableDamageableLayer) _yAnalogValue)))
+        (JR/invoke (this :f_collidableDestroyableDamageableLayer) :jm_upAnalog _yAnalogValue)))
 
-(set jproto (table/setproto @{:jm_processAnalog jm_processAnalog} SpecialGameInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "SpecialAnalogUpGameInputProcessor" :java-interfaces [] :jm_processAnalog jm_processAnalog :types_jm_processAnalog_3 ["Any" "AllBinaryLayerManager" "GameKeyEvent" "INT" ]  :jm_processAnalog_3 jm_processAnalog} SpecialGameInputProcessor/jproto))
 
 

@@ -28,57 +28,57 @@
 
     
 (set jnew_4 (fn jnew_4 [_gameKeyEventList _playerInputId _gameCommandCanvas _form]
-    (var this (table/setproto @{:jclass "ImmediateCommandFormInputProcessor" :f_timeHelper nil :f_gameCommandCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ImmediateCommandFormInputProcessor" :jname "org.allbinary.game.displayable.canvas.ImmediateCommandFormInputProcessor" :f_timeHelper nil :f_gameCommandCanvas nil} jproto))
+        (JR/initReceiver this CommandFormInputProcessor/jproto CommandFormInputProcessor/jnew_4 _gameKeyEventList _playerInputId _gameCommandCanvas _form)
     (put this :f_timeHelper (TimeDelayHelper/jnew_1 25))
     
-        (JR/superInit this (CommandFormInputProcessor/jnew_4 _gameKeyEventList _playerInputId _gameCommandCanvas _form))
         (set (this :f_gameCommandCanvas) _gameCommandCanvas)
     this))
     
 (set jm_onPressGameKeyEvent (fn jm_onPressGameKeyEvent [this _gameKeyEvent]
         (try
             (do
-            ((get CommandFormInputProcessor/jproto :jm_onPressGameKeyEvent) this _gameKeyEvent)
-            (if (:jm_isTimeTNT (this :f_timeHelper))
+            (JR/invokeFrom CommandFormInputProcessor/jproto this :jm_onPressGameKeyEvent _gameKeyEvent)
+            (if (JR/invoke (this :f_timeHelper) :jm_isTimeTNT)
                 (do
-                (:jm_processInputList this)
-                (JR/className ((this :f_gameCommandCanvas) :f_repaintBehavior)))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke this :jm_processInputList)
+                (JR/invoke ((this :f_gameCommandCanvas) :f_repaintBehavior) :jm_onChangeRepaint (JR/invoke this :jm_getCanvas)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_gameInputStrings) :f_ON_PRESS_GAME_KEY) _e))))))
     
 (set jm_onDownGameKeyEvent (fn jm_onDownGameKeyEvent [this _gameKeyEvent]
         (try
             (do
-            ((get CommandFormInputProcessor/jproto :jm_onDownGameKeyEvent) this _gameKeyEvent)
-            (if (:jm_isTimeTNT (this :f_timeHelper))
+            (JR/invokeFrom CommandFormInputProcessor/jproto this :jm_onDownGameKeyEvent _gameKeyEvent)
+            (if (JR/invoke (this :f_timeHelper) :jm_isTimeTNT)
                 (do
-                (:jm_processInputList this)
-                (JR/className ((this :f_gameCommandCanvas) :f_repaintBehavior)))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke this :jm_processInputList)
+                (JR/invoke ((this :f_gameCommandCanvas) :f_repaintBehavior) :jm_onChangeRepaint (JR/invoke this :jm_getCanvas)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_gameInputStrings) :f_ON_DOWN_GAME_KEY) _e))))))
     
 (set jm_onUpGameKeyEvent (fn jm_onUpGameKeyEvent [this _gameKeyEvent]
         (try
             (do
-            ((get CommandFormInputProcessor/jproto :jm_onUpGameKeyEvent) this _gameKeyEvent)
-            (if (:jm_isTimeTNT (this :f_timeHelper))
+            (JR/invokeFrom CommandFormInputProcessor/jproto this :jm_onUpGameKeyEvent _gameKeyEvent)
+            (if (JR/invoke (this :f_timeHelper) :jm_isTimeTNT)
                 (do
-                (:jm_processInputList this)
-                (JR/className ((this :f_gameCommandCanvas) :f_repaintBehavior)))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke this :jm_processInputList)
+                (JR/invoke ((this :f_gameCommandCanvas) :f_repaintBehavior) :jm_onChangeRepaint (JR/invoke this :jm_getCanvas)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_gameInputStrings) :f_ON_UP_GAME_KEY) _e))))))
     
 (set jm_onMotionGestureEvent (fn jm_onMotionGestureEvent [this _motionGestureEvent]
         (try
             (do
-            ((get CommandFormInputProcessor/jproto :jm_onMotionGestureEvent) this _motionGestureEvent)
-            (if (:jm_isTimeTNT (this :f_timeHelper))
+            (JR/invokeFrom CommandFormInputProcessor/jproto this :jm_onMotionGestureEvent _motionGestureEvent)
+            (if (JR/invoke (this :f_timeHelper) :jm_isTimeTNT)
                 (do
-                (:jm_processInputList this)
-                (JR/className ((this :f_gameCommandCanvas) :f_repaintBehavior)))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+                (JR/invoke this :jm_processInputList)
+                (JR/invoke ((this :f_gameCommandCanvas) :f_repaintBehavior) :jm_onChangeRepaint (JR/invoke this :jm_getCanvas)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "onMotionGestureEvent" _e))))))
 
-(set jproto (table/setproto @{:jm_onPressGameKeyEvent jm_onPressGameKeyEvent :jm_onDownGameKeyEvent jm_onDownGameKeyEvent :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :jm_onMotionGestureEvent jm_onMotionGestureEvent} CommandFormInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "ImmediateCommandFormInputProcessor" :java-interfaces [] :jm_onPressGameKeyEvent jm_onPressGameKeyEvent :types_jm_onPressGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onPressGameKeyEvent_1 jm_onPressGameKeyEvent :jm_onDownGameKeyEvent jm_onDownGameKeyEvent :types_jm_onDownGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onDownGameKeyEvent_1 jm_onDownGameKeyEvent :jm_onUpGameKeyEvent jm_onUpGameKeyEvent :types_jm_onUpGameKeyEvent_1 ["Any" "GameKeyEvent" ]  :jm_onUpGameKeyEvent_1 jm_onUpGameKeyEvent :jm_onMotionGestureEvent jm_onMotionGestureEvent :types_jm_onMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onMotionGestureEvent_1 jm_onMotionGestureEvent} CommandFormInputProcessor/jproto))
 
 

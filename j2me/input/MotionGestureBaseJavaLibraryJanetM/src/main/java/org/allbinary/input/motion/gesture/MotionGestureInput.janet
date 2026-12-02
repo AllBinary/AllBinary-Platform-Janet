@@ -24,12 +24,12 @@
 
     
 (set jnew_2 (fn jnew_2 [_id _name]
-    (var this (table/setproto @{:jclass "MotionGestureInput"} jproto))
-        (JR/superInit this (Input/jnew_2 _id _name))
+    (var this (JR/constructorTable @{:jclass "MotionGestureInput" :jname "org.allbinary.input.motion.gesture.MotionGestureInput"} jproto))
+        (JR/initReceiver this Input/jproto Input/jnew_2 _id _name)
         (var _inputFactory (InputFactory/jm_getInstance))
-        (:jm_add _inputFactory (:jm_getId this) this)
+        (JR/invoke _inputFactory :jm_add (JR/invoke this :jm_getId) this)
     this))
 
-(set jproto (table/setproto @{} Input/jproto))
+(set jproto (table/setproto @{:java-type "MotionGestureInput" :java-interfaces [] } Input/jproto))
 
 

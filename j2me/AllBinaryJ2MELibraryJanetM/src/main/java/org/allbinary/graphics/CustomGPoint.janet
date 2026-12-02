@@ -39,42 +39,37 @@
 
     
 (set jm_getInstance (fn jm_getInstance [_point]
-    (label jreturn
-        (return jreturn (jnew_3 (:jm_getX _point) (:jm_getY _point) (:jm_getZ _point))))))
+        (jnew_3 (JR/invoke _point :jm_getX) (JR/invoke _point :jm_getY) (JR/invoke _point :jm_getZ))))
     
 (set jm_getInstance3 (fn jm_getInstance3 [_x _y]
-    (label jreturn
-        (return jreturn (jnew_3 _x _y 3)))))
+        (jnew_3 _x _y 3)))
     
 (set jnew_3 (fn jnew_3 [_x _y _z]
-    (var this (table/setproto @{:jclass "CustomGPoint" :f_cx 0 :f_cy 0 :f_cz 0} jproto))
+    (var this (JR/constructorTable @{:jclass "CustomGPoint" :jname "org.allbinary.graphics.CustomGPoint" :f_cx 0 :f_cy 0 :f_cz 0} jproto))
+        (JR/initReceiver this GPoint/jproto GPoint/jnew_3 _x _y _z)
     
     
     
-        (JR/superInit this (GPoint/jnew_3 _x _y _z))
     this))
     
 (set jm_setX (fn jm_setX [this _x]
         (set (this :f_cx) _x)))
     
 (set jm_getX (fn jm_getX [this]
-    (label jreturn
-        (return jreturn (this :f_cx)))))
+        (this :f_cx)))
     
 (set jm_setY (fn jm_setY [this _y]
         (set (this :f_cy) _y)))
     
 (set jm_getY (fn jm_getY [this]
-    (label jreturn
-        (return jreturn (this :f_cy)))))
+        (this :f_cy)))
     
 (set jm_setZ (fn jm_setZ [this _z]
         (set (this :f_cz) _z)))
     
 (set jm_getZ (fn jm_getZ [this]
-    (label jreturn
-        (return jreturn (this :f_cz)))))
+        (this :f_cz)))
 
-(set jproto (table/setproto @{:jm_setX jm_setX :jm_getX jm_getX :jm_setY jm_setY :jm_getY jm_getY :jm_setZ jm_setZ :jm_getZ jm_getZ} GPoint/jproto))
+(set jproto (table/setproto @{:java-type "CustomGPoint" :java-interfaces [] :jm_setX jm_setX :jm_setX_1 jm_setX :jm_getX jm_getX :jm_getX_0 jm_getX :jm_setY jm_setY :jm_setY_1 jm_setY :jm_getY jm_getY :jm_getY_0 jm_getY :jm_setZ jm_setZ :jm_setZ_1 jm_setZ :jm_getZ jm_getZ :jm_getZ_0 jm_getZ} GPoint/jproto))
 
 

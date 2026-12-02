@@ -22,13 +22,13 @@
 (var jm_getDirection nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DirectionCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DirectionCompositeInterface" :jname "org.allbinary.direction.DirectionCompositeInterface"} jproto))
     this))
 
     
 (set jm_getDirection (fn jm_getDirection [this]
     (error (JR/newException "AbstractMethodError" "getDirection"))))
 
-(set jproto @{:jm_getDirection jm_getDirection})
+(set jproto @{:java-type "DirectionCompositeInterface" :java-interfaces [] :jm_getDirection jm_getDirection :jm_getDirection_0 jm_getDirection})
 
 

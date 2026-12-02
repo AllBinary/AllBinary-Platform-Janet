@@ -29,20 +29,19 @@
 
     
 (set jm_createBasicProjectileWeaponPart (fn jm_createBasicProjectileWeaponPart [_animationInterface _weaponLayerCircularStaticPool]
-    (label jreturn
-        (return jreturn (jnew_6 _animationInterface (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER) _weaponLayerCircularStaticPool (WeaponProperties/jstatic_NULL_WEAPON_PROPERTIES) (NoScoreable/jm_getInstance) (RelativeRelationship/jstatic_NULL_RELATIVE_RELATIONSHIP))))))
+        (jnew_6 _animationInterface (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER) _weaponLayerCircularStaticPool (WeaponProperties/jstatic_NULL_WEAPON_PROPERTIES) (NoScoreable/jm_getInstance) (RelativeRelationship/jstatic_NULL_RELATIVE_RELATIONSHIP))))
     
 (set jnew_6 (fn jnew_6 [_animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship]
-    (var this (table/setproto @{:jclass "BasicProjectileWeaponPart" :f_weaponLayerCircularStaticPool nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicProjectileWeaponPart" :jname "org.allbinary.game.part.weapon.BasicProjectileWeaponPart" :f_weaponLayerCircularStaticPool nil} jproto))
+        (JR/initReceiver this BasicWeaponPart/jproto BasicWeaponPart/jnew_5 _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     
-        (JR/superInit this (BasicWeaponPart/jnew_5 _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship))
         (set (this :f_weaponLayerCircularStaticPool) _weaponLayerCircularStaticPool)
     this))
     
 (set jm_processScore (fn jm_processScore [this _allbinaryLayerManager _angle _otherAngle _weaponProperties _scoreableInterface]
-        (var _weaponLayer (:jm_getInstanceWeaponLayer (this :f_weaponLayerCircularStaticPool) (:jm_getOwnerLayerInterface this) (:jm_getX (this :f_relativeRelationship)) (:jm_getY (this :f_relativeRelationship)) (:jm_getZ (this :f_relativeRelationship)) _angle _otherAngle _weaponProperties _scoreableInterface))
-        (:jm_append _allbinaryLayerManager _weaponLayer)))
+        (var _weaponLayer (JR/invoke (this :f_weaponLayerCircularStaticPool) :jm_getInstanceWeaponLayer (JR/invoke this :jm_getOwnerLayerInterface) (JR/invoke (this :f_relativeRelationship) :jm_getX) (JR/invoke (this :f_relativeRelationship) :jm_getY) (JR/invoke (this :f_relativeRelationship) :jm_getZ) _angle _otherAngle _weaponProperties _scoreableInterface))
+        (JR/invoke _allbinaryLayerManager :jm_append _weaponLayer)))
 
-(set jproto (table/setproto @{:jm_processScore jm_processScore} BasicWeaponPart/jproto))
+(set jproto (table/setproto @{:java-type "BasicProjectileWeaponPart" :java-interfaces [] :jm_processScore jm_processScore :types_jm_processScore_5 ["Any" "AllBinaryLayerManager" "SHORT" "SHORT" "WeaponProperties" "ScoreableInterface" ]  :jm_processScore_5 jm_processScore} BasicWeaponPart/jproto))
 
 

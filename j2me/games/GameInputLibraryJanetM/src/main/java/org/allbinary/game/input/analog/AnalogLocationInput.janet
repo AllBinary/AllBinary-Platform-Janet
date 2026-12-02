@@ -27,7 +27,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_playerId]
-    (var this (table/setproto @{:jclass "AnalogLocationInput" :f_playerId 0 :f_customGPoint nil :f_rz 0 :f_rightTrigger 0 :f_leftTrigger 0} jproto))
+    (var this (JR/constructorTable @{:jclass "AnalogLocationInput" :jname "org.allbinary.game.input.analog.AnalogLocationInput" :f_playerId 0 :f_customGPoint nil :f_rz 0 :f_rightTrigger 0 :f_leftTrigger 0} jproto))
     
     
     
@@ -38,34 +38,29 @@
     this))
     
 (set jm_getPlayerId (fn jm_getPlayerId [this]
-    (label jreturn
-        (return jreturn (this :f_playerId)))))
+        (this :f_playerId)))
     
 (set jm_getCustomGPoint (fn jm_getCustomGPoint [this]
-    (label jreturn
-        (return jreturn (this :f_customGPoint)))))
+        (this :f_customGPoint)))
     
 (set jm_getRz (fn jm_getRz [this]
-    (label jreturn
-        (return jreturn (this :f_rz)))))
+        (this :f_rz)))
     
 (set jm_setRz (fn jm_setRz [this _rz]
         (set (this :f_rz) _rz)))
     
 (set jm_getRightTrigger (fn jm_getRightTrigger [this]
-    (label jreturn
-        (return jreturn (this :f_rightTrigger)))))
+        (this :f_rightTrigger)))
     
 (set jm_setRightTrigger (fn jm_setRightTrigger [this _rightTrigger]
         (set (this :f_rightTrigger) _rightTrigger)))
     
 (set jm_getLeftTrigger (fn jm_getLeftTrigger [this]
-    (label jreturn
-        (return jreturn (this :f_leftTrigger)))))
+        (this :f_leftTrigger)))
     
 (set jm_setLeftTrigger (fn jm_setLeftTrigger [this _leftTrigger]
         (set (this :f_leftTrigger) _leftTrigger)))
 
-(set jproto @{:jm_getPlayerId jm_getPlayerId :jm_getCustomGPoint jm_getCustomGPoint :jm_getRz jm_getRz :jm_setRz jm_setRz :jm_getRightTrigger jm_getRightTrigger :jm_setRightTrigger jm_setRightTrigger :jm_getLeftTrigger jm_getLeftTrigger :jm_setLeftTrigger jm_setLeftTrigger})
+(set jproto @{:java-type "AnalogLocationInput" :java-interfaces [] :jm_getPlayerId jm_getPlayerId :jm_getPlayerId_0 jm_getPlayerId :jm_getCustomGPoint jm_getCustomGPoint :jm_getCustomGPoint_0 jm_getCustomGPoint :jm_getRz jm_getRz :jm_getRz_0 jm_getRz :jm_setRz jm_setRz :jm_setRz_1 jm_setRz :jm_getRightTrigger jm_getRightTrigger :jm_getRightTrigger_0 jm_getRightTrigger :jm_setRightTrigger jm_setRightTrigger :jm_setRightTrigger_1 jm_setRightTrigger :jm_getLeftTrigger jm_getLeftTrigger :jm_getLeftTrigger_0 jm_getLeftTrigger :jm_setLeftTrigger jm_setLeftTrigger :jm_setLeftTrigger_1 jm_setLeftTrigger})
 
 

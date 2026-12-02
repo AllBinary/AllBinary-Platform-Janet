@@ -25,7 +25,7 @@
 (var jm_isBestScore nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoresInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresInterface" :jname "org.allbinary.game.score.HighScoresInterface"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_isBestScore (fn jm_isBestScore [this _newHighScore]
     (error (JR/newException "AbstractMethodError" "isBestScore"))))
 
-(set jproto @{:jm_getList jm_getList :jm_addHighScore jm_addHighScore :jm_getTotal jm_getTotal :jm_isBestScore jm_isBestScore})
+(set jproto @{:java-type "HighScoresInterface" :java-interfaces [] :jm_getList jm_getList :jm_getList_0 jm_getList :jm_addHighScore jm_addHighScore :types_jm_addHighScore_1 ["Any" "HighScore" ]  :jm_addHighScore_1 jm_addHighScore :jm_getTotal jm_getTotal :jm_getTotal_0 jm_getTotal :jm_isBestScore jm_isBestScore :types_jm_isBestScore_1 ["Any" "HighScore" ]  :jm_isBestScore_1 jm_isBestScore})
 
 

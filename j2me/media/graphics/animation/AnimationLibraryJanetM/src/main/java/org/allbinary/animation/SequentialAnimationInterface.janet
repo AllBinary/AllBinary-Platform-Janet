@@ -16,6 +16,7 @@
 (import ../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
 (import ./AnimationInterface :as AnimationInterface)
+(import ./SequenceInterface :as SequenceInterface)
 
 # Java class SequentialAnimationInterface
 (var jproto nil)
@@ -24,7 +25,7 @@
 (var jm_previousFrame nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SequentialAnimationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "SequentialAnimationInterface" :jname "org.allbinary.animation.SequentialAnimationInterface"} jproto))
     this))
 
     
@@ -34,6 +35,6 @@
 (set jm_previousFrame (fn jm_previousFrame [this]
     (error (JR/newException "AbstractMethodError" "previousFrame"))))
 
-(set jproto @{:jm_getSize jm_getSize :jm_previousFrame jm_previousFrame})
+(set jproto @{:java-type "SequentialAnimationInterface" :java-interfaces ["AnimationInterface" "SequenceInterface" ] :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_previousFrame jm_previousFrame :jm_previousFrame_0 jm_previousFrame})
 
 

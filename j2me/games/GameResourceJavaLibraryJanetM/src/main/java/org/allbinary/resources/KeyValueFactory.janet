@@ -32,22 +32,20 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "KeyValueFactory" :f_MAP nil} jproto))
-    (put this :f_MAP (:jm_createHashtable (StdUtil/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "KeyValueFactory" :jname "org.allbinary.resources.KeyValueFactory" :f_MAP nil} jproto))
+    (put this :f_MAP (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_get (fn jm_get [this _key]
-    (label jreturn
-        (if (not (:jm_containsKey (this :f_MAP) _key))
+        (if (not (JR/invoke (this :f_MAP) :jm_containsKey _key))
             (do
-            (return jreturn _key)))
-        (return jreturn (:jm_get (this :f_MAP) _key)))))
+            (break _key)))
+        (break (JR/invoke (this :f_MAP) :jm_get _key))))
 
-(set jproto @{:jm_get jm_get})
+(set jproto @{:java-type "KeyValueFactory" :java-interfaces [] :jm_get jm_get :types_jm_get_1 ["Any" "String" ]  :jm_get_1 jm_get})
 
 

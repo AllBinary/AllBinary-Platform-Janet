@@ -48,13 +48,13 @@
 
     
 (set jnew_1 (fn jnew_1 [_key]
-    (var this (table/setproto @{:jclass "WeakCrypt" :f_tsUtil nil :f_abCrypt nil} jproto))
+    (var this (JR/constructorTable @{:jclass "WeakCrypt" :jname "org.allbinary.logic.system.security.crypt.WeakCrypt" :f_tsUtil nil :f_abCrypt nil} jproto))
     (put this :f_tsUtil (TsUtil/jm_getInstance))
     (put this :f_abCrypt (AbCrypt/jnew_1 ((KeySpecFactory/jm_getInstance) :f_DES)))
         (try
             (do
-            (:jm_init (this :f_abCrypt) ((jstatic_keys) _key)))
-            ([_e] (do
+            (JR/invoke (this :f_abCrypt) :jm_init ((jstatic_keys) _key)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
             (PreLogUtil/jm_putOE (_commonStrings :f_EXCEPTION) this "SuperCrypt(key)" _e))))
     this))
@@ -63,9 +63,9 @@
     (label jreturn
         (try
             (do
-            (var _crypted (:jm_encrypt (this :f_abCrypt) (:jm_getByteArray (this :f_tsUtil) _value)))
+            (var _crypted (JR/invoke (this :f_abCrypt) :jm_encrypt (JR/invoke (this :f_tsUtil) :jm_getByteArray _value)))
             (return jreturn (DatabaseEncoder/jm_encode _crypted)))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE "Encrypt Failed" this "encrypt" _e)
             (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))))))
     
@@ -73,12 +73,12 @@
     (label jreturn
         (try
             (do
-            (var _decrypted (:jm_decrypt (this :f_abCrypt) (DatabaseEncoder/jm_decode _value)))
+            (var _decrypted (JR/invoke (this :f_abCrypt) :jm_decrypt (DatabaseEncoder/jm_decode _value)))
             (return jreturn _decrypted))
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE "decrypt Failed" this "decrypt" _e)
             (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))))))
 
-(set jproto @{:jm_encrypt jm_encrypt :jm_decrypt jm_decrypt})
+(set jproto @{:java-type "WeakCrypt" :java-interfaces [] :jm_encrypt jm_encrypt :types_jm_encrypt_1 ["Any" "String" ]  :jm_encrypt_1 jm_encrypt :jm_decrypt jm_decrypt :types_jm_decrypt_1 ["Any" "String" ]  :jm_decrypt_1 jm_decrypt})
 
 

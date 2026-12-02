@@ -28,22 +28,20 @@
 
     
 (set jnew_5 (fn jnew_5 [_image _basicColorArray _width _height _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "ColorCompositeSpriteIndexedAnimationFactory" :f_animationFactorySpriteScaleUtil nil :f_basicColorArray nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ColorCompositeSpriteIndexedAnimationFactory" :jname "org.allbinary.animation.image.sprite.ColorCompositeSpriteIndexedAnimationFactory" :f_animationFactorySpriteScaleUtil nil :f_basicColorArray nil} jproto))
+        (JR/initReceiver this BaseImageAnimationFactory/jproto BaseImageAnimationFactory/jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) _width _height 0 0 _animationBehaviorFactory)
     (put this :f_animationFactorySpriteScaleUtil (AnimationFactorySpriteScaleUtil/jm_getInstance))
     
-        (JR/superInit this (BaseImageAnimationFactory/jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) _width _height 0 0 _animationBehaviorFactory))
         (set (this :f_basicColorArray) _basicColorArray)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
-        (var _sprite (:jm_createImage (this :f_animationFactorySpriteScaleUtil) (:jm_getImage this) ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleWidth) ((this :f_scaleProperties) :f_scaleHeight)))
-        (return jreturn (SpriteIndexedAnimation/jnew_4 _sprite (:jm_getImage this) (this :f_basicColorArray) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))
+        (var _sprite (JR/invoke (this :f_animationFactorySpriteScaleUtil) :jm_createImage (JR/invoke this :jm_getImage) ((this :f_animationFactoryInitializationVisitor) :f_width) ((this :f_animationFactoryInitializationVisitor) :f_height) ((this :f_scaleProperties) :f_scaleWidth) ((this :f_scaleProperties) :f_scaleHeight)))
+        (SpriteIndexedAnimation/jnew_4 _sprite (JR/invoke this :jm_getImage) (this :f_basicColorArray) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
     
 (set jm_getInstanceAnimation (fn jm_getInstanceAnimation [this _animationInterface]
-    (label jreturn
-        (return jreturn (:jm_getInstance this 0)))))
+        (JR/invoke this :jm_getInstance 0)))
 
-(set jproto (table/setproto @{:jm_getInstance jm_getInstance :jm_getInstanceAnimation jm_getInstanceAnimation} BaseImageAnimationFactory/jproto))
+(set jproto (table/setproto @{:java-type "ColorCompositeSpriteIndexedAnimationFactory" :java-interfaces ["ProceduralAnimationInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_getInstanceAnimation jm_getInstanceAnimation :types_jm_getInstanceAnimation_1 ["Any" "Animation" ]  :jm_getInstanceAnimation_1 jm_getInstanceAnimation} BaseImageAnimationFactory/jproto))
 
 

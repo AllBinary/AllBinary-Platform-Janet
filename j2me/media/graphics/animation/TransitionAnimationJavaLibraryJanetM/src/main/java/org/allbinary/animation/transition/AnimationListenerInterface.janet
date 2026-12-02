@@ -24,7 +24,7 @@
 (var jm_onPlatformAnimationRepeat nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AnimationListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "AnimationListenerInterface" :jname "org.allbinary.animation.transition.AnimationListenerInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_onPlatformAnimationRepeat (fn jm_onPlatformAnimationRepeat [this]
     (error (JR/newException "AbstractMethodError" "onPlatformAnimationRepeat"))))
 
-(set jproto @{:jm_onPlatformAnimationStart jm_onPlatformAnimationStart :jm_onPlatformAnimationEnd jm_onPlatformAnimationEnd :jm_onPlatformAnimationRepeat jm_onPlatformAnimationRepeat})
+(set jproto @{:java-type "AnimationListenerInterface" :java-interfaces [] :jm_onPlatformAnimationStart jm_onPlatformAnimationStart :jm_onPlatformAnimationStart_0 jm_onPlatformAnimationStart :jm_onPlatformAnimationEnd jm_onPlatformAnimationEnd :jm_onPlatformAnimationEnd_0 jm_onPlatformAnimationEnd :jm_onPlatformAnimationRepeat jm_onPlatformAnimationRepeat :jm_onPlatformAnimationRepeat_0 jm_onPlatformAnimationRepeat})
 
 

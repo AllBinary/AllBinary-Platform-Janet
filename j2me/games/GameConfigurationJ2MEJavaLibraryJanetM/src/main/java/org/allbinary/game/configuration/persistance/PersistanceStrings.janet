@@ -30,7 +30,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PersistanceStrings" :f_SAVING nil :f_NUMBER_OF_RECORDS nil :f_LOADING_ID nil :f_LOAD_ALL nil :f_DELETING_WITH_ID nil :f_CLOSING_RECORDSTORE nil :f_NOT_SAVING nil :f_ERROR_LOADING nil :f_ERROR_LOADING_ID nil :f_ID nil :f_GAME_ACTION_INPUT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PersistanceStrings" :jname "org.allbinary.game.configuration.persistance.PersistanceStrings" :f_SAVING nil :f_NUMBER_OF_RECORDS nil :f_LOADING_ID nil :f_LOAD_ALL nil :f_DELETING_WITH_ID nil :f_CLOSING_RECORDSTORE nil :f_NOT_SAVING nil :f_ERROR_LOADING nil :f_ERROR_LOADING_ID nil :f_ID nil :f_GAME_ACTION_INPUT nil} jproto))
     (put this :f_SAVING "Saving: ")
     (put this :f_NUMBER_OF_RECORDS "Number of records: ")
     (put this :f_LOADING_ID "Loading data with id: ")
@@ -46,9 +46,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "PersistanceStrings" :java-interfaces [] })
 
 

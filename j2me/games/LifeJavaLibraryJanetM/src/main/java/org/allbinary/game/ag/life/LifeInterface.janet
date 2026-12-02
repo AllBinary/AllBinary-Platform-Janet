@@ -28,7 +28,7 @@
 (var jm_isAlive nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LifeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LifeInterface" :jname "org.allbinary.game.ag.life.LifeInterface"} jproto))
     this))
 
     
@@ -53,6 +53,6 @@
 (set jm_isAlive (fn jm_isAlive [this]
     (error (JR/newException "AbstractMethodError" "isAlive"))))
 
-(set jproto @{:jm_get jm_get :jm_set jm_set :jm_reset jm_reset :jm_add jm_add :jm_deaths jm_deaths :jm_getMaxlives jm_getMaxlives :jm_isAlive jm_isAlive})
+(set jproto @{:java-type "LifeInterface" :java-interfaces [] :jm_get jm_get :jm_get_0 jm_get :jm_set jm_set :jm_set_1 jm_set :jm_reset jm_reset :jm_reset_0 jm_reset :jm_add jm_add :jm_add_1 jm_add :jm_deaths jm_deaths :jm_deaths_1 jm_deaths :jm_getMaxlives jm_getMaxlives :jm_getMaxlives_0 jm_getMaxlives :jm_isAlive jm_isAlive :jm_isAlive_0 jm_isAlive})
 
 

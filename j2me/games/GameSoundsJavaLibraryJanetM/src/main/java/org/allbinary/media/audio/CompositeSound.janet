@@ -26,13 +26,13 @@
 
     
 (set jnew_1 (fn jnew_1 [_resource]
-    (var this (table/setproto @{:jclass "CompositeSound"} jproto))
-        (JR/superInit this (Sound/jnew_1 _resource))
+    (var this (JR/constructorTable @{:jclass "CompositeSound" :jname "org.allbinary.media.audio.CompositeSound"} jproto))
+        (JR/initReceiver this Sound/jproto Sound/jnew_1 _resource)
     this))
     
 (set jm_init (fn jm_init [this]
-        (:jm_setPlayerP this (PlayerComposite/jnew_2 (AllBinaryMediaManager/jm_createPlayer (:jm_getResource this)) 570))))
+        (JR/invoke this :jm_setPlayerP (PlayerComposite/jnew_2 (AllBinaryMediaManager/jm_createPlayer (JR/invoke this :jm_getResource)) 570))))
 
-(set jproto (table/setproto @{:jm_init jm_init} Sound/jproto))
+(set jproto (table/setproto @{:java-type "CompositeSound" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init} Sound/jproto))
 
 

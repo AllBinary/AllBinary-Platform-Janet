@@ -22,9 +22,9 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "LicenseLoadingType"} jproto))
+    (var this (JR/constructorTable @{:jclass "LicenseLoadingType" :jname "org.allbinary.game.midlet.LicenseLoadingType"} jproto))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "LicenseLoadingType" :java-interfaces [] })
 
 

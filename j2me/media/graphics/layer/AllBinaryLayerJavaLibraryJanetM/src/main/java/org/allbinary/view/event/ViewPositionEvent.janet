@@ -23,10 +23,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_anyType]
-    (var this (table/setproto @{:jclass "ViewPositionEvent"} jproto))
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
+    (var this (JR/constructorTable @{:jclass "ViewPositionEvent" :jname "org.allbinary.view.event.ViewPositionEvent"} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _anyType)
     this))
 
-(set jproto (table/setproto @{} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "ViewPositionEvent" :java-interfaces [] } AllBinaryEventObject/jproto))
 
 

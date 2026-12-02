@@ -36,37 +36,34 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MirrorMotionGestureEventUtil" :f_motionEventCircularPool nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MirrorMotionGestureEventUtil" :jname "org.allbinary.input.motion.gesture.MirrorMotionGestureEventUtil" :f_motionEventCircularPool nil} jproto))
     
         (set (this :f_motionEventCircularPool) (MotionEventCircularPool/jm_createPool (Integer/jstatic_MAX_VALUE)))
     this))
     
 (set jm_mirrorVerticle (fn jm_mirrorVerticle [this _motionGestureEvent _halfWidth]
-    (label jreturn
-        (var _event (:jm_getInstance (this :f_motionEventCircularPool) (:jm_getMotionGesture _motionGestureEvent)))
-        (var _previousNewX (:jm_getNewX this (JR/className (:jm_getPreviousPoint _motionGestureEvent)) _halfWidth))
-        (var _currentNewX (:jm_getNewX this (JR/className (:jm_getCurrentPoint _motionGestureEvent)) _halfWidth))
+        (var _event (JR/invoke (this :f_motionEventCircularPool) :jm_getInstance (JR/invoke _motionGestureEvent :jm_getMotionGesture)))
+        (var _previousNewX (JR/invoke this :jm_getNewX (JR/invoke (JR/invoke _motionGestureEvent :jm_getPreviousPoint) :jm_getX) _halfWidth))
+        (var _currentNewX (JR/invoke this :jm_getNewX (JR/invoke (JR/invoke _motionGestureEvent :jm_getCurrentPoint) :jm_getX) _halfWidth))
         (var _pointFactory (PointFactory/jm_getInstance))
-        (var _mirroredPreviousPoint (:jm_createXY _pointFactory _previousNewX (JR/className (:jm_getPreviousPoint _motionGestureEvent))))
-        (var _mirroredCurrentPoint (:jm_createXY _pointFactory _currentNewX (JR/className (:jm_getCurrentPoint _motionGestureEvent))))
-        (:jm_setPreviousPoint _event _mirroredPreviousPoint)
-        (:jm_setCurrentPoint _event _mirroredCurrentPoint)
-        (return jreturn _event))))
+        (var _mirroredPreviousPoint (JR/invoke _pointFactory :jm_createXY _previousNewX (JR/invoke (JR/invoke _motionGestureEvent :jm_getPreviousPoint) :jm_getY)))
+        (var _mirroredCurrentPoint (JR/invoke _pointFactory :jm_createXY _currentNewX (JR/invoke (JR/invoke _motionGestureEvent :jm_getCurrentPoint) :jm_getY)))
+        (JR/invoke _event :jm_setPreviousPoint _mirroredPreviousPoint)
+        (JR/invoke _event :jm_setCurrentPoint _mirroredCurrentPoint)
+        _event))
     
 (set jm_getNewX (fn jm_getNewX [this _x _halfWidth]
-    (label jreturn
         (var _newX 0)
         (if (> _x _halfWidth)
             (do
             (set _newX (JR/i32 (- _halfWidth (JR/i32 (- _x _halfWidth))))))
             (do
             (set _newX (JR/i32 (+ _halfWidth (JR/i32 (- _halfWidth _x)))))))
-        (return jreturn _newX))))
+        _newX))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{:jm_mirrorVerticle jm_mirrorVerticle :jm_getNewX jm_getNewX})
+(set jproto @{:java-type "MirrorMotionGestureEventUtil" :java-interfaces [] :jm_mirrorVerticle jm_mirrorVerticle :types_jm_mirrorVerticle_2 ["Any" "MotionGestureEvent" "INT" ]  :jm_mirrorVerticle_2 jm_mirrorVerticle :jm_getNewX jm_getNewX :jm_getNewX_2 jm_getNewX})
 
 

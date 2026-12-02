@@ -43,13 +43,13 @@
 
     
 (set jnew_1 (fn jnew_1 [_recordId]
-    (var this (table/setproto @{:jclass "KeyValuePersistance" :f_tsUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "KeyValuePersistance" :jname "org.allbinary.game.configuration.persistance.KeyValuePersistance" :f_tsUtil nil} jproto))
+        (JR/initReceiver this BasicPersitance/jproto BasicPersitance/jnew_1 _recordId)
     (put this :f_tsUtil (TsUtil/jm_getInstance))
-        (JR/superInit this (BasicPersitance/jnew_1 _recordId))
     this))
     
 (set jm_loadAll (fn jm_loadAll [this _abeClientInformation]
-        (:jm_loadAllSize this _abeClientInformation 1)))
+        (JR/invoke this :jm_loadAllSize _abeClientInformation 1)))
     
 (set jm_loadAllSize (fn jm_loadAllSize [this _abeClientInformation _size]
         (var _recordStore (NullRecordStore/jstatic_NULL_RECORD_STORE))
@@ -57,11 +57,11 @@
             (if (not (nil? _recordStore))
                 (do
                 (PreLogUtil/jm_put ((this :f_persistanceStrings) :f_CLOSING_RECORDSTORE) this ((this :f_persistanceStrings) :f_LOAD_ALL))
-                (:jm_closeRecordStore _recordStore))))
+                (JR/invoke _recordStore :jm_closeRecordStore))))
             (try
             (do
-            (set _recordStore (RecordStore/jm_openRecordStore (:jm_getRecordId this _abeClientInformation) true))
-            (var _recordEnum (:jm_enumerateRecords _recordStore (NullRecordFilter/jstatic_NULL_RECORD_FILTER) (NullRecordComparator/jstatic_NULL_RECORD_COMPARATOR) true))
+            (set _recordStore (RecordStore/jm_openRecordStore (JR/invoke this :jm_getRecordId _abeClientInformation) true))
+            (var _recordEnum (JR/invoke _recordStore :jm_enumerateRecords (NullRecordFilter/jstatic_NULL_RECORD_FILTER) (NullRecordComparator/jstatic_NULL_RECORD_COMPARATOR) true))
             (var _hashtable nil)
             (var _name nil)
             (var _value nil)
@@ -71,12 +71,12 @@
             (var _byteArrayInputStream nil)
             (var _inputStream nil)
             (do
-                (while (:jm_hasNextElement _recordEnum)
+                (while (JR/invoke _recordEnum :jm_hasNextElement)
                     (do
-                (var _id (:jm_nextRecordId _recordEnum))
-                (:jm_delete _stringBuffer 0 (:jm_length _stringBuffer))
-                (JR/className (this :f_logUtil))
-                (set _recordAsBytes (:jm_getRecord (this :f_tsUtil) _recordStore _id))
+                (var _id (JR/invoke _recordEnum :jm_nextRecordId))
+                (JR/invoke _stringBuffer :jm_delete 0 (JR/invoke _stringBuffer :jm_length))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringBuffer :jm_append ((this :f_persistanceStrings) :f_LOADING_ID)) :jm_appendint _id) :jm_toString) this ((this :f_persistanceStrings) :f_LOAD_ALL))
+                (set _recordAsBytes (JR/invoke (this :f_tsUtil) :jm_getRecord _recordStore _id))
                 (if (not (nil? _recordAsBytes))
                     (do
                     (set _byteArrayInputStream (ByteArrayInputStream/jnew_1 _recordAsBytes))
@@ -86,14 +86,14 @@
                         (var _index 0)
                         (while (< _index _size)
                             (do
-                        (set _name (:jm_readUTF _inputStream))
-                        (:jm_readUTF _inputStream)
-                        (set _value (:jm_readUTF _inputStream))
-                        (:jm_put _hashtable _name _value))
+                        (set _name (JR/invoke _inputStream :jm_readUTF))
+                        (JR/invoke _inputStream :jm_readUTF)
+                        (set _value (JR/invoke _inputStream :jm_readUTF))
+                        (JR/invoke _hashtable :jm_put _name _value))
                             (do (set _index (JR/i32 (+ _index 1))))))
-                    (JR/className (this :f_valueList))
-                    (JR/className (this :f_idList))))))))
-            ([_e] (do
+                    (JR/invoke (this :f_valueList) :jm_add _hashtable)
+                    (JR/invoke (this :f_idList) :jm_add (JR/invoke _smallIntegerSingletonFactory :jm_getAt _id))))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error _e)))))))
     
 (set jm_save (fn jm_save [this _abeClientInformation _hashtable]
@@ -102,39 +102,38 @@
             (if (not (nil? _recordStore))
                 (do
                 (PreLogUtil/jm_put ((this :f_persistanceStrings) :f_CLOSING_RECORDSTORE) this ((this :f_commonStrings) :f_SAVE))
-                (:jm_closeRecordStore _recordStore))))
+                (JR/invoke _recordStore :jm_closeRecordStore))))
             (try
             (do
-            (JR/className (this :f_logUtil))
-            (set _recordStore (RecordStore/jm_openRecordStore (:jm_getRecordId this _abeClientInformation) true))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_persistanceStrings) :f_SAVING)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _hashtable)) :jm_toString) this ((this :f_commonStrings) :f_SAVE))
+            (set _recordStore (RecordStore/jm_openRecordStore (JR/invoke this :jm_getRecordId _abeClientInformation) true))
             (var _byteArrayOutputStream (ByteArrayOutputStream/jnew_0))
             (var _outputStream (DataOutputStream/jnew_1 _byteArrayOutputStream))
             (var _value nil)
             (var _commonSeps (CommonSeps/jm_getInstance))
-            (var _objectArray (:jm_getKeysAsArray (HashtableUtil/jm_getInstance) _hashtable))
+            (var _objectArray (JR/invoke (HashtableUtil/jm_getInstance) :jm_getKeysAsArray _hashtable))
             (var _anyType nil)
             (var _size (length _objectArray))
             (do
                 (var _index 0)
                 (while (< _index _size)
                     (do
-                (:jm_writeUTF _outputStream (_objectArray _index))
-                (:jm_writeUTF _outputStream (_commonSeps :f_EQUALS))
+                (JR/invoke _outputStream :jm_writeUTF (_objectArray _index))
+                (JR/invoke _outputStream :jm_writeUTF (_commonSeps :f_EQUALS))
                 (set _anyType (_objectArray _index))
-                (set _value (:jm_get _hashtable _anyType))
-                (:jm_writeUTF _outputStream _value))
+                (set _value (JR/invoke _hashtable :jm_get _anyType))
+                (JR/invoke _outputStream :jm_writeUTF _value))
                     (do (set _index (JR/i32 (+ _index 1))))))
             (var _tsUtil (TsUtil/jm_getInstance))
-            (var _savedGameBytes (:jm_getByteArray _tsUtil (:jm_toString _byteArrayOutputStream)))
-            (:jm_addRecord _recordStore _savedGameBytes 0 (length _savedGameBytes)))
-            ([_e] (do
+            (var _savedGameBytes (JR/invoke _tsUtil :jm_getByteArray (JR/invoke _byteArrayOutputStream :jm_toString)))
+            (JR/invoke _recordStore :jm_addRecord _savedGameBytes 0 (length _savedGameBytes)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (error _e)))))))
     
 (set jm_get (fn jm_get [this _index]
-    (label jreturn
         (var _hashtable (((this :f_valueList) :f_objectArray) _index))
-        (return jreturn _hashtable))))
+        _hashtable))
 
-(set jproto (table/setproto @{:jm_loadAll jm_loadAll :jm_loadAllSize jm_loadAllSize :jm_save jm_save :jm_get jm_get} BasicPersitance/jproto))
+(set jproto (table/setproto @{:java-type "KeyValuePersistance" :java-interfaces [] :jm_loadAll jm_loadAll :types_jm_loadAll_1 ["Any" "AbeClientInformationInterface" ]  :jm_loadAll_1 jm_loadAll :jm_loadAllSize jm_loadAllSize :types_jm_loadAllSize_2 ["Any" "AbeClientInformationInterface" "INT" ]  :jm_loadAllSize_2 jm_loadAllSize :jm_save jm_save :types_jm_save_2 ["Any" "AbeClientInformationInterface" "ABHashtable" ]  :jm_save_2 jm_save :jm_get jm_get :jm_get_1 jm_get} BasicPersitance/jproto))
 
 

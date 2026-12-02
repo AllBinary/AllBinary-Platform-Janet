@@ -23,8 +23,8 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "UpdateMyFontProperties" :f_actionStringArray nil :f_keymappingBeginWidthArray nil :f_actionStringDeltaXArray nil :f_inputDeltaXArray nil :f_sepArray nil :f_sepWidthArray nil :f_charHeight 0} jproto))
-    (put this :f_actionStringArray (:jm_getArrayInstance (StringUtil/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "UpdateMyFontProperties" :jname "org.allbinary.game.paint.help.UpdateMyFontProperties" :f_actionStringArray nil :f_keymappingBeginWidthArray nil :f_actionStringDeltaXArray nil :f_inputDeltaXArray nil :f_sepArray nil :f_sepWidthArray nil :f_charHeight 0} jproto))
+    (put this :f_actionStringArray (JR/invoke (StringUtil/jm_getInstance) :jm_getArrayInstance))
     (put this :f_keymappingBeginWidthArray ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY))
     (put this :f_actionStringDeltaXArray ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY))
     (put this :f_inputDeltaXArray ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY_ARRAY))
@@ -34,6 +34,6 @@
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "UpdateMyFontProperties" :java-interfaces [] })
 
 

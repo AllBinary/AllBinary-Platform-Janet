@@ -32,19 +32,17 @@
 
     
 (set jnew_1 (fn jnew_1 [_resource]
-    (var this (table/setproto @{:jclass "Sound" :f_resource nil :f_player nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Sound" :jname "org.allbinary.media.audio.Sound" :f_resource nil :f_player nil} jproto))
     
     (put this :f_player (NoPlayer/jstatic_NO_PLAYER))
         (set (this :f_resource) _resource)
     this))
     
 (set jm_getResource (fn jm_getResource [this]
-    (label jreturn
-        (return jreturn (this :f_resource)))))
+        (this :f_resource)))
     
 (set jm_getPlayerP (fn jm_getPlayerP [this]
-    (label jreturn
-        (return jreturn (this :f_player)))))
+        (this :f_player)))
     
 (set jm_setPlayerP (fn jm_setPlayerP [this _player]
         (set (this :f_player) _player)))
@@ -53,17 +51,16 @@
     nil))
     
 (set jm_getDuration (fn jm_getDuration [this]
-    (label jreturn
-        (return jreturn (JR/i32 (- 1))))))
+        (JR/i32 (- 1))))
     
 (set jm_run (fn jm_run [this]
         (try
             (do
-            (:jm_start (this :f_player)))
-            ([_e] (do
+            (JR/invoke (this :f_player) :jm_start))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
             (PreLogUtil/jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_RUN)))))))
 
-(set jproto @{:jm_getResource jm_getResource :jm_getPlayerP jm_getPlayerP :jm_setPlayerP jm_setPlayerP :jm_init jm_init :jm_getDuration jm_getDuration :jm_run jm_run})
+(set jproto @{:java-type "Sound" :java-interfaces ["SoundInterface" "Runnable" ] :jm_getResource jm_getResource :jm_getResource_0 jm_getResource :jm_getPlayerP jm_getPlayerP :jm_getPlayerP_0 jm_getPlayerP :jm_setPlayerP jm_setPlayerP :types_jm_setPlayerP_1 ["Any" "Player" ]  :jm_setPlayerP_1 jm_setPlayerP :jm_init jm_init :jm_init_0 jm_init :jm_getDuration jm_getDuration :jm_getDuration_0 jm_getDuration :jm_run jm_run :jm_run_0 jm_run})
 
 

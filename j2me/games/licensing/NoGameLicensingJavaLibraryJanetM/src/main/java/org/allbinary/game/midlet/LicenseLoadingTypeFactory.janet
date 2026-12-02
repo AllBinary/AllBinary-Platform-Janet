@@ -31,7 +31,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LicenseLoadingTypeFactory" :f_INITIAL_LOADING nil :f_GAME_START nil :f_LOGIN nil :f_OTHER nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LicenseLoadingTypeFactory" :jname "org.allbinary.game.midlet.LicenseLoadingTypeFactory" :f_INITIAL_LOADING nil :f_GAME_START nil :f_LOGIN nil :f_OTHER nil} jproto))
     (put this :f_INITIAL_LOADING (LicenseLoadingType/jnew_1 "Initial Loading"))
     (put this :f_GAME_START (LicenseLoadingType/jnew_1 "Game Start"))
     (put this :f_LOGIN (LicenseLoadingType/jnew_1 "Login"))
@@ -40,9 +40,8 @@
 
     
 (set jm_getIntance (fn jm_getIntance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "LicenseLoadingTypeFactory" :java-interfaces [] })
 
 

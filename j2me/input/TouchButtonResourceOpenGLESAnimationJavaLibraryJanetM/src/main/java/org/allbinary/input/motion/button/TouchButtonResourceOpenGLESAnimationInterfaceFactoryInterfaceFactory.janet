@@ -28,21 +28,20 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory"} jproto))
-        (JR/superInit this (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory/jnew_1 "OpenGL TouchButton Animations"))
+    (var this (JR/constructorTable @{:jclass "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory" :jname "org.allbinary.input.motion.button.TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory"} jproto))
+        (JR/initReceiver this TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory/jproto TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory/jnew_1 "OpenGL TouchButton Animations")
     this))
     
 (set jm_init (fn jm_init [this _level]
-        ((get TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory/jproto :jm_initImageCache) this (OpenGLImageCacheFactory/jm_getInstance) _level)))
+        (JR/invokeFrom TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory/jproto this :jm_initImageCache (OpenGLImageCacheFactory/jm_getInstance) _level)))
     
 (set jm_isFeature (fn jm_isFeature [this]
-    (label jreturn
-        (if (:jm_isDefault (Features/jm_getInstance) ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
+        (if (JR/invoke (Features/jm_getInstance) :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_isFeature jm_isFeature} TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory/jproto))
+(set jproto (table/setproto @{:java-type "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory" :java-interfaces [] :jm_init jm_init :jm_init_1 jm_init :jm_isFeature jm_isFeature :jm_isFeature_0 jm_isFeature} TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory/jproto))
 
 

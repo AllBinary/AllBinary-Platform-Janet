@@ -22,13 +22,13 @@
 (var jm_getItems nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ItemArraySingletonFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ItemArraySingletonFactoryInterface" :jname "org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface"} jproto))
     this))
 
     
 (set jm_getItems (fn jm_getItems [this]
     (error (JR/newException "AbstractMethodError" "getItems"))))
 
-(set jproto @{:jm_getItems jm_getItems})
+(set jproto @{:java-type "ItemArraySingletonFactoryInterface" :java-interfaces [] :jm_getItems jm_getItems :jm_getItems_0 jm_getItems})
 
 

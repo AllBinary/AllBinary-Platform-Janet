@@ -30,27 +30,25 @@
 
     
 (set jnew_7 (fn jnew_7 [_image _width _height _dx _dy _angleIncrement _animationBehaviorFactory]
-    (var this (table/setproto @{:jclass "ImageRotationAnimationFactory" :f_angleIncrement 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageRotationAnimationFactory" :jname "org.allbinary.animation.image.ImageRotationAnimationFactory" :f_angleIncrement 0} jproto))
+        (JR/initReceiver this BaseImageAnimationFactory/jproto BaseImageAnimationFactory/jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) _width _height 0 0 _animationBehaviorFactory)
     
-        (JR/superInit this (BaseImageAnimationFactory/jnew_7 _image (PrimitiveIntUtil/jm_getArrayInstance) _width _height 0 0 _animationBehaviorFactory))
         (set (this :f_angleIncrement) _angleIncrement)
         (set ((this :f_animationFactoryInitializationVisitor) :f_dx) _dx)
         (set ((this :f_animationFactoryInitializationVisitor) :f_dy) _dy)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this _instanceId]
-    (label jreturn
         (if (or (not= ((this :f_animationFactoryInitializationVisitor) :f_dx) 0) (not= ((this :f_animationFactoryInitializationVisitor) :f_dy) 0))
             (do
-            (JR/className (this :f_animationFactoryImageScaleUtil))
-            (return jreturn (AdjustedImageBaseRotationAnimation/jnew_6 (:jm_getImage this) (AngleInfo/jm_getInstance (this :f_angleIncrement)) ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))
+            (JR/invoke (this :f_animationFactoryImageScaleUtil) :jm_processAdjust this)
+            (break (AdjustedImageBaseRotationAnimation/jnew_6 (JR/invoke this :jm_getImage) (AngleInfo/jm_getInstance (this :f_angleIncrement)) ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) ((this :f_animationFactoryInitializationVisitor) :f_dx) ((this :f_animationFactoryInitializationVisitor) :f_dy) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance))))
             (do
-            (return jreturn (ImageBaseRotationAnimation/jnew_4 (:jm_getImage this) (AngleInfo/jm_getInstance (this :f_angleIncrement)) ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) (:jm_getOrCreateInstance (this :f_animationBehaviorFactory)))))))))
+            (break (ImageBaseRotationAnimation/jnew_4 (JR/invoke this :jm_getImage) (AngleInfo/jm_getInstance (this :f_angleIncrement)) ((AngleFactory/jm_getInstance) :f_TOTAL_ANGLE) (JR/invoke (this :f_animationBehaviorFactory) :jm_getOrCreateInstance)))))))
     
 (set jm_getAngleIncrementP (fn jm_getAngleIncrementP [this]
-    (label jreturn
-        (return jreturn (this :f_angleIncrement)))))
+        (this :f_angleIncrement)))
 
-(set jproto (table/setproto @{:jm_getInstance jm_getInstance :jm_getAngleIncrementP jm_getAngleIncrementP} BaseImageAnimationFactory/jproto))
+(set jproto (table/setproto @{:java-type "ImageRotationAnimationFactory" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_1 jm_getInstance :jm_getAngleIncrementP jm_getAngleIncrementP :jm_getAngleIncrementP_0 jm_getAngleIncrementP} BaseImageAnimationFactory/jproto))
 
 

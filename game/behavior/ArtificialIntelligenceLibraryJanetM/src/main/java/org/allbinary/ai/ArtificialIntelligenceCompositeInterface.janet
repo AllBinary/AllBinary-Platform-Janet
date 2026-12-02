@@ -22,13 +22,13 @@
 (var jm_getArtificialIntelligenceInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligenceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligenceCompositeInterface" :jname "org.allbinary.ai.ArtificialIntelligenceCompositeInterface"} jproto))
     this))
 
     
 (set jm_getArtificialIntelligenceInterface (fn jm_getArtificialIntelligenceInterface [this]
     (error (JR/newException "AbstractMethodError" "getArtificialIntelligenceInterface"))))
 
-(set jproto @{:jm_getArtificialIntelligenceInterface jm_getArtificialIntelligenceInterface})
+(set jproto @{:java-type "ArtificialIntelligenceCompositeInterface" :java-interfaces [] :jm_getArtificialIntelligenceInterface jm_getArtificialIntelligenceInterface :jm_getArtificialIntelligenceInterface_0 jm_getArtificialIntelligenceInterface})
 
 

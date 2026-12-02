@@ -32,23 +32,21 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ThreedObjResources" :f_hashtable nil} jproto))
-    (put this :f_hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
+    (var this (JR/constructorTable @{:jclass "ThreedObjResources" :jname "org.platform.ThreedObjResources" :f_hashtable nil} jproto))
+    (put this :f_hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_get (fn jm_get [this _resourceName]
-    (label jreturn
-        (var _resourceName2 (:jm_get (this :f_hashtable) _resourceName))
+        (var _resourceName2 (JR/invoke (this :f_hashtable) :jm_get _resourceName))
         (if (not (nil? _resourceName2))
             (do
-            (return jreturn _resourceName2)))
-        (return jreturn _resourceName))))
+            (break _resourceName2)))
+        (break _resourceName)))
 
-(set jproto @{:jm_get jm_get})
+(set jproto @{:java-type "ThreedObjResources" :java-interfaces [] :jm_get jm_get :types_jm_get_1 ["Any" "String" ]  :jm_get_1 jm_get})
 
 

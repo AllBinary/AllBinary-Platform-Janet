@@ -54,58 +54,58 @@
 
     
 (set jnew_4 (fn jnew_4 [_commandListener _title _backgrounBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "GameOptionsForm" :f_meUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameOptionsForm" :jname "org.allbinary.game.configuration.GameOptionsForm" :f_meUtil nil} jproto))
+        (JR/initReceiver this CommandForm/jproto CommandForm/jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (put this :f_meUtil (MIDPUtil/jm_getInstance))
-        (JR/superInit this (CommandForm/jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor))
-        (JR/className (this :f_logUtil))
-        (:jm_addConfiguration this)
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+        (JR/invoke this :jm_addConfiguration)
         (var _gameFeatureFormUtil (GameFeatureFormUtil/jm_getInstance))
-        (:jm_addChoiceGroup _gameFeatureFormUtil this (JR/className (GameFeatureChoiceGroups/jm_getExclusiveInstance)) (Choice/jstatic_EXCLUSIVE))
-        (:jm_addChoiceGroup _gameFeatureFormUtil this (JR/className (GameFeatureChoiceGroups/jm_getMultipleInstance)) (Choice/jstatic_MULTIPLE))
-        (:jm_initCommands this _commandListener)
-        (:jm_setItemStateListener this (GameFeatureItemStateListener/jnew_1 this))
-        (:jm_addTextFieldsIfSimulated this)
+        (JR/invoke _gameFeatureFormUtil :jm_addChoiceGroup this (JR/invoke (GameFeatureChoiceGroups/jm_getExclusiveInstance) :jm_get) (Choice/jstatic_EXCLUSIVE))
+        (JR/invoke _gameFeatureFormUtil :jm_addChoiceGroup this (JR/invoke (GameFeatureChoiceGroups/jm_getMultipleInstance) :jm_get) (Choice/jstatic_MULTIPLE))
+        (JR/invoke this :jm_initCommands _commandListener)
+        (JR/invoke this :jm_setItemStateListener (GameFeatureItemStateListener/jnew_1 this))
+        (JR/invoke this :jm_addTextFieldsIfSimulated)
     this))
     
 (set jm_closeClientInformation (fn jm_closeClientInformation [this _abeClientInformation]
-        ((get CommandForm/jproto :jm_close) this)
-        (:jm_save this _abeClientInformation)))
+        (JR/invokeFrom CommandForm/jproto this :jm_close)
+        (JR/invoke this :jm_save _abeClientInformation)))
     
 (set jm_addTextFieldsIfSimulated (fn jm_addTextFieldsIfSimulated [this]
         (var _key ((OrientationData/jm_getInstance) :f_ORIENTATION_SENSOR_INPUT))
-        (var _hashtable (JR/className (GameFeatureChoiceGroups/jm_getExclusiveInstance)))
+        (var _hashtable (JR/invoke (GameFeatureChoiceGroups/jm_getExclusiveInstance) :jm_get))
         (if (not (nil? _hashtable))
             (do
-            (var _listCanBeNull (:jm_get _hashtable _key))
+            (var _listCanBeNull (JR/invoke _hashtable :jm_get _key))
             (if (not (nil? _listCanBeNull))
                 (do
                 (var _list _listCanBeNull)
-                (if (:jm_contains _list ((SensorFeatureFactory/jm_getInstance) :f_SIMULATED_ORIENTATION_SENSORS))
+                (if (JR/invoke _list :jm_contains ((SensorFeatureFactory/jm_getInstance) :f_SIMULATED_ORIENTATION_SENSORS))
                     (do
-                    (:jm_addTextFields this)))))))))
+                    (JR/invoke this :jm_addTextFields)))))))))
     
 (set jm_addTextFields (fn jm_addTextFields [this]
         (var _hashtable (GameConfigurationTextInput/jm_getHashtable))
-        (var _size (:jm_size _hashtable))
-        (var _objectArray (:jm_getKeysAsArray (HashtableUtil/jm_getInstance) _hashtable))
+        (var _size (JR/invoke _hashtable :jm_size))
+        (var _objectArray (JR/invoke (HashtableUtil/jm_getInstance) :jm_getKeysAsArray _hashtable))
         (var _gameConfigurationTextInput nil)
         (var _textField nil)
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set _gameConfigurationTextInput (:jm_get _hashtable (_objectArray _index)))
-            (set _textField (TextField/jnew_4 (:jm_getLabel _gameConfigurationTextInput) (:jm_getText _gameConfigurationTextInput) 30 (TextField/jstatic_ANY)))
-            (:jm_appendItem (this :f_meUtil) this _textField))
+            (set _gameConfigurationTextInput (JR/invoke _hashtable :jm_get (_objectArray _index)))
+            (set _textField (TextField/jnew_4 (JR/invoke _gameConfigurationTextInput :jm_getLabel) (JR/invoke _gameConfigurationTextInput :jm_getText) 30 (TextField/jstatic_ANY)))
+            (JR/invoke (this :f_meUtil) :jm_appendItem this _textField))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_addConfiguration (fn jm_addConfiguration [this]
         (var _METHOD_NAME "addConfiguration")
         (var _NAME "Name: ")
-        (var _list (:jm_getOptionsBasicArrayList (GameConfigurationSingleton/jm_getInstance)))
+        (var _list (JR/invoke (GameConfigurationSingleton/jm_getInstance) :jm_getOptionsBasicArrayList))
         (var _GAUGE_CHANGE ((MyCommandsFactory/jm_getInstance) :f_GAUGE_CHANGE))
         (var _stringMaker (StringMaker/jnew_0))
-        (var _size (:jm_size _list))
+        (var _size (JR/invoke _list :jm_size))
         (var _gameConfiguration nil)
         (var _gauge nil)
         (do
@@ -113,55 +113,55 @@
             (while (< _index _size)
                 (do
             (set _gameConfiguration ((_list :f_objectArray) _index))
-            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-            (JR/className (this :f_logUtil))
+            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append _NAME) :jm_append (JR/invoke _gameConfiguration :jm_toString)) :jm_toString) this _METHOD_NAME)
             (set _gauge (GameConfigurationGauge/jnew_1 _gameConfiguration))
-            (:jm_setDefaultCommand _gauge _GAUGE_CHANGE)
-            (:jm_setItemCommandListener _gauge (GameFeatureItemCommandListener/jnew_1 this))
-            (:jm_appendItem (this :f_meUtil) this _gauge))
+            (JR/invoke _gauge :jm_setDefaultCommand _GAUGE_CHANGE)
+            (JR/invoke _gauge :jm_setItemCommandListener (GameFeatureItemCommandListener/jnew_1 this))
+            (JR/invoke (this :f_meUtil) :jm_appendItem this _gauge))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_initCommands (fn jm_initCommands [this _cmdListener]
         (var _gameCommandsFactory (GameCommandsFactory/jm_getInstance))
-        (:jm_removeAllCommands this)
-        (:jm_addCommand this (_gameCommandsFactory :f_CLOSE_OPTIONS))
-        (:jm_addCommand this (_gameCommandsFactory :f_DEFAULT_OPTIONS))
-        (:jm_setCommandListener this _cmdListener)))
+        (JR/invoke this :jm_removeAllCommands)
+        (JR/invoke this :jm_addCommand (_gameCommandsFactory :f_CLOSE_OPTIONS))
+        (JR/invoke this :jm_addCommand (_gameCommandsFactory :f_DEFAULT_OPTIONS))
+        (JR/invoke this :jm_setCommandListener _cmdListener)))
     
 (set jm_save (fn jm_save [this _abeClientInformation]
-        (var _size (:jm_size this))
+        (var _size (JR/invoke this :jm_size))
         (var _item nil)
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set _item (:jm_get this _index))
-            (if (= (JR/className _item) "GameConfigurationGauge")
+            (set _item (JR/invoke this :jm_get _index))
+            (if (JR/instanceOf _item "GameConfigurationGauge")
                 (do
-                (:jm_update (GameConfigurationUtil/jm_getInstance) _item))
-                (if (= (JR/className _item) "TextField")
+                (JR/invoke (GameConfigurationUtil/jm_getInstance) :jm_update _item))
+                (if (JR/instanceOf _item "TextField")
                 (do
                 (GameConfigurationTextInput/jm_update _item)))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_updateCompetitionValue (GameConfigurationUtil/jm_getInstance))
-        (var _hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
+        (JR/invoke (GameConfigurationUtil/jm_getInstance) :jm_updateCompetitionValue)
+        (var _hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
         (var _SCALE ((GameConfigurationCentral/jm_getInstance) :f_SCALE))
-        (:jm_put _hashtable (:jm_getName _SCALE) (JR/str (JR/className (:jm_getValue _SCALE))))
+        (JR/invoke _hashtable :jm_put (JR/invoke _SCALE :jm_getName) (JR/str (JR/invoke (JR/invoke _SCALE :jm_getValue) :jm_intValue)))
         (var _keyValuePersistance (GameConfigurationPersistanceSingleton/jm_getInstance))
-        (:jm_clear _keyValuePersistance)
-        (:jm_loadAll _keyValuePersistance _abeClientInformation)
-        (var _list (:jm_getIds _keyValuePersistance))
-        (:jm_save _keyValuePersistance _abeClientInformation _hashtable)
-        (var _size2 (:jm_size _list))
+        (JR/invoke _keyValuePersistance :jm_clear)
+        (JR/invoke _keyValuePersistance :jm_loadAll _abeClientInformation)
+        (var _list (JR/invoke _keyValuePersistance :jm_getIds))
+        (JR/invoke _keyValuePersistance :jm_save _abeClientInformation _hashtable)
+        (var _size2 (JR/invoke _list :jm_size))
         (var _integer nil)
         (do
             (var _index 0)
             (while (< _index _size2)
                 (do
             (set _integer ((_list :f_objectArray) _index))
-            (:jm_delete _keyValuePersistance _abeClientInformation (:jm_intValue _integer)))
+            (JR/invoke _keyValuePersistance :jm_delete _abeClientInformation (JR/invoke _integer :jm_intValue)))
                 (do (set _index (JR/i32 (+ _index 1))))))))
 
-(set jproto (table/setproto @{:jm_closeClientInformation jm_closeClientInformation :jm_addTextFieldsIfSimulated jm_addTextFieldsIfSimulated :jm_addTextFields jm_addTextFields :jm_addConfiguration jm_addConfiguration :jm_initCommands jm_initCommands :jm_save jm_save} CommandForm/jproto))
+(set jproto (table/setproto @{:java-type "GameOptionsForm" :java-interfaces [] :jm_closeClientInformation jm_closeClientInformation :types_jm_closeClientInformation_1 ["Any" "AbeClientInformationInterface" ]  :jm_closeClientInformation_1 jm_closeClientInformation :jm_addTextFieldsIfSimulated jm_addTextFieldsIfSimulated :jm_addTextFieldsIfSimulated_0 jm_addTextFieldsIfSimulated :jm_addTextFields jm_addTextFields :jm_addTextFields_0 jm_addTextFields :jm_addConfiguration jm_addConfiguration :jm_addConfiguration_0 jm_addConfiguration :jm_initCommands jm_initCommands :types_jm_initCommands_1 ["Any" "CommandListener" ]  :jm_initCommands_1 jm_initCommands :jm_save jm_save :types_jm_save_1 ["Any" "AbeClientInformationInterface" ]  :jm_save_1 jm_save} CommandForm/jproto))
 
 

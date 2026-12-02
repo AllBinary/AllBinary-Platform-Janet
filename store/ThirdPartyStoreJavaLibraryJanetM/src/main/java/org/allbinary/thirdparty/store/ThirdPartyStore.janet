@@ -26,7 +26,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "ThirdPartyStore" :f_authorized false :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ThirdPartyStore" :jname "org.allbinary.thirdparty.store.ThirdPartyStore" :f_authorized false :f_name nil} jproto))
     
     
         (set (this :f_name) _name)
@@ -36,16 +36,14 @@
     nil))
     
 (set jm_isAuthorized (fn jm_isAuthorized [this]
-    (label jreturn
-        (return jreturn (this :f_authorized)))))
+        (this :f_authorized)))
     
 (set jm_setAuthorized (fn jm_setAuthorized [this _authorized]
         (set (this :f_authorized) _authorized)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
 
-(set jproto @{:jm_authorize jm_authorize :jm_isAuthorized jm_isAuthorized :jm_setAuthorized jm_setAuthorized :jm_getName jm_getName})
+(set jproto @{:java-type "ThirdPartyStore" :java-interfaces [] :jm_authorize jm_authorize :types_jm_authorize_1 ["Any" "AbeClientInformationInterface" ]  :jm_authorize_1 jm_authorize :jm_isAuthorized jm_isAuthorized :jm_isAuthorized_0 jm_isAuthorized :jm_setAuthorized jm_setAuthorized :jm_setAuthorized_1 jm_setAuthorized :jm_getName jm_getName :jm_getName_0 jm_getName})
 
 

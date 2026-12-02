@@ -16,6 +16,7 @@
 (import ../../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
 (defn- NullUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/NullUtil" "jm_getInstance" args))
+(import ../../../../../java/lang/ClassLoader :as ClassLoader)
 
 # Java class WebappClassLoaderInfo
 (var jproto nil)
@@ -33,16 +34,15 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "WebappClassLoaderInfo"} jproto))
+    (var this (JR/constructorTable @{:jclass "WebappClassLoaderInfo" :jname "org.allbinary.logic.system.loader.WebappClassLoaderInfo"} jproto))
     this))
     
 (set jm_setLoader (fn jm_setLoader [_classLoader]
         (set jcell_classLoader _classLoader)))
     
 (set jm_getLoader (fn jm_getLoader []
-    (label jreturn
-        (return jreturn (jstatic_classLoader)))))
+        (jstatic_classLoader)))
 
-(set jproto @{})
+(set jproto @{:java-type "WebappClassLoaderInfo" :java-interfaces [] })
 
 

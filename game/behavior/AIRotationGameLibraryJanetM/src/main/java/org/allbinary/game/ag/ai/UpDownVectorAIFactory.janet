@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "UpDownVectorAIFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "UpDownVectorAIFactory" :jname "org.allbinary.game.ag.ai.UpDownVectorAIFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _hashtable _ownerLayerInterface _gameInput]
-    (label jreturn
-        (return jreturn (UpDownVectorAI/jnew_2 _ownerLayerInterface _gameInput)))))
+        (UpDownVectorAI/jnew_2 _ownerLayerInterface _gameInput)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "UpDownVectorAIFactory" :java-interfaces ["ArtificialIntelligenceInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_3 ["Any" "ABHashtable" "AllBinaryLayer" "GameInput" ]  :jm_getInstance_3 jm_getInstance})
 
 

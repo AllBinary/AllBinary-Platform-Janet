@@ -24,7 +24,7 @@
 (var jm_getAnimationInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PickedUpLayerInterfaceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PickedUpLayerInterfaceFactoryInterface" :jname "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface"} jproto))
     this))
 
     
@@ -37,6 +37,6 @@
 (set jm_getAnimationInterface (fn jm_getAnimationInterface [this]
     (error (JR/newException "AbstractMethodError" "getAnimationInterface"))))
 
-(set jproto @{:jm_getPickedUpLayerType jm_getPickedUpLayerType :jm_getIconLayer jm_getIconLayer :jm_getAnimationInterface jm_getAnimationInterface})
+(set jproto @{:java-type "PickedUpLayerInterfaceFactoryInterface" :java-interfaces [] :jm_getPickedUpLayerType jm_getPickedUpLayerType :jm_getPickedUpLayerType_0 jm_getPickedUpLayerType :jm_getIconLayer jm_getIconLayer :jm_getIconLayer_0 jm_getIconLayer :jm_getAnimationInterface jm_getAnimationInterface :jm_getAnimationInterface_0 jm_getAnimationInterface})
 
 

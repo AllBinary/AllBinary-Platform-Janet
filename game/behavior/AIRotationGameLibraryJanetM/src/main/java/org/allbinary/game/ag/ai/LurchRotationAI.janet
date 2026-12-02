@@ -25,32 +25,32 @@
 
     
 (set jnew_2 (fn jnew_2 [_ownerLayerInterface _gameInput]
-    (var this (table/setproto @{:jclass "LurchRotationAI" :f_rotationAnimationInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LurchRotationAI" :jname "org.allbinary.game.ag.ai.LurchRotationAI" :f_rotationAnimationInterface nil} jproto))
+        (JR/initReceiver this LurchAI/jproto LurchAI/jnew_2 _ownerLayerInterface _gameInput)
     
-        (JR/superInit this (LurchAI/jnew_2 _ownerLayerInterface _gameInput))
-        (var _rotationAnimationInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-        (set (this :f_rotationAnimationInterface) (:jm_getRotationAnimationInterface _rotationAnimationInterfaceCompositeInterface))
-        (:jm_update this)
+        (var _rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (set (this :f_rotationAnimationInterface) (JR/invoke _rotationAnimationInterfaceCompositeInterface :jm_getRotationAnimationInterface))
+        (JR/invoke this :jm_update)
     this))
     
 (set jm_reverse (fn jm_reverse [this]
-        ((get LurchAI/jproto :jm_reverse) this)
-        (:jm_update this)))
+        (JR/invokeFrom LurchAI/jproto this :jm_reverse)
+        (JR/invoke this :jm_update)))
     
 (set jm_update (fn jm_update [this]
         (if (= (this :f_currentRelativeAngle) 0)
             (do
             (var _rotationAnimationInterface (this :f_rotationAnimationInterface))
-            (var _angleIncrementInfo (JR/className (:jm_getAngleInfoP _rotationAnimationInterface)))
-            (var _rotationAnimationInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-            (:jm_setFrame _rotationAnimationInterfaceCompositeInterface (JR/className (_angleIncrementInfo :f_RIGHT_FRAME))))
+            (var _angleIncrementInfo (JR/invoke (JR/invoke _rotationAnimationInterface :jm_getAngleInfoP) :jm_getAngleIncrementInfo))
+            (var _rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+            (JR/invoke _rotationAnimationInterfaceCompositeInterface :jm_setFrame (JR/invoke (_angleIncrementInfo :f_RIGHT_FRAME) :jm_intValue)))
             (if (= (this :f_currentRelativeAngle) 180)
             (do
             (var _rotationAnimationInterface (this :f_rotationAnimationInterface))
-            (var _angleIncrementInfo (JR/className (:jm_getAngleInfoP _rotationAnimationInterface)))
-            (var _rotationAnimationInterfaceCompositeInterface (:jm_getOwnerLayerInterface this))
-            (:jm_setFrame _rotationAnimationInterfaceCompositeInterface (JR/className (_angleIncrementInfo :f_LEFT_FRAME))))))))
+            (var _angleIncrementInfo (JR/invoke (JR/invoke _rotationAnimationInterface :jm_getAngleInfoP) :jm_getAngleIncrementInfo))
+            (var _rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface))
+            (JR/invoke _rotationAnimationInterfaceCompositeInterface :jm_setFrame (JR/invoke (_angleIncrementInfo :f_LEFT_FRAME) :jm_intValue)))))))
 
-(set jproto (table/setproto @{:jm_reverse jm_reverse :jm_update jm_update} LurchAI/jproto))
+(set jproto (table/setproto @{:java-type "LurchRotationAI" :java-interfaces [] :jm_reverse jm_reverse :jm_reverse_0 jm_reverse :jm_update jm_update :jm_update_0 jm_update} LurchAI/jproto))
 
 

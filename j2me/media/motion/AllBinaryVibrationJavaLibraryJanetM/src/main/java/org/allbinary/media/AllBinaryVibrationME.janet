@@ -22,13 +22,13 @@
 (var jm_vibrate nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryVibrationME"} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryVibrationME" :jname "org.allbinary.media.AllBinaryVibrationME"} jproto))
     this))
 
     
 (set jm_vibrate (fn jm_vibrate [this _duration _type _volume]
     nil))
 
-(set jproto @{:jm_vibrate jm_vibrate})
+(set jproto @{:java-type "AllBinaryVibrationME" :java-interfaces [] :jm_vibrate jm_vibrate :jm_vibrate_3 jm_vibrate})
 
 

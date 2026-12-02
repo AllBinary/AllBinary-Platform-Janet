@@ -34,28 +34,25 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LicenseUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "LicenseUtil" :jname "org.allbinary.logic.system.security.licensing.LicenseUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this]
     nil))
     
 (set jm_isRunning (fn jm_isRunning [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_setRunning (fn jm_setRunning [this _running]
     nil))
     
 (set jm_shouldWait (fn jm_shouldWait [this _commandListener]
-    (label jreturn
-        (return jreturn (:jm_isRunning this)))))
+        (JR/invoke this :jm_isRunning)))
 
-(set jproto @{:jm_init jm_init :jm_isRunning jm_isRunning :jm_setRunning jm_setRunning :jm_shouldWait jm_shouldWait})
+(set jproto @{:java-type "LicenseUtil" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_isRunning jm_isRunning :jm_isRunning_0 jm_isRunning :jm_setRunning jm_setRunning :jm_setRunning_1 jm_setRunning :jm_shouldWait jm_shouldWait :types_jm_shouldWait_1 ["Any" "CommandListener" ]  :jm_shouldWait_1 jm_shouldWait})
 
 

@@ -35,44 +35,40 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LicenseInitInfo" :f_id nil :f_serverList nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LicenseInitInfo" :jname "org.allbinary.business.init.LicenseInitInfo" :f_id nil :f_serverList nil} jproto))
     (put this :f_id ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
     (put this :f_serverList (BasicArrayListD/jnew_0))
     this))
     
 (set jm_getLicenseId (fn jm_getLicenseId [this]
-    (label jreturn
-        (return jreturn (this :f_id)))))
+        (this :f_id)))
     
 (set jm_getServer (fn jm_getServer [this _index]
-    (label jreturn
-        (return jreturn (:jm_get (this :f_serverList) _index)))))
+        (JR/invoke (this :f_serverList) :jm_get _index)))
     
 (set jm_getNumberOfServers (fn jm_getNumberOfServers [this]
-    (label jreturn
-        (return jreturn (:jm_size (this :f_serverList))))))
+        (JR/invoke (this :f_serverList) :jm_size)))
     
 (set jm_setLicenseId (fn jm_setLicenseId [this _value]
         (set (this :f_id) _value)))
     
 (set jm_clearServers (fn jm_clearServers [this]
-        (:jm_clear (this :f_serverList))))
+        (JR/invoke (this :f_serverList) :jm_clear)))
     
 (set jm_setServer (fn jm_setServer [this _value _index]
-        (:jm_addAt (this :f_serverList) _index _value)))
+        (JR/invoke (this :f_serverList) :jm_addAt _index _value)))
     
 (set jm_addServer (fn jm_addServer [this _value]
-        (:jm_add (this :f_serverList) _value)))
+        (JR/invoke (this :f_serverList) :jm_add _value)))
     
 (set jm_getServerList (fn jm_getServerList [this]
-    (label jreturn
-        (return jreturn (this :f_serverList)))))
+        (this :f_serverList)))
     
 (set jm_setServerList (fn jm_setServerList [this _servers]
         (if (= (DebugFactory/jm_getInstance) (NoDebug/jm_getInstance))
             (do
             (set (this :f_serverList) _servers)))))
 
-(set jproto @{:jm_getLicenseId jm_getLicenseId :jm_getServer jm_getServer :jm_getNumberOfServers jm_getNumberOfServers :jm_setLicenseId jm_setLicenseId :jm_clearServers jm_clearServers :jm_setServer jm_setServer :jm_addServer jm_addServer :jm_getServerList jm_getServerList :jm_setServerList jm_setServerList})
+(set jproto @{:java-type "LicenseInitInfo" :java-interfaces [] :jm_getLicenseId jm_getLicenseId :jm_getLicenseId_0 jm_getLicenseId :jm_getServer jm_getServer :jm_getServer_1 jm_getServer :jm_getNumberOfServers jm_getNumberOfServers :jm_getNumberOfServers_0 jm_getNumberOfServers :jm_setLicenseId jm_setLicenseId :types_jm_setLicenseId_1 ["Any" "String" ]  :jm_setLicenseId_1 jm_setLicenseId :jm_clearServers jm_clearServers :jm_clearServers_0 jm_clearServers :jm_setServer jm_setServer :types_jm_setServer_2 ["Any" "String" "INT" ]  :jm_setServer_2 jm_setServer :jm_addServer jm_addServer :types_jm_addServer_1 ["Any" "String" ]  :jm_addServer_1 jm_addServer :jm_getServerList jm_getServerList :jm_getServerList_0 jm_getServerList :jm_setServerList jm_setServerList :types_jm_setServerList_1 ["Any" "BasicArrayList" ]  :jm_setServerList_1 jm_setServerList})
 
 

@@ -34,14 +34,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchMotionGestureFactory" :f_LEFT nil :f_RIGHT nil :f_UP nil :f_DOWN nil :f_PRESSED nil :f_RELEASED nil :f_DIAGONAL_DOWN_RIGHT nil :f_DIAGONAL_DOWN_LEFT nil :f_DIAGONAL_UP_RIGHT nil :f_DIAGONAL_UP_LEFT nil :f_SCROLL_UP nil :f_SCROLL_DOWN nil :f_NO_MOTION nil :f_LAST_MOTION nil} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchMotionGestureFactory" :jname "org.allbinary.input.motion.gesture.TouchMotionGestureFactory" :f_LEFT nil :f_RIGHT nil :f_UP nil :f_DOWN nil :f_PRESSED nil :f_RELEASED nil :f_DIAGONAL_DOWN_RIGHT nil :f_DIAGONAL_DOWN_LEFT nil :f_DIAGONAL_UP_RIGHT nil :f_DIAGONAL_UP_LEFT nil :f_SCROLL_UP nil :f_SCROLL_DOWN nil :f_NO_MOTION nil :f_LAST_MOTION nil} jproto))
     
     
     
@@ -73,6 +72,6 @@
         (set (this :f_LAST_MOTION) (MotionGestureInput/jnew_2 (JR/i32 (- _MAX 19)) "Last Motion"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "TouchMotionGestureFactory" :java-interfaces [] })
 
 

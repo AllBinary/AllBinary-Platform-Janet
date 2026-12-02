@@ -24,14 +24,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TimedVectorAnimationFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "TimedVectorAnimationFactory" :jname "org.allbinary.animation.TimedVectorAnimationFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _points _basicColor]
-    (label jreturn
-        (return jreturn (TimedVectorAnimation/jnew_3 _points _basicColor (AnimationBehavior/jm_getInstance))))))
+        (TimedVectorAnimation/jnew_3 _points _basicColor (AnimationBehavior/jm_getInstance))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "TimedVectorAnimationFactory" :java-interfaces ["VectorAnimationFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_2 ["Any" "[" "BasicColor" ]  :jm_getInstance_2 jm_getInstance})
 
 

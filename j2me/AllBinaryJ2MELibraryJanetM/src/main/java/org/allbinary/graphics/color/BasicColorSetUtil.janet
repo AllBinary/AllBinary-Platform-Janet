@@ -33,19 +33,18 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicColorSetUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicColorSetUtil" :jname "org.allbinary.graphics.color.BasicColorSetUtil"} jproto))
     this))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _graphics _basicColor]
-        (:jm_setColor _graphics (:jm_intValue _basicColor))))
+        (JR/invoke _graphics :jm_setColor (JR/invoke _basicColor :jm_intValue))))
     
 (set jm_setBasicColorP3 (fn jm_setBasicColorP3 [this _graphics _basicColor _value]
-        (:jm_setColor _graphics _value)))
+        (JR/invoke _graphics :jm_setColor _value)))
 
-(set jproto @{:jm_setBasicColorP jm_setBasicColorP :jm_setBasicColorP3 jm_setBasicColorP3})
+(set jproto @{:java-type "BasicColorSetUtil" :java-interfaces [] :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_2 ["Any" "Graphics" "BasicColor" ]  :jm_setBasicColorP_2 jm_setBasicColorP :jm_setBasicColorP3 jm_setBasicColorP3 :types_jm_setBasicColorP3_3 ["Any" "Graphics" "BasicColor" "INT" ]  :jm_setBasicColorP3_3 jm_setBasicColorP3})
 
 

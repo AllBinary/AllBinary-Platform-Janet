@@ -33,18 +33,17 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MineWeaponResources" :f_DROP_TEXT_RESOURCE nil :f_DROP_RESOURCE nil :f_DROP_ICON_RESOURCE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MineWeaponResources" :jname "org.allbinary.game.ag.layer.weapon.mine.MineWeaponResources" :f_DROP_TEXT_RESOURCE nil :f_DROP_RESOURCE nil :f_DROP_ICON_RESOURCE nil} jproto))
+    (JR/initReceiver this BasicGameResources/jproto BasicGameResources/jnew_0)
     (put this :f_DROP_TEXT_RESOURCE "/mine_drop_text_20_by_20.png")
     (put this :f_DROP_RESOURCE "/mine_drop_20_by_20.png")
     (put this :f_DROP_ICON_RESOURCE "/mine_drop_icon_20_by_20.png")
-    (JR/superInit this (BasicGameResources/jnew_0))
         (var _ROOT "/mine")
         (var _SMALL "_20_by_20.png")
         (var _MEDIUM _SMALL)
@@ -52,9 +51,9 @@
         (var _SIZE_FIVE _SMALL)
         (var _SIZE_SIX _SMALL)
         (var _SIZE @[_SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX])
-        ((get BasicGameResources/jproto :jm_init) this _ROOT _SIZE)
+        (JR/invokeFrom BasicGameResources/jproto this :jm_init _ROOT _SIZE)
     this))
 
-(set jproto (table/setproto @{} BasicGameResources/jproto))
+(set jproto (table/setproto @{:java-type "MineWeaponResources" :java-interfaces [] } BasicGameResources/jproto))
 
 

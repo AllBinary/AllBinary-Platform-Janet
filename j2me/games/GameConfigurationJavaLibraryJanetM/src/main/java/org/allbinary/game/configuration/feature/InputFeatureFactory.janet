@@ -34,11 +34,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InputFeatureFactory" :f_REMOVE_DUPLICATE_KEY_PRESSES nil :f_INPUT_MAPPING nil :f_MULTI_KEY_PRESS nil :f_SINGLE_KEY_REPEAT_PRESS nil :f_SINGLE_KEY_PRESS nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InputFeatureFactory" :jname "org.allbinary.game.configuration.feature.InputFeatureFactory" :f_REMOVE_DUPLICATE_KEY_PRESSES nil :f_INPUT_MAPPING nil :f_MULTI_KEY_PRESS nil :f_SINGLE_KEY_REPEAT_PRESS nil :f_SINGLE_KEY_PRESS nil} jproto))
     (put this :f_REMOVE_DUPLICATE_KEY_PRESSES (InputFeature/jnew_1 "Remove Duplicate Key Presses"))
     (put this :f_INPUT_MAPPING (InputFeature/jnew_1 "Input Mapping"))
     (put this :f_MULTI_KEY_PRESS (InputFeature/jnew_1 "Multi Key Press"))
@@ -47,14 +46,13 @@
     this))
     
 (set jm_isSingleKeyProcessing (fn jm_isSingleKeyProcessing [this]
-    (label jreturn
         (var _features (Features/jm_getInstance))
-        (if (or (:jm_isFeature _features (this :f_SINGLE_KEY_REPEAT_PRESS)) (:jm_isFeature _features (this :f_SINGLE_KEY_PRESS)))
+        (if (or (JR/invoke _features :jm_isFeature (this :f_SINGLE_KEY_REPEAT_PRESS)) (JR/invoke _features :jm_isFeature (this :f_SINGLE_KEY_PRESS)))
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
 
-(set jproto @{:jm_isSingleKeyProcessing jm_isSingleKeyProcessing})
+(set jproto @{:java-type "InputFeatureFactory" :java-interfaces [] :jm_isSingleKeyProcessing jm_isSingleKeyProcessing :jm_isSingleKeyProcessing_0 jm_isSingleKeyProcessing})
 
 

@@ -25,7 +25,7 @@
 (var jm_waitOnNotify nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FullScreenInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "FullScreenInterface" :jname "org.allbinary.canvas.FullScreenInterface"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_waitOnNotify (fn jm_waitOnNotify [this _wait]
     (error (JR/newException "AbstractMethodError" "waitOnNotify"))))
 
-(set jproto @{:jm_isFullScreenMode jm_isFullScreenMode :jm_setFullScreenMode jm_setFullScreenMode :jm_stopWaiting jm_stopWaiting :jm_waitOnNotify jm_waitOnNotify})
+(set jproto @{:java-type "FullScreenInterface" :java-interfaces [] :jm_isFullScreenMode jm_isFullScreenMode :jm_isFullScreenMode_0 jm_isFullScreenMode :jm_setFullScreenMode jm_setFullScreenMode :jm_setFullScreenMode_1 jm_setFullScreenMode :jm_stopWaiting jm_stopWaiting :jm_stopWaiting_0 jm_stopWaiting :jm_waitOnNotify jm_waitOnNotify :jm_waitOnNotify_1 jm_waitOnNotify})
 
 

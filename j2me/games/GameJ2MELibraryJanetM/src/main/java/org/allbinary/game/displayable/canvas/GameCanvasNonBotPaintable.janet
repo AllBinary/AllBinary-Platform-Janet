@@ -24,15 +24,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameCanvas]
-    (var this (table/setproto @{:jclass "GameCanvasNonBotPaintable" :f_gameCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameCanvasNonBotPaintable" :jname "org.allbinary.game.displayable.canvas.GameCanvasNonBotPaintable" :f_gameCanvas nil} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_gameCanvas) _gameCanvas)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_nonBotPaint (this :f_gameCanvas) _graphics)))
+        (JR/invoke (this :f_gameCanvas) :jm_nonBotPaint _graphics)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "GameCanvasNonBotPaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} Paintable/jproto))
 
 

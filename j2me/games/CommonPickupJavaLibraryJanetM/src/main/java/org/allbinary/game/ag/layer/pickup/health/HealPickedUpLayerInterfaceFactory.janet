@@ -45,22 +45,20 @@
         (set jcell_pickedUpLayerInterfaceFactoryInterface (jnew_0))))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HealPickedUpLayerInterfaceFactory" :f_pool nil} jproto))
+    (var this (JR/constructorTable @{:jclass "HealPickedUpLayerInterfaceFactory" :jname "org.allbinary.game.ag.layer.pickup.health.HealPickedUpLayerInterfaceFactory" :f_pool nil} jproto))
+        (JR/initReceiver this PickedUpLayerInterfaceFactory/jproto PickedUpLayerInterfaceFactory/jnew_3 ((PickedUpLayerTypeFactory/jm_getInstance) :f_HEAL) (IconLayerFactory/jm_getInstance (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get ((HealthResources/jm_getInstance) :f_RESOURCE)) :jm_getInstance 0) 10 10) (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_get ((HealthResources/jm_getInstance) :f_RESOURCE)) :jm_getInstance 0))
     (put this :f_pool (HealLayerCircularStaticPool/jnew_2 (HealLayerFactory/jnew_0) 1))
-        (JR/superInit this (PickedUpLayerInterfaceFactory/jnew_3 ((PickedUpLayerTypeFactory/jm_getInstance) :f_HEAL) (IconLayerFactory/jm_getInstance (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) ((HealthResources/jm_getInstance) :f_RESOURCE))) 10 10) (JR/className (:jm_get (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) ((HealthResources/jm_getInstance) :f_RESOURCE)))))
     this))
     
 (set jm_getTotal (fn jm_getTotal [this]
-    (label jreturn
-        (return jreturn 1))))
+        1))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_pickedUpLayerInterfaceFactoryInterface)))))
+        (jstatic_pickedUpLayerInterfaceFactoryInterface)))
     
 (set jm_process (fn jm_process [this _sourceLayerInterface]
-        (:jm_visit (this :f_pool) _sourceLayerInterface)))
+        (JR/invoke (this :f_pool) :jm_visit _sourceLayerInterface)))
 
-(set jproto (table/setproto @{:jm_getTotal jm_getTotal :jm_process jm_process} PickedUpLayerInterfaceFactory/jproto))
+(set jproto (table/setproto @{:java-type "HealPickedUpLayerInterfaceFactory" :java-interfaces ["PickupProcessorInterface" ] :jm_getTotal jm_getTotal :jm_getTotal_0 jm_getTotal :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryLayer" ]  :jm_process_1 jm_process} PickedUpLayerInterfaceFactory/jproto))
 
 

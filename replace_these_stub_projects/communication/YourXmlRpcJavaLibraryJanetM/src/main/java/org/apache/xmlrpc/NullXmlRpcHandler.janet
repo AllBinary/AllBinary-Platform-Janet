@@ -31,14 +31,13 @@
 (set jsetstatic_NULL_XML_RPC_HANDLER (fn jsetstatic_NULL_XML_RPC_HANDLER [value] (set jcell_NULL_XML_RPC_HANDLER value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullXmlRpcHandler"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullXmlRpcHandler" :jname "org.apache.xmlrpc.NullXmlRpcHandler"} jproto))
     this))
 
     
 (set jm_execute (fn jm_execute [this _method _params]
-    (label jreturn
-        (return jreturn ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))))
+        ((NullUtil/jm_getInstance) :f_NULL_OBJECT)))
 
-(set jproto @{:jm_execute jm_execute})
+(set jproto @{:java-type "NullXmlRpcHandler" :java-interfaces ["XmlRpcHandler" ] :jm_execute jm_execute :types_jm_execute_2 ["Any" "String" "BasicArrayList" ]  :jm_execute_2 jm_execute})
 
 

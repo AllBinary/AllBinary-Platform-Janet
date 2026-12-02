@@ -30,14 +30,13 @@
 (set jsetstatic_NULL_RECORD_COMPARATOR (fn jsetstatic_NULL_RECORD_COMPARATOR [value] (set jcell_NULL_RECORD_COMPARATOR value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullRecordComparator"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullRecordComparator" :jname "org.allbinary.game.configuration.persistance.NullRecordComparator"} jproto))
     this))
 
     
 (set jm_compare (fn jm_compare [this _rec1 _rec2]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_compare jm_compare})
+(set jproto @{:java-type "NullRecordComparator" :java-interfaces ["RecordComparator" ] :jm_compare jm_compare :jm_compare_2 jm_compare})
 
 

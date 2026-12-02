@@ -37,15 +37,14 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerCollisionUtil" :f_collisionProcessor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerCollisionUtil" :jname "org.allbinary.game.collision.LayerCollisionUtil" :f_collisionProcessor nil} jproto))
     
         (var _features (Features/jm_getInstance))
         (var _gameFeatureFactory (GameFeatureFactory/jm_getInstance))
-        (if (and (:jm_isAnyThreed (OpenGLFeatureUtil/jm_getInstance)) (not (:jm_isFeature _features (_gameFeatureFactory :f_COLLISIONS_FORCED_TWO_DIMENSIONAL))))
+        (if (and (JR/invoke (OpenGLFeatureUtil/jm_getInstance) :jm_isAnyThreed) (not (JR/invoke _features :jm_isFeature (_gameFeatureFactory :f_COLLISIONS_FORCED_TWO_DIMENSIONAL))))
             (do
             (set (this :f_collisionProcessor) (CollisionThreedProcessor/jnew_0)))
             (do
@@ -53,9 +52,8 @@
     this))
     
 (set jm_isCollision (fn jm_isCollision [this _myLayer _myLayer2]
-    (label jreturn
-        (return jreturn (:jm_isCollision (this :f_collisionProcessor) _myLayer _myLayer2)))))
+        (JR/invoke (this :f_collisionProcessor) :jm_isCollision _myLayer _myLayer2)))
 
-(set jproto @{:jm_isCollision jm_isCollision})
+(set jproto @{:java-type "LayerCollisionUtil" :java-interfaces [] :jm_isCollision jm_isCollision :types_jm_isCollision_2 ["Any" "AllBinaryLayer" "AllBinaryLayer" ]  :jm_isCollision_2 jm_isCollision})
 
 

@@ -25,7 +25,7 @@
 (var jm_reset nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PriorityRunnable"} jproto))
+    (var this (JR/constructorTable @{:jclass "PriorityRunnable" :jname "org.allbinary.thread.PriorityRunnable"} jproto))
     this))
 
     
@@ -38,6 +38,6 @@
 (set jm_reset (fn jm_reset [this]
     (error (JR/newException "AbstractMethodError" "reset"))))
 
-(set jproto @{:jm_getPriority jm_getPriority :jm_isDone jm_isDone :jm_reset jm_reset})
+(set jproto @{:java-type "PriorityRunnable" :java-interfaces ["Runnable" ] :jm_getPriority jm_getPriority :jm_getPriority_0 jm_getPriority :jm_isDone jm_isDone :jm_isDone_0 jm_isDone :jm_reset jm_reset :jm_reset_0 jm_reset})
 
 

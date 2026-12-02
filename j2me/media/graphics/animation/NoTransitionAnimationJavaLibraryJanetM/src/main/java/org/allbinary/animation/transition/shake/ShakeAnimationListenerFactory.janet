@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShakeAnimationListenerFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ShakeAnimationListenerFactory" :jname "org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (NoShakeAnimationListener/jnew_0)))))
+        (NoShakeAnimationListener/jnew_0)))
 
-(set jproto @{})
+(set jproto @{:java-type "ShakeAnimationListenerFactory" :java-interfaces [] })
 
 

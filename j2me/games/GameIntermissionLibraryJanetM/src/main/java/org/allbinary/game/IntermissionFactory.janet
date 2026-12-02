@@ -31,18 +31,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "IntermissionFactory" :f_START_LEVEL_INTERMISSION_GAME_STATE nil :f_WAIT_LEVEL_INTERMISSION_GAME_STATE nil :f_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE nil :f_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE nil} jproto))
-    (put this :f_START_LEVEL_INTERMISSION_GAME_STATE (:jm_createGameState (GameStateFactory/jm_getInstance) "START_LEVEL_INTERMISSION_GAME_STATE"))
-    (put this :f_WAIT_LEVEL_INTERMISSION_GAME_STATE (:jm_createGameState (GameStateFactory/jm_getInstance) "WAIT_LEVEL_INTERMISSION_GAME_STATE"))
-    (put this :f_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE (:jm_createGameState (GameStateFactory/jm_getInstance) "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE"))
-    (put this :f_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE (:jm_createGameState (GameStateFactory/jm_getInstance) "SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE"))
+    (var this (JR/constructorTable @{:jclass "IntermissionFactory" :jname "org.allbinary.game.IntermissionFactory" :f_START_LEVEL_INTERMISSION_GAME_STATE nil :f_WAIT_LEVEL_INTERMISSION_GAME_STATE nil :f_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE nil :f_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE nil} jproto))
+    (put this :f_START_LEVEL_INTERMISSION_GAME_STATE (JR/invoke (GameStateFactory/jm_getInstance) :jm_createGameState "START_LEVEL_INTERMISSION_GAME_STATE"))
+    (put this :f_WAIT_LEVEL_INTERMISSION_GAME_STATE (JR/invoke (GameStateFactory/jm_getInstance) :jm_createGameState "WAIT_LEVEL_INTERMISSION_GAME_STATE"))
+    (put this :f_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE (JR/invoke (GameStateFactory/jm_getInstance) :jm_createGameState "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE"))
+    (put this :f_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE (JR/invoke (GameStateFactory/jm_getInstance) :jm_createGameState "SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE"))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "IntermissionFactory" :java-interfaces [] })
 
 

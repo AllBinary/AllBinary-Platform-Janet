@@ -30,13 +30,13 @@
 (set jsetstatic_NULL_OPENGL_IMAGE_FACTORY (fn jsetstatic_NULL_OPENGL_IMAGE_FACTORY [value] (set jcell_NULL_OPENGL_IMAGE_FACTORY value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLImageFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLImageFactory" :jname "org.allbinary.image.opengles.OpenGLImageFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _image _bitmapFactory _textureFactory]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "OpenGLImageFactory" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_3 ["Any" "Image" "PlatformBitmapBaseFactory" "PlatformTextureBaseFactory" ]  :jm_getInstance_3 jm_getInstance})
 
 

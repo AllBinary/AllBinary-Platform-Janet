@@ -32,14 +32,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GenericTrackingLayerCircularStaticPool"} jproto))
-    (JR/superInit this (AllBinaryLayerCircularPool/jnew_0))
+    (var this (JR/constructorTable @{:jclass "GenericTrackingLayerCircularStaticPool" :jname "org.allbinary.game.tracking.GenericTrackingLayerCircularStaticPool"} jproto))
+    (JR/initReceiver this AllBinaryLayerCircularPool/jproto AllBinaryLayerCircularPool/jnew_0)
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto (table/setproto @{} AllBinaryLayerCircularPool/jproto))
+(set jproto (table/setproto @{:java-type "GenericTrackingLayerCircularStaticPool" :java-interfaces [] } AllBinaryLayerCircularPool/jproto))
 
 

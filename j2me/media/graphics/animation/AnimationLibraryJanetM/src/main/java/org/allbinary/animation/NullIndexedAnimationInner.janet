@@ -25,13 +25,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullIndexedAnimationInner"} jproto))
-        (JR/superInit this (NullIndexedAnimation/jnew_1 (IndexedAnimationBehavior/jnew_2 1 250)))
+    (var this (JR/constructorTable @{:jclass "NullIndexedAnimationInner" :jname "org.allbinary.animation.NullIndexedAnimationInner"} jproto))
+        (JR/initReceiver this NullIndexedAnimation/jproto NullIndexedAnimation/jnew_1 (IndexedAnimationBehavior/jnew_2 1 250))
     this))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
     nil))
 
-(set jproto (table/setproto @{:jm_paintXY jm_paintXY} NullIndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "NullIndexedAnimationInner" :java-interfaces [] :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY} NullIndexedAnimation/jproto))
 
 

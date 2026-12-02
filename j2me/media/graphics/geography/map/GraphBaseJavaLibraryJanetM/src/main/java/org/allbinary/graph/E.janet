@@ -3,6 +3,8 @@
 
 (import ../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(defn- E/jnew_0 [& args] (JR/call jfile "./E" "jnew_0" args))
+(defn- E/jstatic_e [& args] (JR/call jfile "./E" "jstatic_e" args))
 
 # Java class E
 (var jproto nil)
@@ -18,14 +20,13 @@
 (set jsetstatic_e (fn jsetstatic_e [value] (set jcell_e value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "E"} jproto))
+    (var this (JR/constructorTable @{:jclass "E" :jname "org.allbinary.graph.E"} jproto))
     this))
 
     
 (set jm_newInstance (fn jm_newInstance [this]
-    (label jreturn
-        (return jreturn (jstatic_e)))))
+        (jstatic_e)))
 
-(set jproto @{:jm_newInstance jm_newInstance})
+(set jproto @{:java-type "E" :java-interfaces [] :jm_newInstance jm_newInstance :jm_newInstance_0 jm_newInstance})
 
 

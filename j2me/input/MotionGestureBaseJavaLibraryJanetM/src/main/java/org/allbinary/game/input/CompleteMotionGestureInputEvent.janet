@@ -31,34 +31,32 @@
 
     
 (set jnew_2 (fn jnew_2 [_name _motionGestureInput]
-    (var this (table/setproto @{:jclass "CompleteMotionGestureInputEvent" :f_logUtil nil :f_name nil :f_motionGestureInput nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CompleteMotionGestureInputEvent" :jname "org.allbinary.game.input.CompleteMotionGestureInputEvent" :f_logUtil nil :f_name nil :f_motionGestureInput nil} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _motionGestureInput)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_name ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
     (put this :f_motionGestureInput ((TouchMotionGestureFactory/jm_getInstance) :f_NO_MOTION))
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _motionGestureInput))
-        (:jm_setName this _name)
+        (JR/invoke this :jm_setName _name)
         (try
             (do
-            (:jm_setMotionGestureInput this _motionGestureInput))
-            ([_e] (do
+            (JR/invoke this :jm_setMotionGestureInput _motionGestureInput))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this "InputToGameKeyEventAction" _e))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this "InputToGameKeyEventAction" _e))))
     this))
     
 (set jm_setName (fn jm_setName [this _name]
         (set (this :f_name) _name)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_setMotionGestureInput (fn jm_setMotionGestureInput [this _motionGestureInput]
         (set (this :f_motionGestureInput) _motionGestureInput)))
     
 (set jm_getMotionGestureInput (fn jm_getMotionGestureInput [this]
-    (label jreturn
-        (return jreturn (this :f_motionGestureInput)))))
+        (this :f_motionGestureInput)))
 
-(set jproto (table/setproto @{:jm_setName jm_setName :jm_getName jm_getName :jm_setMotionGestureInput jm_setMotionGestureInput :jm_getMotionGestureInput jm_getMotionGestureInput} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "CompleteMotionGestureInputEvent" :java-interfaces ["CompleteMotionGestureInputInterface" ] :jm_setName jm_setName :types_jm_setName_1 ["Any" "String" ]  :jm_setName_1 jm_setName :jm_getName jm_getName :jm_getName_0 jm_getName :jm_setMotionGestureInput jm_setMotionGestureInput :types_jm_setMotionGestureInput_1 ["Any" "MotionGestureInput" ]  :jm_setMotionGestureInput_1 jm_setMotionGestureInput :jm_getMotionGestureInput jm_getMotionGestureInput :jm_getMotionGestureInput_0 jm_getMotionGestureInput} AllBinaryEventObject/jproto))
 
 

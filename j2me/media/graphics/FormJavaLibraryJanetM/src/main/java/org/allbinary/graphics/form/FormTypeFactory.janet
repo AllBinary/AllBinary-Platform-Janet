@@ -34,7 +34,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FormTypeFactory" :f_UNK nil :f_NULL_FORM_TYPE nil :f_TEMP_HORIZONTAL_FORM nil :f_HORIZONTAL_FORM nil :f_VERTICAL_CENTER_FORM nil} jproto))
+    (var this (JR/constructorTable @{:jclass "FormTypeFactory" :jname "org.allbinary.graphics.form.FormTypeFactory" :f_UNK nil :f_NULL_FORM_TYPE nil :f_TEMP_HORIZONTAL_FORM nil :f_HORIZONTAL_FORM nil :f_VERTICAL_CENTER_FORM nil} jproto))
     (put this :f_UNK "Unknown FormType")
     (put this :f_NULL_FORM_TYPE (FormType/jnew_1 ((StringUtil/jm_getInstance) :f_NULL_STRING)))
     (put this :f_TEMP_HORIZONTAL_FORM (FormType/jnew_1 "TempHorizontal"))
@@ -44,20 +44,18 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getFormType (fn jm_getFormType [this]
-    (label jreturn
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
         (var _formType nil)
-        (if (:jm_isPortrait _displayInfo)
+        (if (JR/invoke _displayInfo :jm_isPortrait)
             (do
             (set _formType (this :f_VERTICAL_CENTER_FORM)))
             (do
             (set _formType (this :f_HORIZONTAL_FORM))))
-        (return jreturn _formType))))
+        _formType))
 
-(set jproto @{:jm_getFormType jm_getFormType})
+(set jproto @{:java-type "FormTypeFactory" :java-interfaces [] :jm_getFormType jm_getFormType :jm_getFormType_0 jm_getFormType})
 
 

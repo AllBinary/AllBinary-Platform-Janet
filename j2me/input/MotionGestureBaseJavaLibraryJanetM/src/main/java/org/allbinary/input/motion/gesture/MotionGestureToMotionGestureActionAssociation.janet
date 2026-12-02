@@ -27,7 +27,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_list _commandAction]
-    (var this (table/setproto @{:jclass "MotionGestureToMotionGestureActionAssociation" :f_list nil :f_motionGestureAction nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MotionGestureToMotionGestureActionAssociation" :jname "org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation" :f_list nil :f_motionGestureAction nil} jproto))
     
     
         (set (this :f_list) _list)
@@ -35,23 +35,21 @@
     this))
     
 (set jm_getMotionGesture (fn jm_getMotionGesture [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
     
 (set jm_setMotionGestures (fn jm_setMotionGestures [this _list]
         (set (this :f_list) _list)))
     
 (set jm_getCommandAction (fn jm_getCommandAction [this]
-    (label jreturn
-        (return jreturn (this :f_motionGestureAction)))))
+        (this :f_motionGestureAction)))
     
 (set jm_setMotionGestureAction (fn jm_setMotionGestureAction [this _commandAction]
         (set (this :f_motionGestureAction) _commandAction)))
     
 (set jm_isMotionGestureArrayEquals (fn jm_isMotionGestureArrayEquals [this _aList]
     (label jreturn
-        (var _size (:jm_size _aList))
-        (if (not= (:jm_size (this :f_list)) _size)
+        (var _size (JR/invoke _aList :jm_size))
+        (if (not= (JR/invoke (this :f_list) :jm_size) _size)
             (do
             (return jreturn false)))
         (do
@@ -64,6 +62,6 @@
                 (do (set _i (JR/i32 (- _i 1))))))
         (return jreturn true))))
 
-(set jproto @{:jm_getMotionGesture jm_getMotionGesture :jm_setMotionGestures jm_setMotionGestures :jm_getCommandAction jm_getCommandAction :jm_setMotionGestureAction jm_setMotionGestureAction :jm_isMotionGestureArrayEquals jm_isMotionGestureArrayEquals})
+(set jproto @{:java-type "MotionGestureToMotionGestureActionAssociation" :java-interfaces [] :jm_getMotionGesture jm_getMotionGesture :jm_getMotionGesture_0 jm_getMotionGesture :jm_setMotionGestures jm_setMotionGestures :types_jm_setMotionGestures_1 ["Any" "BasicArrayList" ]  :jm_setMotionGestures_1 jm_setMotionGestures :jm_getCommandAction jm_getCommandAction :jm_getCommandAction_0 jm_getCommandAction :jm_setMotionGestureAction jm_setMotionGestureAction :types_jm_setMotionGestureAction_1 ["Any" "CompleteMotionGestureInputEvent" ]  :jm_setMotionGestureAction_1 jm_setMotionGestureAction :jm_isMotionGestureArrayEquals jm_isMotionGestureArrayEquals :types_jm_isMotionGestureArrayEquals_1 ["Any" "BasicArrayList" ]  :jm_isMotionGestureArrayEquals_1 jm_isMotionGestureArrayEquals})
 
 

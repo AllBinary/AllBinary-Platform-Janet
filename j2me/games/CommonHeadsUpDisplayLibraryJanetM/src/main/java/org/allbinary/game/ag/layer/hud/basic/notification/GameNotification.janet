@@ -39,7 +39,7 @@
 (set jsetstatic_NULL_GAME_NOTIFICATION_EVENT (fn jsetstatic_NULL_GAME_NOTIFICATION_EVENT [value] (set jcell_NULL_GAME_NOTIFICATION_EVENT value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameNotification" :f_stringList nil :f_timeList nil :f_colorList nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameNotification" :jname "org.allbinary.game.ag.layer.hud.basic.notification.GameNotification" :f_stringList nil :f_timeList nil :f_colorList nil} jproto))
     (put this :f_stringList (BasicArrayListD/jnew_0))
     (put this :f_timeList (BasicArrayListD/jnew_0))
     (put this :f_colorList (BasicArrayListD/jnew_0))
@@ -47,21 +47,20 @@
 
     
 (set jm_add (fn jm_add [this _string _seconds _basicColor]
-        (if (not (:jm_contains (this :f_stringList) _string))
+        (if (not (JR/invoke (this :f_stringList) :jm_contains _string))
             (do
-            (:jm_add (this :f_stringList) _string)
-            (:jm_add (this :f_timeList) _seconds)
-            (:jm_add (this :f_colorList) _basicColor)))))
+            (JR/invoke (this :f_stringList) :jm_add _string)
+            (JR/invoke (this :f_timeList) :jm_add _seconds)
+            (JR/invoke (this :f_colorList) :jm_add _basicColor)))))
     
 (set jm_clear (fn jm_clear [this]
-        (:jm_clear (this :f_stringList))
-        (:jm_clear (this :f_timeList))
-        (:jm_clear (this :f_colorList))))
+        (JR/invoke (this :f_stringList) :jm_clear)
+        (JR/invoke (this :f_timeList) :jm_clear)
+        (JR/invoke (this :f_colorList) :jm_clear)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn (:jm_size (this :f_stringList))))))
+        (JR/invoke (this :f_stringList) :jm_size)))
 
-(set jproto @{:jm_add jm_add :jm_clear jm_clear :jm_getSize jm_getSize})
+(set jproto @{:java-type "GameNotification" :java-interfaces [] :jm_add jm_add :types_jm_add_3 ["Any" "String" "Integer" "BasicColor" ]  :jm_add_3 jm_add :jm_clear jm_clear :jm_clear_0 jm_clear :jm_getSize jm_getSize :jm_getSize_0 jm_getSize})
 
 

@@ -24,15 +24,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_runnableCanvas]
-    (var this (table/setproto @{:jclass "RunnableCanvasRefreshHelper" :f_runnableCanvas nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RunnableCanvasRefreshHelper" :jname "org.allbinary.canvas.RunnableCanvasRefreshHelper" :f_runnableCanvas nil} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     
-    (JR/superInit this (Processor/jnew_0))
         (set (this :f_runnableCanvas) _runnableCanvas)
     this))
     
 (set jm_process (fn jm_process [this]
-        (:jm_repaint (this :f_runnableCanvas))))
+        (JR/invoke (this :f_runnableCanvas) :jm_repaint)))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "RunnableCanvasRefreshHelper" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

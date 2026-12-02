@@ -22,9 +22,9 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShakeEvent"} jproto))
+    (var this (JR/constructorTable @{:jclass "ShakeEvent" :jname "org.allbinary.animation.transition.shake.ShakeEvent"} jproto))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "ShakeEvent" :java-interfaces [] })
 
 

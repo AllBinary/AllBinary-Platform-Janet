@@ -12,14 +12,13 @@
 
     
 (set jnew_1 (fn jnew_1 [_animationBehavior]
-    (var this (table/setproto @{:jclass "NullIndexedAnimation"} jproto))
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
+    (var this (JR/constructorTable @{:jclass "NullIndexedAnimation" :jname "org.allbinary.animation.NullIndexedAnimation"} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     this))
     
 (set jm_getAnimationSize (fn jm_getAnimationSize [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto (table/setproto @{:jm_getAnimationSize jm_getAnimationSize} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "NullIndexedAnimation" :java-interfaces [] :jm_getAnimationSize jm_getAnimationSize :jm_getAnimationSize_0 jm_getAnimationSize} IndexedAnimation/jproto))
 
 

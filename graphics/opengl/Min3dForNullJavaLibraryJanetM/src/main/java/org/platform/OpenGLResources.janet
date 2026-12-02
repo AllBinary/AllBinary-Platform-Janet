@@ -26,13 +26,12 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLResources"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLResources" :jname "org.platform.OpenGLResources"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_init (fn jm_init [this]
     nil))
@@ -55,6 +54,6 @@
 (set jm_getPackageName (fn jm_getPackageName [this]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto @{:jm_init jm_init :jm_isExcluded jm_isExcluded :jm_getIdentifier jm_getIdentifier :jm_openRawResource jm_openRawResource :jm_openRawResourceFromName jm_openRawResourceFromName :jm_getResourceAsStream jm_getResourceAsStream :jm_getPackageName jm_getPackageName})
+(set jproto @{:java-type "OpenGLResources" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_isExcluded jm_isExcluded :types_jm_isExcluded_1 ["Any" "String" ]  :jm_isExcluded_1 jm_isExcluded :jm_getIdentifier jm_getIdentifier :types_jm_getIdentifier_3 ["Any" "String" "String" "String" ]  :jm_getIdentifier_3 jm_getIdentifier :jm_openRawResource jm_openRawResource :jm_openRawResource_1 jm_openRawResource :jm_openRawResourceFromName jm_openRawResourceFromName :types_jm_openRawResourceFromName_1 ["Any" "String" ]  :jm_openRawResourceFromName_1 jm_openRawResourceFromName :jm_getResourceAsStream jm_getResourceAsStream :types_jm_getResourceAsStream_1 ["Any" "String" ]  :jm_getResourceAsStream_1 jm_getResourceAsStream :jm_getPackageName jm_getPackageName :jm_getPackageName_0 jm_getPackageName})
 
 

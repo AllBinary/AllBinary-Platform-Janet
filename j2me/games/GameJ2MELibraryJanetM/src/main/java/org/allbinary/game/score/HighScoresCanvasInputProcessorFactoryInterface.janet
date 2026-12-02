@@ -22,13 +22,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoresCanvasInputProcessorFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresCanvasInputProcessorFactoryInterface" :jname "org.allbinary.game.score.HighScoresCanvasInputProcessorFactoryInterface"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _highScoresCanvas]
     (error (JR/newException "AbstractMethodError" "getInstance"))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "HighScoresCanvasInputProcessorFactoryInterface" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_1 ["Any" "HighScoresCanvas" ]  :jm_getInstance_1 jm_getInstance})
 
 

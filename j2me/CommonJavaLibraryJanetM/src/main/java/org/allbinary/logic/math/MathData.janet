@@ -33,11 +33,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MathData" :f_EQUALS nil :f_PLUS nil :f_GREATER_THAN nil :f_MINUS nil :f_DIVIDE nil :f_MULTIPLY nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MathData" :jname "org.allbinary.logic.math.MathData" :f_EQUALS nil :f_PLUS nil :f_GREATER_THAN nil :f_MINUS nil :f_DIVIDE nil :f_MULTIPLY nil} jproto))
     
     (put this :f_PLUS "+")
     (put this :f_GREATER_THAN ">")
@@ -51,6 +50,6 @@
         (set (this :f_MULTIPLY) ((CommonPhoneStrings/jm_getInstance) :f_STAR))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "MathData" :java-interfaces [] })
 
 

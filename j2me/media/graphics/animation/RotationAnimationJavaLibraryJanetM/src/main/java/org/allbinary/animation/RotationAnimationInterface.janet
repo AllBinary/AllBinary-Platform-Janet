@@ -15,6 +15,7 @@
 
 (import ../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../org/allbinary/direction/DirectionalInterface :as DirectionalInterface)
 (import ./IndexedAnimationInterface :as IndexedAnimationInterface)
 
 # Java class RotationAnimationInterface
@@ -25,7 +26,7 @@
 (var jm_previousRotation nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RotationAnimationInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "RotationAnimationInterface" :jname "org.allbinary.animation.RotationAnimationInterface"} jproto))
     this))
 
     
@@ -38,6 +39,6 @@
 (set jm_previousRotation (fn jm_previousRotation [this]
     (error (JR/newException "AbstractMethodError" "previousRotation"))))
 
-(set jproto @{:jm_getAngleInfoP jm_getAngleInfoP :jm_nextRotation jm_nextRotation :jm_previousRotation jm_previousRotation})
+(set jproto @{:java-type "RotationAnimationInterface" :java-interfaces ["IndexedAnimationInterface" "DirectionalInterface" ] :jm_getAngleInfoP jm_getAngleInfoP :jm_getAngleInfoP_0 jm_getAngleInfoP :jm_nextRotation jm_nextRotation :jm_nextRotation_0 jm_nextRotation :jm_previousRotation jm_previousRotation :jm_previousRotation_0 jm_previousRotation})
 
 

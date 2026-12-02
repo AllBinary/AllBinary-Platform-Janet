@@ -25,10 +25,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_layer]
-    (var this (table/setproto @{:jclass "MiddleRelativeLayerRelationship"} jproto))
-        (JR/superInit this (RelativeLayerRelationship/jnew_3 _layer (:jm_createXY (PointFactory/jm_getInstance) (:jm_getHalfWidth _layer) (:jm_getHalfHeight _layer)) (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance))))
+    (var this (JR/constructorTable @{:jclass "MiddleRelativeLayerRelationship" :jname "org.allbinary.layer.relationship.MiddleRelativeLayerRelationship"} jproto))
+        (JR/initReceiver this RelativeLayerRelationship/jproto RelativeLayerRelationship/jnew_3 _layer (JR/invoke (PointFactory/jm_getInstance) :jm_createXY (JR/invoke _layer :jm_getHalfWidth) (JR/invoke _layer :jm_getHalfHeight)) (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))
     this))
 
-(set jproto (table/setproto @{} RelativeLayerRelationship/jproto))
+(set jproto (table/setproto @{:java-type "MiddleRelativeLayerRelationship" :java-interfaces [] } RelativeLayerRelationship/jproto))
 
 

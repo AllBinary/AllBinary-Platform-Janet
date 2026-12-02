@@ -24,7 +24,7 @@
 (var jm_onDeleteLayerManagerEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerManagerEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerManagerEventListenerInterface" :jname "org.allbinary.layer.event.LayerManagerEventListenerInterface"} jproto))
     this))
 
     
@@ -34,6 +34,6 @@
 (set jm_onDeleteLayerManagerEvent (fn jm_onDeleteLayerManagerEvent [this _layerManagerEvent]
     (error (JR/newException "AbstractMethodError" "onDeleteLayerManagerEvent"))))
 
-(set jproto @{:jm_onCreateLayerManagerEvent jm_onCreateLayerManagerEvent :jm_onDeleteLayerManagerEvent jm_onDeleteLayerManagerEvent})
+(set jproto @{:java-type "LayerManagerEventListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onCreateLayerManagerEvent jm_onCreateLayerManagerEvent :types_jm_onCreateLayerManagerEvent_1 ["Any" "LayerManagerEvent" ]  :jm_onCreateLayerManagerEvent_1 jm_onCreateLayerManagerEvent :jm_onDeleteLayerManagerEvent jm_onDeleteLayerManagerEvent :types_jm_onDeleteLayerManagerEvent_1 ["Any" "LayerManagerEvent" ]  :jm_onDeleteLayerManagerEvent_1 jm_onDeleteLayerManagerEvent})
 
 

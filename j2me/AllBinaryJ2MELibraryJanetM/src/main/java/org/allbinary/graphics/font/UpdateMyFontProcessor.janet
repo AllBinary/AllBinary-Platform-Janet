@@ -24,15 +24,15 @@
 
     
 (set jnew_1 (fn jnew_1 [_keyValueDrawCharArray]
-    (var this (table/setproto @{:jclass "UpdateMyFontProcessor" :f_updateMeasurementProcessor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "UpdateMyFontProcessor" :jname "org.allbinary.graphics.font.UpdateMyFontProcessor" :f_updateMeasurementProcessor nil} jproto))
+    (JR/initReceiver this MyFontProcessor/jproto MyFontProcessor/jnew_0)
     
-    (JR/superInit this (MyFontProcessor/jnew_0))
         (set (this :f_updateMeasurementProcessor) _keyValueDrawCharArray)
     this))
     
 (set jm_process (fn jm_process [this _graphics]
-        (:jm_updateMeasurement (this :f_updateMeasurementProcessor) _graphics)))
+        (JR/invoke (this :f_updateMeasurementProcessor) :jm_updateMeasurement _graphics)))
 
-(set jproto (table/setproto @{:jm_process jm_process} MyFontProcessor/jproto))
+(set jproto (table/setproto @{:java-type "UpdateMyFontProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "Graphics" ]  :jm_process_1 jm_process} MyFontProcessor/jproto))
 
 

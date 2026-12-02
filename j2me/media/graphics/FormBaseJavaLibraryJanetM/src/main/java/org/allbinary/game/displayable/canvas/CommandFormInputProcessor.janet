@@ -48,59 +48,57 @@
 
     
 (set jnew_4 (fn jnew_4 [_gameKeyEventList _playerInputId _gameCanvas _form]
-    (var this (table/setproto @{:jclass "CommandFormInputProcessor" :f_MOTION_GESTURE_SOURCE_ID 0 :f_CLICK_DELAY 0 :f_clickTimeHelper nil :f_DOUBLE_CLICK_DELAY 0 :f_doubleClickTimeHelper nil :f_isSingleKeyProcessing false :f_form nil :f_hasPressed false :f_PROCESS_COMMAND nil :f_NAME_LABEL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommandFormInputProcessor" :jname "org.allbinary.game.displayable.canvas.CommandFormInputProcessor" :f_MOTION_GESTURE_SOURCE_ID 0 :f_CLICK_DELAY 0 :f_clickTimeHelper nil :f_DOUBLE_CLICK_DELAY 0 :f_doubleClickTimeHelper nil :f_isSingleKeyProcessing false :f_form nil :f_hasPressed false :f_PROCESS_COMMAND nil :f_NAME_LABEL nil} jproto))
+        (JR/initReceiver this BasicMenuInputProcessor/jproto BasicMenuInputProcessor/jnew_3 _gameKeyEventList _playerInputId _gameCanvas)
     (put this :f_MOTION_GESTURE_SOURCE_ID ((GameKeyEventFactory/jm_getInstance) :f_MOTION_GESTURE_SOURCE_ID))
     (put this :f_CLICK_DELAY 150)
     (put this :f_clickTimeHelper (TimeDelayHelper/jnew_1 (this :f_CLICK_DELAY)))
     (put this :f_DOUBLE_CLICK_DELAY 1200)
     (put this :f_doubleClickTimeHelper (TimeDelayHelper/jnew_1 (this :f_DOUBLE_CLICK_DELAY)))
-    (put this :f_isSingleKeyProcessing (:jm_isSingleKeyProcessing (InputFeatureFactory/jm_getInstance)))
+    (put this :f_isSingleKeyProcessing (JR/invoke (InputFeatureFactory/jm_getInstance) :jm_isSingleKeyProcessing))
     
     (put this :f_hasPressed false)
     (put this :f_PROCESS_COMMAND "processCommand")
     (put this :f_NAME_LABEL " ScrollSelectionForm: ")
-        (JR/superInit this (BasicMenuInputProcessor/jnew_3 _gameKeyEventList _playerInputId _gameCanvas))
         (set (this :f_form) _form)
     this))
     
 (set jm_processInput (fn jm_processInput [this _key]
-    (label jreturn
         (if (or (or (or (= _key (Canvas/jstatic_LEFT)) (= _key (Canvas/jstatic_RIGHT))) (= _key (Canvas/jstatic_UP))) (= _key (Canvas/jstatic_DOWN)))
             (do
-            (:jm_add (PrimaryPlayerQueueFactory/jm_getInstance) (SelectSound/jm_getInstance))
-            (:jm_processInputKey (this :f_form) _key)
-            (return jreturn 1))
+            (JR/invoke (PrimaryPlayerQueueFactory/jm_getInstance) :jm_add (SelectSound/jm_getInstance))
+            (JR/invoke (this :f_form) :jm_processInputKey _key)
+            (break 1))
             (if (= _key (Canvas/jstatic_FIRE))
             (do
-            (:jm_add (PrimaryPlayerQueueFactory/jm_getInstance) (SelectSound/jm_getInstance))
-            (return jreturn (:jm_processCommand this)))))
-        (return jreturn 0))))
+            (JR/invoke (PrimaryPlayerQueueFactory/jm_getInstance) :jm_add (SelectSound/jm_getInstance))
+            (break (JR/invoke this :jm_processCommand)))))
+        (break 0)))
     
 (set jm_processCommand (fn jm_processCommand [this]
-    (label jreturn
         (var _commandCurrentSelectionForm (this :f_form))
-        (var _command (:jm_getSelectedCommand _commandCurrentSelectionForm))
-        (JR/className (this :f_logUtil))
+        (var _command (JR/invoke _commandCurrentSelectionForm :jm_getSelectedCommand))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke _command :jm_toString) this (this :f_PROCESS_COMMAND))
         (var _features (Features/jm_getInstance))
         (var _openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
-        (if (and (and (SWTUtil/jstatic_isSWT) (:jm_isFeature _features (_openGLFeatureFactory :f_OPENGL))) (not= _command ((GameCommandsFactory/jm_getInstance) :f_EXIT_COMMAND)))
+        (if (and (and (SWTUtil/jstatic_isSWT) (JR/invoke _features :jm_isFeature (_openGLFeatureFactory :f_OPENGL))) (not= _command ((GameCommandsFactory/jm_getInstance) :f_EXIT_COMMAND)))
             (do
-            (:jm_run (CommandRunnable/jnew_2 this _command)))
+            (JR/invoke (CommandRunnable/jnew_2 this _command) :jm_run))
             (do
-            (:jm_runTask (PrimaryThreadPool/jm_getInstance) (CommandRunnable/jnew_2 this _command))))
+            (JR/invoke (PrimaryThreadPool/jm_getInstance) :jm_runTask (CommandRunnable/jnew_2 this _command))))
         (if (= _command ((GameCommandsFactory/jm_getInstance) :f_QUIT_COMMAND))
             (do
-            (return jreturn (JR/i32 (- 1))))
+            (break (JR/i32 (- 1))))
             (do
-            (return jreturn 1))))))
+            (break 1)))))
     
 (set jm_processInputList (fn jm_processInputList [this]
     (label jreturn
         (try
             (do
-            (var _motionInputsIndex (:jm_processMotionInputs this))
-            (var _list (:jm_getGameKeyEventList this))
-            (var _size (:jm_size _list))
+            (var _motionInputsIndex (JR/invoke this :jm_processMotionInputs))
+            (var _list (JR/invoke this :jm_getGameKeyEventList))
+            (var _size (JR/invoke _list :jm_size))
             (var _key 0)
             (var _gameKeyEvent nil)
             (do
@@ -109,62 +107,61 @@
                 (while (and (not jbreak) (< _index _size))
                     (label jcontinue
                 (set _gameKeyEvent ((_list :f_objectArray) _index))
-                (set _key (:jm_getKey _gameKeyEvent))
-                (if (not= (:jm_getSourceId _gameKeyEvent) (this :f_MOTION_GESTURE_SOURCE_ID))
+                (set _key (JR/invoke _gameKeyEvent :jm_getKey))
+                (if (not= (JR/invoke _gameKeyEvent :jm_getSourceId) (this :f_MOTION_GESTURE_SOURCE_ID))
                     (do
-                    (if (= (:jm_processInput this _key) 1)
+                    (if (= (JR/invoke this :jm_processInput _key) 1)
                         (do
                         (do (set jbreak true) (return jcontinue)))))))
                     (unless jbreak (set _index (JR/i32 (+ _index 1))))))
-            (:jm_clear this)
+            (JR/invoke this :jm_clear)
             (if (or (> _size 0) (>= _motionInputsIndex 0))
                 (do
                 (return jreturn 1))
                 (do
                 (return jreturn (JR/i32 (- 1))))))
-            ([_e] (do
-            (JR/className (this :f_logUtil))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_gameInputStrings) :f_PROCESS_INPUT) _e)
             (return jreturn (JR/i32 (- 1)))))))))
     
 (set jm_processMotionInputs (fn jm_processMotionInputs [this]
-    (label jreturn
-        (var _lastIndex (JR/i32 (- (JR/className (this :f_motionGestureEventList)) 1)))
+        (var _lastIndex (JR/i32 (- (JR/invoke (this :f_motionGestureEventList) :jm_size) 1)))
         (if (>= _lastIndex 0)
             (do
             (var _motionGestureEvent (((this :f_motionGestureEventList) :f_objectArray) _lastIndex))
-            (:jm_processMotionInput this _motionGestureEvent)))
-        (JR/className (this :f_motionGestureEventList))
-        (return jreturn _lastIndex))))
+            (JR/invoke this :jm_processMotionInput _motionGestureEvent)))
+        (JR/invoke (this :f_motionGestureEventList) :jm_clear)
+        _lastIndex))
     
 (set jm_processMotionInput (fn jm_processMotionInput [this _motionGestureEvent]
         (var _touchMotionGestureFactory (TouchMotionGestureFactory/jm_getInstance))
-        (var _motionGestureInput (:jm_getMotionGesture _motionGestureEvent))
+        (var _motionGestureInput (JR/invoke _motionGestureEvent :jm_getMotionGesture))
         (if (= _motionGestureInput (_touchMotionGestureFactory :f_RELEASED))
             (do
-            (var _point (:jm_getCurrentPoint _motionGestureEvent))
-            (if (:jm_isInForm (this :f_form) _point)
+            (var _point (JR/invoke _motionGestureEvent :jm_getCurrentPoint))
+            (if (JR/invoke (this :f_form) :jm_isInForm _point)
                 (do
-                (var _index (:jm_getSelectedIndexForPoint (this :f_form) _point))
+                (var _index (JR/invoke (this :f_form) :jm_getSelectedIndexForPoint _point))
                 (if (not= _index (JR/i32 (- 1)))
                     (do
-                    (:jm_add (PrimaryPlayerQueueFactory/jm_getInstance) (SelectSound/jm_getInstance))
-                    (if (= _index (:jm_getSelectedIndex (this :f_form)))
+                    (JR/invoke (PrimaryPlayerQueueFactory/jm_getInstance) :jm_add (SelectSound/jm_getInstance))
+                    (if (= _index (JR/invoke (this :f_form) :jm_getSelectedIndex))
                         (do
-                        (if (:jm_isTimeTNT (this :f_clickTimeHelper))
+                        (if (JR/invoke (this :f_clickTimeHelper) :jm_isTimeTNT)
                             (do
-                            (:jm_processCommand this))))
+                            (JR/invoke this :jm_processCommand))))
                         (do
-                        (:jm_setSelectedIndex (this :f_form) _index))))
+                        (JR/invoke (this :f_form) :jm_setSelectedIndex _index))))
                     (do
                     nil))))
             (if (this :f_hasPressed)
                 (do
-                (if (not (:jm_isTimeTNT (this :f_doubleClickTimeHelper)))
+                (if (not (JR/invoke (this :f_doubleClickTimeHelper) :jm_isTimeTNT))
                     (do
-                    (JR/className (this :f_logUtil))
-                    (:jm_processCommand this)))
+                    (JR/invoke (this :f_logUtil) :jm_putF "Double Press" this ((this :f_gameInputStrings) :f_PROCESS_MOTION_INPUT))
+                    (JR/invoke this :jm_processCommand)))
                 (set ((this :f_doubleClickTimeHelper) :f_delay) (this :f_DOUBLE_CLICK_DELAY))
-                (:jm_setStartTimeTNT (this :f_doubleClickTimeHelper))))
+                (JR/invoke (this :f_doubleClickTimeHelper) :jm_setStartTimeTNT)))
             (set (this :f_hasPressed) false))
             (if (= _motionGestureInput (_touchMotionGestureFactory :f_PRESSED))
             (do
@@ -172,9 +169,8 @@
             (set (this :f_hasPressed) true))))))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) ((get BasicMenuInputProcessor/jproto :jm_toString) this)) (this :f_NAME_LABEL)) (:jm_toString (this :f_form))))))))
+        (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/invokeFrom BasicMenuInputProcessor/jproto this :jm_toString)) :jm_append (this :f_NAME_LABEL)) :jm_append (JR/invoke (this :f_form) :jm_toString)) :jm_toString)))
 
-(set jproto (table/setproto @{:jm_processInput jm_processInput :jm_processCommand jm_processCommand :jm_processInputList jm_processInputList :jm_processMotionInputs jm_processMotionInputs :jm_processMotionInput jm_processMotionInput :jm_toString jm_toString} BasicMenuInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "CommandFormInputProcessor" :java-interfaces [] :jm_processInput jm_processInput :jm_processInput_1 jm_processInput :jm_processCommand jm_processCommand :jm_processCommand_0 jm_processCommand :jm_processInputList jm_processInputList :jm_processInputList_0 jm_processInputList :jm_processMotionInputs jm_processMotionInputs :jm_processMotionInputs_0 jm_processMotionInputs :jm_processMotionInput jm_processMotionInput :types_jm_processMotionInput_1 ["Any" "MotionGestureEvent" ]  :jm_processMotionInput_1 jm_processMotionInput :jm_toString jm_toString :jm_toString_0 jm_toString} BasicMenuInputProcessor/jproto))
 
 

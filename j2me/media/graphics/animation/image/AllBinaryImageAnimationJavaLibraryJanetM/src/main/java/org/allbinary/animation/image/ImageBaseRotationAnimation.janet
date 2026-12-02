@@ -36,45 +36,40 @@
 
     
 (set jnew_4 (fn jnew_4 [_image _angleInfo _totalAngle _animationBehavior]
-    (var this (table/setproto @{:jclass "ImageBaseRotationAnimation" :f_image nil :f_anchor 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageBaseRotationAnimation" :jname "org.allbinary.animation.image.ImageBaseRotationAnimation" :f_image nil :f_anchor 0} jproto))
+        (JR/initReceiver this RotationAnimation/jproto RotationAnimation/jnew_3 _angleInfo (CircularIndexUtil/jm_createInstance (JR/idiv _totalAngle (JR/invoke (JR/invoke _angleInfo :jm_getAngleIncrementInfo) :jm_getAngleIncrement))) _animationBehavior)
     
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
-        (JR/superInit this (RotationAnimation/jnew_3 _angleInfo (CircularIndexUtil/jm_createInstance (JR/idiv _totalAngle (JR/className (:jm_getAngleIncrementInfo _angleInfo)))) _animationBehavior))
         (set (this :f_image) _image)
     this))
     
 (set jm_getAnimationSize (fn jm_getAnimationSize [this]
-    (label jreturn
-        (return jreturn (:jm_getSize this)))))
+        (JR/invoke this :jm_getSize)))
     
 (set jm_setSequence (fn jm_setSequence [this _sequence]
     nil))
     
 (set jm_getSequence (fn jm_getSequence [this]
-    (label jreturn
-        (return jreturn (PrimitiveIntUtil/jm_getArrayInstance)))))
+        (PrimitiveIntUtil/jm_getArrayInstance)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_drawImage _graphics (this :f_image) _x _y (this :f_anchor))))
+        (JR/invoke _graphics :jm_drawImage (this :f_image) _x _y (this :f_anchor))))
     
 (set jm_getImage (fn jm_getImage [this]
-    (label jreturn
-        (return jreturn (this :f_image)))))
+        (this :f_image)))
     
 (set jm_getWidth (fn jm_getWidth [this]
-    (label jreturn
-        (return jreturn (:jm_getWidth (this :f_image))))))
+        (JR/invoke (this :f_image) :jm_getWidth)))
     
 (set jm_getHeight (fn jm_getHeight [this]
-    (label jreturn
-        (return jreturn (:jm_getHeight (this :f_image))))))
+        (JR/invoke (this :f_image) :jm_getHeight)))
     
 (set jm_close (fn jm_close [this]
-        (:jm_disposeImage (DisposalUtil/jm_getInstance) (this :f_image))))
+        (JR/invoke (DisposalUtil/jm_getInstance) :jm_disposeImage (this :f_image))))
     
 (set jm_finalize (fn jm_finalize [this]
-        (:jm_disposeImage (DisposalUtil/jm_getInstance) (this :f_image))))
+        (JR/invoke (DisposalUtil/jm_getInstance) :jm_disposeImage (this :f_image))))
 
-(set jproto (table/setproto @{:jm_getAnimationSize jm_getAnimationSize :jm_setSequence jm_setSequence :jm_getSequence jm_getSequence :jm_paintXY jm_paintXY :jm_getImage jm_getImage :jm_getWidth jm_getWidth :jm_getHeight jm_getHeight :jm_close jm_close :jm_finalize jm_finalize} RotationAnimation/jproto))
+(set jproto (table/setproto @{:java-type "ImageBaseRotationAnimation" :java-interfaces [] :jm_getAnimationSize jm_getAnimationSize :jm_getAnimationSize_0 jm_getAnimationSize :jm_setSequence jm_setSequence :jm_setSequence_1 jm_setSequence :jm_getSequence jm_getSequence :jm_getSequence_0 jm_getSequence :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_getImage jm_getImage :jm_getImage_0 jm_getImage :jm_getWidth jm_getWidth :jm_getWidth_0 jm_getWidth :jm_getHeight jm_getHeight :jm_getHeight_0 jm_getHeight :jm_close jm_close :jm_close_0 jm_close :jm_finalize jm_finalize :jm_finalize_0 jm_finalize} RotationAnimation/jproto))
 
 

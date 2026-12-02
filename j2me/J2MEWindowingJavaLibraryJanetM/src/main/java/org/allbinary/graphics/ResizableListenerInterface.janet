@@ -22,13 +22,13 @@
 (var jm_onResizable nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResizableListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ResizableListenerInterface" :jname "org.allbinary.graphics.ResizableListenerInterface"} jproto))
     this))
 
     
 (set jm_onResizable (fn jm_onResizable [this _isResizable]
     (error (JR/newException "AbstractMethodError" "onResizable"))))
 
-(set jproto @{:jm_onResizable jm_onResizable})
+(set jproto @{:java-type "ResizableListenerInterface" :java-interfaces [] :jm_onResizable jm_onResizable :jm_onResizable_1 jm_onResizable})
 
 

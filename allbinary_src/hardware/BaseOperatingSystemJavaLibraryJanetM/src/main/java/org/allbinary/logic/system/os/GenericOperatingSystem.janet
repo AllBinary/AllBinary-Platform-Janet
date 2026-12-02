@@ -38,7 +38,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GenericOperatingSystem" :f_osName nil :f_osArch nil :f_osVersion nil :f_characterSet nil :f_scalable false} jproto))
+    (var this (JR/constructorTable @{:jclass "GenericOperatingSystem" :jname "org.allbinary.logic.system.os.GenericOperatingSystem" :f_osName nil :f_osArch nil :f_osVersion nil :f_characterSet nil :f_scalable false} jproto))
     
     
     
@@ -47,74 +47,64 @@
         (var _systemProperties (SystemProperties/jm_getInstance))
         (var _stringValidationUtil (StringValidationUtil/jm_getInstance))
         (var _EMPTY_STRING ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
-        (if (:jm_isEmpty _stringValidationUtil (:jm_getName _systemProperties))
+        (if (JR/invoke _stringValidationUtil :jm_isEmpty (JR/invoke _systemProperties :jm_getName))
             (do
             (set (this :f_osName) _EMPTY_STRING))
             (do
-            (set (this :f_osName) (:jm_getName _systemProperties))))
-        (if (:jm_isEmpty _stringValidationUtil (:jm_getArch _systemProperties))
+            (set (this :f_osName) (JR/invoke _systemProperties :jm_getName))))
+        (if (JR/invoke _stringValidationUtil :jm_isEmpty (JR/invoke _systemProperties :jm_getArch))
             (do
             (set (this :f_osArch) _EMPTY_STRING))
             (do
-            (set (this :f_osArch) (:jm_getArch _systemProperties))))
-        (if (:jm_isEmpty _stringValidationUtil (:jm_getVersion _systemProperties))
+            (set (this :f_osArch) (JR/invoke _systemProperties :jm_getArch))))
+        (if (JR/invoke _stringValidationUtil :jm_isEmpty (JR/invoke _systemProperties :jm_getVersion))
             (do
             (set (this :f_osVersion) _EMPTY_STRING))
             (do
-            (set (this :f_osVersion) (:jm_getVersion _systemProperties))))
+            (set (this :f_osVersion) (JR/invoke _systemProperties :jm_getVersion))))
     this))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_osName)))))
+        (this :f_osName)))
     
 (set jm_getVersion (fn jm_getVersion [this]
-    (label jreturn
-        (return jreturn (this :f_osVersion)))))
+        (this :f_osVersion)))
     
 (set jm_getArch (fn jm_getArch [this]
-    (label jreturn
-        (return jreturn (this :f_osArch)))))
+        (this :f_osArch)))
     
 (set jm_getCharacterSet (fn jm_getCharacterSet [this]
-    (label jreturn
-        (return jreturn (this :f_characterSet)))))
+        (this :f_characterSet)))
     
 (set jm_isOverScan (fn jm_isOverScan [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getOverScanXPercent (fn jm_getOverScanXPercent [this]
-    (label jreturn
-        (return jreturn 100))))
+        100))
     
 (set jm_getOverScanYPercent (fn jm_getOverScanYPercent [this]
-    (label jreturn
-        (return jreturn 100))))
+        100))
     
 (set jm_isScalable (fn jm_isScalable [this]
-    (label jreturn
-        (return jreturn (this :f_scalable)))))
+        (this :f_scalable)))
     
 (set jm_isAutoHide (fn jm_isAutoHide [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _NEW_LINE ((CommonSeps/jm_getInstance) :f_NEW_LINE))
         (var _osBuffer (StringMaker/jnew_0))
-        (:jm_append _osBuffer "Operating System Info: \n")
-        (:jm_append _osBuffer (:jm_getName this))
-        (:jm_append _osBuffer _NEW_LINE)
-        (:jm_append _osBuffer (:jm_getArch this))
-        (:jm_append _osBuffer _NEW_LINE)
-        (:jm_append _osBuffer (:jm_getVersion this))
-        (:jm_append _osBuffer _NEW_LINE)
-        (:jm_append _osBuffer (:jm_toString_1 (StringUtil/jm_getInstance) (:jm_getCharacterSet this)))
-        (:jm_append _osBuffer _NEW_LINE)
-        (return jreturn (:jm_toString _osBuffer)))))
+        (JR/invoke _osBuffer :jm_append "Operating System Info: \n")
+        (JR/invoke _osBuffer :jm_append (JR/invoke this :jm_getName))
+        (JR/invoke _osBuffer :jm_append _NEW_LINE)
+        (JR/invoke _osBuffer :jm_append (JR/invoke this :jm_getArch))
+        (JR/invoke _osBuffer :jm_append _NEW_LINE)
+        (JR/invoke _osBuffer :jm_append (JR/invoke this :jm_getVersion))
+        (JR/invoke _osBuffer :jm_append _NEW_LINE)
+        (JR/invoke _osBuffer :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (JR/invoke this :jm_getCharacterSet)))
+        (JR/invoke _osBuffer :jm_append _NEW_LINE)
+        (JR/invoke _osBuffer :jm_toString)))
 
-(set jproto @{:jm_getName jm_getName :jm_getVersion jm_getVersion :jm_getArch jm_getArch :jm_getCharacterSet jm_getCharacterSet :jm_isOverScan jm_isOverScan :jm_getOverScanXPercent jm_getOverScanXPercent :jm_getOverScanYPercent jm_getOverScanYPercent :jm_isScalable jm_isScalable :jm_isAutoHide jm_isAutoHide :jm_toString jm_toString})
+(set jproto @{:java-type "GenericOperatingSystem" :java-interfaces ["OperatingSystemInterface" ] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getVersion jm_getVersion :jm_getVersion_0 jm_getVersion :jm_getArch jm_getArch :jm_getArch_0 jm_getArch :jm_getCharacterSet jm_getCharacterSet :jm_getCharacterSet_0 jm_getCharacterSet :jm_isOverScan jm_isOverScan :jm_isOverScan_0 jm_isOverScan :jm_getOverScanXPercent jm_getOverScanXPercent :jm_getOverScanXPercent_0 jm_getOverScanXPercent :jm_getOverScanYPercent jm_getOverScanYPercent :jm_getOverScanYPercent_0 jm_getOverScanYPercent :jm_isScalable jm_isScalable :jm_isScalable_0 jm_isScalable :jm_isAutoHide jm_isAutoHide :jm_isAutoHide_0 jm_isAutoHide :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

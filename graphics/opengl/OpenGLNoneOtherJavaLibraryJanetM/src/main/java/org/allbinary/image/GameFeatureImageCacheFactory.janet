@@ -26,20 +26,19 @@
 (var jm_releaseAll nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameFeatureImageCacheFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFeatureImageCacheFactory" :jname "org.allbinary.image.GameFeatureImageCacheFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (ImageCacheFactory/jm_getInstance)))))
+        (ImageCacheFactory/jm_getInstance)))
     
 (set jm_init (fn jm_init []
         (ImageCacheFactory/jm_init)))
     
 (set jm_releaseAll (fn jm_releaseAll []
-        (:jm_releaseAll (ImageCacheFactory/jm_getInstance))))
+        (JR/invoke (ImageCacheFactory/jm_getInstance) :jm_releaseAll)))
 
-(set jproto @{})
+(set jproto @{:java-type "GameFeatureImageCacheFactory" :java-interfaces [] })
 
 

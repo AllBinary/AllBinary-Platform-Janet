@@ -23,7 +23,7 @@
 (var jm_setPickupBehavior nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PickupCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PickupCompositeInterface" :jname "org.allbinary.game.layer.pickup.PickupCompositeInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_setPickupBehavior (fn jm_setPickupBehavior [this _pickupBehavior]
     (error (JR/newException "AbstractMethodError" "setPickupBehavior"))))
 
-(set jproto @{:jm_getPickupBehavior jm_getPickupBehavior :jm_setPickupBehavior jm_setPickupBehavior})
+(set jproto @{:java-type "PickupCompositeInterface" :java-interfaces [] :jm_getPickupBehavior jm_getPickupBehavior :jm_getPickupBehavior_0 jm_getPickupBehavior :jm_setPickupBehavior jm_setPickupBehavior :types_jm_setPickupBehavior_1 ["Any" "PickupBehavior" ]  :jm_setPickupBehavior_1 jm_setPickupBehavior})
 
 

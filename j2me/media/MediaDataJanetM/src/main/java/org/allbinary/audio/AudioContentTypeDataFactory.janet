@@ -32,11 +32,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AudioContentTypeDataFactory" :f_MIME_AUDIO_TONE nil :f_MIME_AUDIO_AMR nil :f_MIME_AUDIO_AMR_WB nil :f_MIME_AUDIO_WAV nil :f_MIME_AUDIO_MIDI nil :f_MIME_AUDIO_SP_MIDI nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AudioContentTypeDataFactory" :jname "org.allbinary.audio.AudioContentTypeDataFactory" :f_MIME_AUDIO_TONE nil :f_MIME_AUDIO_AMR nil :f_MIME_AUDIO_AMR_WB nil :f_MIME_AUDIO_WAV nil :f_MIME_AUDIO_MIDI nil :f_MIME_AUDIO_SP_MIDI nil} jproto))
     (put this :f_MIME_AUDIO_TONE (AudioContentTypeData/jnew_1 "audio/x-tone-seq"))
     (put this :f_MIME_AUDIO_AMR (AudioContentTypeData/jnew_1 "audio/amr"))
     (put this :f_MIME_AUDIO_AMR_WB (AudioContentTypeData/jnew_1 "audio/amr-wb"))
@@ -45,6 +44,6 @@
     (put this :f_MIME_AUDIO_SP_MIDI (AudioContentTypeData/jnew_1 "audio/sp-midi"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "AudioContentTypeDataFactory" :java-interfaces [] })
 
 

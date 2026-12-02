@@ -27,26 +27,26 @@
 (var jm_init nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLOptions"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLOptions" :jname "org.allbinary.graphics.opengles.OpenGLOptions"} jproto))
     this))
 
     
 (set jm_init (fn jm_init [this]
         (var _openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
-        (if (:jm_isFeature (Features/jm_getInstance) (_openGLFeatureFactory :f_OPENGL_OPTIONS))
+        (if (JR/invoke (Features/jm_getInstance) :jm_isFeature (_openGLFeatureFactory :f_OPENGL_OPTIONS))
             (do
             (var _openGLMultipleList (BasicArrayListD/jnew_0))
-            (:jm_add _openGLMultipleList (_openGLFeatureFactory :f_OPENGL))
-            (JR/className (GameFeatureChoiceGroups/jm_getMultipleInstance))
+            (JR/invoke _openGLMultipleList :jm_add (_openGLFeatureFactory :f_OPENGL))
+            (JR/invoke (GameFeatureChoiceGroups/jm_getMultipleInstance) :jm_add "OpenGL (Complete Restart)" _openGLMultipleList)
             (var _openGLVersionSelectorMultipleList (BasicArrayListD/jnew_0))
-            (:jm_add _openGLVersionSelectorMultipleList (_openGLFeatureFactory :f_OPENGL_AUTO_SELECT))
-            (:jm_add _openGLVersionSelectorMultipleList (_openGLFeatureFactory :f_OPENGL_MINIMUM))
-            (JR/className (GameFeatureChoiceGroups/jm_getExclusiveInstance))
+            (JR/invoke _openGLVersionSelectorMultipleList :jm_add (_openGLFeatureFactory :f_OPENGL_AUTO_SELECT))
+            (JR/invoke _openGLVersionSelectorMultipleList :jm_add (_openGLFeatureFactory :f_OPENGL_MINIMUM))
+            (JR/invoke (GameFeatureChoiceGroups/jm_getExclusiveInstance) :jm_add "OpenGL Version Selector" _openGLVersionSelectorMultipleList)
             (var _openGLImageColorMultipleList (BasicArrayListD/jnew_0))
-            (:jm_add _openGLImageColorMultipleList (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444))
-            (:jm_add _openGLImageColorMultipleList (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_8888))
-            (JR/className (GameFeatureChoiceGroups/jm_getExclusiveInstance))))))
+            (JR/invoke _openGLImageColorMultipleList :jm_add (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_4444))
+            (JR/invoke _openGLImageColorMultipleList :jm_add (_openGLFeatureFactory :f_IMAGE_COLOR_DEPTH_8888))
+            (JR/invoke (GameFeatureChoiceGroups/jm_getExclusiveInstance) :jm_add "OpenGL Image Color RGBA" _openGLImageColorMultipleList)))))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "OpenGLOptions" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init})
 
 

@@ -22,13 +22,13 @@
 (var jm_getLifeInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LifeInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LifeInterfaceCompositeInterface" :jname "org.allbinary.game.ag.life.LifeInterfaceCompositeInterface"} jproto))
     this))
 
     
 (set jm_getLifeInterface (fn jm_getLifeInterface [this]
     (error (JR/newException "AbstractMethodError" "getLifeInterface"))))
 
-(set jproto @{:jm_getLifeInterface jm_getLifeInterface})
+(set jproto @{:java-type "LifeInterfaceCompositeInterface" :java-interfaces [] :jm_getLifeInterface jm_getLifeInterface :jm_getLifeInterface_0 jm_getLifeInterface})
 
 

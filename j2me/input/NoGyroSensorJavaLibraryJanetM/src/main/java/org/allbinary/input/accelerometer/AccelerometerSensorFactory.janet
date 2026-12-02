@@ -35,29 +35,28 @@
 (set jsetstatic_allBinaryAccelerometerSensor (fn jsetstatic_allBinaryAccelerometerSensor [value] (set jcell_allBinaryAccelerometerSensor value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AccelerometerSensorFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "AccelerometerSensorFactory" :jname "org.allbinary.input.accelerometer.AccelerometerSensorFactory"} jproto))
     this))
 
     
 (set jm_init (fn jm_init []
         (var _features (Features/jm_getInstance))
         (var _sensorFeatureFactory (SensorFeatureFactory/jm_getInstance))
-        (if (:jm_isFeature _features (_sensorFeatureFactory :f_ORIENTATION_SENSORS))
+        (if (JR/invoke _features :jm_isFeature (_sensorFeatureFactory :f_ORIENTATION_SENSORS))
             (do
             (error (JR/newException "Exception" "No Orientation Sensors")))
-            (if (:jm_isFeature _features (_sensorFeatureFactory :f_SIMULATED_ORIENTATION_SENSORS))
+            (if (JR/invoke _features :jm_isFeature (_sensorFeatureFactory :f_SIMULATED_ORIENTATION_SENSORS))
             (do
             (error (JR/newException "Exception" "No Simulation Sensors")))
-            (if (:jm_isFeature _features (_sensorFeatureFactory :f_NO_ORIENTATION))
+            (if (JR/invoke _features :jm_isFeature (_sensorFeatureFactory :f_NO_ORIENTATION))
             (do
             (set jcell_allBinaryAccelerometerSensor (NoAccelerometerSensor/jnew_0)))
             (do
             (error (JR/newException "Exception" "Not Such SensorFeature"))))))))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_allBinaryAccelerometerSensor)))))
+        (jstatic_allBinaryAccelerometerSensor)))
 
-(set jproto @{})
+(set jproto @{:java-type "AccelerometerSensorFactory" :java-interfaces [] })
 
 

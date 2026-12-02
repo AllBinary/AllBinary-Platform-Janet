@@ -35,34 +35,32 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameNotificationEventHandler" :f_enabled false} jproto))
+    (var this (JR/constructorTable @{:jclass "GameNotificationEventHandler" :jname "org.allbinary.game.layer.hud.event.GameNotificationEventHandler" :f_enabled false} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     (put this :f_enabled true)
-    (JR/superInit this (BasicEventHandler/jnew_0))
     this))
     
 (set jm_removeAllListeners (fn jm_removeAllListeners [this]
         (var _eventListenerInterface (NullEventListener/jstatic_NULL_EVENT_LISTENER))
         (var _list (this :f_eventListenerInterfaceList))
-        (if (> (:jm_size _list) 0)
+        (if (> (JR/invoke _list :jm_size) 0)
             (do
             (set _eventListenerInterface ((_list :f_objectArray) 0))))
-        ((get BasicEventHandler/jproto :jm_removeAllListeners) this)
+        (JR/invokeFrom BasicEventHandler/jproto this :jm_removeAllListeners)
         (if (not= _eventListenerInterface (NullEventListener/jstatic_NULL_EVENT_LISTENER))
             (do
-            (:jm_addListenerInterface this _eventListenerInterface)))))
+            (JR/invoke this :jm_addListenerInterface _eventListenerInterface)))))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_process (fn jm_process [this _eventObject _eventListenerInterface]
-    (label jreturn
         (if (not (this :f_enabled))
             (do
-            (return jreturn)))
+            (break)))
         (var _gameNotificationListenerInterface _eventListenerInterface)
-        (:jm_onGameNotificationEvent _gameNotificationListenerInterface _eventObject))))
+        (JR/invoke _gameNotificationListenerInterface :jm_onGameNotificationEvent _eventObject)))
 
-(set jproto (table/setproto @{:jm_removeAllListeners jm_removeAllListeners :jm_process jm_process} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "GameNotificationEventHandler" :java-interfaces [] :jm_removeAllListeners jm_removeAllListeners :jm_removeAllListeners_0 jm_removeAllListeners :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryEventObject" "EventListenerInterface" ]  :jm_process_2 jm_process} BasicEventHandler/jproto))
 
 

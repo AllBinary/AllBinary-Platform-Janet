@@ -22,13 +22,13 @@
 (var jm_init nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DemoSetup"} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoSetup" :jname "org.allbinary.game.midlet.DemoSetup"} jproto))
     this))
 
     
 (set jm_init (fn jm_init [this _gameMidlet]
     nil))
 
-(set jproto @{:jm_init jm_init})
+(set jproto @{:java-type "DemoSetup" :java-interfaces [] :jm_init jm_init :types_jm_init_1 ["Any" "GameMidlet" ]  :jm_init_1 jm_init})
 
 

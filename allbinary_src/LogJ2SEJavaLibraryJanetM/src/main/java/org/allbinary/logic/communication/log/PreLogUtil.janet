@@ -39,7 +39,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PreLogUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "PreLogUtil" :jname "org.allbinary.logic.communication.log.PreLogUtil"} jproto))
     this))
     
 (set jm_put (fn jm_put [_specialMessage _anyType _functionName]
@@ -47,21 +47,21 @@
     
 (set jm_putOE (fn jm_putOE [_specialMessage _anyType _functionName _exception]
         (var _className ((CommonStrings/jm_getInstance) :f_EMPTY))
-        (if (not (nil? (JR/className _anyType)))
+        (if (not (nil? (JR/invoke (JR/classOf _anyType) :jm_getName)))
             (do
-            (set _className (JR/className _anyType))))
-        (var _message (:jm_get (LogFormatUtil/jm_getInstance) _className _functionName _specialMessage _exception))
-        (prin (JR/str (jstatic_LOG_SUCCESS)))
+            (set _className (JR/invoke (JR/classOf _anyType) :jm_getName))))
+        (var _message (JR/invoke (LogFormatUtil/jm_getInstance) :jm_get _className _functionName _specialMessage _exception))
+        (prin (jstatic_LOG_SUCCESS))
         (print _message)))
     
 (set jm_putS (fn jm_putS [_specialMessage _className _functionName]
         (jm_putSE _specialMessage _className _functionName ((NullUtil/jm_getInstance) :f_NULL_OBJECT))))
     
 (set jm_putSE (fn jm_putSE [_specialMessage _className _functionName _exception]
-        (var _message (:jm_get (LogFormatUtil/jm_getInstance) _className _functionName _specialMessage _exception))
-        (prin (JR/str (jstatic_LOG_SUCCESS)))
+        (var _message (JR/invoke (LogFormatUtil/jm_getInstance) :jm_get _className _functionName _specialMessage _exception))
+        (prin (jstatic_LOG_SUCCESS))
         (print _message)))
 
-(set jproto @{})
+(set jproto @{:java-type "PreLogUtil" :java-interfaces [] })
 
 

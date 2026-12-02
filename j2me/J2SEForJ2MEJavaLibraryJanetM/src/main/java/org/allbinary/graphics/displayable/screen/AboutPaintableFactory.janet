@@ -34,17 +34,16 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AboutPaintableFactory" :f_paintableArray nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AboutPaintableFactory" :jname "org.allbinary.graphics.displayable.screen.AboutPaintableFactory" :f_paintableArray nil} jproto))
     (put this :f_paintableArray @[(NullPaintable/jm_getInstance)])
         (var _INFO @["Built with the" "AllBinary Platform" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) "Comments or Questions:" "support@allbinary.com"])
         (var _DEVELOPERS @["Developed By:" "Travis Berthelot"])
-        (set (this :f_paintableArray) (:jm_getPaintableArrayInstance (AboutPaintable/jm_getInstance _INFO _DEVELOPERS)))
+        (set (this :f_paintableArray) (JR/invoke (AboutPaintable/jm_getInstance _INFO _DEVELOPERS) :jm_getPaintableArrayInstance))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "AboutPaintableFactory" :java-interfaces [] })
 
 

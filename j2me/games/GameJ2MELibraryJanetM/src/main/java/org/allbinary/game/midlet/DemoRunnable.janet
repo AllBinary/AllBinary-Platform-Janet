@@ -33,7 +33,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_demoGameMidlet]
-    (var this (table/setproto @{:jclass "DemoRunnable" :f_logUtil nil :f_commonStrings nil :f_demoGameMidlet nil :f_startDemoGameMidletEvent nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DemoRunnable" :jname "org.allbinary.game.midlet.DemoRunnable" :f_logUtil nil :f_commonStrings nil :f_demoGameMidlet nil :f_startDemoGameMidletEvent nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -45,17 +45,17 @@
 (set jm_run (fn jm_run [this]
         (try
             (do
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_START_LABEL)) "GameCanvasRunnableInterface")) this ((this :f_commonStrings) :f_RUN))
-            (:jm_commandAction (this :f_demoGameMidlet) ((MyCommandsFactory/jm_getInstance) :f_SET_DISPLAYABLE) (ProgressCanvasFactory/jm_getInstance))
-            (:jm_setGameCanvasRunnableInterface (this :f_demoGameMidlet) (:jm_createDemoGameCanvasRunnableInterface (this :f_demoGameMidlet)))
-            (:jm_demoSetup (this :f_demoGameMidlet))
-            (:jm_fireEvent (DemoGameMidletEventHandler/jm_getInstance) (this :f_startDemoGameMidletEvent))
-            (:jm_startGameCanvasRunnableInterface (this :f_demoGameMidlet))
-            (:jm_postDemoSetup (this :f_demoGameMidlet))
-            (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_END_RUNNABLE) this ((this :f_commonStrings) :f_RUN)))
-            ([_e] (do
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_append "GameCanvasRunnableInterface") :jm_toString) this ((this :f_commonStrings) :f_RUN))
+            (JR/invoke (this :f_demoGameMidlet) :jm_commandAction ((MyCommandsFactory/jm_getInstance) :f_SET_DISPLAYABLE) (ProgressCanvasFactory/jm_getInstance))
+            (JR/invoke (this :f_demoGameMidlet) :jm_setGameCanvasRunnableInterface (JR/invoke (this :f_demoGameMidlet) :jm_createDemoGameCanvasRunnableInterface))
+            (JR/invoke (this :f_demoGameMidlet) :jm_demoSetup)
+            (JR/invoke (DemoGameMidletEventHandler/jm_getInstance) :jm_fireEvent (this :f_startDemoGameMidletEvent))
+            (JR/invoke (this :f_demoGameMidlet) :jm_startGameCanvasRunnableInterface)
+            (JR/invoke (this :f_demoGameMidlet) :jm_postDemoSetup)
+            (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_END_RUNNABLE) this ((this :f_commonStrings) :f_RUN)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_RUN) _e))))))
 
-(set jproto @{:jm_run jm_run})
+(set jproto @{:java-type "DemoRunnable" :java-interfaces ["Runnable" ] :jm_run jm_run :jm_run_0 jm_run})
 
 

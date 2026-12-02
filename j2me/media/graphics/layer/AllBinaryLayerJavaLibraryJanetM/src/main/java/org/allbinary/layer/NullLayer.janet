@@ -33,17 +33,16 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullLayer"} jproto))
-        (JR/superInit this (Layer/jnew_2 0 0))
+    (var this (JR/constructorTable @{:jclass "NullLayer" :jname "org.allbinary.layer.NullLayer"} jproto))
+        (JR/initReceiver this Layer/jproto Layer/jnew_2 0 0)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
     nil))
 
-(set jproto (table/setproto @{:jm_paint jm_paint} Layer/jproto))
+(set jproto (table/setproto @{:java-type "NullLayer" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} Layer/jproto))
 
 

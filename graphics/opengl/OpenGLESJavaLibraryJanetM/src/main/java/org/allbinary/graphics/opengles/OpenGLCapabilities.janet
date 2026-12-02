@@ -36,11 +36,6 @@
 (defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
 (import ../../../../java/lang/Integer :as Integer)
 (defn- OpenGLFeatureFactory/jm_getInstance [& args] (JR/call jfile "./OpenGLFeatureFactory" "jm_getInstance" args))
-(defn- GL10/jstatic_GL_VERSION [& args] (JR/call jfile "./GL10" "jstatic_GL_VERSION" args))
-(defn- GL10/jstatic_GL_RENDERER [& args] (JR/call jfile "./GL10" "jstatic_GL_RENDERER" args))
-(defn- GL10/jstatic_GL_VENDOR [& args] (JR/call jfile "./GL10" "jstatic_GL_VENDOR" args))
-(defn- GL10/jstatic_GL_EXTENSIONS [& args] (JR/call jfile "./GL10" "jstatic_GL_EXTENSIONS" args))
-(defn- GL10/jstatic_GL_MAX_TEXTURE_SIZE [& args] (JR/call jfile "./GL10" "jstatic_GL_MAX_TEXTURE_SIZE" args))
 
 # Java class OpenGLCapabilities
 (var jproto nil)
@@ -217,7 +212,7 @@
                 (:jm_append _stringBuffer " is not on")
                 (PreLogUtil/jm_put (:jm_toString _stringBuffer) this _METHOD_NAME)
                 (:jm_setImageFactory _openGLImageSpecificFactory (OpenGLESGL10ImageFactory/jnew_0))))
-            (var _maxTextureSizeArray (array/new-filled 1 0))
+            (var _maxTextureSizeArray (JR/tagArray "I" (array/new-filled 1 0)))
             (:jm_glGetIntegerv _gl (GL10/jstatic_GL_MAX_TEXTURE_SIZE) _maxTextureSizeArray 0)
             (set (this :f_maxTextureSize) (_maxTextureSizeArray 0))
             (set (this :f_initialized) true))

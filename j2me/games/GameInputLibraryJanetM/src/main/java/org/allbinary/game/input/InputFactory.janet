@@ -39,19 +39,18 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InputFactory" :f_logUtil nil :f_commonStrings nil :f_KEY_CODE_LABEL nil :f_DEVICE_ID_LABEL nil :f_MAX 0 :f_inputIntegerArray nil :f_NO_INPUT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InputFactory" :jname "org.allbinary.game.input.InputFactory" :f_logUtil nil :f_commonStrings nil :f_KEY_CODE_LABEL nil :f_DEVICE_ID_LABEL nil :f_MAX 0 :f_inputIntegerArray nil :f_NO_INPUT nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_KEY_CODE_LABEL "KeyCode: ")
     (put this :f_DEVICE_ID_LABEL "DeviceId: ")
-    (put this :f_MAX (:jm_getMin (SmallIntegerSingletonFactory/jm_getInstance)))
+    (put this :f_MAX (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_getMin))
     (put this :f_inputIntegerArray (array/new-filled (this :f_MAX) nil))
     (put this :f_NO_INPUT (Input/jnew_2 0 ((this :f_commonStrings) :f_UNKNOWN)))
         (var _size (length (this :f_inputIntegerArray)))
@@ -68,16 +67,15 @@
     
 (set jm_getInstanceById (fn jm_getInstanceById [this _id]
     (var _id _id)
-    (label jreturn
         (if (< _id 0)
             (do
             (set _id (JR/i32 (- _id)))))
         (if (> _id (length (this :f_inputIntegerArray)))
             (do
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (StringMaker/jnew_0) "Warning id: ") _id)) this ((this :f_commonStrings) :f_GET_INSTANCE))
-            (return jreturn (this :f_NO_INPUT))))
-        (return jreturn ((this :f_inputIntegerArray) _id)))))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Warning id: ") :jm_appendint _id) :jm_toString) this ((this :f_commonStrings) :f_GET_INSTANCE))
+            (break (this :f_NO_INPUT))))
+        (break ((this :f_inputIntegerArray) _id))))
 
-(set jproto @{:jm_add jm_add :jm_getInstanceById jm_getInstanceById})
+(set jproto @{:java-type "InputFactory" :java-interfaces [] :jm_add jm_add :types_jm_add_2 ["Any" "INT" "Input" ]  :jm_add_2 jm_add :jm_getInstanceById jm_getInstanceById :jm_getInstanceById_1 jm_getInstanceById})
 
 

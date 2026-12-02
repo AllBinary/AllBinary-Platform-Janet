@@ -37,14 +37,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RegistrationConfiguration" :f_registrationCode nil :f_NAME nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RegistrationConfiguration" :jname "org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration" :f_registrationCode nil :f_NAME nil} jproto))
     (put this :f_registrationCode "No Registration Code")
     (put this :f_NAME "registrationid")
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_read (fn jm_read [this]
     nil))
@@ -53,16 +52,14 @@
     nil))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "Registration Code: ") (:jm_getRegistrationCode this)))))))
+        (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "Registration Code: ") :jm_append (JR/invoke this :jm_getRegistrationCode)) :jm_toString)))
     
 (set jm_setRegistrationCode (fn jm_setRegistrationCode [this _registrationCode]
         (set (this :f_registrationCode) _registrationCode)))
     
 (set jm_getRegistrationCode (fn jm_getRegistrationCode [this]
-    (label jreturn
-        (return jreturn (this :f_registrationCode)))))
+        (this :f_registrationCode)))
 
-(set jproto @{:jm_read jm_read :jm_write jm_write :jm_toString jm_toString :jm_setRegistrationCode jm_setRegistrationCode :jm_getRegistrationCode jm_getRegistrationCode})
+(set jproto @{:java-type "RegistrationConfiguration" :java-interfaces [] :jm_read jm_read :jm_read_0 jm_read :jm_write jm_write :jm_write_0 jm_write :jm_toString jm_toString :jm_toString_0 jm_toString :jm_setRegistrationCode jm_setRegistrationCode :types_jm_setRegistrationCode_1 ["Any" "String" ]  :jm_setRegistrationCode_1 jm_setRegistrationCode :jm_getRegistrationCode jm_getRegistrationCode :jm_getRegistrationCode_0 jm_getRegistrationCode})
 
 

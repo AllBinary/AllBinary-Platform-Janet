@@ -33,21 +33,19 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ABSystemWrapper"} jproto))
+    (var this (JR/constructorTable @{:jclass "ABSystemWrapper" :jname "org.allbinary.logic.ABSystemWrapper"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_arraycopy (fn jm_arraycopy [this _src _srcPos _dest _destPos _length]
         (JR/arraycopy _src _srcPos _dest _destPos _length)))
     
 (set jm_currentTimeMillis (fn jm_currentTimeMillis [this]
-    (label jreturn
-        (return jreturn (JR/currentTimeMillis)))))
+        (JR/currentTimeMillis)))
 
-(set jproto @{:jm_arraycopy jm_arraycopy :jm_currentTimeMillis jm_currentTimeMillis})
+(set jproto @{:java-type "ABSystemWrapper" :java-interfaces [] :jm_arraycopy jm_arraycopy :types_jm_arraycopy_5 ["Any" "Any" "INT" "Any" "INT" "INT" ]  :jm_arraycopy_5 jm_arraycopy :jm_currentTimeMillis jm_currentTimeMillis :jm_currentTimeMillis_0 jm_currentTimeMillis})
 
 

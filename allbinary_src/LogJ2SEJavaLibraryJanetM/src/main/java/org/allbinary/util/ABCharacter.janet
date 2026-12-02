@@ -23,14 +23,13 @@
 (var jm_toString_1 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ABCharacter"} jproto))
+    (var this (JR/constructorTable @{:jclass "ABCharacter" :jname "org.allbinary.util.ABCharacter"} jproto))
     this))
 
     
 (set jm_toString_1 (fn jm_toString_1 [_ch]
-    (label jreturn
-        (return jreturn (JR/charString _ch)))))
+        (JR/charString _ch)))
 
-(set jproto @{})
+(set jproto @{:java-type "ABCharacter" :java-interfaces [] })
 
 

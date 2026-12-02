@@ -38,36 +38,35 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "VirtualKeyboardEventHandler" :f_SHOW_EVENT nil :f_HIDE_EVENT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "VirtualKeyboardEventHandler" :jname "org.allbinary.input.event.VirtualKeyboardEventHandler" :f_SHOW_EVENT nil :f_HIDE_EVENT nil} jproto))
+    (JR/initReceiver this BasicEventHandler/jproto BasicEventHandler/jnew_0)
     (put this :f_SHOW_EVENT (VirtualKeyboardEvent/jnew_1 ((BooleanFactory/jm_getInstance) :f_TRUE)))
     (put this :f_HIDE_EVENT (VirtualKeyboardEvent/jnew_1 ((BooleanFactory/jm_getInstance) :f_FALSE)))
-    (JR/superInit this (BasicEventHandler/jnew_0))
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_gameKeyEventHandler)))))
+        (jstatic_gameKeyEventHandler)))
     
 (set jm_process (fn jm_process [this _eventObject _eventListenerInterface]
         (var _virtualKeyboardEventListenerInterface _eventListenerInterface)
-        (:jm_onVirtualKeyboardEvent _virtualKeyboardEventListenerInterface _eventObject)))
+        (JR/invoke _virtualKeyboardEventListenerInterface :jm_onVirtualKeyboardEvent _eventObject)))
     
 (set jm_open (fn jm_open [this]
         (try
             (do
             (Thread/jm_sleep 120)
-            (:jm_fireEvent this (this :f_SHOW_EVENT)))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+            (JR/invoke this :jm_fireEvent (this :f_SHOW_EVENT)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "open" _e))))))
     
 (set jm_close (fn jm_close [this]
         (try
             (do
             (Thread/jm_sleep 120)
-            (:jm_fireEvent this (this :f_HIDE_EVENT)))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+            (JR/invoke this :jm_fireEvent (this :f_HIDE_EVENT)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_CLOSE) _e))))))
 
-(set jproto (table/setproto @{:jm_process jm_process :jm_open jm_open :jm_close jm_close} BasicEventHandler/jproto))
+(set jproto (table/setproto @{:java-type "VirtualKeyboardEventHandler" :java-interfaces [] :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryEventObject" "EventListenerInterface" ]  :jm_process_2 jm_process :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close} BasicEventHandler/jproto))
 
 

@@ -27,18 +27,17 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CollidableHelperFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableHelperFactory" :jname "org.allbinary.game.collision.CollidableHelperFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (if (:jm_isFeature (Features/jm_getInstance) ((GameFeatureFactory/jm_getInstance) :f_COLLISIONS_WITH_SOURCE))
+        (if (JR/invoke (Features/jm_getInstance) :jm_isFeature ((GameFeatureFactory/jm_getInstance) :f_COLLISIONS_WITH_SOURCE))
             (do
-            (return jreturn (CollisionHelper/jnew_1 (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER))))
+            (break (CollisionHelper/jnew_1 (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER))))
             (do
-            (return jreturn (SourceCollisionHelper/jnew_1 (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER))))))))
+            (break (SourceCollisionHelper/jnew_1 (AllBinaryLayer/jstatic_NULL_ALLBINARY_LAYER)))))))
 
-(set jproto @{})
+(set jproto @{:java-type "CollidableHelperFactory" :java-interfaces [] })
 
 

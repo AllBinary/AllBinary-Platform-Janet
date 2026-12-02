@@ -18,16 +18,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLStrings" :f_GL_ERROR_LABEL nil :f_SET nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLStrings" :jname "org.allbinary.image.opengles.OpenGLStrings" :f_GL_ERROR_LABEL nil :f_SET nil} jproto))
     (put this :f_GL_ERROR_LABEL "GLError: ")
     (put this :f_SET "set(GL10)")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "OpenGLStrings" :java-interfaces [] })
 
 

@@ -30,14 +30,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_keyAsString]
-    (var this (table/setproto @{:jclass "BasicCrypt" :f_byteUtil nil :f_key nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicCrypt" :jname "org.allbinary.logic.system.security.crypt.jcehelper.BasicCrypt" :f_byteUtil nil :f_key nil} jproto))
     (put this :f_byteUtil (ByteUtil/jm_getInstance))
     
         (var _key ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY))
         (try
             (do
-            (set _key (:jm_getByteArray (TsUtil/jm_getInstance) _keyAsString)))
-            ([_e] (do
+            (set _key (JR/invoke (TsUtil/jm_getInstance) :jm_getByteArray _keyAsString)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
             (PreLogUtil/jm_putOE (_commonStrings :f_EXCEPTION) this "AbCrypt(alg,key)" _e))))
         (set (this :f_key) _key)
@@ -47,8 +47,8 @@
     (label jreturn
         (try
             (do
-            (return jreturn (:jm_mutilate this _array)))
-            ([_e] (do
+            (return jreturn (JR/invoke this :jm_mutilate _array)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE "Encrypt Failed" this "encrypt" _e)
             (return jreturn ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY))))))))
     
@@ -56,24 +56,23 @@
     (label jreturn
         (try
             (do
-            (return jreturn (:jm_mutilate this _array)))
-            ([_e] (do
+            (return jreturn (JR/invoke this :jm_mutilate _array)))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE "decrypt Failed" this "decrypt" _e)
             (return jreturn ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY))))))))
     
 (set jm_mutilate (fn jm_mutilate [this _array]
     (var _array _array)
-    (label jreturn
         (var _value 0)
         (do
             (var _index 0)
             (while (< _index (length (this :f_key)))
                 (do
             (set _value ((this :f_key) _index))
-            (set _array (:jm_xor (this :f_byteUtil) _array _value)))
+            (set _array (JR/invoke (this :f_byteUtil) :jm_xor _array _value)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _array))))
+        _array))
 
-(set jproto @{:jm_encrypt jm_encrypt :jm_decrypt jm_decrypt :jm_mutilate jm_mutilate})
+(set jproto @{:java-type "BasicCrypt" :java-interfaces ["CryptInterface" ] :jm_encrypt jm_encrypt :jm_encrypt_1 jm_encrypt :jm_decrypt jm_decrypt :jm_decrypt_1 jm_decrypt :jm_mutilate jm_mutilate :jm_mutilate_1 jm_mutilate})
 
 

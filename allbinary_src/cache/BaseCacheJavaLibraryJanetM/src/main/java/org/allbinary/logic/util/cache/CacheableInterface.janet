@@ -22,13 +22,13 @@
 (var jm_getKey nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CacheableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CacheableInterface" :jname "org.allbinary.logic.util.cache.CacheableInterface"} jproto))
     this))
 
     
 (set jm_getKey (fn jm_getKey [this]
     (error (JR/newException "AbstractMethodError" "getKey"))))
 
-(set jproto @{:jm_getKey jm_getKey})
+(set jproto @{:java-type "CacheableInterface" :java-interfaces [] :jm_getKey jm_getKey :jm_getKey_0 jm_getKey})
 
 

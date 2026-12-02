@@ -22,13 +22,13 @@
 (var jm_getHealthInterface nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HealthInterfaceCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HealthInterfaceCompositeInterface" :jname "org.allbinary.game.health.HealthInterfaceCompositeInterface"} jproto))
     this))
 
     
 (set jm_getHealthInterface (fn jm_getHealthInterface [this]
     (error (JR/newException "AbstractMethodError" "getHealthInterface"))))
 
-(set jproto @{:jm_getHealthInterface jm_getHealthInterface})
+(set jproto @{:java-type "HealthInterfaceCompositeInterface" :java-interfaces [] :jm_getHealthInterface jm_getHealthInterface :jm_getHealthInterface_0 jm_getHealthInterface})
 
 

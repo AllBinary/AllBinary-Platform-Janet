@@ -23,7 +23,7 @@
 (var jm_write nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LicenseServerInitFileUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "LicenseServerInitFileUtil" :jname "org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_write (fn jm_write [this]
     nil))
 
-(set jproto @{:jm_init jm_init :jm_write jm_write})
+(set jproto @{:java-type "LicenseServerInitFileUtil" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_write jm_write :jm_write_0 jm_write})
 
 

@@ -65,7 +65,7 @@
     
 (set jm_readAsString_1 (fn jm_readAsString_1 [this _fileName]
     (label jreturn
-        (var _bytes (array/new-filled 1000000 0))
+        (var _bytes (JR/tagArray "B" (array/new-filled 1000000 0)))
         (return jreturn (:jm_readAsString_2 this _fileName _bytes)))))
     
 (set jm_readAsString_2 (fn jm_readAsString_2 [this _fileName _bytes]

@@ -36,41 +36,36 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameTickDisplayInfoSingleton" :f_displayInfoSingleton nil :f_lastWidth 0 :f_lastHeight 0 :f_lastHalfWidth 0 :f_lastHalfHeight 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GameTickDisplayInfoSingleton" :jname "org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton" :f_displayInfoSingleton nil :f_lastWidth 0 :f_lastHeight 0 :f_lastHalfWidth 0 :f_lastHalfHeight 0} jproto))
     (put this :f_displayInfoSingleton (DisplayInfoSingleton/jm_getInstance))
-    (put this :f_lastWidth (:jm_getLastWidth (this :f_displayInfoSingleton)))
-    (put this :f_lastHeight (:jm_getLastHeight (this :f_displayInfoSingleton)))
-    (put this :f_lastHalfWidth (:jm_getLastHalfWidth (this :f_displayInfoSingleton)))
-    (put this :f_lastHalfHeight (:jm_getLastHalfHeight (this :f_displayInfoSingleton)))
+    (put this :f_lastWidth (JR/invoke (this :f_displayInfoSingleton) :jm_getLastWidth))
+    (put this :f_lastHeight (JR/invoke (this :f_displayInfoSingleton) :jm_getLastHeight))
+    (put this :f_lastHalfWidth (JR/invoke (this :f_displayInfoSingleton) :jm_getLastHalfWidth))
+    (put this :f_lastHalfHeight (JR/invoke (this :f_displayInfoSingleton) :jm_getLastHalfHeight))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_update (fn jm_update [this]
-        (set (this :f_lastWidth) (:jm_getLastWidth (this :f_displayInfoSingleton)))
-        (set (this :f_lastHeight) (:jm_getLastHeight (this :f_displayInfoSingleton)))
-        (set (this :f_lastHalfWidth) (:jm_getLastHalfWidth (this :f_displayInfoSingleton)))
-        (set (this :f_lastHalfHeight) (:jm_getLastHalfHeight (this :f_displayInfoSingleton)))))
+        (set (this :f_lastWidth) (JR/invoke (this :f_displayInfoSingleton) :jm_getLastWidth))
+        (set (this :f_lastHeight) (JR/invoke (this :f_displayInfoSingleton) :jm_getLastHeight))
+        (set (this :f_lastHalfWidth) (JR/invoke (this :f_displayInfoSingleton) :jm_getLastHalfWidth))
+        (set (this :f_lastHalfHeight) (JR/invoke (this :f_displayInfoSingleton) :jm_getLastHalfHeight))))
     
 (set jm_getLastWidth (fn jm_getLastWidth [this]
-    (label jreturn
-        (return jreturn (this :f_lastWidth)))))
+        (this :f_lastWidth)))
     
 (set jm_getLastHeight (fn jm_getLastHeight [this]
-    (label jreturn
-        (return jreturn (this :f_lastHeight)))))
+        (this :f_lastHeight)))
     
 (set jm_getLastHalfWidth (fn jm_getLastHalfWidth [this]
-    (label jreturn
-        (return jreturn (this :f_lastHalfWidth)))))
+        (this :f_lastHalfWidth)))
     
 (set jm_getLastHalfHeight (fn jm_getLastHalfHeight [this]
-    (label jreturn
-        (return jreturn (this :f_lastHalfHeight)))))
+        (this :f_lastHalfHeight)))
 
-(set jproto @{:jm_update jm_update :jm_getLastWidth jm_getLastWidth :jm_getLastHeight jm_getLastHeight :jm_getLastHalfWidth jm_getLastHalfWidth :jm_getLastHalfHeight jm_getLastHalfHeight})
+(set jproto @{:java-type "GameTickDisplayInfoSingleton" :java-interfaces [] :jm_update jm_update :jm_update_0 jm_update :jm_getLastWidth jm_getLastWidth :jm_getLastWidth_0 jm_getLastWidth :jm_getLastHeight jm_getLastHeight :jm_getLastHeight_0 jm_getLastHeight :jm_getLastHalfWidth jm_getLastHalfWidth :jm_getLastHalfWidth_0 jm_getLastHalfWidth :jm_getLastHalfHeight jm_getLastHalfHeight :jm_getLastHalfHeight_0 jm_getLastHalfHeight})
 
 

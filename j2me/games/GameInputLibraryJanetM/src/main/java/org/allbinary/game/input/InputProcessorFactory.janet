@@ -32,19 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InputProcessorFactory" :f_inputProcessor nil} jproto))
+    (var this (JR/constructorTable @{:jclass "InputProcessorFactory" :jname "org.allbinary.game.input.InputProcessorFactory" :f_inputProcessor nil} jproto))
     (put this :f_inputProcessor (InputProcessor/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInputProcessor (fn jm_getInputProcessor [this]
-    (label jreturn
-        (return jreturn (this :f_inputProcessor)))))
+        (this :f_inputProcessor)))
 
-(set jproto @{:jm_getInputProcessor jm_getInputProcessor})
+(set jproto @{:java-type "InputProcessorFactory" :java-interfaces [] :jm_getInputProcessor jm_getInputProcessor :jm_getInputProcessor_0 jm_getInputProcessor})
 
 

@@ -36,42 +36,39 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FullScreenUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "FullScreenUtil" :jname "org.allbinary.canvas.FullScreenUtil"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_initOnRun (fn jm_initOnRun [this _fullScreenInterface _commandListener]
-        (:jm_waitOnNotify _fullScreenInterface 0)
+        (JR/invoke _fullScreenInterface :jm_waitOnNotify 0)
         (if (not (nil? _commandListener))
             (do
-            (:jm_init this _fullScreenInterface)))))
+            (JR/invoke this :jm_init _fullScreenInterface)))))
     
 (set jm_init (fn jm_init [this _fullScreenInterface]
         (var _mainFeatureFactory (MainFeatureFactory/jm_getInstance))
         (var _features (Features/jm_getInstance))
-        (if (:jm_isFeature _features (_mainFeatureFactory :f_FULL_SCREEN))
+        (if (JR/invoke _features :jm_isFeature (_mainFeatureFactory :f_FULL_SCREEN))
             (do
-            (:jm_setFullScreenMode _fullScreenInterface true))
+            (JR/invoke _fullScreenInterface :jm_setFullScreenMode true))
             (do
-            (:jm_setFullScreenMode _fullScreenInterface false)))))
+            (JR/invoke _fullScreenInterface :jm_setFullScreenMode false)))))
     
 (set jm_isScreenChange (fn jm_isScreenChange [this _isFullScreen]
-    (label jreturn
         (var _mainFeatureFactory (MainFeatureFactory/jm_getInstance))
         (var _features (Features/jm_getInstance))
-        (if (not= (:jm_isFeature _features (_mainFeatureFactory :f_FULL_SCREEN)) _isFullScreen)
+        (if (not= (JR/invoke _features :jm_isFeature (_mainFeatureFactory :f_FULL_SCREEN)) _isFullScreen)
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_isScreenChangeCanvas (fn jm_isScreenChangeCanvas [this _fullScreenInterface]
-    (label jreturn
-        (return jreturn (:jm_isScreenChange this (:jm_isFullScreenMode _fullScreenInterface))))))
+        (JR/invoke this :jm_isScreenChange (JR/invoke _fullScreenInterface :jm_isFullScreenMode))))
 
-(set jproto @{:jm_initOnRun jm_initOnRun :jm_init jm_init :jm_isScreenChange jm_isScreenChange :jm_isScreenChangeCanvas jm_isScreenChangeCanvas})
+(set jproto @{:java-type "FullScreenUtil" :java-interfaces [] :jm_initOnRun jm_initOnRun :types_jm_initOnRun_2 ["Any" "Canvas" "CommandListener" ]  :jm_initOnRun_2 jm_initOnRun :jm_init jm_init :types_jm_init_1 ["Any" "Canvas" ]  :jm_init_1 jm_init :jm_isScreenChange jm_isScreenChange :jm_isScreenChange_1 jm_isScreenChange :jm_isScreenChangeCanvas jm_isScreenChangeCanvas :types_jm_isScreenChangeCanvas_1 ["Any" "Canvas" ]  :jm_isScreenChangeCanvas_1 jm_isScreenChangeCanvas})
 
 

@@ -33,19 +33,18 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShaderUpdater" :f_commonStrings nil :f_rendererStrings nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ShaderUpdater" :jname "org.allbinary.graphics.opengles.shader.ShaderUpdater" :f_commonStrings nil :f_rendererStrings nil} jproto))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_rendererStrings (RendererStrings/jm_getInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_onSurfaceCreated (fn jm_onSurfaceCreated [this _gl _eglConfig]
     nil))
 
-(set jproto @{:jm_onSurfaceCreated jm_onSurfaceCreated})
+(set jproto @{:java-type "ShaderUpdater" :java-interfaces [] :jm_onSurfaceCreated jm_onSurfaceCreated :types_jm_onSurfaceCreated_2 ["Any" "GL10" "EGLConfig" ]  :jm_onSurfaceCreated_2 jm_onSurfaceCreated})
 
 

@@ -23,14 +23,14 @@
 (var jm_process nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GyroSensorUpdateProcessor"} jproto))
-    (JR/superInit this (Processor/jnew_0))
+    (var this (JR/constructorTable @{:jclass "GyroSensorUpdateProcessor" :jname "org.allbinary.input.gyro.GyroSensorUpdateProcessor"} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     this))
 
     
 (set jm_process (fn jm_process [this]
     nil))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "GyroSensorUpdateProcessor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

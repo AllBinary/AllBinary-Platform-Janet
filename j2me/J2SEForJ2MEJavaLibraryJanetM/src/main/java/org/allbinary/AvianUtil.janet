@@ -22,14 +22,13 @@
 (var jm_isAvian nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AvianUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "AvianUtil" :jname "org.allbinary.AvianUtil"} jproto))
     this))
 
     
 (set jm_isAvian (fn jm_isAvian []
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{})
+(set jproto @{:java-type "AvianUtil" :java-interfaces [] })
 
 

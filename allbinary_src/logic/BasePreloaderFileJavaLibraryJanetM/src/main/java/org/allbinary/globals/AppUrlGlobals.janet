@@ -37,19 +37,17 @@
 (set jsetstatic_NULL_APP_URL_GLOBALS (fn jsetstatic_NULL_APP_URL_GLOBALS [value] (set jcell_NULL_APP_URL_GLOBALS value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AppUrlGlobals" :f_path nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AppUrlGlobals" :jname "org.allbinary.globals.AppUrlGlobals" :f_path nil} jproto))
+    (JR/initReceiver this UrlGlobalsInterface/jproto UrlGlobalsInterface/jnew_0)
     (put this :f_path ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
-    (JR/superInit this (UrlGlobalsInterface/jnew_0))
     this))
 
     
 (set jm_isTestingMode (fn jm_isTestingMode [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_getWebappPath (fn jm_getWebappPath [this]
-    (label jreturn
-        (return jreturn (this :f_path)))))
+        (this :f_path)))
     
 (set jm_setWebappPath (fn jm_setWebappPath [this _path]
         (set (this :f_path) _path)
@@ -58,13 +56,11 @@
             (set (this :f_path) (string (this :f_path) "\\"))))))
     
 (set jm_getTestHtmlPath (fn jm_getTestHtmlPath [this]
-    (label jreturn
-        (return jreturn ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))))
+        ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
     
 (set jm_getMainPath (fn jm_getMainPath [this]
-    (label jreturn
-        (return jreturn (this :f_path)))))
+        (this :f_path)))
 
-(set jproto (table/setproto @{:jm_isTestingMode jm_isTestingMode :jm_getWebappPath jm_getWebappPath :jm_setWebappPath jm_setWebappPath :jm_getTestHtmlPath jm_getTestHtmlPath :jm_getMainPath jm_getMainPath} UrlGlobalsInterface/jproto))
+(set jproto (table/setproto @{:java-type "AppUrlGlobals" :java-interfaces [] :jm_isTestingMode jm_isTestingMode :jm_isTestingMode_0 jm_isTestingMode :jm_getWebappPath jm_getWebappPath :jm_getWebappPath_0 jm_getWebappPath :jm_setWebappPath jm_setWebappPath :types_jm_setWebappPath_1 ["Any" "String" ]  :jm_setWebappPath_1 jm_setWebappPath :jm_getTestHtmlPath jm_getTestHtmlPath :jm_getTestHtmlPath_0 jm_getTestHtmlPath :jm_getMainPath jm_getMainPath :jm_getMainPath_0 jm_getMainPath} UrlGlobalsInterface/jproto))
 
 

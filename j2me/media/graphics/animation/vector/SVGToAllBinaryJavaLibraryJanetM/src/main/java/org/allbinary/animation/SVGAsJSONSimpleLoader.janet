@@ -24,6 +24,7 @@
 (defn- JSONObject/jnew_1 [& args] (JR/call jfile "../../../org/json/me/JSONObject" "jnew_1" args))
 (import ../../../java/lang/System :as System)
 (import ../../../java/lang/Double :as Double)
+(import ../../../java/lang/Math :as Math)
 (defn- ShapeTypeFactory/jm_getInstance [& args] (JR/call jfile "./ShapeTypeFactory" "jm_getInstance" args))
 
 # Java class SVGAsJSONSimpleLoader

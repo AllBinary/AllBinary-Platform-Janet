@@ -49,8 +49,8 @@
             (do
             (return jreturn)))
         (var _fixedPoint (FixedPoint/jm_getInstance))
-        (var _x (array/new-filled _numPoints 0))
-        (var _y (array/new-filled _numPoints 0))
+        (var _x (JR/tagArray "I" (array/new-filled _numPoints 0)))
+        (var _y (JR/tagArray "I" (array/new-filled _numPoints 0)))
         (var _minY _height)
         (var _maxY 0)
         (do
@@ -72,7 +72,7 @@
         (if (>= _maxY _height)
             (do
             (set _maxY (JR/i32 (- _height 1)))))
-        (var _scanlineX (array/new-filled _numPoints 0))
+        (var _scanlineX (JR/tagArray "I" (array/new-filled _numPoints 0)))
         (do
             (var _scanY _minY)
             (while (<= _scanY _maxY)
@@ -138,9 +138,9 @@
 (set jm_main (fn jm_main [this _args]
         (var _width 100)
         (var _height 100)
-        (var _pathX (array/new-filled 200 0))
-        (var _pathY (array/new-filled 200 0))
-        (var _pixelBuffer (array/new-filled (JR/i32 (* _width _height)) 0))
+        (var _pathX (JR/tagArray "I" (array/new-filled 200 0)))
+        (var _pathY (JR/tagArray "I" (array/new-filled 200 0)))
+        (var _pixelBuffer (JR/tagArray "I" (array/new-filled (JR/i32 (* _width _height)) 0)))
         (var _svgPath "M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z")
         (:jm_getPixelBuffer (jm_getInstance) _svgPath _pathX _pathY _pixelBuffer _width _height)))
 

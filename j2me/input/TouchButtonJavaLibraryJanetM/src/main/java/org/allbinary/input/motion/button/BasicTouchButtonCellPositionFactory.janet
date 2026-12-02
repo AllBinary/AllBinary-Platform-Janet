@@ -26,7 +26,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicTouchButtonCellPositionFactory" :f_logUtil nil :f_commonStrings nil :f_TOP_RIGHT nil :f_TOP_LEFT nil :f_SECOND_FROM_TOP_LEFT nil :f_SECOND_FROM_TOP_RIGHT nil :f_TOP_SECOND_FROM_LEFT nil :f_TOP_SECOND_FROM_RIGHT nil :f_BOTTOM_RIGHT nil :f_BOTTOM_SECOND_FROM_RIGHT nil :f_SECOND_FROM_BOTTOM_RIGHT nil :f_THIRD_FROM_BOTTOM_RIGHT nil :f_FOURTH_FROM_BOTTOM_RIGHT nil :f_SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT nil :f_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT nil :f_SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT nil :f_BOTTOM_THIRD_FROM_RIGHT nil :f_BOTTOM_FOURTH_FROM_RIGHT nil :f_BOTTOM_SECOND_FROM_LEFT nil :f_SECOND_FROM_BOTTOM_LEFT nil :f_THIRD_FROM_BOTTOM_LEFT nil :f_BOTTOM_LEFT nil :f_SECOND_FROM_BOTTOM_SECOND_FROM_LEFT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicTouchButtonCellPositionFactory" :jname "org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory" :f_logUtil nil :f_commonStrings nil :f_TOP_RIGHT nil :f_TOP_LEFT nil :f_SECOND_FROM_TOP_LEFT nil :f_SECOND_FROM_TOP_RIGHT nil :f_TOP_SECOND_FROM_LEFT nil :f_TOP_SECOND_FROM_RIGHT nil :f_BOTTOM_RIGHT nil :f_BOTTOM_SECOND_FROM_RIGHT nil :f_SECOND_FROM_BOTTOM_RIGHT nil :f_THIRD_FROM_BOTTOM_RIGHT nil :f_FOURTH_FROM_BOTTOM_RIGHT nil :f_SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT nil :f_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT nil :f_SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT nil :f_BOTTOM_THIRD_FROM_RIGHT nil :f_BOTTOM_FOURTH_FROM_RIGHT nil :f_BOTTOM_SECOND_FROM_LEFT nil :f_SECOND_FROM_BOTTOM_LEFT nil :f_THIRD_FROM_BOTTOM_LEFT nil :f_BOTTOM_LEFT nil :f_SECOND_FROM_BOTTOM_SECOND_FROM_LEFT nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
@@ -50,44 +50,44 @@
     
     
     
-        (:jm_putF (this :f_logUtil) ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
         (var _touchButtonLocationHelper (TouchButtonLocationHelper/jnew_0))
         (var _cellPositionFactory (CellPositionFactory/jm_getInstance))
-        (:jm_init _cellPositionFactory (:jm_getTotalColumns _touchButtonLocationHelper) (:jm_getTotalRows _touchButtonLocationHelper))
-        (set (this :f_TOP_LEFT) (:jm_getInstanceColRow _cellPositionFactory 0 0))
-        (set (this :f_TOP_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 1)) 0))
-        (set (this :f_BOTTOM_LEFT) (:jm_getInstanceColRow _cellPositionFactory 0 (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 1))))
-        (set (this :f_BOTTOM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 1)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 1))))
-        (set (this :f_BOTTOM_SECOND_FROM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 2)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 1))))
-        (set (this :f_SECOND_FROM_BOTTOM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 1)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 2))))
-        (set (this :f_SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 2)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 2))))
-        (set (this :f_BOTTOM_SECOND_FROM_LEFT) (:jm_getInstanceColRow _cellPositionFactory 1 (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 1))))
-        (set (this :f_SECOND_FROM_BOTTOM_LEFT) (:jm_getInstanceColRow _cellPositionFactory 0 (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 2))))
-        (set (this :f_SECOND_FROM_BOTTOM_SECOND_FROM_LEFT) (:jm_getInstanceColRow _cellPositionFactory 1 (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 2))))
-        (if (> (:jm_getTotalRows _touchButtonLocationHelper) 2)
+        (JR/invoke _cellPositionFactory :jm_init (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) (JR/invoke _touchButtonLocationHelper :jm_getTotalRows))
+        (set (this :f_TOP_LEFT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow 0 0))
+        (set (this :f_TOP_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 1)) 0))
+        (set (this :f_BOTTOM_LEFT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow 0 (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 1))))
+        (set (this :f_BOTTOM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 1)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 1))))
+        (set (this :f_BOTTOM_SECOND_FROM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 2)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 1))))
+        (set (this :f_SECOND_FROM_BOTTOM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 1)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 2))))
+        (set (this :f_SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 2)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 2))))
+        (set (this :f_BOTTOM_SECOND_FROM_LEFT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow 1 (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 1))))
+        (set (this :f_SECOND_FROM_BOTTOM_LEFT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow 0 (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 2))))
+        (set (this :f_SECOND_FROM_BOTTOM_SECOND_FROM_LEFT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow 1 (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 2))))
+        (if (> (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 2)
             (do
-            (set (this :f_SECOND_FROM_TOP_LEFT) (:jm_getInstanceColRow _cellPositionFactory 0 1))
-            (set (this :f_SECOND_FROM_TOP_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 1)) 1)))
+            (set (this :f_SECOND_FROM_TOP_LEFT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow 0 1))
+            (set (this :f_SECOND_FROM_TOP_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 1)) 1)))
             (do
             (set (this :f_SECOND_FROM_TOP_LEFT) (_cellPositionFactory :f_NONE))
             (set (this :f_SECOND_FROM_TOP_RIGHT) (_cellPositionFactory :f_NONE))))
-        (if (>= (:jm_getTotalRows _touchButtonLocationHelper) 4)
+        (if (>= (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 4)
             (do
-            (set (this :f_THIRD_FROM_BOTTOM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 1)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 3))))
-            (set (this :f_FOURTH_FROM_BOTTOM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 1)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 4))))
-            (set (this :f_THIRD_FROM_BOTTOM_LEFT) (:jm_getInstanceColRow _cellPositionFactory 0 (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 3)))))
+            (set (this :f_THIRD_FROM_BOTTOM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 1)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 3))))
+            (set (this :f_FOURTH_FROM_BOTTOM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 1)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 4))))
+            (set (this :f_THIRD_FROM_BOTTOM_LEFT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow 0 (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 3)))))
             (do
             (set (this :f_THIRD_FROM_BOTTOM_RIGHT) (_cellPositionFactory :f_NONE))
             (set (this :f_FOURTH_FROM_BOTTOM_RIGHT) (_cellPositionFactory :f_NONE))
             (set (this :f_THIRD_FROM_BOTTOM_LEFT) (_cellPositionFactory :f_NONE))))
-        (if (>= (:jm_getTotalColumns _touchButtonLocationHelper) 4)
+        (if (>= (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 4)
             (do
-            (set (this :f_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 3)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 2))))
-            (set (this :f_SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 4)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 2))))
-            (set (this :f_BOTTOM_THIRD_FROM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 3)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 1))))
-            (set (this :f_BOTTOM_FOURTH_FROM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 4)) (JR/i32 (- (:jm_getTotalRows _touchButtonLocationHelper) 1))))
-            (set (this :f_TOP_SECOND_FROM_LEFT) (:jm_getInstanceColRow _cellPositionFactory 1 0))
-            (set (this :f_TOP_SECOND_FROM_RIGHT) (:jm_getInstanceColRow _cellPositionFactory (JR/i32 (- (:jm_getTotalColumns _touchButtonLocationHelper) 2)) 0)))
+            (set (this :f_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 3)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 2))))
+            (set (this :f_SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 4)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 2))))
+            (set (this :f_BOTTOM_THIRD_FROM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 3)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 1))))
+            (set (this :f_BOTTOM_FOURTH_FROM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 4)) (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalRows) 1))))
+            (set (this :f_TOP_SECOND_FROM_LEFT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow 1 0))
+            (set (this :f_TOP_SECOND_FROM_RIGHT) (JR/invoke _cellPositionFactory :jm_getInstanceColRow (JR/i32 (- (JR/invoke _touchButtonLocationHelper :jm_getTotalColumns) 2)) 0)))
             (do
             (set (this :f_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT) (_cellPositionFactory :f_NONE))
             (set (this :f_SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT) (_cellPositionFactory :f_NONE))
@@ -97,6 +97,6 @@
             (set (this :f_TOP_SECOND_FROM_RIGHT) (_cellPositionFactory :f_NONE))))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "BasicTouchButtonCellPositionFactory" :java-interfaces [] })
 
 

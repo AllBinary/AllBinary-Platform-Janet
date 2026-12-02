@@ -10,10 +10,10 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "EGLConfig"} jproto))
+    (var this (JR/constructorTable @{:jclass "EGLConfig" :jname "javax.microedition.khronos.egl.EGLConfig"} jproto))
         (error (JR/newException "RuntimeException"))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "EGLConfig" :java-interfaces [] })
 
 

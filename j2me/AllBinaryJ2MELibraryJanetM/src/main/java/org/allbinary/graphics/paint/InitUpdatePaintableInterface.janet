@@ -16,16 +16,18 @@
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
 (import ../../../../org/allbinary/init/InitInterface :as InitInterface)
+(import ../../../../org/allbinary/init/UpdateInterface :as UpdateInterface)
+(import ./PaintableInterface :as PaintableInterface)
 
 # Java class InitUpdatePaintableInterface
 (var jproto nil)
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InitUpdatePaintableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "InitUpdatePaintableInterface" :jname "org.allbinary.graphics.paint.InitUpdatePaintableInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "InitUpdatePaintableInterface" :java-interfaces ["InitInterface" "UpdateInterface" "PaintableInterface" ] })
 
 

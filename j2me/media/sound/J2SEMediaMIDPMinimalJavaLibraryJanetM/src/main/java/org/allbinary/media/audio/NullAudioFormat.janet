@@ -15,6 +15,7 @@
 
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../../javax/sound/sampled/AudioFormat :as AudioFormat)
 
 # Java class NullAudioFormat
 (var jproto nil)
@@ -29,10 +30,10 @@
 (set jsetstatic_NULL_AUDIO_FORMAT (fn jsetstatic_NULL_AUDIO_FORMAT [value] (set jcell_NULL_AUDIO_FORMAT value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullAudioFormat"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullAudioFormat" :jname "org.allbinary.media.audio.NullAudioFormat"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "NullAudioFormat" :java-interfaces [] })
 
 

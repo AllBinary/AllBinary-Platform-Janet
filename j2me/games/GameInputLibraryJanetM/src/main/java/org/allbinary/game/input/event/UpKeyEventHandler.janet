@@ -46,51 +46,48 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getInstanceForDevice (fn jm_getInstanceForDevice [this _deviceId]
-    (label jreturn
-        (var _playerInputId (:jm_getPlayerForDevice (this :f_playerInputIdFactory) _deviceId))
-        (return jreturn ((jstatic_instanceArray) _playerInputId)))))
+        (var _playerInputId (JR/invoke (this :f_playerInputIdFactory) :jm_getPlayerForDevice _deviceId))
+        ((jstatic_instanceArray) _playerInputId)))
     
 (set jm_getInstanceForPlayer (fn jm_getInstanceForPlayer [this _playerInputId]
-    (label jreturn
-        (return jreturn ((jstatic_instanceArray) _playerInputId)))))
+        ((jstatic_instanceArray) _playerInputId)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "UpKeyEventHandler" :f_playerInputIdFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "UpKeyEventHandler" :jname "org.allbinary.game.input.event.UpKeyEventHandler" :f_playerInputIdFactory nil} jproto))
+    (JR/initReceiver this UpKeyEventHandlerBase/jproto UpKeyEventHandlerBase/jnew_0)
     (put this :f_playerInputIdFactory (LocalPlayerInputIdFactory/jm_getInstance))
-    (JR/superInit this (UpKeyEventHandlerBase/jnew_0))
     this))
     
 (set jm_removeAllListeners (fn jm_removeAllListeners [this]
-        ((get UpKeyEventHandlerBase/jproto :jm_removeAllListeners) this)
+        (JR/invokeFrom UpKeyEventHandlerBase/jproto this :jm_removeAllListeners)
         (do
             (var _index (JR/i32 (- (length (jstatic_instanceArray)) 1)))
             (while (>= _index 0)
                 (do
-            (JR/className ((jstatic_instanceArray) _index)))
+            (JR/invoke ((jstatic_instanceArray) _index) :jm_removeAllListeners))
                 (do (set _index (JR/i32 (- _index 1))))))))
     
 (set jm_removeListenerSingleThreaded (fn jm_removeListenerSingleThreaded [this _eventListenerInterface]
-        ((get UpKeyEventHandlerBase/jproto :jm_removeListenerSingleThreaded) this _eventListenerInterface)
+        (JR/invokeFrom UpKeyEventHandlerBase/jproto this :jm_removeListenerSingleThreaded _eventListenerInterface)
         (do
             (var _index (JR/i32 (- (length (jstatic_instanceArray)) 1)))
             (while (>= _index 0)
                 (do
-            (JR/className ((jstatic_instanceArray) _index)))
+            (JR/invoke ((jstatic_instanceArray) _index) :jm_removeListenerSingleThreaded _eventListenerInterface))
                 (do (set _index (JR/i32 (- _index 1))))))))
     
 (set jm_removeListener (fn jm_removeListener [this _eventListenerInterface]
-        ((get UpKeyEventHandlerBase/jproto :jm_removeListener) this _eventListenerInterface)
+        (JR/invokeFrom UpKeyEventHandlerBase/jproto this :jm_removeListener _eventListenerInterface)
         (do
             (var _index (JR/i32 (- (length (jstatic_instanceArray)) 1)))
             (while (>= _index 0)
                 (do
-            (JR/className ((jstatic_instanceArray) _index)))
+            (JR/invoke ((jstatic_instanceArray) _index) :jm_removeListener _eventListenerInterface))
                 (do (set _index (JR/i32 (- _index 1))))))))
 
-(set jproto (table/setproto @{:jm_getInstanceForDevice jm_getInstanceForDevice :jm_getInstanceForPlayer jm_getInstanceForPlayer :jm_removeAllListeners jm_removeAllListeners :jm_removeListenerSingleThreaded jm_removeListenerSingleThreaded :jm_removeListener jm_removeListener} UpKeyEventHandlerBase/jproto))
+(set jproto (table/setproto @{:java-type "UpKeyEventHandler" :java-interfaces [] :jm_getInstanceForDevice jm_getInstanceForDevice :jm_getInstanceForDevice_1 jm_getInstanceForDevice :jm_getInstanceForPlayer jm_getInstanceForPlayer :jm_getInstanceForPlayer_1 jm_getInstanceForPlayer :jm_removeAllListeners jm_removeAllListeners :jm_removeAllListeners_0 jm_removeAllListeners :jm_removeListenerSingleThreaded jm_removeListenerSingleThreaded :types_jm_removeListenerSingleThreaded_1 ["Any" "EventListenerInterface" ]  :jm_removeListenerSingleThreaded_1 jm_removeListenerSingleThreaded :jm_removeListener jm_removeListener :types_jm_removeListener_1 ["Any" "EventListenerInterface" ]  :jm_removeListener_1 jm_removeListener} UpKeyEventHandlerBase/jproto))
 
 

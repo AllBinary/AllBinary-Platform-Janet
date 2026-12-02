@@ -16,6 +16,8 @@
 (import ../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
 (defn- AppUrlGlobals/jstatic_NULL_APP_URL_GLOBALS [& args] (JR/call jfile "./AppUrlGlobals" "jstatic_NULL_APP_URL_GLOBALS" args))
+(defn- URLGLOBALS/jstatic_urlGlobalsInterface [& args] (JR/call jfile "./URLGLOBALS" "jstatic_urlGlobalsInterface" args))
+(defn- URLGLOBALS/jsetstatic_urlGlobalsInterface [& args] (JR/call jfile "./URLGLOBALS" "jsetstatic_urlGlobalsInterface" args))
 
 # Java class URLGLOBALS
 (var jproto nil)
@@ -35,7 +37,7 @@
 (set jsetstatic_urlGlobalsInterface (fn jsetstatic_urlGlobalsInterface [value] (set jcell_urlGlobalsInterface value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "URLGLOBALS"} jproto))
+    (var this (JR/constructorTable @{:jclass "URLGLOBALS" :jname "org.allbinary.globals.URLGLOBALS"} jproto))
     this))
 
     
@@ -43,21 +45,17 @@
         (set jcell_urlGlobalsInterface _urlGlobalsInterface)))
     
 (set jm_isTestingMode (fn jm_isTestingMode []
-    (label jreturn
-        (return jreturn (JR/className (jstatic_urlGlobalsInterface))))))
+        (JR/invoke (jstatic_urlGlobalsInterface) :jm_isTestingMode)))
     
 (set jm_getWebappPath (fn jm_getWebappPath []
-    (label jreturn
-        (return jreturn (JR/className (jstatic_urlGlobalsInterface))))))
+        (JR/invoke (jstatic_urlGlobalsInterface) :jm_getWebappPath)))
     
 (set jm_getTestHtmlPath (fn jm_getTestHtmlPath []
-    (label jreturn
-        (return jreturn (JR/className (jstatic_urlGlobalsInterface))))))
+        (JR/invoke (jstatic_urlGlobalsInterface) :jm_getTestHtmlPath)))
     
 (set jm_getMainPath (fn jm_getMainPath []
-    (label jreturn
-        (return jreturn (JR/className (jstatic_urlGlobalsInterface))))))
+        (JR/invoke (jstatic_urlGlobalsInterface) :jm_getMainPath)))
 
-(set jproto @{})
+(set jproto @{:java-type "URLGLOBALS" :java-interfaces [] })
 
 

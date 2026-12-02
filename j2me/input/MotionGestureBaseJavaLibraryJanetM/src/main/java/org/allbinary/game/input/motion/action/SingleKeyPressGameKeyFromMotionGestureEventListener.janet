@@ -29,9 +29,9 @@
 (var jm_onCompleteMotionGestureInputEvent nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SingleKeyPressGameKeyFromMotionGestureEventListener" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SingleKeyPressGameKeyFromMotionGestureEventListener" :jname "org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener" :f_logUtil nil} jproto))
+    (JR/initReceiver this CompleteMotionGestureInputEventListener/jproto CompleteMotionGestureInputEventListener/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
-    (JR/superInit this (CompleteMotionGestureInputEventListener/jnew_0))
     this))
 
     
@@ -42,12 +42,12 @@
         (try
             (do
             (var _gameKeyCompleteMotionGestureInputEvent _completeMotionGestureInputEvent)
-            (var _gameKeyEvent (:jm_getGameKeyEvent _gameKeyCompleteMotionGestureInputEvent))
-            (:jm_fireEvent (PressGameKeyEventHandler/jm_getInstance) _gameKeyEvent))
-            ([_e] (do
+            (var _gameKeyEvent (JR/invoke _gameKeyCompleteMotionGestureInputEvent :jm_getGameKeyEvent))
+            (JR/invoke (PressGameKeyEventHandler/jm_getInstance) :jm_fireEvent _gameKeyEvent))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this "onCompleteMotionGestureInputEvent" _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this "onCompleteMotionGestureInputEvent" _e))))))
 
-(set jproto (table/setproto @{:jm_onEvent jm_onEvent :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent} CompleteMotionGestureInputEventListener/jproto))
+(set jproto (table/setproto @{:java-type "SingleKeyPressGameKeyFromMotionGestureEventListener" :java-interfaces [] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onCompleteMotionGestureInputEvent jm_onCompleteMotionGestureInputEvent :types_jm_onCompleteMotionGestureInputEvent_1 ["Any" "CompleteMotionGestureInputEvent" ]  :jm_onCompleteMotionGestureInputEvent_1 jm_onCompleteMotionGestureInputEvent} CompleteMotionGestureInputEventListener/jproto))
 
 

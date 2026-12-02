@@ -33,25 +33,22 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MyFontProcessor"} jproto))
+    (var this (JR/constructorTable @{:jclass "MyFontProcessor" :jname "org.allbinary.graphics.font.MyFontProcessor"} jproto))
     this))
 
     
 (set jm_defaultCharWidth (fn jm_defaultCharWidth [_font]
-    (label jreturn
-        (return jreturn (:jm_charWidth _font (get "C" 0))))))
+        (JR/invoke _font :jm_charWidth (get "C" 0))))
     
 (set jm_defaultStringWidth (fn jm_defaultStringWidth [_font _size]
-    (label jreturn
-        (return jreturn (JR/i32 (* (jm_defaultCharWidth _font) _size))))))
+        (JR/i32 (* (jm_defaultCharWidth _font) _size))))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_process (fn jm_process [this _graphics]
     nil))
 
-(set jproto @{:jm_process jm_process})
+(set jproto @{:java-type "MyFontProcessor" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "Graphics" ]  :jm_process_1 jm_process})
 
 

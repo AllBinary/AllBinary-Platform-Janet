@@ -23,7 +23,7 @@
 (var jm_doPickupLayer nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PickupBehaviorInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PickupBehaviorInterface" :jname "org.allbinary.game.layer.pickup.PickupBehaviorInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_doPickupLayer (fn jm_doPickupLayer [this _pickupLayerInterface]
     (error (JR/newException "AbstractMethodError" "doPickupLayer"))))
 
-(set jproto @{:jm_doPickup jm_doPickup :jm_doPickupLayer jm_doPickupLayer})
+(set jproto @{:java-type "PickupBehaviorInterface" :java-interfaces [] :jm_doPickup jm_doPickup :types_jm_doPickup_1 ["Any" "PickupProcessorInterface" ]  :jm_doPickup_1 jm_doPickup :jm_doPickupLayer jm_doPickupLayer :types_jm_doPickupLayer_1 ["Any" "PickedUpLayerInterface" ]  :jm_doPickupLayer_1 jm_doPickupLayer})
 
 

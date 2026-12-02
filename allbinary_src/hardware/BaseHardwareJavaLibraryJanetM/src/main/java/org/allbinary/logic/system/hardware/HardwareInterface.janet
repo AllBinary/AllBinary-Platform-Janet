@@ -25,7 +25,7 @@
 (var jm_difference nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HardwareInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HardwareInterface" :jname "org.allbinary.logic.system.hardware.HardwareInterface"} jproto))
     this))
 
     
@@ -41,6 +41,6 @@
 (set jm_difference (fn jm_difference [this _hardwareInterface]
     (error (JR/newException "AbstractMethodError" "difference"))))
 
-(set jproto @{:jm_getComponent jm_getComponent :jm_toString jm_toString :jm_compareTo jm_compareTo :jm_difference jm_difference})
+(set jproto @{:java-type "HardwareInterface" :java-interfaces [] :jm_getComponent jm_getComponent :jm_getComponent_1 jm_getComponent :jm_toString jm_toString :jm_toString_0 jm_toString :jm_compareTo jm_compareTo :types_jm_compareTo_1 ["Any" "HardwareInterface" ]  :jm_compareTo_1 jm_compareTo :jm_difference jm_difference :types_jm_difference_1 ["Any" "HardwareInterface" ]  :jm_difference_1 jm_difference})
 
 

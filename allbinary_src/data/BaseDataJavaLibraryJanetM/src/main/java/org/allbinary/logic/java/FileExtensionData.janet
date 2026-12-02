@@ -31,15 +31,14 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FileExtensionData" :f_DOT_JAVA_SOURCE nil :f_JAVA_SOURCE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "FileExtensionData" :jname "org.allbinary.logic.java.FileExtensionData" :f_DOT_JAVA_SOURCE nil :f_JAVA_SOURCE nil} jproto))
     (put this :f_DOT_JAVA_SOURCE ".java")
     (put this :f_JAVA_SOURCE "java")
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "FileExtensionData" :java-interfaces [] })
 
 

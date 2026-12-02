@@ -39,10 +39,10 @@
 (set jsetstatic_ARRAY_OF_ARRAYS (fn jsetstatic_ARRAY_OF_ARRAYS [value] (set jcell_ARRAY_OF_ARRAYS value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RectangleFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "RectangleFactory" :jname "org.allbinary.graphics.RectangleFactory"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "RectangleFactory" :java-interfaces [] })
 
 

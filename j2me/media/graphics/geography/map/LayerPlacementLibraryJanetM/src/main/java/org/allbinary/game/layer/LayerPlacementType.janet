@@ -24,18 +24,17 @@
 
     
 (set jnew_1 (fn jnew_1 [_type]
-    (var this (table/setproto @{:jclass "LayerPlacementType" :f_type 0} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerPlacementType" :jname "org.allbinary.game.layer.LayerPlacementType" :f_type 0} jproto))
     
         (set (this :f_type) _type)
     this))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn (this :f_type)))))
+        (this :f_type)))
     
 (set jm_setType (fn jm_setType [this _type]
         (set (this :f_type) _type)))
 
-(set jproto @{:jm_getType jm_getType :jm_setType jm_setType})
+(set jproto @{:java-type "LayerPlacementType" :java-interfaces [] :jm_getType jm_getType :jm_getType_0 jm_getType :jm_setType jm_setType :jm_setType_1 jm_setType})
 
 

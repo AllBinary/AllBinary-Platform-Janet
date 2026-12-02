@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DiveAndDirectionalTrackingAICompositeVisitorFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "DiveAndDirectionalTrackingAICompositeVisitorFactory" :jname "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAICompositeVisitorFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _diveBombAI]
-    (label jreturn
-        (return jreturn (Visitor/jm_getInstance)))))
+        (Visitor/jm_getInstance)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "DiveAndDirectionalTrackingAICompositeVisitorFactory" :java-interfaces [] :jm_getInstance jm_getInstance :types_jm_getInstance_1 ["Any" "DiveAndDirectionalTrackingAI" ]  :jm_getInstance_1 jm_getInstance})
 
 

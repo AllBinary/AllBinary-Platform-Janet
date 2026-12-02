@@ -33,8 +33,8 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GroupCommonFactory" :f_ID nil :f_GROUP_NAME_LABEL nil :f_ID_LABEL nil :f_ADDING_LABEL nil :f_TO_LABEL nil} jproto))
-    (put this :f_ID (:jm_getAt (SmallIntegerSingletonFactory/jm_getInstance) 10))
+    (var this (JR/constructorTable @{:jclass "GroupCommonFactory" :jname "org.allbinary.game.identification.GroupCommonFactory" :f_ID nil :f_GROUP_NAME_LABEL nil :f_ID_LABEL nil :f_ADDING_LABEL nil :f_TO_LABEL nil} jproto))
+    (put this :f_ID (JR/invoke (SmallIntegerSingletonFactory/jm_getInstance) :jm_getAt 10))
     (put this :f_GROUP_NAME_LABEL "Group Name: ")
     (put this :f_ID_LABEL " Id: ")
     (put this :f_ADDING_LABEL "Adding: ")
@@ -43,12 +43,11 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
         (if (= (jstatic_instance) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_instance (jnew_0))))
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "GroupCommonFactory" :java-interfaces [] })
 
 

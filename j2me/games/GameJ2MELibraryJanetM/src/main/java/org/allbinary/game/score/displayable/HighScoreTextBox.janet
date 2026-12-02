@@ -41,62 +41,62 @@
 
     
 (set jnew_9 (fn jnew_9 [_highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "HighScoreTextBox" :f_virtualKeyboardEventHandler nil :f_highScoreUtil nil :f_pleaseWait nil :f_paintable nil :f_submitted false} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoreTextBox" :jname "org.allbinary.game.score.displayable.HighScoreTextBox" :f_virtualKeyboardEventHandler nil :f_highScoreUtil nil :f_pleaseWait nil :f_paintable nil :f_submitted false} jproto))
+        (JR/initReceiver this CustomTextBox/jproto CustomTextBox/jnew_8 _cmdListener "New High Score Enter Name:" _name 12 (TextField/jstatic_ANY) (Font/jm_getDefaultFont) _backgrounBasicColor _foregroundBasicColor)
     (put this :f_virtualKeyboardEventHandler (VirtualKeyboardEventHandler/jm_getInstance))
     
     (put this :f_pleaseWait (SimpleTextPaintable/jnew_2 ((this :f_commonStrings) :f_PLEASE_WAIT) ((BasicColorFactory/jm_getInstance) :f_WHITE)))
     (put this :f_paintable (NullPaintable/jm_getInstance))
     (put this :f_submitted false)
-        (JR/superInit this (CustomTextBox/jnew_8 _cmdListener "New High Score Enter Name:" _name 12 (TextField/jstatic_ANY) (Font/jm_getDefaultFont) _backgrounBasicColor _foregroundBasicColor))
         (set (this :f_highScoreUtil) (HighScoreUtil/jnew_7 _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore))
-        (var _operatingSystemInterface (:jm_getOperatingSystemInstance (OperatingSystemFactory/jm_getInstance)))
-        (if (:jm_isOverScan _operatingSystemInterface)
+        (var _operatingSystemInterface (JR/invoke (OperatingSystemFactory/jm_getInstance) :jm_getOperatingSystemInstance))
+        (if (JR/invoke _operatingSystemInterface :jm_isOverScan)
             (do
-            (var _username (:jm_getUserName (InApplicationPurchaseFactory/jm_getInstance)))
-            (JR/className (:jm_getTextFieldItem this))))
+            (var _username (JR/invoke (InApplicationPurchaseFactory/jm_getInstance) :jm_getUserName))
+            (JR/invoke (JR/invoke this :jm_getTextFieldItem) :jm_setString _username)))
     this))
     
 (set jm_initCommands (fn jm_initCommands [this _cmdListener]
-        (:jm_removeAllCommands this)
-        (:jm_addCommands (PostGameCommandFactory/jm_getInstance) this)
-        (:jm_addCommand this (HighScoreUtil/jstatic_SUBMIT_TEXTBOX_COMMAND))
-        (:jm_setCommandListener this _cmdListener)))
+        (JR/invoke this :jm_removeAllCommands)
+        (JR/invoke (PostGameCommandFactory/jm_getInstance) :jm_addCommands this)
+        (JR/invoke this :jm_addCommand (HighScoreUtil/jstatic_SUBMIT_TEXTBOX_COMMAND))
+        (JR/invoke this :jm_setCommandListener _cmdListener)))
     
 (set jm_open (fn jm_open [this]
-        (:jm_open (this :f_virtualKeyboardEventHandler))
+        (JR/invoke (this :f_virtualKeyboardEventHandler) :jm_open)
         (set (this :f_paintable) (NullPaintable/jm_getInstance))
-        ((get CustomTextBox/jproto :jm_open) this)))
+        (JR/invokeFrom CustomTextBox/jproto this :jm_open)))
     
 (set jm_close (fn jm_close [this]
-        (:jm_close (this :f_virtualKeyboardEventHandler))
+        (JR/invoke (this :f_virtualKeyboardEventHandler) :jm_close)
         (set (this :f_paintable) (this :f_pleaseWait))
-        (JR/className (this :f_repaintBehavior))
-        ((get CustomTextBox/jproto :jm_close) this)
-        (:jm_removeCommand this (HighScoreUtil/jstatic_SUBMIT_TEXTBOX_COMMAND))
-        (:jm_update this)
+        (JR/invoke (this :f_repaintBehavior) :jm_onChangeRepaint this)
+        (JR/invokeFrom CustomTextBox/jproto this :jm_close)
+        (JR/invoke this :jm_removeCommand (HighScoreUtil/jstatic_SUBMIT_TEXTBOX_COMMAND))
+        (JR/invoke this :jm_update)
         (if (this :f_submitted)
             (do
-            (:jm_saveHighScore (this :f_highScoreUtil)))
+            (JR/invoke (this :f_highScoreUtil) :jm_saveHighScore))
             (do
             nil))
         (set (this :f_paintable) (NullPaintable/jm_getInstance))
-        (JR/className (this :f_repaintBehavior))))
+        (JR/invoke (this :f_repaintBehavior) :jm_onChangeRepaint this)))
     
 (set jm_update (fn jm_update [this]
-        (var _name (JR/className (:jm_getTextFieldItem this)))
-        (:jm_update (this :f_highScoreUtil) _name)
-        ((get CustomTextBox/jproto :jm_update) this)))
+        (var _name (JR/invoke (JR/invoke this :jm_getTextFieldItem) :jm_getString))
+        (JR/invoke (this :f_highScoreUtil) :jm_update _name)
+        (JR/invokeFrom CustomTextBox/jproto this :jm_update)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        ((get CustomTextBox/jproto :jm_paint) this _graphics)
-        (:jm_paint (this :f_paintable) _graphics)))
+        (JR/invokeFrom CustomTextBox/jproto this :jm_paint _graphics)
+        (JR/invoke (this :f_paintable) :jm_paint _graphics)))
     
 (set jm_saveHighScore (fn jm_saveHighScore [this]
-        (:jm_saveHighScore (this :f_highScoreUtil))))
+        (JR/invoke (this :f_highScoreUtil) :jm_saveHighScore)))
     
 (set jm_submit (fn jm_submit [this]
-        (:jm_submit (this :f_highScoreUtil) this)))
+        (JR/invoke (this :f_highScoreUtil) :jm_submit this)))
 
-(set jproto (table/setproto @{:jm_initCommands jm_initCommands :jm_open jm_open :jm_close jm_close :jm_update jm_update :jm_paint jm_paint :jm_saveHighScore jm_saveHighScore :jm_submit jm_submit} CustomTextBox/jproto))
+(set jproto (table/setproto @{:java-type "HighScoreTextBox" :java-interfaces [] :jm_initCommands jm_initCommands :types_jm_initCommands_1 ["Any" "CommandListener" ]  :jm_initCommands_1 jm_initCommands :jm_open jm_open :jm_open_0 jm_open :jm_close jm_close :jm_close_0 jm_close :jm_update jm_update :jm_update_0 jm_update :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_saveHighScore jm_saveHighScore :jm_saveHighScore_0 jm_saveHighScore :jm_submit jm_submit :jm_submit_0 jm_submit} CustomTextBox/jproto))
 
 

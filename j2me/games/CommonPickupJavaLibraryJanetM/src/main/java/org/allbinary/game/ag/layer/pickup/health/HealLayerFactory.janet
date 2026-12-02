@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HealLayerFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "HealLayerFactory" :jname "org.allbinary.game.ag.layer.pickup.health.HealLayerFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (HealLayer/jnew_0)))))
+        (HealLayer/jnew_0)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "HealLayerFactory" :java-interfaces ["AllBinaryLayerFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

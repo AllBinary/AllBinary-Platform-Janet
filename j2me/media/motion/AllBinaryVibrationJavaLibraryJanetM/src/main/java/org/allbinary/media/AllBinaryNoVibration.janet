@@ -31,14 +31,14 @@
 (set jsetstatic_NO_VIBRATION (fn jsetstatic_NO_VIBRATION [value] (set jcell_NO_VIBRATION value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryNoVibration"} jproto))
-    (JR/superInit this (AllBinaryVibrationME/jnew_0))
+    (var this (JR/constructorTable @{:jclass "AllBinaryNoVibration" :jname "org.allbinary.media.AllBinaryNoVibration"} jproto))
+    (JR/initReceiver this AllBinaryVibrationME/jproto AllBinaryVibrationME/jnew_0)
     this))
 
     
 (set jm_vibrate (fn jm_vibrate [this _duration _type _volume]
     nil))
 
-(set jproto (table/setproto @{:jm_vibrate jm_vibrate} AllBinaryVibrationME/jproto))
+(set jproto (table/setproto @{:java-type "AllBinaryNoVibration" :java-interfaces [] :jm_vibrate jm_vibrate :jm_vibrate_3 jm_vibrate} AllBinaryVibrationME/jproto))
 
 

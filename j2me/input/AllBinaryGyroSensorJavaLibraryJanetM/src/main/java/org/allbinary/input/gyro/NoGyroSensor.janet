@@ -26,18 +26,17 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoGyroSensor"} jproto))
-    (JR/superInit this (AllBinaryOrientationSensor/jnew_0))
-        (JR/className (this :f_logUtil))
+    (var this (JR/constructorTable @{:jclass "NoGyroSensor" :jname "org.allbinary.input.gyro.NoGyroSensor"} jproto))
+    (JR/initReceiver this AllBinaryOrientationSensor/jproto AllBinaryOrientationSensor/jnew_0)
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
     this))
     
 (set jm_getOrientation (fn jm_getOrientation [this]
-    (label jreturn
-        (return jreturn (Orientation/jstatic_NONE)))))
+        (Orientation/jstatic_NONE)))
     
 (set jm_onSensorChange (fn jm_onSensorChange [this]
     nil))
 
-(set jproto (table/setproto @{:jm_getOrientation jm_getOrientation :jm_onSensorChange jm_onSensorChange} AllBinaryOrientationSensor/jproto))
+(set jproto (table/setproto @{:java-type "NoGyroSensor" :java-interfaces ["AllBinarySensorListener" ] :jm_getOrientation jm_getOrientation :jm_getOrientation_0 jm_getOrientation :jm_onSensorChange jm_onSensorChange :jm_onSensorChange_0 jm_onSensorChange} AllBinaryOrientationSensor/jproto))
 
 

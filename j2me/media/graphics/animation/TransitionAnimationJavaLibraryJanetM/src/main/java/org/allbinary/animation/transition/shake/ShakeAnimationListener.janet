@@ -26,7 +26,7 @@
 (var jm_getType nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ShakeAnimationListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "ShakeAnimationListener" :jname "org.allbinary.animation.transition.shake.ShakeAnimationListener"} jproto))
     this))
 
     
@@ -43,9 +43,8 @@
     nil))
     
 (set jm_getType (fn jm_getType [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_onSmallShakeEvent jm_onSmallShakeEvent :jm_onMediumShakeEvent jm_onMediumShakeEvent :jm_onLargeShakeEvent jm_onLargeShakeEvent :jm_onShakeEvent jm_onShakeEvent :jm_getType jm_getType})
+(set jproto @{:java-type "ShakeAnimationListener" :java-interfaces [] :jm_onSmallShakeEvent jm_onSmallShakeEvent :jm_onSmallShakeEvent_0 jm_onSmallShakeEvent :jm_onMediumShakeEvent jm_onMediumShakeEvent :jm_onMediumShakeEvent_0 jm_onMediumShakeEvent :jm_onLargeShakeEvent jm_onLargeShakeEvent :jm_onLargeShakeEvent_0 jm_onLargeShakeEvent :jm_onShakeEvent jm_onShakeEvent :types_jm_onShakeEvent_1 ["Any" "ShakeEvent" ]  :jm_onShakeEvent_1 jm_onShakeEvent :jm_getType jm_getType :jm_getType_0 jm_getType})
 
 

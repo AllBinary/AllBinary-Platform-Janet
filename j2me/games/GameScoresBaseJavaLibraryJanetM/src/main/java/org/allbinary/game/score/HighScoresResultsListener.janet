@@ -22,13 +22,13 @@
 (var jm_setHighScoresArray nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoresResultsListener"} jproto))
+    (var this (JR/constructorTable @{:jclass "HighScoresResultsListener" :jname "org.allbinary.game.score.HighScoresResultsListener"} jproto))
     this))
 
     
 (set jm_setHighScoresArray (fn jm_setHighScoresArray [this _highScoresArrayP]
     (error (JR/newException "AbstractMethodError" "setHighScoresArray"))))
 
-(set jproto @{:jm_setHighScoresArray jm_setHighScoresArray})
+(set jproto @{:java-type "HighScoresResultsListener" :java-interfaces [] :jm_setHighScoresArray jm_setHighScoresArray :jm_setHighScoresArray_1 jm_setHighScoresArray})
 
 

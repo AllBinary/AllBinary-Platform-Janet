@@ -33,12 +33,12 @@
 
     
 (set jnew_4 (fn jnew_4 [_gameKeyEventList _playerInputId _gameCanvas _rectangle]
-    (var this (table/setproto @{:jclass "PopupMenuInputProcessor" :f_rectangleCollisionUtil nil :f_CLICK_DELAY 0 :f_clickTimeHelper nil :f_rectangle nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PopupMenuInputProcessor" :jname "org.allbinary.game.displayable.canvas.PopupMenuInputProcessor" :f_rectangleCollisionUtil nil :f_CLICK_DELAY 0 :f_clickTimeHelper nil :f_rectangle nil} jproto))
+        (JR/initReceiver this BasicMenuInputProcessor/jproto BasicMenuInputProcessor/jnew_3 _gameKeyEventList _playerInputId _gameCanvas)
     (put this :f_rectangleCollisionUtil (RectangleCollisionUtil/jm_getInstance))
     (put this :f_CLICK_DELAY 120)
     (put this :f_clickTimeHelper (TimeDelayHelper/jnew_1 (this :f_CLICK_DELAY)))
     
-        (JR/superInit this (BasicMenuInputProcessor/jnew_3 _gameKeyEventList _playerInputId _gameCanvas))
         (set (this :f_rectangle) _rectangle)
     this))
     
@@ -46,21 +46,20 @@
         (set (this :f_rectangle) _rectangle)))
     
 (set jm_processInput (fn jm_processInput [this _key]
-    (label jreturn
         (if (= _key (Canvas/jstatic_KEY_STAR))
             (do
-            (var _gameCanvas (:jm_getCanvas this))
-            (:jm_toggleMenu _gameCanvas)
-            (return jreturn 1)))
-        (return jreturn 0))))
+            (var _gameCanvas (JR/invoke this :jm_getCanvas))
+            (JR/invoke _gameCanvas :jm_toggleMenu)
+            (break 1)))
+        (break 0)))
     
 (set jm_processInputList (fn jm_processInputList [this]
     (label jreturn
         (try
             (do
-            (var _motionInputsIndex (:jm_processMotionInputs this))
-            (var _list (:jm_getGameKeyEventList this))
-            (var _size (:jm_size _list))
+            (var _motionInputsIndex (JR/invoke this :jm_processMotionInputs))
+            (var _list (JR/invoke this :jm_getGameKeyEventList))
+            (var _size (JR/invoke _list :jm_size))
             (var _key 0)
             (var _gameKeyEvent nil)
             (do
@@ -71,50 +70,48 @@
                 (set _gameKeyEvent ((_list :f_objectArray) _index))
                 (if (not (nil? _gameKeyEvent))
                     (do
-                    (set _key (:jm_getKey _gameKeyEvent))
-                    (if (= (:jm_processInput this _key) 1)
+                    (set _key (JR/invoke _gameKeyEvent :jm_getKey))
+                    (if (= (JR/invoke this :jm_processInput _key) 1)
                         (do
                         (do (set jbreak true) (return jcontinue)))))))
                     (unless jbreak (set _index (JR/i32 (+ _index 1))))))
-            (:jm_clear this)
+            (JR/invoke this :jm_clear)
             (if (or (> _size 0) (>= _motionInputsIndex 0))
                 (do
                 (return jreturn 1))
                 (do
                 (return jreturn (JR/i32 (- 1))))))
-            ([_e] (do
-            (JR/className (this :f_logUtil))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((GameInputStrings/jm_getInstance) :f_PROCESS_INPUT) _e)
             (return jreturn (JR/i32 (- 1)))))))))
     
 (set jm_processMotionInputs (fn jm_processMotionInputs [this]
-    (label jreturn
-        (var _lastIndex (JR/i32 (- (JR/className (this :f_motionGestureEventList)) 1)))
+        (var _lastIndex (JR/i32 (- (JR/invoke (this :f_motionGestureEventList) :jm_size) 1)))
         (if (>= _lastIndex 0)
             (do
             (var _motionGestureEvent (((this :f_motionGestureEventList) :f_objectArray) _lastIndex))
-            (:jm_processMotionInput this _motionGestureEvent)))
-        (JR/className (this :f_motionGestureEventList))
-        (return jreturn _lastIndex))))
+            (JR/invoke this :jm_processMotionInput _motionGestureEvent)))
+        (JR/invoke (this :f_motionGestureEventList) :jm_clear)
+        _lastIndex))
     
 (set jm_processMotionInput (fn jm_processMotionInput [this _motionGestureEvent]
-    (label jreturn
         (if (nil? _motionGestureEvent)
             (do
-            (JR/className (this :f_logUtil))
-            (return jreturn)))
+            (JR/invoke (this :f_logUtil) :jm_putF "Exception: Bug" this ((this :f_gameInputStrings) :f_PROCESS_MOTION_INPUT))
+            (break)))
         (var _touchMotionGestureFactory (TouchMotionGestureFactory/jm_getInstance))
-        (var _motionGestureInput (:jm_getMotionGesture _motionGestureEvent))
+        (var _motionGestureInput (JR/invoke _motionGestureEvent :jm_getMotionGesture))
         (if (= _motionGestureInput (_touchMotionGestureFactory :f_RELEASED))
             (do
-            (var _point (:jm_getCurrentPoint _motionGestureEvent))
-            (var _rectPoint (:jm_getPoint (this :f_rectangle)))
-            (if (:jm_isInside (this :f_rectangleCollisionUtil) (:jm_getX _rectPoint) (:jm_getY _rectPoint) (JR/i32 (+ (:jm_getMaxX (this :f_rectangle)) 20)) (:jm_getMaxY (this :f_rectangle)) (:jm_getX _point) (:jm_getY _point))
+            (var _point (JR/invoke _motionGestureEvent :jm_getCurrentPoint))
+            (var _rectPoint (JR/invoke (this :f_rectangle) :jm_getPoint))
+            (if (JR/invoke (this :f_rectangleCollisionUtil) :jm_isInside (JR/invoke _rectPoint :jm_getX) (JR/invoke _rectPoint :jm_getY) (JR/i32 (+ (JR/invoke (this :f_rectangle) :jm_getMaxX) 20)) (JR/invoke (this :f_rectangle) :jm_getMaxY) (JR/invoke _point :jm_getX) (JR/invoke _point :jm_getY))
                 (do
-                (if (:jm_isTimeTNT (this :f_clickTimeHelper))
+                (if (JR/invoke (this :f_clickTimeHelper) :jm_isTimeTNT)
                     (do
-                    (var _gameCanvas (:jm_getCanvas this))
-                    (:jm_toggleMenu _gameCanvas))))))))))
+                    (var _gameCanvas (JR/invoke this :jm_getCanvas))
+                    (JR/invoke _gameCanvas :jm_toggleMenu)))))))))
 
-(set jproto (table/setproto @{:jm_init jm_init :jm_processInput jm_processInput :jm_processInputList jm_processInputList :jm_processMotionInputs jm_processMotionInputs :jm_processMotionInput jm_processMotionInput} BasicMenuInputProcessor/jproto))
+(set jproto (table/setproto @{:java-type "PopupMenuInputProcessor" :java-interfaces [] :jm_init jm_init :types_jm_init_1 ["Any" "Rectangle" ]  :jm_init_1 jm_init :jm_processInput jm_processInput :jm_processInput_1 jm_processInput :jm_processInputList jm_processInputList :jm_processInputList_0 jm_processInputList :jm_processMotionInputs jm_processMotionInputs :jm_processMotionInputs_0 jm_processMotionInputs :jm_processMotionInput jm_processMotionInput :types_jm_processMotionInput_1 ["Any" "MotionGestureEvent" ]  :jm_processMotionInput_1 jm_processMotionInput} BasicMenuInputProcessor/jproto))
 
 

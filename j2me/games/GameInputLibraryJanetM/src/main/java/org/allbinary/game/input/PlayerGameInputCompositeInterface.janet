@@ -23,13 +23,13 @@
 (var jm_getPlayerGameInput nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlayerGameInputCompositeInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PlayerGameInputCompositeInterface" :jname "org.allbinary.game.input.PlayerGameInputCompositeInterface"} jproto))
     this))
 
     
 (set jm_getPlayerGameInput (fn jm_getPlayerGameInput [this]
     (error (JR/newException "AbstractMethodError" "getPlayerGameInput"))))
 
-(set jproto @{:jm_getPlayerGameInput jm_getPlayerGameInput})
+(set jproto @{:java-type "PlayerGameInputCompositeInterface" :java-interfaces ["GameInputInterface" ] :jm_getPlayerGameInput jm_getPlayerGameInput :jm_getPlayerGameInput_0 jm_getPlayerGameInput})
 
 

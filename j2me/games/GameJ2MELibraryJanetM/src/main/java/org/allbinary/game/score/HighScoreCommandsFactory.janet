@@ -33,14 +33,13 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HighScoreCommandsFactory"} jproto))
-        (JR/superInit this (HighScoreCommandsBaseFactory/jnew_1 @[((HighScoreCommands/jm_getInstance) :f_PERSONAL) ((HighScoreCommands/jm_getInstance) :f_WORLD)]))
+    (var this (JR/constructorTable @{:jclass "HighScoreCommandsFactory" :jname "org.allbinary.game.score.HighScoreCommandsFactory"} jproto))
+        (JR/initReceiver this HighScoreCommandsBaseFactory/jproto HighScoreCommandsBaseFactory/jnew_1 @[((HighScoreCommands/jm_getInstance) :f_PERSONAL) ((HighScoreCommands/jm_getInstance) :f_WORLD)])
     this))
 
-(set jproto (table/setproto @{} HighScoreCommandsBaseFactory/jproto))
+(set jproto (table/setproto @{:java-type "HighScoreCommandsFactory" :java-interfaces [] } HighScoreCommandsBaseFactory/jproto))
 
 

@@ -25,19 +25,18 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicRandomAIFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicRandomAIFactory" :jname "org.allbinary.game.ag.ai.tactical.BasicRandomAIFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [this _hashtable _ownerLayerInterface _gameInput]
-    (label jreturn
-        (var _visitor (:jm_get _hashtable (BasicAI/jstatic_AI_VISITOR)))
+        (var _visitor (JR/invoke _hashtable :jm_get (BasicAI/jstatic_AI_VISITOR)))
         (if (nil? _visitor)
             (do
             (error (JR/newException "Exception" "No Visitor Provided"))))
-        (var _inputProbability (:jm_get _hashtable (InputProbability/jstatic_INPUT_PROBABILITY)))
-        (return jreturn (BasicRandomAI/jnew_4 _ownerLayerInterface _gameInput _inputProbability _visitor)))))
+        (var _inputProbability (JR/invoke _hashtable :jm_get (InputProbability/jstatic_INPUT_PROBABILITY)))
+        (BasicRandomAI/jnew_4 _ownerLayerInterface _gameInput _inputProbability _visitor)))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "BasicRandomAIFactory" :java-interfaces ["ArtificialIntelligenceInterfaceFactoryInterface" ] :jm_getInstance jm_getInstance :types_jm_getInstance_3 ["Any" "ABHashtable" "AllBinaryLayer" "GameInput" ]  :jm_getInstance_3 jm_getInstance})
 
 

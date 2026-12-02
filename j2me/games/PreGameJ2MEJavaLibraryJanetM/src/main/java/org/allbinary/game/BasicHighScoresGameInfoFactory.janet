@@ -34,16 +34,15 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicHighScoresGameInfoFactory" :f_MULTI_PLAYER_SERVER nil :f_SINGLE_PLAYER_SERVER nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicHighScoresGameInfoFactory" :jname "org.allbinary.game.BasicHighScoresGameInfoFactory" :f_MULTI_PLAYER_SERVER nil :f_SINGLE_PLAYER_SERVER nil} jproto))
     (put this :f_MULTI_PLAYER_SERVER (GameInfo/jnew_5 ((GameTypeFactory/jm_getInstance) :f_MULTI_PLAYER) (GameMode/jstatic_SERVER) ((PlayerTypesFactory/jm_getInstance) :f_PLAYER_TYPE_ONE) 0 0))
     (put this :f_SINGLE_PLAYER_SERVER (GameInfo/jnew_5 ((GameTypeFactory/jm_getInstance) :f_SINGLE_PLAYER) (GameMode/jstatic_SERVER) ((PlayerTypesFactory/jm_getInstance) :f_PLAYER_TYPE_ONE) 0 0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "BasicHighScoresGameInfoFactory" :java-interfaces [] })
 
 

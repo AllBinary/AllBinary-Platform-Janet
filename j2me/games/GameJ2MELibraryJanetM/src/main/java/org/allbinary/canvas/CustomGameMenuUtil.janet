@@ -25,7 +25,7 @@
 (var jm_add nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CustomGameMenuUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "CustomGameMenuUtil" :jname "org.allbinary.canvas.CustomGameMenuUtil"} jproto))
     this))
 
     
@@ -38,8 +38,8 @@
             (do
             nil)
             (do
-            (:jm_addCommand _canvas (_gameCommandsFactory :f_EXIT_COMMAND)))))))
+            (JR/invoke _canvas :jm_addCommand (_gameCommandsFactory :f_EXIT_COMMAND)))))))
 
-(set jproto @{})
+(set jproto @{:java-type "CustomGameMenuUtil" :java-interfaces [] })
 
 

@@ -38,16 +38,15 @@
 
     
 (set jnew_2 (fn jnew_2 [_image _animationBehavior]
-    (var this (table/setproto @{:jclass "ImageAnimation" :f_image nil :f_anchor 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageAnimation" :jname "org.allbinary.animation.image.ImageAnimation" :f_image nil :f_anchor 0} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     
     (put this :f_anchor (Anchor/jstatic_TOP_LEFT))
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
         (set (this :f_image) _image)
     this))
     
 (set jm_getAnimationSize (fn jm_getAnimationSize [this]
-    (label jreturn
-        (return jreturn (:jm_getSize this)))))
+        (JR/invoke this :jm_getSize)))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
     nil))
@@ -59,33 +58,29 @@
     nil))
     
 (set jm_getFrame (fn jm_getFrame [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn 1))))
+        1))
     
 (set jm_setSequence (fn jm_setSequence [this _sequence]
     nil))
     
 (set jm_getSequence (fn jm_getSequence [this]
-    (label jreturn
-        (return jreturn (PrimitiveIntUtil/jm_getArrayInstance)))))
+        (PrimitiveIntUtil/jm_getArrayInstance)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (:jm_drawImage _graphics (this :f_image) _x _y (this :f_anchor))))
+        (JR/invoke _graphics :jm_drawImage (this :f_image) _x _y (this :f_anchor))))
     
 (set jm_getImage (fn jm_getImage [this]
-    (label jreturn
-        (return jreturn (this :f_image)))))
+        (this :f_image)))
     
 (set jm_close (fn jm_close [this]
-        (:jm_disposeImage (DisposalUtil/jm_getInstance) (this :f_image))))
+        (JR/invoke (DisposalUtil/jm_getInstance) :jm_disposeImage (this :f_image))))
     
 (set jm_finalize (fn jm_finalize [this]
-        (:jm_disposeImage (DisposalUtil/jm_getInstance) (this :f_image))))
+        (JR/invoke (DisposalUtil/jm_getInstance) :jm_disposeImage (this :f_image))))
 
-(set jproto (table/setproto @{:jm_getAnimationSize jm_getAnimationSize :jm_nextFrame jm_nextFrame :jm_previousFrame jm_previousFrame :jm_setFrame jm_setFrame :jm_getFrame jm_getFrame :jm_getSize jm_getSize :jm_setSequence jm_setSequence :jm_getSequence jm_getSequence :jm_paintXY jm_paintXY :jm_getImage jm_getImage :jm_close jm_close :jm_finalize jm_finalize} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "ImageAnimation" :java-interfaces [] :jm_getAnimationSize jm_getAnimationSize :jm_getAnimationSize_0 jm_getAnimationSize :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_previousFrame jm_previousFrame :jm_previousFrame_0 jm_previousFrame :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_getFrame jm_getFrame :jm_getFrame_0 jm_getFrame :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_setSequence jm_setSequence :jm_setSequence_1 jm_setSequence :jm_getSequence jm_getSequence :jm_getSequence_0 jm_getSequence :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_getImage jm_getImage :jm_getImage_0 jm_getImage :jm_close jm_close :jm_close_0 jm_close :jm_finalize jm_finalize :jm_finalize_0 jm_finalize} IndexedAnimation/jproto))
 
 

@@ -31,15 +31,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLVUtil"} jproto))
-    (JR/superInit this (OpenGLVUtilBase/jnew_0))
+    (var this (JR/constructorTable @{:jclass "OpenGLVUtil" :jname "org.allbinary.graphics.opengles.OpenGLVUtil"} jproto))
+    (JR/initReceiver this OpenGLVUtilBase/jproto OpenGLVUtilBase/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto (table/setproto @{} OpenGLVUtilBase/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLVUtil" :java-interfaces [] } OpenGLVUtilBase/jproto))
 
 

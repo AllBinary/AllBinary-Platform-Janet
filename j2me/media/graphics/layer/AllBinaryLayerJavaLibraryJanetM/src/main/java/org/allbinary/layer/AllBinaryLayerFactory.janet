@@ -26,15 +26,14 @@
 
     
 (set jnew_1 (fn jnew_1 [_rectangle]
-    (var this (table/setproto @{:jclass "AllBinaryLayerFactory" :f_rectangle nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryLayerFactory" :jname "org.allbinary.layer.AllBinaryLayerFactory" :f_rectangle nil} jproto))
     
         (set (this :f_rectangle) _rectangle)
     this))
     
 (set jm_getInstance (fn jm_getInstance [this]
-    (label jreturn
-        (return jreturn (AllBinaryLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (this :f_rectangle) (ViewPosition/jm_getInstanceD))))))
+        (AllBinaryLayer/jnew_3 ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (this :f_rectangle) (ViewPosition/jm_getInstanceD))))
 
-(set jproto @{:jm_getInstance jm_getInstance})
+(set jproto @{:java-type "AllBinaryLayerFactory" :java-interfaces ["AllBinaryLayerFactoryInterface" ] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance})
 
 

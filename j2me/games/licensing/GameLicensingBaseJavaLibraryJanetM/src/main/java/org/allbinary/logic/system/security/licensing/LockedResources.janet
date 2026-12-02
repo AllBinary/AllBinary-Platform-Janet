@@ -30,15 +30,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LockedResources" :f_LOCKED_DEMO_GAME_FEATURE_RESOURCE nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LockedResources" :jname "org.allbinary.logic.system.security.licensing.LockedResources" :f_LOCKED_DEMO_GAME_FEATURE_RESOURCE nil} jproto))
     (put this :f_LOCKED_DEMO_GAME_FEATURE_RESOURCE "/locked_demo_game_feature_64_by_64.png")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "LockedResources" :java-interfaces [] })
 
 

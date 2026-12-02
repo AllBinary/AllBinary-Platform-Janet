@@ -46,7 +46,6 @@
 
     
 (set jm_createVectorAnimation (fn jm_createVectorAnimation [_currentPoints2 _basicColor _animationBehavior]
-    (label jreturn
         (var _currentPoints (seq [jindex1 :range [0 1]] (seq [jindex2 :range [0 (length _currentPoints2)]] (array/new-filled 2 0))))
         (var _size (length _currentPoints2))
         (do
@@ -56,46 +55,46 @@
             (set (((_currentPoints 0) _index) 0) ((_currentPoints2 _index) 0))
             (set (((_currentPoints 0) _index) 1) ((_currentPoints2 _index) 1)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (jnew_3 _currentPoints _basicColor _animationBehavior)))))
+        (jnew_3 _currentPoints _basicColor _animationBehavior)))
     
 (set jnew_3 (fn jnew_3 [_currentPoints _basicColor _animationBehavior]
-    (var this (table/setproto @{:jclass "VectorAnimation" :f_currentPoints nil :f_circularIndexUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "VectorAnimation" :jname "org.allbinary.animation.VectorAnimation" :f_currentPoints nil :f_circularIndexUtil nil} jproto))
+        (JR/initReceiver this IndexedAnimation/jproto IndexedAnimation/jnew_1 _animationBehavior)
     (put this :f_currentPoints ((NullUtil/jm_getInstance) :f_NULL_INT_ARRAY_ARRAY_ARRAY))
     (put this :f_circularIndexUtil (CircularIndexUtil/jm_createInstance 0))
-        (JR/superInit this (IndexedAnimation/jnew_1 _animationBehavior))
-        (:jm_setPoints this _currentPoints)
-        (:jm_setBasicColorP this _basicColor)
+        (JR/invoke this :jm_setPoints _currentPoints)
+        (JR/invoke this :jm_setBasicColorP _basicColor)
     this))
     
 (set jm_setBasicColorP (fn jm_setBasicColorP [this _basicColor]
         (var _changed false)
-        (if (or (nil? (:jm_getBasicColorP this)) (not= (:jm_intValue (:jm_getBasicColorP this)) (:jm_intValue _basicColor)))
+        (if (or (nil? (JR/invoke this :jm_getBasicColorP)) (not= (JR/invoke (JR/invoke this :jm_getBasicColorP) :jm_intValue) (JR/invoke _basicColor :jm_intValue)))
             (do
             (set _changed true)))
-        ((get IndexedAnimation/jproto :jm_setBasicColorP) this _basicColor)
+        (JR/invokeFrom IndexedAnimation/jproto this :jm_setBasicColorP _basicColor)
         (if _changed
             (do
-            (:jm_updateModifiers this)))))
+            (JR/invoke this :jm_updateModifiers)))))
     
 (set jm_changeBasicColor (fn jm_changeBasicColor [this _basicColor]
         (var _changed false)
-        (if (or (nil? (:jm_getChangeBasicColor this)) (not= (JR/className (:jm_getChangeBasicColor this)) (:jm_intValue _basicColor)))
+        (if (or (nil? (JR/invoke this :jm_getChangeBasicColor)) (not= (JR/invoke (JR/invoke this :jm_getChangeBasicColor) :jm_intValue) (JR/invoke _basicColor :jm_intValue)))
             (do
             (set _changed true)))
-        ((get IndexedAnimation/jproto :jm_changeBasicColor) this _basicColor)
+        (JR/invokeFrom IndexedAnimation/jproto this :jm_changeBasicColor _basicColor)
         (if _changed
             (do
-            (:jm_updateModifiers this)))))
+            (JR/invoke this :jm_updateModifiers)))))
     
 (set jm_setAlpha (fn jm_setAlpha [this _alpha]
         (var _changed false)
         (if (not= (this :f_alphaP) _alpha)
             (do
             (set _changed true)))
-        ((get IndexedAnimation/jproto :jm_setAlpha) this _alpha)
+        (JR/invokeFrom IndexedAnimation/jproto this :jm_setAlpha _alpha)
         (if _changed
             (do
-            (:jm_updateModifiers this)))))
+            (JR/invoke this :jm_updateModifiers)))))
     
 (set jm_setScale (fn jm_setScale [this _scaleX _scaleY]
     nil))
@@ -107,25 +106,22 @@
     nil))
     
 (set jm_getAnimationSize (fn jm_getAnimationSize [this]
-    (label jreturn
-        (return jreturn (:jm_getSize this)))))
+        (JR/invoke this :jm_getSize)))
     
 (set jm_getSize (fn jm_getSize [this]
-    (label jreturn
-        (return jreturn (length (this :f_currentPoints))))))
+        (length (this :f_currentPoints))))
     
 (set jm_setSequence (fn jm_setSequence [this _sequence]
     nil))
     
 (set jm_getSequence (fn jm_getSequence [this]
-    (label jreturn
-        (return jreturn (PrimitiveIntUtil/jm_getArrayInstance)))))
+        (PrimitiveIntUtil/jm_getArrayInstance)))
     
 (set jm_nextFrame (fn jm_nextFrame [this]
-        (:jm_next (this :f_circularIndexUtil))))
+        (JR/invoke (this :f_circularIndexUtil) :jm_next)))
     
 (set jm_previousFrame (fn jm_previousFrame [this]
-        (:jm_previous (this :f_circularIndexUtil))))
+        (JR/invoke (this :f_circularIndexUtil) :jm_previous)))
     
 (set jm_paintVectors (fn jm_paintVectors [this _graphics _x _y]
         (try
@@ -134,7 +130,7 @@
             (var _nextPointY 0)
             (var _nextPoint nil)
             (var _point nil)
-            (var _currentPointsFrame ((this :f_currentPoints) (:jm_getIndex (this :f_circularIndexUtil))))
+            (var _currentPointsFrame ((this :f_currentPoints) (JR/invoke (this :f_circularIndexUtil) :jm_getIndex)))
             (var _size (length _currentPointsFrame))
             (var _index (JR/i32 (- _size 2)))
             (do
@@ -146,35 +142,32 @@
                 (set _nextPointY (_nextPoint 1))
                 (if (not= _nextPointX 1000)
                     (do
-                    (:jm_drawLine _graphics (JR/i32 (+ (_point 0) _x)) (JR/i32 (+ (_point 1) _y)) (JR/i32 (+ _nextPointX _x)) (JR/i32 (+ _nextPointY _y))))
+                    (JR/invoke _graphics :jm_drawLine (JR/i32 (+ (_point 0) _x)) (JR/i32 (+ (_point 1) _y)) (JR/i32 (+ _nextPointX _x)) (JR/i32 (+ _nextPointY _y))))
                     (do
                     (set _index (JR/i32 (- _index 1)))))))))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this "paintVectors" _e))))))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
-        (JR/className (this :f_basicSetColorUtil))
-        (:jm_paintVectors this _graphics _x _y)))
+        (JR/invoke (this :f_basicSetColorUtil) :jm_setBasicColorP _graphics (this :f_basicColor))
+        (JR/invoke this :jm_paintVectors _graphics _x _y)))
     
 (set jm_getFrame (fn jm_getFrame [this]
-    (label jreturn
-        (return jreturn (:jm_getIndex (this :f_circularIndexUtil))))))
+        (JR/invoke (this :f_circularIndexUtil) :jm_getIndex)))
     
 (set jm_setFrame (fn jm_setFrame [this _index]
-        (:jm_setIndex (this :f_circularIndexUtil) _index)))
+        (JR/invoke (this :f_circularIndexUtil) :jm_setIndex _index)))
     
 (set jm_getPoints (fn jm_getPoints [this _frame]
-    (label jreturn
-        (return jreturn ((this :f_currentPoints) _frame)))))
+        ((this :f_currentPoints) _frame)))
     
 (set jm_setPoints (fn jm_setPoints [this _currentPoints]
         (set (this :f_currentPoints) _currentPoints)
         (set (this :f_circularIndexUtil) (CircularIndexUtil/jm_createInstance (length _currentPoints)))))
     
 (set jm_getBasicColorP (fn jm_getBasicColorP [this]
-    (label jreturn
-        (return jreturn ((get IndexedAnimation/jproto :jm_getBasicColorP) this)))))
+        (JR/invokeFrom IndexedAnimation/jproto this :jm_getBasicColorP)))
 
-(set jproto (table/setproto @{:jm_setBasicColorP jm_setBasicColorP :jm_changeBasicColor jm_changeBasicColor :jm_setAlpha jm_setAlpha :jm_setScale jm_setScale :jm_setMaxScale jm_setMaxScale :jm_updateModifiers jm_updateModifiers :jm_getAnimationSize jm_getAnimationSize :jm_getSize jm_getSize :jm_setSequence jm_setSequence :jm_getSequence jm_getSequence :jm_nextFrame jm_nextFrame :jm_previousFrame jm_previousFrame :jm_paintVectors jm_paintVectors :jm_paintXY jm_paintXY :jm_getFrame jm_getFrame :jm_setFrame jm_setFrame :jm_getPoints jm_getPoints :jm_setPoints jm_setPoints :jm_getBasicColorP jm_getBasicColorP} IndexedAnimation/jproto))
+(set jproto (table/setproto @{:java-type "VectorAnimation" :java-interfaces ["VectorAnimationInterface" ] :jm_setBasicColorP jm_setBasicColorP :types_jm_setBasicColorP_1 ["Any" "BasicColor" ]  :jm_setBasicColorP_1 jm_setBasicColorP :jm_changeBasicColor jm_changeBasicColor :types_jm_changeBasicColor_1 ["Any" "BasicColor" ]  :jm_changeBasicColor_1 jm_changeBasicColor :jm_setAlpha jm_setAlpha :jm_setAlpha_1 jm_setAlpha :jm_setScale jm_setScale :jm_setScale_2 jm_setScale :jm_setMaxScale jm_setMaxScale :jm_setMaxScale_2 jm_setMaxScale :jm_updateModifiers jm_updateModifiers :jm_updateModifiers_0 jm_updateModifiers :jm_getAnimationSize jm_getAnimationSize :jm_getAnimationSize_0 jm_getAnimationSize :jm_getSize jm_getSize :jm_getSize_0 jm_getSize :jm_setSequence jm_setSequence :jm_setSequence_1 jm_setSequence :jm_getSequence jm_getSequence :jm_getSequence_0 jm_getSequence :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_previousFrame jm_previousFrame :jm_previousFrame_0 jm_previousFrame :jm_paintVectors jm_paintVectors :types_jm_paintVectors_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintVectors_3 jm_paintVectors :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY :jm_getFrame jm_getFrame :jm_getFrame_0 jm_getFrame :jm_setFrame jm_setFrame :jm_setFrame_1 jm_setFrame :jm_getPoints jm_getPoints :jm_getPoints_1 jm_getPoints :jm_setPoints jm_setPoints :jm_setPoints_1 jm_setPoints :jm_getBasicColorP jm_getBasicColorP :jm_getBasicColorP_0 jm_getBasicColorP} IndexedAnimation/jproto))
 
 

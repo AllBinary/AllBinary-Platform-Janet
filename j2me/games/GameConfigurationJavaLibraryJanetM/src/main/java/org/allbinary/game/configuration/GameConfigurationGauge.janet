@@ -23,10 +23,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameConfiguration]
-    (var this (table/setproto @{:jclass "GameConfigurationGauge"} jproto))
-        (JR/superInit this (Gauge/jnew_4 (:jm_getName _gameConfiguration) (JR/className (:jm_isModifiable _gameConfiguration)) (JR/i32 (- (JR/className (:jm_getMaxValue _gameConfiguration)) (JR/className (:jm_getMinValue _gameConfiguration)))) (JR/i32 (- (JR/className (:jm_getValue _gameConfiguration)) (JR/className (:jm_getMinValue _gameConfiguration))))))
+    (var this (JR/constructorTable @{:jclass "GameConfigurationGauge" :jname "org.allbinary.game.configuration.GameConfigurationGauge"} jproto))
+        (JR/initReceiver this Gauge/jproto Gauge/jnew_4 (JR/invoke _gameConfiguration :jm_getName) (JR/invoke (JR/invoke _gameConfiguration :jm_isModifiable) :jm_booleanValue) (JR/i32 (- (JR/invoke (JR/invoke _gameConfiguration :jm_getMaxValue) :jm_intValue) (JR/invoke (JR/invoke _gameConfiguration :jm_getMinValue) :jm_intValue))) (JR/i32 (- (JR/invoke (JR/invoke _gameConfiguration :jm_getValue) :jm_intValue) (JR/invoke (JR/invoke _gameConfiguration :jm_getMinValue) :jm_intValue))))
     this))
 
-(set jproto (table/setproto @{} Gauge/jproto))
+(set jproto (table/setproto @{:java-type "GameConfigurationGauge" :java-interfaces [] } Gauge/jproto))
 
 

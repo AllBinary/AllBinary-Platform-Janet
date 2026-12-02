@@ -32,13 +32,12 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Processor"} jproto))
+    (var this (JR/constructorTable @{:jclass "Processor" :jname "org.allbinary.canvas.Processor"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_process (fn jm_process [this]
     nil))
@@ -46,6 +45,6 @@
 (set jm_processt (fn jm_processt [this _timeDelta]
     nil))
 
-(set jproto @{:jm_process jm_process :jm_processt jm_processt})
+(set jproto @{:java-type "Processor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process :jm_processt jm_processt :jm_processt_1 jm_processt})
 
 

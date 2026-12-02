@@ -23,7 +23,7 @@
 (var jm_processScore nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SalvoInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "SalvoInterface" :jname "org.allbinary.game.part.weapon.SalvoInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_processScore (fn jm_processScore [this _allbinaryLayerManager _angle _otherAngle _weaponProperties _scoreableInterface]
     (error (JR/newException "AbstractMethodError" "processScore"))))
 
-(set jproto @{:jm_process jm_process :jm_processScore jm_processScore})
+(set jproto @{:java-type "SalvoInterface" :java-interfaces [] :jm_process jm_process :types_jm_process_3 ["Any" "AllBinaryLayerManager" "SHORT" "SHORT" ]  :jm_process_3 jm_process :jm_processScore jm_processScore :types_jm_processScore_5 ["Any" "AllBinaryLayerManager" "SHORT" "SHORT" "WeaponProperties" "ScoreableInterface" ]  :jm_processScore_5 jm_processScore})
 
 

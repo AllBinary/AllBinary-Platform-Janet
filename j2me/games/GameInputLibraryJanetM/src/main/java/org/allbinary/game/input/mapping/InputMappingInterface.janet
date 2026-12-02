@@ -22,13 +22,13 @@
 (var jm_processInputMapping nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "InputMappingInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "InputMappingInterface" :jname "org.allbinary.game.input.mapping.InputMappingInterface"} jproto))
     this))
 
     
 (set jm_processInputMapping (fn jm_processInputMapping [this _gameKey _input]
     (error (JR/newException "AbstractMethodError" "processInputMapping"))))
 
-(set jproto @{:jm_processInputMapping jm_processInputMapping})
+(set jproto @{:java-type "InputMappingInterface" :java-interfaces [] :jm_processInputMapping jm_processInputMapping :types_jm_processInputMapping_2 ["Any" "GameKey" "Input" ]  :jm_processInputMapping_2 jm_processInputMapping})
 
 

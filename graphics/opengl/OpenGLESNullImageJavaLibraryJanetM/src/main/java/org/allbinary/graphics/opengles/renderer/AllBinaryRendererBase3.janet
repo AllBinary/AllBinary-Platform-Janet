@@ -24,23 +24,23 @@
 (var jm_add nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryRendererBase3" :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryRendererBase3" :jname "org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3" :f_list nil} jproto))
     (put this :f_list (BasicArrayListD/jnew_0))
     this))
 
     
 (set jm_update (fn jm_update [this _gl]
         (do
-            (while (> (:jm_size (this :f_list)) 0)
+            (while (> (JR/invoke (this :f_list) :jm_size) 0)
                 (do
-            (var _openGLESImage (:jm_removeAt (this :f_list) 0))
+            (var _openGLESImage (JR/invoke (this :f_list) :jm_removeAt 0))
             (if (not (nil? _openGLESImage))
                 (do
-                (:jm_set _openGLESImage _gl))))))))
+                (JR/invoke _openGLESImage :jm_set _gl))))))))
     
 (set jm_add (fn jm_add [this _image]
-        (:jm_add (this :f_list) _image)))
+        (JR/invoke (this :f_list) :jm_add _image)))
 
-(set jproto @{:jm_update jm_update :jm_add jm_add})
+(set jproto @{:java-type "AllBinaryRendererBase3" :java-interfaces [] :jm_update jm_update :types_jm_update_1 ["Any" "GL10" ]  :jm_update_1 jm_update :jm_add jm_add :types_jm_add_1 ["Any" "Image" ]  :jm_add_1 jm_add})
 
 

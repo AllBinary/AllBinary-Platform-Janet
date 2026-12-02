@@ -23,7 +23,7 @@
 (var jm_getOnDemandResources nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerPlacementInterfaceBasicArrayListFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerPlacementInterfaceBasicArrayListFactoryInterface" :jname "org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_getOnDemandResources (fn jm_getOnDemandResources [this]
     (error (JR/newException "AbstractMethodError" "getOnDemandResources"))))
 
-(set jproto @{:jm_getInstance jm_getInstance :jm_getOnDemandResources jm_getOnDemandResources})
+(set jproto @{:java-type "LayerPlacementInterfaceBasicArrayListFactoryInterface" :java-interfaces [] :jm_getInstance jm_getInstance :jm_getInstance_0 jm_getInstance :jm_getOnDemandResources jm_getOnDemandResources :jm_getOnDemandResources_0 jm_getOnDemandResources})
 
 

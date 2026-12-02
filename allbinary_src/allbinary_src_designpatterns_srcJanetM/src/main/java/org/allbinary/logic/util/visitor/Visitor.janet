@@ -32,19 +32,17 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Visitor" :f_nullUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Visitor" :jname "org.allbinary.logic.util.visitor.Visitor" :f_nullUtil nil} jproto))
     (put this :f_nullUtil (NullUtil/jm_getInstance))
     this))
 
     
 (set jm_visit (fn jm_visit [this _anyType]
-    (label jreturn
-        (return jreturn ((this :f_nullUtil) :f_NULL_OBJECT)))))
+        ((this :f_nullUtil) :f_NULL_OBJECT)))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{:jm_visit jm_visit})
+(set jproto @{:java-type "Visitor" :java-interfaces ["VisitorInterface" ] :jm_visit jm_visit :types_jm_visit_1 ["Any" "Any" ]  :jm_visit_1 jm_visit})
 
 

@@ -22,13 +22,13 @@
 (var jm_transition nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligenceTransitionInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligenceTransitionInterface" :jname "org.allbinary.ai.ArtificialIntelligenceTransitionInterface"} jproto))
     this))
 
     
 (set jm_transition (fn jm_transition [this]
     (error (JR/newException "AbstractMethodError" "transition"))))
 
-(set jproto @{:jm_transition jm_transition})
+(set jproto @{:java-type "ArtificialIntelligenceTransitionInterface" :java-interfaces [] :jm_transition jm_transition :jm_transition_0 jm_transition})
 
 

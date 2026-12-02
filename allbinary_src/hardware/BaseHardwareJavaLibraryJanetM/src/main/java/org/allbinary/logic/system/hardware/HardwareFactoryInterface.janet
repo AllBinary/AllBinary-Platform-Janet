@@ -21,10 +21,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HardwareFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HardwareFactoryInterface" :jname "org.allbinary.logic.system.hardware.HardwareFactoryInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "HardwareFactoryInterface" :java-interfaces [] })
 
 

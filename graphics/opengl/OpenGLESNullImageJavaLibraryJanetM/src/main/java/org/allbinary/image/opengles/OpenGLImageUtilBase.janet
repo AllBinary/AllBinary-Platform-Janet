@@ -27,7 +27,7 @@
 (var jm_createImageFromInputStream nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLImageUtilBase"} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLImageUtilBase" :jname "org.allbinary.image.opengles.OpenGLImageUtilBase"} jproto))
     this))
 
     
@@ -43,6 +43,6 @@
 (set jm_createImageFromInputStream (fn jm_createImageFromInputStream [this _inputStream]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto @{:jm_paint_3 jm_paint_3 :jm_paint_4 jm_paint_4 :jm_createImage jm_createImage :jm_createImageFromInputStream jm_createImageFromInputStream})
+(set jproto @{:java-type "OpenGLImageUtilBase" :java-interfaces [] :jm_paint_3 jm_paint_3 :types_jm_paint_3 ["Any" "OpenGLBitmap" "OpenGLBitmap" "INT" ]  :jm_paint_4 jm_paint_4 :types_jm_paint_4 ["Any" "OpenGLBitmap" "OpenGLBitmap" "INT" "BasicColor" ]  :jm_createImage jm_createImage :types_jm_createImage_1 ["Any" "String" ]  :jm_createImage_1 jm_createImage :jm_createImageFromInputStream jm_createImageFromInputStream :types_jm_createImageFromInputStream_1 ["Any" "InputStream" ]  :jm_createImageFromInputStream_1 jm_createImageFromInputStream})
 
 

@@ -37,11 +37,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SystemProperties" :f_OS_NAME nil :f_OS_ARCH nil :f_OS_VERSION nil :f_USER_HOME nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SystemProperties" :jname "org.allbinary.logic.system.os.SystemProperties" :f_OS_NAME nil :f_OS_ARCH nil :f_OS_VERSION nil :f_USER_HOME nil} jproto))
     (put this :f_OS_NAME "os.name")
     (put this :f_OS_ARCH "os.arch")
     (put this :f_OS_VERSION "os.version")
@@ -49,21 +48,17 @@
     this))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (System/jm_getProperty (this :f_OS_NAME))))))
+        (System/jm_getProperty (this :f_OS_NAME))))
     
 (set jm_getArch (fn jm_getArch [this]
-    (label jreturn
-        (return jreturn (System/jm_getProperty (this :f_OS_ARCH))))))
+        (System/jm_getProperty (this :f_OS_ARCH))))
     
 (set jm_getVersion (fn jm_getVersion [this]
-    (label jreturn
-        (return jreturn (System/jm_getProperty (this :f_OS_VERSION))))))
+        (System/jm_getProperty (this :f_OS_VERSION))))
     
 (set jm_getUserHomePath (fn jm_getUserHomePath [this]
-    (label jreturn
-        (return jreturn (System/jm_getProperty (this :f_USER_HOME))))))
+        (System/jm_getProperty (this :f_USER_HOME))))
 
-(set jproto @{:jm_getName jm_getName :jm_getArch jm_getArch :jm_getVersion jm_getVersion :jm_getUserHomePath jm_getUserHomePath})
+(set jproto @{:java-type "SystemProperties" :java-interfaces [] :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getArch jm_getArch :jm_getArch_0 jm_getArch :jm_getVersion jm_getVersion :jm_getVersion_0 jm_getVersion :jm_getUserHomePath jm_getUserHomePath :jm_getUserHomePath_0 jm_getUserHomePath})
 
 

@@ -23,7 +23,7 @@
 (var jm_paintThreed nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PaintableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "PaintableInterface" :jname "org.allbinary.graphics.paint.PaintableInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_paintThreed (fn jm_paintThreed [this _graphics]
     (error (JR/newException "AbstractMethodError" "paintThreed"))))
 
-(set jproto @{:jm_paint jm_paint :jm_paintThreed jm_paintThreed})
+(set jproto @{:java-type "PaintableInterface" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_paintThreed jm_paintThreed :types_jm_paintThreed_1 ["Any" "Graphics" ]  :jm_paintThreed_1 jm_paintThreed})
 
 

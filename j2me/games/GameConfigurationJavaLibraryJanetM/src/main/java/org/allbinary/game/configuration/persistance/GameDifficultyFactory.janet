@@ -32,22 +32,20 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameDifficultyFactory" :f_level 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GameDifficultyFactory" :jname "org.allbinary.game.configuration.persistance.GameDifficultyFactory" :f_level 0} jproto))
     (put this :f_level 0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setLevel (fn jm_setLevel [this _level]
         (set (this :f_level) _level)))
     
 (set jm_getLevel (fn jm_getLevel [this]
-    (label jreturn
-        (return jreturn (this :f_level)))))
+        (this :f_level)))
 
-(set jproto @{:jm_setLevel jm_setLevel :jm_getLevel jm_getLevel})
+(set jproto @{:java-type "GameDifficultyFactory" :java-interfaces [] :jm_setLevel jm_setLevel :jm_setLevel_1 jm_setLevel :jm_getLevel jm_getLevel :jm_getLevel_0 jm_getLevel})
 
 

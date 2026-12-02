@@ -38,7 +38,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_collidable]
-    (var this (table/setproto @{:jclass "CollidableBaseBehavior" :f_logUtil nil :f_commonStrings nil :f_layerCollisionUtil nil :f_collidable false} jproto))
+    (var this (JR/constructorTable @{:jclass "CollidableBaseBehavior" :jname "org.allbinary.game.collision.CollidableBaseBehavior" :f_logUtil nil :f_commonStrings nil :f_layerCollisionUtil nil :f_collidable false} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_layerCollisionUtil (LayerCollisionUtil/jm_getInstance))
@@ -50,26 +50,22 @@
     nil))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (JR/className this)))))
+        (JR/invoke (JR/classOf this) :jm_getName)))
     
 (set jm_setCollidable (fn jm_setCollidable [this _collidable]
         (set (this :f_collidable) _collidable)))
     
 (set jm_isCollidable (fn jm_isCollidable [this _ownerLayer]
-    (label jreturn
-        (return jreturn (this :f_collidable)))))
+        (this :f_collidable)))
     
 (set jm_collide (fn jm_collide [this _ownerLayer _allbinaryCollidableLayer]
-        (error (JR/newException "Exception" (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) ((this :f_commonStrings) :f_NOT_IMPLEMENTED)) ((CommonLabels/jm_getInstance) :f_COLON_SEP)) (JR/className this)))))))
+        (error (JR/newException "Exception" (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((this :f_commonStrings) :f_NOT_IMPLEMENTED)) :jm_append ((CommonLabels/jm_getInstance) :f_COLON_SEP)) :jm_append (JR/invoke (JR/classOf this) :jm_getName)) :jm_toString)))))
     
 (set jm_isCollision (fn jm_isCollision [this _ownerLayer _collisionLayer]
-    (label jreturn
-        (return jreturn (:jm_isCollision (this :f_layerCollisionUtil) _ownerLayer _collisionLayer)))))
+        (JR/invoke (this :f_layerCollisionUtil) :jm_isCollision _ownerLayer _collisionLayer)))
     
 (set jm_isCollisionInterface (fn jm_isCollisionInterface [this _ownerLayer _collidableInterfaceCompositeInterface]
-    (label jreturn
-        (return jreturn (:jm_isCollision (this :f_layerCollisionUtil) _ownerLayer _collidableInterfaceCompositeInterface)))))
+        (JR/invoke (this :f_layerCollisionUtil) :jm_isCollision _ownerLayer _collidableInterfaceCompositeInterface)))
     
 (set jm_collideInterface (fn jm_collideInterface [this _ownerLayer _collidableInterfaceCompositeInterface]
         (error (JR/newException "Exception" ((this :f_commonStrings) :f_NOT_IMPLEMENTED)))))
@@ -78,9 +74,8 @@
     nil))
     
 (set jm_getCollisionTypeWith (fn jm_getCollisionTypeWith [this _layerInterface]
-    (label jreturn
-        (return jreturn ((CollisionTypeFactory/jm_getInstance) :f_NONE)))))
+        ((CollisionTypeFactory/jm_getInstance) :f_NONE)))
 
-(set jproto @{:jm_update jm_update :jm_getName jm_getName :jm_setCollidable jm_setCollidable :jm_isCollidable jm_isCollidable :jm_collide jm_collide :jm_isCollision jm_isCollision :jm_isCollisionInterface jm_isCollisionInterface :jm_collideInterface jm_collideInterface :jm_paint jm_paint :jm_getCollisionTypeWith jm_getCollisionTypeWith})
+(set jproto @{:java-type "CollidableBaseBehavior" :java-interfaces ["CollidableInterface" ] :jm_update jm_update :jm_update_0 jm_update :jm_getName jm_getName :jm_getName_0 jm_getName :jm_setCollidable jm_setCollidable :jm_setCollidable_1 jm_setCollidable :jm_isCollidable jm_isCollidable :types_jm_isCollidable_1 ["Any" "CollidableCompositeLayer" ]  :jm_isCollidable_1 jm_isCollidable :jm_collide jm_collide :types_jm_collide_2 ["Any" "CollidableCompositeLayer" "CollidableCompositeLayer" ]  :jm_collide_2 jm_collide :jm_isCollision jm_isCollision :types_jm_isCollision_2 ["Any" "CollidableCompositeLayer" "CollidableCompositeLayer" ]  :jm_isCollision_2 jm_isCollision :jm_isCollisionInterface jm_isCollisionInterface :types_jm_isCollisionInterface_2 ["Any" "CollidableCompositeLayer" "CollidableInterfaceCompositeInterface" ]  :jm_isCollisionInterface_2 jm_isCollisionInterface :jm_collideInterface jm_collideInterface :types_jm_collideInterface_2 ["Any" "CollidableCompositeLayer" "CollidableInterfaceCompositeInterface" ]  :jm_collideInterface_2 jm_collideInterface :jm_paint jm_paint :types_jm_paint_2 ["Any" "CollidableCompositeLayer" "Graphics" ]  :jm_paint_2 jm_paint :jm_getCollisionTypeWith jm_getCollisionTypeWith :types_jm_getCollisionTypeWith_1 ["Any" "AllBinaryLayer" ]  :jm_getCollisionTypeWith_1 jm_getCollisionTypeWith})
 
 

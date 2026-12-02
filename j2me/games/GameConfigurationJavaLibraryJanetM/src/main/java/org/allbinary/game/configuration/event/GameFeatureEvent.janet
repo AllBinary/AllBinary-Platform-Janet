@@ -25,20 +25,18 @@
 
     
 (set jnew_2 (fn jnew_2 [_anyType _whatChanged]
-    (var this (table/setproto @{:jclass "GameFeatureEvent" :f_whatChanged nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFeatureEvent" :jname "org.allbinary.game.configuration.event.GameFeatureEvent" :f_whatChanged nil} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _anyType)
     
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
         (set (this :f_whatChanged) _whatChanged)
     this))
     
 (set jm_getWhatChanged (fn jm_getWhatChanged [this]
-    (label jreturn
-        (return jreturn (this :f_whatChanged)))))
+        (this :f_whatChanged)))
     
 (set jm_getGameOption (fn jm_getGameOption [this]
-    (label jreturn
-        (return jreturn (:jm_getSource this)))))
+        (JR/invoke this :jm_getSource)))
 
-(set jproto (table/setproto @{:jm_getWhatChanged jm_getWhatChanged :jm_getGameOption jm_getGameOption} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "GameFeatureEvent" :java-interfaces [] :jm_getWhatChanged jm_getWhatChanged :jm_getWhatChanged_0 jm_getWhatChanged :jm_getGameOption jm_getGameOption :jm_getGameOption_0 jm_getGameOption} AllBinaryEventObject/jproto))
 
 

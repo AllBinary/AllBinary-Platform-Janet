@@ -22,10 +22,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BasicEventListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "BasicEventListenerInterface" :jname "org.allbinary.logic.util.event.BasicEventListenerInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "BasicEventListenerInterface" :java-interfaces ["EventListenerInterface" ] })
 
 

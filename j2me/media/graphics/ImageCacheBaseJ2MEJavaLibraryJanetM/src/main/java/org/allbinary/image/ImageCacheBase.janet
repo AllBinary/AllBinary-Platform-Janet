@@ -43,13 +43,13 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ImageCacheBase" :f_logUtil nil :f_imageFactory nil :f_hashtable nil :f_SIZE 0 :f_widths nil :f_heights nil :f_listOfList nil :f_availableListOfList nil :f_volume 0 :f_nextIndex 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ImageCacheBase" :jname "org.allbinary.image.ImageCacheBase" :f_logUtil nil :f_imageFactory nil :f_hashtable nil :f_SIZE 0 :f_widths nil :f_heights nil :f_listOfList nil :f_availableListOfList nil :f_volume 0 :f_nextIndex 0} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_imageFactory (ImageFactory/jm_getInstance))
-    (put this :f_hashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
+    (put this :f_hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
     (put this :f_SIZE 128)
-    (put this :f_widths (array/new-filled (this :f_SIZE) 0))
-    (put this :f_heights (array/new-filled (this :f_SIZE) 0))
+    (put this :f_widths (JR/tagArray "I" (array/new-filled (this :f_SIZE) 0)))
+    (put this :f_heights (JR/tagArray "I" (array/new-filled (this :f_SIZE) 0)))
     (put this :f_listOfList (array/new-filled (this :f_SIZE) nil))
     (put this :f_availableListOfList (array/new-filled (this :f_SIZE) nil))
     (put this :f_volume 0)
@@ -69,22 +69,21 @@
     this))
     
 (set jm_getImage (fn jm_getImage [this _resourceId]
-    (label jreturn
-        (var _imageCanBeNull (:jm_get (this :f_hashtable) _resourceId))
+        (var _imageCanBeNull (JR/invoke (this :f_hashtable) :jm_get _resourceId))
         (if (nil? _imageCanBeNull)
             (do
-            (return jreturn (NullImage/jstatic_NULL_IMAGE))))
-        (return jreturn _imageCanBeNull))))
+            (break (NullImage/jstatic_NULL_IMAGE))))
+        (break _imageCanBeNull)))
     
 (set jm_releaseAll (fn jm_releaseAll [this]
         (do
             (var _index (JR/i32 (- (length (this :f_listOfList)) 1)))
             (while (>= _index 0)
                 (do
-            (JR/className ((this :f_availableListOfList) _index))
-            (JR/className ((this :f_availableListOfList) _index)))
+            (JR/invoke ((this :f_availableListOfList) _index) :jm_clear)
+            (JR/invoke ((this :f_availableListOfList) _index) :jm_addAllList ((this :f_listOfList) _index)))
                 (do (set _index (JR/i32 (- _index 1))))))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) "ImageCache: ") (:jm_toString this))) this "releaseAll")))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "ImageCache: ") :jm_append (JR/invoke this :jm_toString)) :jm_toString) this "releaseAll")))
     
 (set jm_getIndexWH (fn jm_getIndexWH [this _width _height]
     (label jreturn
@@ -102,14 +101,13 @@
         (return jreturn _foundIndex))))
     
 (set jm_getFromAvailable (fn jm_getFromAvailable [this _foundIndex _width _height]
-    (label jreturn
         (if (not= _foundIndex (JR/i32 (- 1)))
             (do
-            (if (> (JR/className ((this :f_availableListOfList) _foundIndex)) 0)
+            (if (> (JR/invoke ((this :f_availableListOfList) _foundIndex) :jm_size) 0)
                 (do
                 (var _list ((this :f_availableListOfList) _foundIndex))
-                (return jreturn (:jm_removeAt _list (JR/i32 (- (:jm_size _list) 1))))))))
-        (return jreturn (NullImage/jstatic_NULL_IMAGE)))))
+                (break (JR/invoke _list :jm_removeAt (JR/i32 (- (JR/invoke _list :jm_size) 1))))))))
+        (break (NullImage/jstatic_NULL_IMAGE))))
     
 (set jm_get (fn jm_get [this _caller _width _height]
         (error (JR/newException "RuntimeException"))))
@@ -118,15 +116,12 @@
         (error (JR/newException "RuntimeException"))))
     
 (set jm_createImage (fn jm_createImage [this _caller _width _height]
-    (label jreturn
-        (return jreturn (:jm_createImage (this :f_imageFactory) _caller _width _height)))))
+        (JR/invoke (this :f_imageFactory) :jm_createImage _caller _width _height)))
     
 (set jm_createImageFromInputStream (fn jm_createImageFromInputStream [this _key _inputStream]
-    (label jreturn
-        (return jreturn (:jm_createImageFromInputStream (this :f_imageFactory) _key _inputStream)))))
+        (JR/invoke (this :f_imageFactory) :jm_createImageFromInputStream _key _inputStream)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (do
             (var _index (JR/i32 (- (this :f_nextIndex) 1)))
@@ -134,23 +129,22 @@
                 (do
             (var _width ((this :f_widths) _index))
             (var _height ((this :f_heights) _index))
-            (var _total (JR/className ((this :f_listOfList) _index)))
-            (var _totalAvailable (JR/className ((this :f_availableListOfList) _index)))
-            (:jm_append _stringBuffer " w: ")
-            (:jm_appendint _stringBuffer _width)
-            (:jm_append _stringBuffer " h: ")
-            (:jm_appendint _stringBuffer _height)
-            (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-            (:jm_append _stringBuffer ((CommonLabels/jm_getInstance) :f_TOTAL_LABEL))
-            (:jm_appendint _stringBuffer _total)
-            (:jm_append _stringBuffer " available: ")
-            (:jm_appendint _stringBuffer _totalAvailable))
+            (var _total (JR/invoke ((this :f_listOfList) _index) :jm_size))
+            (var _totalAvailable (JR/invoke ((this :f_availableListOfList) _index) :jm_size))
+            (JR/invoke _stringBuffer :jm_append " w: ")
+            (JR/invoke _stringBuffer :jm_appendint _width)
+            (JR/invoke _stringBuffer :jm_append " h: ")
+            (JR/invoke _stringBuffer :jm_appendint _height)
+            (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+            (JR/invoke _stringBuffer :jm_append ((CommonLabels/jm_getInstance) :f_TOTAL_LABEL))
+            (JR/invoke _stringBuffer :jm_appendint _total)
+            (JR/invoke _stringBuffer :jm_append " available: ")
+            (JR/invoke _stringBuffer :jm_appendint _totalAvailable))
                 (do (set _index (JR/i32 (- _index 1))))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_toString)))
     
 (set jm_getHashtableP (fn jm_getHashtableP [this]
-    (label jreturn
-        (return jreturn (this :f_hashtable)))))
+        (this :f_hashtable)))
     
 (set jm_init (fn jm_init [this _image]
     nil))
@@ -158,6 +152,6 @@
 (set jm_initProgress (fn jm_initProgress [this]
     nil))
 
-(set jproto @{:jm_getImage jm_getImage :jm_releaseAll jm_releaseAll :jm_getIndexWH jm_getIndexWH :jm_getFromAvailable jm_getFromAvailable :jm_get jm_get :jm_getWithKey jm_getWithKey :jm_createImage jm_createImage :jm_createImageFromInputStream jm_createImageFromInputStream :jm_toString jm_toString :jm_getHashtableP jm_getHashtableP :jm_init jm_init :jm_initProgress jm_initProgress})
+(set jproto @{:java-type "ImageCacheBase" :java-interfaces [] :jm_getImage jm_getImage :types_jm_getImage_1 ["Any" "Any" ]  :jm_getImage_1 jm_getImage :jm_releaseAll jm_releaseAll :jm_releaseAll_0 jm_releaseAll :jm_getIndexWH jm_getIndexWH :jm_getIndexWH_2 jm_getIndexWH :jm_getFromAvailable jm_getFromAvailable :jm_getFromAvailable_3 jm_getFromAvailable :jm_get jm_get :types_jm_get_3 ["Any" "String" "INT" "INT" ]  :jm_get_3 jm_get :jm_getWithKey jm_getWithKey :types_jm_getWithKey_1 ["Any" "Any" ]  :jm_getWithKey_1 jm_getWithKey :jm_createImage jm_createImage :types_jm_createImage_3 ["Any" "String" "INT" "INT" ]  :jm_createImage_3 jm_createImage :jm_createImageFromInputStream jm_createImageFromInputStream :types_jm_createImageFromInputStream_2 ["Any" "Any" "InputStream" ]  :jm_createImageFromInputStream_2 jm_createImageFromInputStream :jm_toString jm_toString :jm_toString_0 jm_toString :jm_getHashtableP jm_getHashtableP :jm_getHashtableP_0 jm_getHashtableP :jm_init jm_init :types_jm_init_1 ["Any" "Image" ]  :jm_init_1 jm_init :jm_initProgress jm_initProgress :jm_initProgress_0 jm_initProgress})
 
 

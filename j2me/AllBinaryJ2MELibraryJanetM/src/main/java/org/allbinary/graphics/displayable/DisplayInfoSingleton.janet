@@ -80,11 +80,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DisplayInfoSingleton" :f_logUtil nil :f_commonLabels nil :f_commonSeps nil :f_commonStrings nil :f_ORIENTATION nil :f_ADJUSTING_FOR_SCALING_IN_PORTRAIT nil :f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE nil :f_last nil :f_lastHalf nil :f_full nil :f_top 0 :f_left 0 :f_xOffset 0 :f_yOffset 0 :f_scaleLargestTo 0.0 :f_WIDTH 0 :f_HEIGHT 0 :f_CUSTOM_WIDTH 0 :f_CUSTOM_HEIGHT 0 :f_scalableListener nil :f_displayRatio 0.0 :f_ratio 0.0 :f_SET_LAST_SIZE_METHOD_NAME nil :f_FULL_WIDTH nil :f_FULL_HEIGHT nil :f_LAST_WIDTH nil :f_LAST_HEIGHT nil :f_PORTRAIT nil :f_LANDSCAPE nil :f_displayChangeEvent nil :f_FIRE_METHOD_NAME nil :f_REASON nil :f_UPDATE_FROM_ORIENTATION_CHANGE nil :f_list nil :f_DISPLAY_INFO nil :f_FULL nil :f_LAST nil :f_LAST_HALF nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DisplayInfoSingleton" :jname "org.allbinary.graphics.displayable.DisplayInfoSingleton" :f_logUtil nil :f_commonLabels nil :f_commonSeps nil :f_commonStrings nil :f_ORIENTATION nil :f_ADJUSTING_FOR_SCALING_IN_PORTRAIT nil :f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE nil :f_last nil :f_lastHalf nil :f_full nil :f_top 0 :f_left 0 :f_xOffset 0 :f_yOffset 0 :f_scaleLargestTo 0.0 :f_WIDTH 0 :f_HEIGHT 0 :f_CUSTOM_WIDTH 0 :f_CUSTOM_HEIGHT 0 :f_scalableListener nil :f_displayRatio 0.0 :f_ratio 0.0 :f_SET_LAST_SIZE_METHOD_NAME nil :f_FULL_WIDTH nil :f_FULL_HEIGHT nil :f_LAST_WIDTH nil :f_LAST_HEIGHT nil :f_PORTRAIT nil :f_LANDSCAPE nil :f_displayChangeEvent nil :f_FIRE_METHOD_NAME nil :f_REASON nil :f_UPDATE_FROM_ORIENTATION_CHANGE nil :f_list nil :f_DISPLAY_INFO nil :f_FULL nil :f_LAST nil :f_LAST_HALF nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonLabels (CommonLabels/jm_getInstance))
     (put this :f_commonSeps (CommonSeps/jm_getInstance))
@@ -92,9 +91,9 @@
     (put this :f_ORIENTATION "ORIENTATION")
     (put this :f_ADJUSTING_FOR_SCALING_IN_PORTRAIT "Adjusting for Scaling in portrait display ratio: ")
     (put this :f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE "Adjusting for Scaling in landscape display ratio: ")
-    (put this :f_last (array/new-filled 4 0))
-    (put this :f_lastHalf (array/new-filled 4 0))
-    (put this :f_full (array/new-filled 4 0))
+    (put this :f_last (JR/tagArray "I" (array/new-filled 4 0)))
+    (put this :f_lastHalf (JR/tagArray "I" (array/new-filled 4 0)))
+    (put this :f_full (JR/tagArray "I" (array/new-filled 4 0)))
     
     
     
@@ -140,20 +139,16 @@
     this))
     
 (set jm_getLastHalf (fn jm_getLastHalf [this]
-    (label jreturn
-        (return jreturn (this :f_lastHalf)))))
+        (this :f_lastHalf)))
     
 (set jm_getLast (fn jm_getLast [this]
-    (label jreturn
-        (return jreturn (this :f_last)))))
+        (this :f_last)))
     
 (set jm_getFull (fn jm_getFull [this]
-    (label jreturn
-        (return jreturn (this :f_full)))))
+        (this :f_full)))
     
 (set jm_getScaleLargestTo (fn jm_getScaleLargestTo [this]
-    (label jreturn
-        (return jreturn (this :f_scaleLargestTo)))))
+        (this :f_scaleLargestTo)))
     
 (set jm_setScaleLargestTo (fn jm_setScaleLargestTo [this _scaleLargestTo]
         (set (this :f_scaleLargestTo) _scaleLargestTo)))
@@ -161,244 +156,230 @@
 (set jm_setLastSize (fn jm_setLastSize [this _aLastWidth _aLastHeight _reason]
         (if (or (not= ((this :f_full) (this :f_WIDTH)) _aLastWidth) (not= ((this :f_full) (this :f_HEIGHT)) _aLastHeight))
             (do
-            (:jm_setLastSizeForce this _aLastWidth _aLastHeight _reason)))))
+            (JR/invoke this :jm_setLastSizeForce _aLastWidth _aLastHeight _reason)))))
     
 (set jm_setLastSizeForce (fn jm_setLastSizeForce [this _aLastWidth _aLastHeight _reason]
     (var _aLastWidth _aLastWidth)
     (var _aLastHeight _aLastHeight)
         (var _stringMaker (StringMaker/jnew_0))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append _stringMaker ((CommonLabels/jm_getInstance) :f_START_LABEL)) _reason)) this (this :f_SET_LAST_SIZE_METHOD_NAME))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_append _reason) :jm_toString) this (this :f_SET_LAST_SIZE_METHOD_NAME))
         (var _aFullWidth _aLastWidth)
         (var _aFullHeight _aLastHeight)
-        (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append _stringMaker (this :f_FULL_WIDTH)) _aFullWidth) (this :f_FULL_HEIGHT)) _aFullHeight) (:jm_toString this))) this (this :f_SET_LAST_SIZE_METHOD_NAME))
-        (var _operatingSystemInterface (:jm_getOperatingSystemInstance (OperatingSystemFactory/jm_getInstance)))
-        (if (:jm_isOverScan _operatingSystemInterface)
+        (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_FULL_WIDTH)) :jm_appendint _aFullWidth) :jm_append (this :f_FULL_HEIGHT)) :jm_appendint _aFullHeight) :jm_append (JR/invoke this :jm_toString)) :jm_toString) this (this :f_SET_LAST_SIZE_METHOD_NAME))
+        (var _operatingSystemInterface (JR/invoke (OperatingSystemFactory/jm_getInstance) :jm_getOperatingSystemInstance))
+        (if (JR/invoke _operatingSystemInterface :jm_isOverScan)
             (do
-            (set _aLastWidth (JR/idiv (JR/i32 (* _aLastWidth (:jm_getOverScanXPercent _operatingSystemInterface))) 100))
-            (set _aLastHeight (JR/idiv (JR/i32 (* _aLastHeight (:jm_getOverScanYPercent _operatingSystemInterface))) 100))))
-        (if (:jm_isScalable _operatingSystemInterface)
+            (set _aLastWidth (JR/idiv (JR/i32 (* _aLastWidth (JR/invoke _operatingSystemInterface :jm_getOverScanXPercent))) 100))
+            (set _aLastHeight (JR/idiv (JR/i32 (* _aLastHeight (JR/invoke _operatingSystemInterface :jm_getOverScanYPercent))) 100))))
+        (if (JR/invoke _operatingSystemInterface :jm_isScalable)
             (do
-            (if (:jm_isPortraitWH this _aLastWidth _aLastHeight)
+            (if (JR/invoke this :jm_isPortraitWH _aLastWidth _aLastHeight)
                 (do
                 (if (> _aLastHeight (this :f_scaleLargestTo))
                     (do
                     (set (this :f_displayRatio) (/ (this :f_scaleLargestTo) _aLastHeight))
                     (set (this :f_ratio) (/ _aLastHeight (this :f_scaleLargestTo)))
-                    (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                    (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendfloat (:jm_append _stringMaker (this :f_ADJUSTING_FOR_SCALING_IN_PORTRAIT)) (this :f_displayRatio))) this (this :f_SET_LAST_SIZE_METHOD_NAME))
+                    (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                    (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_ADJUSTING_FOR_SCALING_IN_PORTRAIT)) :jm_appendfloat (this :f_displayRatio)) :jm_toString) this (this :f_SET_LAST_SIZE_METHOD_NAME))
                     (set _aLastWidth (JR/d2i (* _aLastWidth (this :f_displayRatio))))
                     (set _aLastHeight (JR/d2i (* _aLastHeight (this :f_displayRatio))))
-                    (:jm_scale (this :f_scalableListener) (this :f_ratio)))
+                    (JR/invoke (this :f_scalableListener) :jm_scale (this :f_ratio)))
                     (do
                     (set (this :f_ratio) 1.0)
-                    (:jm_scale (this :f_scalableListener) (this :f_ratio)))))
+                    (JR/invoke (this :f_scalableListener) :jm_scale (this :f_ratio)))))
                 (do
                 (if (> _aLastWidth (this :f_scaleLargestTo))
                     (do
                     (set (this :f_displayRatio) (/ (this :f_scaleLargestTo) _aLastWidth))
                     (set (this :f_ratio) (/ _aLastWidth (this :f_scaleLargestTo)))
-                    (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                    (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendfloat (:jm_append _stringMaker (this :f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE)) (this :f_displayRatio))) this (this :f_SET_LAST_SIZE_METHOD_NAME))
+                    (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                    (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE)) :jm_appendfloat (this :f_displayRatio)) :jm_toString) this (this :f_SET_LAST_SIZE_METHOD_NAME))
                     (set _aLastWidth (JR/d2i (* _aLastWidth (this :f_displayRatio))))
                     (set _aLastHeight (JR/d2i (* _aLastHeight (this :f_displayRatio))))
-                    (:jm_scale (this :f_scalableListener) (this :f_ratio)))
+                    (JR/invoke (this :f_scalableListener) :jm_scale (this :f_ratio)))
                     (do
                     (set (this :f_ratio) 1.0)
-                    (:jm_scale (this :f_scalableListener) (this :f_ratio))))))))
-        (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (:jm_appendint (:jm_append _stringMaker (this :f_LAST_WIDTH)) _aLastWidth) (this :f_LAST_HEIGHT)) _aLastHeight)) this (this :f_SET_LAST_SIZE_METHOD_NAME))
+                    (JR/invoke (this :f_scalableListener) :jm_scale (this :f_ratio))))))))
+        (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_LAST_WIDTH)) :jm_appendint _aLastWidth) :jm_append (this :f_LAST_HEIGHT)) :jm_appendint _aLastHeight) :jm_toString) this (this :f_SET_LAST_SIZE_METHOD_NAME))
         (set (this :f_xOffset) (JR/i32 (- _aFullWidth _aLastWidth)))
         (set (this :f_yOffset) (JR/i32 (- _aFullHeight _aLastHeight)))
-        (set (this :f_left) (:jm_getLeft (this :f_scalableListener) (this :f_xOffset)))
-        (set (this :f_top) (:jm_getTop (this :f_scalableListener) (this :f_yOffset)))
+        (set (this :f_left) (JR/invoke (this :f_scalableListener) :jm_getLeft (this :f_xOffset)))
+        (set (this :f_top) (JR/invoke (this :f_scalableListener) :jm_getTop (this :f_yOffset)))
         (set ((this :f_full) (this :f_WIDTH)) _aFullWidth)
         (set ((this :f_full) (this :f_HEIGHT)) _aFullHeight)
         (set ((this :f_last) (this :f_WIDTH)) _aLastWidth)
         (set ((this :f_lastHalf) (this :f_WIDTH)) (brshift ((this :f_last) (this :f_WIDTH)) 1))
         (set ((this :f_last) (this :f_HEIGHT)) _aLastHeight)
         (set ((this :f_lastHalf) (this :f_HEIGHT)) (brshift ((this :f_last) (this :f_HEIGHT)) 1))
-        (:jm_setCustom (SWTJOGLProcessor/jm_getInstance) _aLastWidth _aLastHeight (this :f_ratio))
-        (:jm_add this (this :f_SET_LAST_SIZE_METHOD_NAME))))
+        (JR/invoke (SWTJOGLProcessor/jm_getInstance) :jm_setCustom _aLastWidth _aLastHeight (this :f_ratio))
+        (JR/invoke this :jm_add (this :f_SET_LAST_SIZE_METHOD_NAME))))
     
 (set jm_isPortraitWH (fn jm_isPortraitWH [this _lastWidth _lastHeight]
-    (label jreturn
         (if (> _lastHeight _lastWidth)
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_isPortrait (fn jm_isPortrait [this]
-    (label jreturn
-        (return jreturn (:jm_isPortraitWH this ((this :f_last) (this :f_WIDTH)) ((this :f_last) (this :f_HEIGHT)))))))
+        (JR/invoke this :jm_isPortraitWH ((this :f_last) (this :f_WIDTH)) ((this :f_last) (this :f_HEIGHT)))))
     
 (set jm_add (fn jm_add [this _reason]
         (var _stringMaker (StringMaker/jnew_0))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append _stringMaker (this :f_REASON)) _reason)) this (this :f_FIRE_METHOD_NAME))
-        (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-        (:jm_putF (this :f_logUtil) (:jm_toStringAppend this _stringMaker) this (this :f_FIRE_METHOD_NAME))
-        (:jm_add (this :f_list) _reason)))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_REASON)) :jm_append _reason) :jm_toString) this (this :f_FIRE_METHOD_NAME))
+        (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke this :jm_toStringAppend _stringMaker) this (this :f_FIRE_METHOD_NAME))
+        (JR/invoke (this :f_list) :jm_add _reason)))
     
 (set jm_process (fn jm_process [this]
         (try
             (do
-            (if (> (:jm_size (this :f_list)) 0)
+            (if (> (JR/invoke (this :f_list) :jm_size) 0)
                 (do
-                (:jm_processForced this)))
-            (:jm_clear (this :f_list)))
-            ([_e] (do
+                (JR/invoke this :jm_processForced)))
+            (JR/invoke (this :f_list) :jm_clear))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE ((this :f_commonStrings) :f_EXCEPTION) this (this :f_FIRE_METHOD_NAME) _e))))))
     
 (set jm_processForced (fn jm_processForced [this]
         (try
             (do
             (var _swtJOGLProcessor (SWTJOGLProcessor/jm_getInstance))
-            (:jm_clear _swtJOGLProcessor)
-            (:jm_fireEvent (DisplayChangeEventHandler/jm_getInstance) (this :f_displayChangeEvent))
-            (:jm_fireEvent (LastDisplayChangeEventHandler/jm_getInstance) (this :f_displayChangeEvent))
-            (:jm_onSurfaceChanged _swtJOGLProcessor))
-            ([_e] (do
+            (JR/invoke _swtJOGLProcessor :jm_clear)
+            (JR/invoke (DisplayChangeEventHandler/jm_getInstance) :jm_fireEvent (this :f_displayChangeEvent))
+            (JR/invoke (LastDisplayChangeEventHandler/jm_getInstance) :jm_fireEvent (this :f_displayChangeEvent))
+            (JR/invoke _swtJOGLProcessor :jm_onSurfaceChanged))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (PreLogUtil/jm_putOE ((this :f_commonStrings) :f_EXCEPTION) this (this :f_FIRE_METHOD_NAME) _e))))))
     
 (set jm_update (fn jm_update [this _displayable _reason]
-        (var _aLastWidth (:jm_getWidth _displayable))
-        (var _aLastHeight (:jm_getHeight _displayable))
+        (var _aLastWidth (JR/invoke _displayable :jm_getWidth))
+        (var _aLastHeight (JR/invoke _displayable :jm_getHeight))
         (var _aFullWidth _aLastWidth)
         (var _aFullHeight _aLastHeight)
         (var _stringMaker (StringMaker/jnew_0))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_append (:jm_append _stringMaker ((CommonLabels/jm_getInstance) :f_START_LABEL)) _reason) (this :f_LAST_WIDTH)) _aLastWidth) (this :f_LAST_HEIGHT)) _aLastHeight) ((this :f_commonSeps) :f_SPACE)) (:jm_toString this))) this ((this :f_commonStrings) :f_UPDATE))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append ((CommonLabels/jm_getInstance) :f_START_LABEL)) :jm_append _reason) :jm_append (this :f_LAST_WIDTH)) :jm_appendint _aLastWidth) :jm_append (this :f_LAST_HEIGHT)) :jm_appendint _aLastHeight) :jm_append ((this :f_commonSeps) :f_SPACE)) :jm_append (JR/invoke this :jm_toString)) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
         (if (and (> _aLastWidth 0) (> _aLastHeight 0))
             (do
             (var _features (Features/jm_getInstance))
             (var _openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
-            (if (or (or (not (:jm_isDefault _features (_openGLFeatureFactory :f_OPENGL))) (not= ((this :f_last) (this :f_WIDTH)) _aLastWidth)) (not= ((this :f_last) (this :f_HEIGHT)) _aLastHeight))
+            (if (or (or (not (JR/invoke _features :jm_isDefault (_openGLFeatureFactory :f_OPENGL))) (not= ((this :f_last) (this :f_WIDTH)) _aLastWidth)) (not= ((this :f_last) (this :f_HEIGHT)) _aLastHeight))
                 (do
-                (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append _stringMaker (this :f_UPDATE_FROM_ORIENTATION_CHANGE))) this ((this :f_commonStrings) :f_UPDATE))
-                (var _operatingSystemInterface (:jm_getOperatingSystemInstance (OperatingSystemFactory/jm_getInstance)))
-                (if (:jm_isOverScan _operatingSystemInterface)
+                (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_UPDATE_FROM_ORIENTATION_CHANGE)) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
+                (var _operatingSystemInterface (JR/invoke (OperatingSystemFactory/jm_getInstance) :jm_getOperatingSystemInstance))
+                (if (JR/invoke _operatingSystemInterface :jm_isOverScan)
                     (do
-                    (set _aLastWidth (JR/idiv (JR/i32 (* _aLastWidth (:jm_getOverScanXPercent _operatingSystemInterface))) 100))
-                    (set _aLastHeight (JR/idiv (JR/i32 (* _aLastHeight (:jm_getOverScanYPercent _operatingSystemInterface))) 100))))
-                (if (:jm_isScalable _operatingSystemInterface)
+                    (set _aLastWidth (JR/idiv (JR/i32 (* _aLastWidth (JR/invoke _operatingSystemInterface :jm_getOverScanXPercent))) 100))
+                    (set _aLastHeight (JR/idiv (JR/i32 (* _aLastHeight (JR/invoke _operatingSystemInterface :jm_getOverScanYPercent))) 100))))
+                (if (JR/invoke _operatingSystemInterface :jm_isScalable)
                     (do
-                    (if (:jm_isPortraitWH this _aLastWidth _aLastHeight)
+                    (if (JR/invoke this :jm_isPortraitWH _aLastWidth _aLastHeight)
                         (do
                         (if (> _aLastHeight (this :f_scaleLargestTo))
                             (do
                             (set (this :f_displayRatio) (/ (this :f_scaleLargestTo) _aLastHeight))
                             (set (this :f_ratio) (/ _aLastHeight (this :f_scaleLargestTo)))
-                            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendfloat (:jm_append _stringMaker (this :f_ADJUSTING_FOR_SCALING_IN_PORTRAIT)) (this :f_displayRatio))) this ((this :f_commonStrings) :f_UPDATE))
+                            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_ADJUSTING_FOR_SCALING_IN_PORTRAIT)) :jm_appendfloat (this :f_displayRatio)) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
                             (set _aLastWidth (JR/d2i (* _aLastWidth (this :f_displayRatio))))
                             (set _aLastHeight (JR/d2i (* _aLastHeight (this :f_displayRatio))))
-                            (:jm_scale (this :f_scalableListener) (this :f_ratio)))
+                            (JR/invoke (this :f_scalableListener) :jm_scale (this :f_ratio)))
                             (do
                             (set (this :f_ratio) 1.0)
-                            (:jm_scale (this :f_scalableListener) (this :f_ratio)))))
+                            (JR/invoke (this :f_scalableListener) :jm_scale (this :f_ratio)))))
                         (do
                         (if (> _aLastWidth (this :f_scaleLargestTo))
                             (do
                             (set (this :f_displayRatio) (/ (this :f_scaleLargestTo) _aLastWidth))
                             (set (this :f_ratio) (/ _aLastWidth (this :f_scaleLargestTo)))
-                            (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendfloat (:jm_append _stringMaker (this :f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE)) (this :f_displayRatio))) this ((this :f_commonStrings) :f_UPDATE))
+                            (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE)) :jm_appendfloat (this :f_displayRatio)) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
                             (set _aLastWidth (JR/d2i (* _aLastWidth (this :f_displayRatio))))
                             (set _aLastHeight (JR/d2i (* _aLastHeight (this :f_displayRatio))))
-                            (:jm_scale (this :f_scalableListener) (this :f_ratio)))
+                            (JR/invoke (this :f_scalableListener) :jm_scale (this :f_ratio)))
                             (do
                             (set (this :f_ratio) 1.0)
-                            (:jm_scale (this :f_scalableListener) (this :f_ratio))))))))
-                (:jm_delete _stringMaker 0 (:jm_length _stringMaker))
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (:jm_appendint (:jm_append (:jm_append _stringMaker (this :f_UPDATE_FROM_ORIENTATION_CHANGE)) (this :f_LAST_WIDTH)) _aLastWidth) (this :f_LAST_HEIGHT)) _aLastHeight)) this ((this :f_commonStrings) :f_UPDATE))
+                            (JR/invoke (this :f_scalableListener) :jm_scale (this :f_ratio))))))))
+                (JR/invoke _stringMaker :jm_delete 0 (JR/invoke _stringMaker :jm_length))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_append (this :f_UPDATE_FROM_ORIENTATION_CHANGE)) :jm_append (this :f_LAST_WIDTH)) :jm_appendint _aLastWidth) :jm_append (this :f_LAST_HEIGHT)) :jm_appendint _aLastHeight) :jm_toString) this ((this :f_commonStrings) :f_UPDATE))
                 (set (this :f_xOffset) (JR/i32 (- _aFullWidth _aLastWidth)))
                 (set (this :f_yOffset) (JR/i32 (- _aFullHeight _aLastHeight)))
-                (set (this :f_left) (:jm_getLeft (this :f_scalableListener) (this :f_xOffset)))
-                (set (this :f_top) (:jm_getTop (this :f_scalableListener) (this :f_yOffset)))
+                (set (this :f_left) (JR/invoke (this :f_scalableListener) :jm_getLeft (this :f_xOffset)))
+                (set (this :f_top) (JR/invoke (this :f_scalableListener) :jm_getTop (this :f_yOffset)))
                 (set ((this :f_full) (this :f_WIDTH)) _aFullWidth)
                 (set ((this :f_full) (this :f_HEIGHT)) _aFullHeight)
                 (set ((this :f_last) (this :f_WIDTH)) _aLastWidth)
                 (set ((this :f_lastHalf) (this :f_WIDTH)) (brshift ((this :f_last) (this :f_WIDTH)) 1))
                 (set ((this :f_last) (this :f_HEIGHT)) _aLastHeight)
                 (set ((this :f_lastHalf) (this :f_HEIGHT)) (brshift ((this :f_last) (this :f_HEIGHT)) 1))
-                (:jm_setCustom (SWTJOGLProcessor/jm_getInstance) _aLastWidth _aLastHeight (this :f_ratio))
-                (:jm_add this ((this :f_commonStrings) :f_UPDATE))))))))
+                (JR/invoke (SWTJOGLProcessor/jm_getInstance) :jm_setCustom _aLastWidth _aLastHeight (this :f_ratio))
+                (JR/invoke this :jm_add ((this :f_commonStrings) :f_UPDATE))))))))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (return jreturn (:jm_toStringAppend this _stringBuffer)))))
+        (JR/invoke this :jm_toStringAppend _stringBuffer)))
     
 (set jm_toStringAppend (fn jm_toStringAppend [this _stringBuffer]
-    (label jreturn
-        (:jm_append _stringBuffer (this :f_DISPLAY_INFO))
-        (:jm_append _stringBuffer (this :f_FULL))
-        (:jm_append _stringBuffer ((this :f_commonLabels) :f_WIDTH_LABEL))
-        (:jm_appendint _stringBuffer ((this :f_full) (this :f_WIDTH)))
-        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
-        (:jm_append _stringBuffer (this :f_FULL))
-        (:jm_append _stringBuffer ((this :f_commonLabels) :f_HEIGHT_LABEL))
-        (:jm_appendint _stringBuffer ((this :f_full) (this :f_HEIGHT)))
-        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
-        (:jm_append _stringBuffer (this :f_LAST))
-        (:jm_append _stringBuffer ((this :f_commonLabels) :f_WIDTH_LABEL))
-        (:jm_appendint _stringBuffer ((this :f_last) (this :f_WIDTH)))
-        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
-        (:jm_append _stringBuffer (this :f_LAST))
-        (:jm_append _stringBuffer ((this :f_commonLabels) :f_HEIGHT_LABEL))
-        (:jm_appendint _stringBuffer ((this :f_last) (this :f_HEIGHT)))
-        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
-        (:jm_append _stringBuffer (this :f_LAST_HALF))
-        (:jm_append _stringBuffer ((this :f_commonLabels) :f_WIDTH_LABEL))
-        (:jm_appendint _stringBuffer ((this :f_lastHalf) (this :f_WIDTH)))
-        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
-        (:jm_append _stringBuffer (this :f_LAST_HALF))
-        (:jm_append _stringBuffer ((this :f_commonLabels) :f_HEIGHT_LABEL))
-        (:jm_appendint _stringBuffer ((this :f_lastHalf) (this :f_HEIGHT)))
-        (:jm_append _stringBuffer ((this :f_commonSeps) :f_SPACE))
-        (:jm_append _stringBuffer (if (:jm_isPortrait this) (this :f_PORTRAIT) (this :f_LANDSCAPE)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append (this :f_DISPLAY_INFO))
+        (JR/invoke _stringBuffer :jm_append (this :f_FULL))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonLabels) :f_WIDTH_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint ((this :f_full) (this :f_WIDTH)))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonSeps) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (this :f_FULL))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonLabels) :f_HEIGHT_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint ((this :f_full) (this :f_HEIGHT)))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonSeps) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (this :f_LAST))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonLabels) :f_WIDTH_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint ((this :f_last) (this :f_WIDTH)))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonSeps) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (this :f_LAST))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonLabels) :f_HEIGHT_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint ((this :f_last) (this :f_HEIGHT)))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonSeps) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (this :f_LAST_HALF))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonLabels) :f_WIDTH_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint ((this :f_lastHalf) (this :f_WIDTH)))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonSeps) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (this :f_LAST_HALF))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonLabels) :f_HEIGHT_LABEL))
+        (JR/invoke _stringBuffer :jm_appendint ((this :f_lastHalf) (this :f_HEIGHT)))
+        (JR/invoke _stringBuffer :jm_append ((this :f_commonSeps) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (if (JR/invoke this :jm_isPortrait) (this :f_PORTRAIT) (this :f_LANDSCAPE)))
+        (JR/invoke _stringBuffer :jm_toString)))
     
 (set jm_getTop (fn jm_getTop [this]
-    (label jreturn
-        (return jreturn (this :f_top)))))
+        (this :f_top)))
     
 (set jm_getLeft (fn jm_getLeft [this]
-    (label jreturn
-        (return jreturn (this :f_left)))))
+        (this :f_left)))
     
 (set jm_getLastWidth (fn jm_getLastWidth [this]
-    (label jreturn
-        (return jreturn ((this :f_last) (this :f_WIDTH))))))
+        ((this :f_last) (this :f_WIDTH))))
     
 (set jm_getLastHeight (fn jm_getLastHeight [this]
-    (label jreturn
-        (return jreturn ((this :f_last) (this :f_HEIGHT))))))
+        ((this :f_last) (this :f_HEIGHT))))
     
 (set jm_getLastHalfWidth (fn jm_getLastHalfWidth [this]
-    (label jreturn
-        (return jreturn ((this :f_lastHalf) (this :f_WIDTH))))))
+        ((this :f_lastHalf) (this :f_WIDTH))))
     
 (set jm_getLastHalfHeight (fn jm_getLastHalfHeight [this]
-    (label jreturn
-        (return jreturn ((this :f_lastHalf) (this :f_HEIGHT))))))
+        ((this :f_lastHalf) (this :f_HEIGHT))))
     
 (set jm_getCustomLastWidth (fn jm_getCustomLastWidth [this]
-    (label jreturn
-        (return jreturn ((this :f_last) (this :f_CUSTOM_WIDTH))))))
+        ((this :f_last) (this :f_CUSTOM_WIDTH))))
     
 (set jm_getCustomLastHeight (fn jm_getCustomLastHeight [this]
-    (label jreturn
-        (return jreturn ((this :f_last) (this :f_CUSTOM_HEIGHT))))))
+        ((this :f_last) (this :f_CUSTOM_HEIGHT))))
     
 (set jm_getRawLastWidth (fn jm_getRawLastWidth [this]
-    (label jreturn
-        (return jreturn ((this :f_last) (this :f_WIDTH))))))
+        ((this :f_last) (this :f_WIDTH))))
     
 (set jm_getRawLastHeight (fn jm_getRawLastHeight [this]
-    (label jreturn
-        (return jreturn ((this :f_last) (this :f_HEIGHT))))))
+        ((this :f_last) (this :f_HEIGHT))))
     
 (set jm_setCustom (fn jm_setCustom [this _width _height]
         (set ((this :f_last) (this :f_CUSTOM_WIDTH)) _width)
@@ -410,28 +391,23 @@
         (set (this :f_scalableListener) _scalableListener)))
     
 (set jm_getScalableListener (fn jm_getScalableListener [this]
-    (label jreturn
-        (return jreturn (this :f_scalableListener)))))
+        (this :f_scalableListener)))
     
 (set jm_getRatio (fn jm_getRatio [this]
-    (label jreturn
-        (return jreturn (this :f_ratio)))))
+        (this :f_ratio)))
     
 (set jm_getDisplayRatio (fn jm_getDisplayRatio [this]
-    (label jreturn
-        (return jreturn (this :f_displayRatio)))))
+        (this :f_displayRatio)))
     
 (set jm_setOffset (fn jm_setOffset [this _left _top]
         (set (this :f_left) _left)))
     
 (set jm_getxOffset (fn jm_getxOffset [this]
-    (label jreturn
-        (return jreturn (this :f_xOffset)))))
+        (this :f_xOffset)))
     
 (set jm_getyOffset (fn jm_getyOffset [this]
-    (label jreturn
-        (return jreturn (this :f_yOffset)))))
+        (this :f_yOffset)))
 
-(set jproto @{:jm_getLastHalf jm_getLastHalf :jm_getLast jm_getLast :jm_getFull jm_getFull :jm_getScaleLargestTo jm_getScaleLargestTo :jm_setScaleLargestTo jm_setScaleLargestTo :jm_setLastSize jm_setLastSize :jm_setLastSizeForce jm_setLastSizeForce :jm_isPortraitWH jm_isPortraitWH :jm_isPortrait jm_isPortrait :jm_add jm_add :jm_process jm_process :jm_processForced jm_processForced :jm_update jm_update :jm_toString jm_toString :jm_toStringAppend jm_toStringAppend :jm_getTop jm_getTop :jm_getLeft jm_getLeft :jm_getLastWidth jm_getLastWidth :jm_getLastHeight jm_getLastHeight :jm_getLastHalfWidth jm_getLastHalfWidth :jm_getLastHalfHeight jm_getLastHalfHeight :jm_getCustomLastWidth jm_getCustomLastWidth :jm_getCustomLastHeight jm_getCustomLastHeight :jm_getRawLastWidth jm_getRawLastWidth :jm_getRawLastHeight jm_getRawLastHeight :jm_setCustom jm_setCustom :jm_setScalableListener jm_setScalableListener :jm_getScalableListener jm_getScalableListener :jm_getRatio jm_getRatio :jm_getDisplayRatio jm_getDisplayRatio :jm_setOffset jm_setOffset :jm_getxOffset jm_getxOffset :jm_getyOffset jm_getyOffset})
+(set jproto @{:java-type "DisplayInfoSingleton" :java-interfaces [] :jm_getLastHalf jm_getLastHalf :jm_getLastHalf_0 jm_getLastHalf :jm_getLast jm_getLast :jm_getLast_0 jm_getLast :jm_getFull jm_getFull :jm_getFull_0 jm_getFull :jm_getScaleLargestTo jm_getScaleLargestTo :jm_getScaleLargestTo_0 jm_getScaleLargestTo :jm_setScaleLargestTo jm_setScaleLargestTo :jm_setScaleLargestTo_1 jm_setScaleLargestTo :jm_setLastSize jm_setLastSize :types_jm_setLastSize_3 ["Any" "INT" "INT" "String" ]  :jm_setLastSize_3 jm_setLastSize :jm_setLastSizeForce jm_setLastSizeForce :types_jm_setLastSizeForce_3 ["Any" "INT" "INT" "String" ]  :jm_setLastSizeForce_3 jm_setLastSizeForce :jm_isPortraitWH jm_isPortraitWH :jm_isPortraitWH_2 jm_isPortraitWH :jm_isPortrait jm_isPortrait :jm_isPortrait_0 jm_isPortrait :jm_add jm_add :types_jm_add_1 ["Any" "String" ]  :jm_add_1 jm_add :jm_process jm_process :jm_process_0 jm_process :jm_processForced jm_processForced :jm_processForced_0 jm_processForced :jm_update jm_update :types_jm_update_2 ["Any" "Displayable" "String" ]  :jm_update_2 jm_update :jm_toString jm_toString :jm_toString_0 jm_toString :jm_toStringAppend jm_toStringAppend :types_jm_toStringAppend_1 ["Any" "StringMaker" ]  :jm_toStringAppend_1 jm_toStringAppend :jm_getTop jm_getTop :jm_getTop_0 jm_getTop :jm_getLeft jm_getLeft :jm_getLeft_0 jm_getLeft :jm_getLastWidth jm_getLastWidth :jm_getLastWidth_0 jm_getLastWidth :jm_getLastHeight jm_getLastHeight :jm_getLastHeight_0 jm_getLastHeight :jm_getLastHalfWidth jm_getLastHalfWidth :jm_getLastHalfWidth_0 jm_getLastHalfWidth :jm_getLastHalfHeight jm_getLastHalfHeight :jm_getLastHalfHeight_0 jm_getLastHalfHeight :jm_getCustomLastWidth jm_getCustomLastWidth :jm_getCustomLastWidth_0 jm_getCustomLastWidth :jm_getCustomLastHeight jm_getCustomLastHeight :jm_getCustomLastHeight_0 jm_getCustomLastHeight :jm_getRawLastWidth jm_getRawLastWidth :jm_getRawLastWidth_0 jm_getRawLastWidth :jm_getRawLastHeight jm_getRawLastHeight :jm_getRawLastHeight_0 jm_getRawLastHeight :jm_setCustom jm_setCustom :jm_setCustom_2 jm_setCustom :jm_setScalableListener jm_setScalableListener :types_jm_setScalableListener_1 ["Any" "BaseScalable" ]  :jm_setScalableListener_1 jm_setScalableListener :jm_getScalableListener jm_getScalableListener :jm_getScalableListener_0 jm_getScalableListener :jm_getRatio jm_getRatio :jm_getRatio_0 jm_getRatio :jm_getDisplayRatio jm_getDisplayRatio :jm_getDisplayRatio_0 jm_getDisplayRatio :jm_setOffset jm_setOffset :jm_setOffset_2 jm_setOffset :jm_getxOffset jm_getxOffset :jm_getxOffset_0 jm_getxOffset :jm_getyOffset jm_getyOffset :jm_getyOffset_0 jm_getyOffset})
 
 

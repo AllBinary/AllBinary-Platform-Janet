@@ -26,15 +26,15 @@
 (var jnew_0 nil)
 
 (set jstatic_TOP_LEFT (fn jstatic_TOP_LEFT []
-  (when (= jcell_TOP_LEFT :jnone) (set jcell_TOP_LEFT (band (Graphics/jstatic_TOP) (Graphics/jstatic_LEFT))))
+  (when (= jcell_TOP_LEFT :jnone) (set jcell_TOP_LEFT (JR/bitAnd (Graphics/jstatic_TOP) (Graphics/jstatic_LEFT))))
   jcell_TOP_LEFT))
 (set jsetstatic_TOP_LEFT (fn jsetstatic_TOP_LEFT [value] (set jcell_TOP_LEFT value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Anchor"} jproto))
+    (var this (JR/constructorTable @{:jclass "Anchor" :jname "org.allbinary.graphics.Anchor"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "Anchor" :java-interfaces [] })
 
 

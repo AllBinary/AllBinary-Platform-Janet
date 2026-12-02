@@ -25,17 +25,15 @@
 (var jm_run nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullPriorityRunnable"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullPriorityRunnable" :jname "org.allbinary.thread.NullPriorityRunnable"} jproto))
     this))
 
     
 (set jm_getPriority (fn jm_getPriority [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_isDone (fn jm_isDone [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_reset (fn jm_reset [this]
     nil))
@@ -43,6 +41,6 @@
 (set jm_run (fn jm_run [this]
     nil))
 
-(set jproto @{:jm_getPriority jm_getPriority :jm_isDone jm_isDone :jm_reset jm_reset :jm_run jm_run})
+(set jproto @{:java-type "NullPriorityRunnable" :java-interfaces ["PriorityRunnable" ] :jm_getPriority jm_getPriority :jm_getPriority_0 jm_getPriority :jm_isDone jm_isDone :jm_isDone_0 jm_isDone :jm_reset jm_reset :jm_reset_0 jm_reset :jm_run jm_run :jm_run_0 jm_run})
 
 

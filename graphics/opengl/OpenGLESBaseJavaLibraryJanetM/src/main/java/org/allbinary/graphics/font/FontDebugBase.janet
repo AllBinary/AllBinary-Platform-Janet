@@ -22,14 +22,13 @@
 (set jsetstatic_instanceBase (fn jsetstatic_instanceBase [value] (set jcell_instanceBase value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "FontDebugBase" :f_SET_FONT nil} jproto))
+    (var this (JR/constructorTable @{:jclass "FontDebugBase" :jname "org.allbinary.graphics.font.FontDebugBase" :f_SET_FONT nil} jproto))
     (put this :f_SET_FONT "setFont")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instanceBase)))))
+        (jstatic_instanceBase)))
     
 (set jm_debugMetrics (fn jm_debugMetrics [this _currentFont _convertedTextSize _displayMetrics _stringBuffer]
     nil))
@@ -40,6 +39,6 @@
 (set jm_debugDimension (fn jm_debugDimension [this _currentFont _convertedTextSize _longestDimensionTotalPixels _stringBuffer]
     nil))
 
-(set jproto @{:jm_debugMetrics jm_debugMetrics :jm_debugDpi jm_debugDpi :jm_debugDimension jm_debugDimension})
+(set jproto @{:java-type "FontDebugBase" :java-interfaces [] :jm_debugMetrics jm_debugMetrics :types_jm_debugMetrics_4 ["Any" "Font" "FLOAT" "Any" "StringMaker" ]  :jm_debugMetrics_4 jm_debugMetrics :jm_debugDpi jm_debugDpi :types_jm_debugDpi_2 ["Any" "INT" "StringMaker" ]  :jm_debugDpi_2 jm_debugDpi :jm_debugDimension jm_debugDimension :types_jm_debugDimension_4 ["Any" "Font" "FLOAT" "INT" "StringMaker" ]  :jm_debugDimension_4 jm_debugDimension})
 
 

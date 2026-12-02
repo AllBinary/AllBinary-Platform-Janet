@@ -34,18 +34,17 @@
 (set jsetstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL (fn jsetstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL [value] (set jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MineLayerCircularStaticPool"} jproto))
+    (var this (JR/constructorTable @{:jclass "MineLayerCircularStaticPool" :jname "org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool"} jproto))
     this))
 
     
 (set jm_init (fn jm_init [_viewPositionFactoryInterface]
         (MineCountedPickedUpLayerInterfaceFactory/jm_init)
-        (JR/className (jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL))))
+        (JR/invoke (jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL) :jm_initAllBinaryLayerCircularPool (MineLayerFactory/jnew_1 _viewPositionFactoryInterface) 20)))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL)))))
+        (jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL)))
 
-(set jproto @{})
+(set jproto @{:java-type "MineLayerCircularStaticPool" :java-interfaces [] })
 
 

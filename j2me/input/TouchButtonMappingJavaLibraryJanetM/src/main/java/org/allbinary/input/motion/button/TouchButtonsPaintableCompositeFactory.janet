@@ -23,14 +23,13 @@
 (var jm_getInstance nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchButtonsPaintableCompositeFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchButtonsPaintableCompositeFactory" :jname "org.allbinary.input.motion.button.TouchButtonsPaintableCompositeFactory"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance [_inputMappingInterface _basicColor]
-    (label jreturn
-        (return jreturn (TouchButtonsPaintableComposite/jnew_2 _inputMappingInterface _basicColor)))))
+        (TouchButtonsPaintableComposite/jnew_2 _inputMappingInterface _basicColor)))
 
-(set jproto @{})
+(set jproto @{:java-type "TouchButtonsPaintableCompositeFactory" :java-interfaces [] })
 
 

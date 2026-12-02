@@ -42,7 +42,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "MyFormUtil" :f_logUtil nil :f_commonStrings nil :f_popupMenuRectangle nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MyFormUtil" :jname "org.allbinary.game.displayable.canvas.MyFormUtil" :f_logUtil nil :f_commonStrings nil :f_popupMenuRectangle nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_popupMenuRectangle (RectangleFactory/jstatic_SINGLETON))
@@ -50,27 +50,25 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
+        (var _font (JR/invoke _graphics :jm_getFont))
         (var _displayInfo (DisplayInfoSingleton/jm_getInstance))
         (var _features (Features/jm_getInstance))
-        (var _isOpenGL (:jm_isDefault _features ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL)))
-        (var _TOTAL_CHAR_WIDTH (if (and (:jm_isJOGL (SWTJOGLProcessor/jm_getInstance)) _isOpenGL) 2 3))
+        (var _isOpenGL (JR/invoke _features :jm_isDefault ((OpenGLFeatureFactory/jm_getInstance) :f_OPENGL)))
+        (var _TOTAL_CHAR_WIDTH (if (and (JR/invoke (SWTJOGLProcessor/jm_getInstance) :jm_isJOGL) _isOpenGL) 2 3))
         (var _width (MyFontProcessor/jm_defaultStringWidth _font _TOTAL_CHAR_WIDTH))
         (var _pointFactory (PointFactory/jm_getInstance))
-        (if (< (:jm_getLastHeight _displayInfo) 320)
+        (if (< (JR/invoke _displayInfo :jm_getLastHeight) 320)
             (do
-            (set (this :f_popupMenuRectangle) (Rectangle/jnew_3 (:jm_createXY _pointFactory 0 25) _width (JR/i32 (+ (JR/i32 (* (:jm_getHeight _font) 4)) 2)))))
+            (set (this :f_popupMenuRectangle) (Rectangle/jnew_3 (JR/invoke _pointFactory :jm_createXY 0 25) _width (JR/i32 (+ (JR/i32 (* (JR/invoke _font :jm_getHeight) 4)) 2)))))
             (do
-            (set (this :f_popupMenuRectangle) (Rectangle/jnew_3 (:jm_createXY _pointFactory 0 (JR/i32 (- (:jm_getLastHalfHeight _displayInfo) 70))) _width (JR/i32 (* (:jm_getHeight _font) 5))))))))
+            (set (this :f_popupMenuRectangle) (Rectangle/jnew_3 (JR/invoke _pointFactory :jm_createXY 0 (JR/i32 (- (JR/invoke _displayInfo :jm_getLastHalfHeight) 70))) _width (JR/i32 (* (JR/invoke _font :jm_getHeight) 5))))))))
     
 (set jm_getPopupMenuRectangle (fn jm_getPopupMenuRectangle [this]
-    (label jreturn
-        (return jreturn (this :f_popupMenuRectangle)))))
+        (this :f_popupMenuRectangle)))
 
-(set jproto @{:jm_updateMeasurement jm_updateMeasurement :jm_getPopupMenuRectangle jm_getPopupMenuRectangle})
+(set jproto @{:java-type "MyFormUtil" :java-interfaces [] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_getPopupMenuRectangle jm_getPopupMenuRectangle :jm_getPopupMenuRectangle_0 jm_getPopupMenuRectangle})
 
 

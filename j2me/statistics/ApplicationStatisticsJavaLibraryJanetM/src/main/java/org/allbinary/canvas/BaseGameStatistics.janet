@@ -42,7 +42,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "BaseGameStatistics" :f_timeDelayHelper nil :f_updateDelayHelper nil :f_totalRefreshes 0 :f_totalFrames 0 :f_gameTickTimeDelayHelper nil :f_DEFAULT_SCALE_FACTOR 0 :f_NOT nil :f_EMPTY_STRING nil :f_STRING_ARRAY nil :f_SPACE_CHAR 0 :f_PLUS_CHAR 0 :f_X_CHAR 0 :f_CHAR_ARRAY nil :f_primitiveLongSingleton nil} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseGameStatistics" :jname "org.allbinary.canvas.BaseGameStatistics" :f_timeDelayHelper nil :f_updateDelayHelper nil :f_totalRefreshes 0 :f_totalFrames 0 :f_gameTickTimeDelayHelper nil :f_DEFAULT_SCALE_FACTOR 0 :f_NOT nil :f_EMPTY_STRING nil :f_STRING_ARRAY nil :f_SPACE_CHAR 0 :f_PLUS_CHAR 0 :f_X_CHAR 0 :f_CHAR_ARRAY nil :f_primitiveLongSingleton nil} jproto))
     (put this :f_timeDelayHelper (TimeDelayHelper/jnew_1 (Integer/jstatic_MAX_VALUE)))
     (put this :f_updateDelayHelper (TimeDelayHelper/jnew_1 2000))
     
@@ -60,7 +60,7 @@
     this))
     
 (set jm_init (fn jm_init [this]
-        (:jm_setStartTimeTNT (this :f_timeDelayHelper))
+        (JR/invoke (this :f_timeDelayHelper) :jm_setStartTimeTNT)
         (set (this :f_totalRefreshes) 0)
         (set (this :f_totalFrames) 0)))
     
@@ -77,24 +77,21 @@
         (set (this :f_totalRefreshes) (+ (this :f_totalRefreshes) 1))))
     
 (set jm_getRefreshRate (fn jm_getRefreshRate [this]
-    (label jreturn
-        (var _elapsed (:jm_getElapsed (this :f_timeDelayHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime)))
+        (var _elapsed (JR/invoke (this :f_timeDelayHelper) :jm_getElapsed ((this :f_gameTickTimeDelayHelper) :f_startTime)))
         (if (> _elapsed 1)
             (do
             (var _time (JR/i16 (JR/i32 (JR/ldiv (this :f_totalRefreshes) (brshift _elapsed (this :f_DEFAULT_SCALE_FACTOR))))))
-            (return jreturn _time))
+            (break _time))
             (do
-            (return jreturn 0))))))
+            (break 0)))))
     
 (set jm_getTimeDelayHelper (fn jm_getTimeDelayHelper [this]
-    (label jreturn
-        (return jreturn (this :f_timeDelayHelper)))))
+        (this :f_timeDelayHelper)))
     
 (set jm_to2DCharArray (fn jm_to2DCharArray [this]
-    (label jreturn
-        (var _totalTime (:jm_getElapsed (this :f_timeDelayHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime)))
+        (var _totalTime (JR/invoke (this :f_timeDelayHelper) :jm_getElapsed ((this :f_gameTickTimeDelayHelper) :f_startTime)))
         (set _totalTime (brshift _totalTime (this :f_DEFAULT_SCALE_FACTOR)))
-        (if (and (> _totalTime 0) (:jm_isTime (this :f_updateDelayHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime)))
+        (if (and (> _totalTime 0) (JR/invoke (this :f_updateDelayHelper) :jm_isTime ((this :f_gameTickTimeDelayHelper) :f_startTime)))
             (do
             (var _framesPerSec (JR/i32 (JR/ldiv (this :f_totalFrames) _totalTime)))
             (if (< _framesPerSec 10)
@@ -124,11 +121,10 @@
                 (do
                 (set (((this :f_CHAR_ARRAY) 3) 0) (this :f_PLUS_CHAR))
                 (set (((this :f_CHAR_ARRAY) 3) 1) (this :f_PLUS_CHAR)))))))
-        (return jreturn (this :f_CHAR_ARRAY)))))
+        (this :f_CHAR_ARRAY)))
     
 (set jm_toStringArray (fn jm_toStringArray [this]
-    (label jreturn
-        (var _totalTime (:jm_getElapsed (this :f_timeDelayHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime)))
+        (var _totalTime (JR/invoke (this :f_timeDelayHelper) :jm_getElapsed ((this :f_gameTickTimeDelayHelper) :f_startTime)))
         (set _totalTime (JR/ldiv _totalTime 10000))
         (if (> _totalTime 0)
             (do
@@ -144,36 +140,34 @@
             (set ((this :f_STRING_ARRAY) 5) _string)
             (set ((this :f_STRING_ARRAY) 7) _string)
             (set ((this :f_STRING_ARRAY) 9) _string)))
-        (return jreturn (this :f_STRING_ARRAY)))))
+        (this :f_STRING_ARRAY)))
     
 (set jm_toStringAt (fn jm_toStringAt [this _totalTime]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer ((this :f_STRING_ARRAY) 0))
-        (:jm_appendlong _stringBuffer _totalTime)
-        (:jm_append _stringBuffer ((this :f_STRING_ARRAY) 2))
-        (:jm_appendlong _stringBuffer (this :f_totalFrames))
-        (:jm_append _stringBuffer ((this :f_STRING_ARRAY) 4))
-        (:jm_appendlong _stringBuffer (JR/ldiv (this :f_totalFrames) _totalTime))
+        (JR/invoke _stringBuffer :jm_append ((this :f_STRING_ARRAY) 0))
+        (JR/invoke _stringBuffer :jm_appendlong _totalTime)
+        (JR/invoke _stringBuffer :jm_append ((this :f_STRING_ARRAY) 2))
+        (JR/invoke _stringBuffer :jm_appendlong (this :f_totalFrames))
+        (JR/invoke _stringBuffer :jm_append ((this :f_STRING_ARRAY) 4))
+        (JR/invoke _stringBuffer :jm_appendlong (JR/ldiv (this :f_totalFrames) _totalTime))
         (if (> (this :f_totalRefreshes) 0)
             (do
-            (:jm_append _stringBuffer ((this :f_STRING_ARRAY) 6))
-            (:jm_appendlong _stringBuffer (this :f_totalRefreshes))
-            (:jm_append _stringBuffer ((this :f_STRING_ARRAY) 8))
-            (:jm_appendlong _stringBuffer (JR/ldiv (this :f_totalRefreshes) _totalTime))
-            (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_NEW_LINE))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+            (JR/invoke _stringBuffer :jm_append ((this :f_STRING_ARRAY) 6))
+            (JR/invoke _stringBuffer :jm_appendlong (this :f_totalRefreshes))
+            (JR/invoke _stringBuffer :jm_append ((this :f_STRING_ARRAY) 8))
+            (JR/invoke _stringBuffer :jm_appendlong (JR/ldiv (this :f_totalRefreshes) _totalTime))
+            (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_NEW_LINE))))
+        (JR/invoke _stringBuffer :jm_toString)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (var _totalTime (:jm_getElapsed (this :f_timeDelayHelper) ((this :f_gameTickTimeDelayHelper) :f_startTime)))
+        (var _totalTime (JR/invoke (this :f_timeDelayHelper) :jm_getElapsed ((this :f_gameTickTimeDelayHelper) :f_startTime)))
         (set _totalTime (JR/ldiv _totalTime 1000))
         (if (> _totalTime 0)
             (do
-            (return jreturn (:jm_toStringAt this _totalTime)))
+            (break (JR/invoke this :jm_toStringAt _totalTime)))
             (do
-            (return jreturn (this :f_NOT)))))))
+            (break (this :f_NOT))))))
 
-(set jproto @{:jm_init jm_init :jm_add jm_add :jm_process jm_process :jm_nextFrame jm_nextFrame :jm_nextRefresh jm_nextRefresh :jm_getRefreshRate jm_getRefreshRate :jm_getTimeDelayHelper jm_getTimeDelayHelper :jm_to2DCharArray jm_to2DCharArray :jm_toStringArray jm_toStringArray :jm_toStringAt jm_toStringAt :jm_toString jm_toString})
+(set jproto @{:java-type "BaseGameStatistics" :java-interfaces [] :jm_init jm_init :jm_init_0 jm_init :jm_add jm_add :types_jm_add_1 ["Any" "String" ]  :jm_add_1 jm_add :jm_process jm_process :jm_process_0 jm_process :jm_nextFrame jm_nextFrame :jm_nextFrame_0 jm_nextFrame :jm_nextRefresh jm_nextRefresh :jm_nextRefresh_0 jm_nextRefresh :jm_getRefreshRate jm_getRefreshRate :jm_getRefreshRate_0 jm_getRefreshRate :jm_getTimeDelayHelper jm_getTimeDelayHelper :jm_getTimeDelayHelper_0 jm_getTimeDelayHelper :jm_to2DCharArray jm_to2DCharArray :jm_to2DCharArray_0 jm_to2DCharArray :jm_toStringArray jm_toStringArray :jm_toStringArray_0 jm_toStringArray :jm_toStringAt jm_toStringAt :jm_toStringAt_1 jm_toStringAt :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

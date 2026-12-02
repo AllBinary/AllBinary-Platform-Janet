@@ -31,18 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ItemIndexDx"} jproto))
+    (var this (JR/constructorTable @{:jclass "ItemIndexDx" :jname "org.allbinary.graphics.form.ItemIndexDx"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_getDx (fn jm_getDx [this _index _item _dx _dy]
-    (label jreturn
-        (return jreturn 0))))
+        0))
 
-(set jproto @{:jm_getDx jm_getDx})
+(set jproto @{:java-type "ItemIndexDx" :java-interfaces [] :jm_getDx jm_getDx :types_jm_getDx_4 ["Any" "INT" "ABCustomItem" "INT" "INT" ]  :jm_getDx_4 jm_getDx})
 
 

@@ -22,18 +22,17 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLTextureFactory" :f_gluUtils nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLTextureFactory" :jname "org.platform.opengl.OpenGLTextureFactory" :f_gluUtils nil} jproto))
+    (JR/initReceiver this PlatformTextureBaseFactory/jproto PlatformTextureBaseFactory/jnew_0)
     (put this :f_gluUtils (OpenGLGLUUtils/jm_getInstance))
-    (JR/superInit this (PlatformTextureBaseFactory/jnew_0))
     this))
     
 (set jm_load (fn jm_load [this _gl _target _level _image _border _flip]
         (error (JR/newException "RuntimeException"))))
 
-(set jproto (table/setproto @{:jm_load jm_load} PlatformTextureBaseFactory/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLTextureFactory" :java-interfaces [] :jm_load jm_load :types_jm_load_6 ["Any" "GL10" "INT" "INT" "Image" "INT" "BOOLEAN" ]  :jm_load_6 jm_load} PlatformTextureBaseFactory/jproto))
 
 

@@ -32,13 +32,12 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ProcessPaintableSingletonFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ProcessPaintableSingletonFactory" :jname "org.allbinary.graphics.paint.ProcessPaintableSingletonFactory"} jproto))
     this))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
 
-(set jproto @{})
+(set jproto @{:java-type "ProcessPaintableSingletonFactory" :java-interfaces [] })
 
 

@@ -56,7 +56,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_resourceInitializationArray _portion]
-    (var this (table/setproto @{:jclass "BaseGameInitialization" :f_resourceInitializationArray nil :f_portion 0 :f_initialized false :f_EARLY_RESOURCES 0 :f_GAME_RESOURCES 0 :f_EARLY_CHANGABLE_RESOURCES 0 :f_GAME_CHANGABLE_RESOURCES 0 :f_gameInitialized false :f_allLoaded false} jproto))
+    (var this (JR/constructorTable @{:jclass "BaseGameInitialization" :jname "org.allbinary.game.init.BaseGameInitialization" :f_resourceInitializationArray nil :f_portion 0 :f_initialized false :f_EARLY_RESOURCES 0 :f_GAME_RESOURCES 0 :f_EARLY_CHANGABLE_RESOURCES 0 :f_GAME_CHANGABLE_RESOURCES 0 :f_gameInitialized false :f_allLoaded false} jproto))
     
     
     
@@ -74,89 +74,85 @@
     nil))
     
 (set jm_initKeyMapping (fn jm_initKeyMapping [this _abeClientInformation _portion]
-        (if (:jm_isChangedFeature (ChangedGameFeatureListener/jm_getInstance) ((InputFeatureFactory/jm_getInstance) :f_INPUT_MAPPING))
+        (if (JR/invoke (ChangedGameFeatureListener/jm_getInstance) :jm_isChangedFeature ((InputFeatureFactory/jm_getInstance) :f_INPUT_MAPPING))
             (do
-            (JR/className (:jm_getPersistentInputMappingInstance (PlatformInputMappingFactory/jm_getInstance)))
-            (:jm_addNormalPortion (ProgressCanvasFactory/jm_getInstance) 50 "Game Keys")
-            (:jm_remove (ChangedGameFeatureListener/jm_getInstance) ((InputFeatureFactory/jm_getInstance) :f_INPUT_MAPPING))))))
+            (JR/invoke (JR/invoke (PlatformInputMappingFactory/jm_getInstance) :jm_getPersistentInputMappingInstance) :jm_init _abeClientInformation)
+            (JR/invoke (ProgressCanvasFactory/jm_getInstance) :jm_addNormalPortion 50 "Game Keys")
+            (JR/invoke (ChangedGameFeatureListener/jm_getInstance) :jm_remove ((InputFeatureFactory/jm_getInstance) :f_INPUT_MAPPING))))))
     
 (set jm_init (fn jm_init [this _abeClientInformation _commandListener _level]
         (var _resourceLoadingLevelFactory (ResourceLoadingLevelFactory/jm_getInstance))
-        (if (and (not (:jm_isInitialized this)) (or (= _level (JR/className (_resourceLoadingLevelFactory :f_LOAD_ALL))) (= _level (JR/className (_resourceLoadingLevelFactory :f_LOAD_EARLY)))))
+        (if (and (not (JR/invoke this :jm_isInitialized)) (or (= _level (JR/invoke (_resourceLoadingLevelFactory :f_LOAD_ALL) :jm_getLevel)) (= _level (JR/invoke (_resourceLoadingLevelFactory :f_LOAD_EARLY) :jm_getLevel))))
             (do
             (var _localPortion 40)
-            (if (= _level (JR/className (_resourceLoadingLevelFactory :f_LOAD_EARLY)))
+            (if (= _level (JR/invoke (_resourceLoadingLevelFactory :f_LOAD_EARLY) :jm_getLevel))
                 (do
                 (set _localPortion 8)))
-            (:jm_setInitialized this true)
-            (:jm_initKey this (:jm_getPortion this))
-            (:jm_initKeyMapping this _abeClientInformation (:jm_getPortion this))
-            (:jm_init (GameKeyEventFactory/jm_getInstance))
+            (JR/invoke this :jm_setInitialized true)
+            (JR/invoke this :jm_initKey (JR/invoke this :jm_getPortion))
+            (JR/invoke this :jm_initKeyMapping _abeClientInformation (JR/invoke this :jm_getPortion))
+            (JR/invoke (GameKeyEventFactory/jm_getInstance) :jm_init)
             (var _progressCanvas (ProgressCanvasFactory/jm_getInstance))
-            (:jm_addNormalPortion _progressCanvas _localPortion "Game Key Events")
-            (:jm_init (BasicTouchInputFactory/jm_getInstance) (JR/className (:jm_getPersistentInputMappingInstance (PlatformInputMappingFactory/jm_getInstance))))
+            (JR/invoke _progressCanvas :jm_addNormalPortion _localPortion "Game Key Events")
+            (JR/invoke (BasicTouchInputFactory/jm_getInstance) :jm_init (JR/invoke (JR/invoke (PlatformInputMappingFactory/jm_getInstance) :jm_getPersistentInputMappingInstance) :jm_getInputMapping))
             (CancelTouchButtonInputFactory/jm_getInstance)
-            (:jm_addNormalPortion _progressCanvas _localPortion "Touch Input")
-            (:jm_init (CompleteMotionGestureInputToGameMotionGestureInput/jm_getInstance))
-            (:jm_addNormalPortion _progressCanvas _localPortion "Motion Input")
+            (JR/invoke _progressCanvas :jm_addNormalPortion _localPortion "Touch Input")
+            (JR/invoke (CompleteMotionGestureInputToGameMotionGestureInput/jm_getInstance) :jm_init)
+            (JR/invoke _progressCanvas :jm_addNormalPortion _localPortion "Motion Input")
             (GameFeatureImageCacheFactory/jm_init)
-            (:jm_addNormalPortion _progressCanvas _localPortion "Image Cache")
-            (JR/className ((this :f_resourceInitializationArray) (this :f_EARLY_RESOURCES)))))))
+            (JR/invoke _progressCanvas :jm_addNormalPortion _localPortion "Image Cache")
+            (JR/invoke ((this :f_resourceInitializationArray) (this :f_EARLY_RESOURCES)) :jm_init)))))
     
 (set jm_resourceInitialization (fn jm_resourceInitialization [this _level]
         (var _resourceLoadingLevelFactory (ResourceLoadingLevelFactory/jm_getInstance))
-        (if (and (:jm_resourceAnimationChange this) (= _level (JR/className (_resourceLoadingLevelFactory :f_LOAD_EARLY))))
+        (if (and (JR/invoke this :jm_resourceAnimationChange) (= _level (JR/invoke (_resourceLoadingLevelFactory :f_LOAD_EARLY) :jm_getLevel)))
             (do
-            (:jm_clearResources this)
-            (JR/className ((this :f_resourceInitializationArray) (this :f_EARLY_CHANGABLE_RESOURCES)))))
-        (if (and (:jm_resourceAnimationChange this) (= _level (JR/className (_resourceLoadingLevelFactory :f_LOAD_ALL))))
+            (JR/invoke this :jm_clearResources)
+            (JR/invoke ((this :f_resourceInitializationArray) (this :f_EARLY_CHANGABLE_RESOURCES)) :jm_init)))
+        (if (and (JR/invoke this :jm_resourceAnimationChange) (= _level (JR/invoke (_resourceLoadingLevelFactory :f_LOAD_ALL) :jm_getLevel)))
             (do
             (if (this :f_allLoaded)
                 (do
-                (:jm_clearResources this)))
-            (if (= (JR/className (:jm_getList (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance))) 0)
+                (JR/invoke this :jm_clearResources)))
+            (if (= (JR/invoke (JR/invoke (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance) :jm_getList) :jm_size) 0)
                 (do
-                (JR/className ((this :f_resourceInitializationArray) (this :f_EARLY_CHANGABLE_RESOURCES)))))
-            (JR/className ((this :f_resourceInitializationArray) (this :f_GAME_CHANGABLE_RESOURCES)))
+                (JR/invoke ((this :f_resourceInitializationArray) (this :f_EARLY_CHANGABLE_RESOURCES)) :jm_init)))
+            (JR/invoke ((this :f_resourceInitializationArray) (this :f_GAME_CHANGABLE_RESOURCES)) :jm_init)
             (set (this :f_allLoaded) true)))))
     
 (set jm_resourceAnimationChange (fn jm_resourceAnimationChange [this]
-    (label jreturn
         (var _changedGameFeatureListener (ChangedGameFeatureListener/jm_getInstance))
         (var _gameConfigurationCentral (GameConfigurationCentral/jm_getInstance))
-        (if (:jm_isChangedGameConfiguration _changedGameFeatureListener (_gameConfigurationCentral :f_SCALE))
+        (if (JR/invoke _changedGameFeatureListener :jm_isChangedGameConfiguration (_gameConfigurationCentral :f_SCALE))
             (do
-            (return jreturn true)))
-        (if (:jm_isChangedFeature (ChangedGameFeatureListener/jm_getInstance) ((MainFeatureFactory/jm_getInstance) :f_STATIC))
+            (break true)))
+        (if (JR/invoke (ChangedGameFeatureListener/jm_getInstance) :jm_isChangedFeature ((MainFeatureFactory/jm_getInstance) :f_STATIC))
             (do
-            (return jreturn true)))
-        (return jreturn false))))
+            (break true)))
+        (break false)))
     
 (set jm_clearResources (fn jm_clearResources [this]
         (set (this :f_allLoaded) false)
         (GameFeatureImageCacheFactory/jm_releaseAll)
         (var _featuredAnimationInterfaceFactoryInterfaceFactory (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getInstance))
-        (:jm_clear _featuredAnimationInterfaceFactoryInterfaceFactory)
-        (:jm_clear (FeaturedResourceRelativeRelationshipFactory/jm_getInstance))))
+        (JR/invoke _featuredAnimationInterfaceFactoryInterfaceFactory :jm_clear)
+        (JR/invoke (FeaturedResourceRelativeRelationshipFactory/jm_getInstance) :jm_clear)))
     
 (set jm_setGameInitialized (fn jm_setGameInitialized [this _gameInitialized]
         (set (this :f_gameInitialized) _gameInitialized)))
     
 (set jm_isGameInitialized (fn jm_isGameInitialized [this]
-    (label jreturn
-        (return jreturn (this :f_gameInitialized)))))
+        (this :f_gameInitialized)))
     
 (set jm_getPortion (fn jm_getPortion [this]
-    (label jreturn
-        (return jreturn (this :f_portion)))))
+        (this :f_portion)))
     
 (set jm_setInitialized (fn jm_setInitialized [this _initialized]
         (set (this :f_initialized) _initialized)))
     
 (set jm_isInitialized (fn jm_isInitialized [this]
-    (label jreturn
-        (return jreturn (this :f_initialized)))))
+        (this :f_initialized)))
 
-(set jproto @{:jm_initKey jm_initKey :jm_initKeyMapping jm_initKeyMapping :jm_init jm_init :jm_resourceInitialization jm_resourceInitialization :jm_resourceAnimationChange jm_resourceAnimationChange :jm_clearResources jm_clearResources :jm_setGameInitialized jm_setGameInitialized :jm_isGameInitialized jm_isGameInitialized :jm_getPortion jm_getPortion :jm_setInitialized jm_setInitialized :jm_isInitialized jm_isInitialized})
+(set jproto @{:java-type "BaseGameInitialization" :java-interfaces ["GameInitializationInterface" ] :jm_initKey jm_initKey :jm_initKey_1 jm_initKey :jm_initKeyMapping jm_initKeyMapping :types_jm_initKeyMapping_2 ["Any" "AbeClientInformationInterface" "INT" ]  :jm_initKeyMapping_2 jm_initKeyMapping :jm_init jm_init :types_jm_init_3 ["Any" "AbeClientInformationInterface" "CommandListener" "INT" ]  :jm_init_3 jm_init :jm_resourceInitialization jm_resourceInitialization :jm_resourceInitialization_1 jm_resourceInitialization :jm_resourceAnimationChange jm_resourceAnimationChange :jm_resourceAnimationChange_0 jm_resourceAnimationChange :jm_clearResources jm_clearResources :jm_clearResources_0 jm_clearResources :jm_setGameInitialized jm_setGameInitialized :jm_setGameInitialized_1 jm_setGameInitialized :jm_isGameInitialized jm_isGameInitialized :jm_isGameInitialized_0 jm_isGameInitialized :jm_getPortion jm_getPortion :jm_getPortion_0 jm_getPortion :jm_setInitialized jm_setInitialized :jm_setInitialized_1 jm_setInitialized :jm_isInitialized jm_isInitialized :jm_isInitialized_0 jm_isInitialized})
 
 

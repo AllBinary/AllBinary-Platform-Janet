@@ -35,13 +35,12 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NoDebug"} jproto))
+    (var this (JR/constructorTable @{:jclass "NoDebug" :jname "org.allbinary.debug.NoDebug"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_start (fn jm_start [this]
     nil))
@@ -50,17 +49,14 @@
     nil))
     
 (set jm_getMaxTime (fn jm_getMaxTime [this]
-    (label jreturn
-        (return jreturn 10000))))
+        10000))
     
 (set jm_getStartTime (fn jm_getStartTime [this]
-    (label jreturn
-        (return jreturn 0))))
+        0))
     
 (set jm_isRunning (fn jm_isRunning [this]
-    (label jreturn
-        (return jreturn false))))
+        false))
 
-(set jproto @{:jm_start jm_start :jm_stop jm_stop :jm_getMaxTime jm_getMaxTime :jm_getStartTime jm_getStartTime :jm_isRunning jm_isRunning})
+(set jproto @{:java-type "NoDebug" :java-interfaces ["DebugInterface" ] :jm_start jm_start :jm_start_0 jm_start :jm_stop jm_stop :jm_stop_0 jm_stop :jm_getMaxTime jm_getMaxTime :jm_getMaxTime_0 jm_getMaxTime :jm_getStartTime jm_getStartTime :jm_getStartTime_0 jm_getStartTime :jm_isRunning jm_isRunning :jm_isRunning_0 jm_isRunning})
 
 

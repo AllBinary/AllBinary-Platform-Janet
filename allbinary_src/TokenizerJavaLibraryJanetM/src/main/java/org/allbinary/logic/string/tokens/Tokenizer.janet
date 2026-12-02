@@ -31,10 +31,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_sep]
-    (var this (table/setproto @{:jclass "Tokenizer" :f_sep nil :f_endSep nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Tokenizer" :jname "org.allbinary.logic.string.tokens.Tokenizer" :f_sep nil :f_endSep nil} jproto))
     
     (put this :f_endSep ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
-        (if (= (:jm_compareTo (TsUtil/jm_getInstance) _sep ((StringUtil/jm_getInstance) :f_EMPTY_STRING)) 0)
+        (if (= (JR/invoke (TsUtil/jm_getInstance) :jm_compareTo _sep ((StringUtil/jm_getInstance) :f_EMPTY_STRING)) 0)
             (do
             (error (JR/newException "Exception" "Sep provided is not valid"))))
         (set (this :f_sep) _sep)
@@ -47,7 +47,6 @@
         (set (this :f_endSep) _endSep)))
     
 (set jm_getInsideSep (fn jm_getInsideSep [this _string]
-    (label jreturn
         (var _tokenList (BasicArrayListD/jnew_0))
         (var _index 0)
         (var _size (length _string))
@@ -61,16 +60,15 @@
                 (var _end (JR/indexOf _string (this :f_endSep) (JR/i32 (+ _index (length (this :f_sep))))))
                 (if (not= _end (JR/i32 (- 1)))
                     (do
-                    (:jm_add _tokenList (JR/substring _string (JR/i32 (+ _index (length (this :f_sep)))) (JR/i32 (- _end (JR/i32 (- (length (this :f_endSep)) 1))))))
+                    (JR/invoke _tokenList :jm_add (JR/substring _string (JR/i32 (+ _index (length (this :f_sep)))) (JR/i32 (- _end (JR/i32 (- (length (this :f_endSep)) 1))))))
                     (set _index (JR/i32 (+ _end (length (this :f_endSep))))))
                     (do
                     nil)))
                 (do
                 (do (set jbreak true) (return jcontinue)))))))
-        (return jreturn _tokenList))))
+        _tokenList))
     
 (set jm_getTokensFromString (fn jm_getTokensFromString [this _string _tokenVector]
-    (label jreturn
         (var _index 0)
         (var _end 0)
         (do
@@ -80,19 +78,18 @@
             (set _end (JR/indexOf _string (this :f_sep) _index))
             (if (not= _end (JR/i32 (- 1)))
                 (do
-                (:jm_add _tokenVector (JR/substring _string _index _end))
+                (JR/invoke _tokenVector :jm_add (JR/substring _string _index _end))
                 (set _index (JR/i32 (+ _end (length (this :f_sep))))))
                 (do
-                (:jm_add _tokenVector (JR/substring _string _index (length _string)))
+                (JR/invoke _tokenVector :jm_add (JR/substring _string _index (length _string)))
                 (do (set jbreak true) (return jcontinue)))))))
-        (return jreturn _tokenVector))))
+        _tokenVector))
     
 (set jm_getTokens (fn jm_getTokens [this _stringVector]
-    (label jreturn
-        (var _tokenHashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
+        (var _tokenHashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
         (var _string ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
         (var _end 0)
-        (var _size (:jm_size _stringVector))
+        (var _size (JR/invoke _stringVector :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
@@ -101,10 +98,10 @@
             (set _end (JR/indexOf _string (this :f_sep)))
             (if (>= _end 0)
                 (do
-                (:jm_put _tokenHashtable (JR/substring _string 0 _end) (JR/substring _string (JR/i32 (+ _end 1)) (length _string))))))
+                (JR/invoke _tokenHashtable :jm_put (JR/substring _string 0 _end) (JR/substring _string (JR/i32 (+ _end 1)) (length _string))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _tokenHashtable))))
+        _tokenHashtable))
 
-(set jproto @{:jm_setSep jm_setSep :jm_setEndSep jm_setEndSep :jm_getInsideSep jm_getInsideSep :jm_getTokensFromString jm_getTokensFromString :jm_getTokens jm_getTokens})
+(set jproto @{:java-type "Tokenizer" :java-interfaces [] :jm_setSep jm_setSep :types_jm_setSep_1 ["Any" "String" ]  :jm_setSep_1 jm_setSep :jm_setEndSep jm_setEndSep :types_jm_setEndSep_1 ["Any" "String" ]  :jm_setEndSep_1 jm_setEndSep :jm_getInsideSep jm_getInsideSep :types_jm_getInsideSep_1 ["Any" "String" ]  :jm_getInsideSep_1 jm_getInsideSep :jm_getTokensFromString jm_getTokensFromString :types_jm_getTokensFromString_2 ["Any" "String" "BasicArrayList" ]  :jm_getTokensFromString_2 jm_getTokensFromString :jm_getTokens jm_getTokens :types_jm_getTokens_1 ["Any" "BasicArrayList" ]  :jm_getTokens_1 jm_getTokens})
 
 

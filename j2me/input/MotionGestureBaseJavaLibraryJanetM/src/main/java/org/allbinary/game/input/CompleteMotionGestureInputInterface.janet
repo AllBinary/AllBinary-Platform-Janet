@@ -22,10 +22,10 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CompleteMotionGestureInputInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "CompleteMotionGestureInputInterface" :jname "org.allbinary.game.input.CompleteMotionGestureInputInterface"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "CompleteMotionGestureInputInterface" :java-interfaces ["NamedInterface" ] })
 
 

@@ -32,16 +32,15 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ABToGBUtil" :f_abCanvas nil :f_allBinaryGameLayerManager nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ABToGBUtil" :jname "org.allbinary.game.canvas.ABToGBUtil" :f_abCanvas nil :f_allBinaryGameLayerManager nil} jproto))
     (put this :f_abCanvas (NullCanvas/jstatic_NULL_CANVAS))
     (put this :f_allBinaryGameLayerManager (AllBinaryGameLayerManager/jm_getNullInstance))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "ABToGBUtil" :java-interfaces [] })
 
 

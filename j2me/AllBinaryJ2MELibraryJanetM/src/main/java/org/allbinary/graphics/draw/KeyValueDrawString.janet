@@ -28,7 +28,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_label _x]
-    (var this (table/setproto @{:jclass "KeyValueDrawString" :f_myFontProcessor nil :f_LABEL nil :f_labelX 0 :f_valueX 0 :f_value nil} jproto))
+    (var this (JR/constructorTable @{:jclass "KeyValueDrawString" :jname "org.allbinary.graphics.draw.KeyValueDrawString" :f_myFontProcessor nil :f_LABEL nil :f_labelX 0 :f_valueX 0 :f_value nil} jproto))
     (put this :f_myFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     
     
@@ -39,18 +39,18 @@
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _labelWidth (JR/i32 (- (JR/className (:jm_getFont _graphics)) (length (this :f_LABEL)))))
+        (var _labelWidth (JR/i32 (- (JR/invoke (JR/invoke _graphics :jm_getFont) :jm_stringWidth (this :f_LABEL)) (length (this :f_LABEL)))))
         (set (this :f_valueX) (JR/i32 (+ _labelWidth (this :f_labelX))))
         (set (this :f_myFontProcessor) (MyFontProcessor/jm_getInstance))))
     
 (set jm_paint (fn jm_paint [this _graphics _y]
-        (:jm_process (this :f_myFontProcessor) _graphics)
-        (:jm_drawString _graphics (this :f_LABEL) (this :f_labelX) _y 0)
-        (:jm_drawString _graphics (this :f_value) (this :f_valueX) _y 0)))
+        (JR/invoke (this :f_myFontProcessor) :jm_process _graphics)
+        (JR/invoke _graphics :jm_drawString (this :f_LABEL) (this :f_labelX) _y 0)
+        (JR/invoke _graphics :jm_drawString (this :f_value) (this :f_valueX) _y 0)))
     
 (set jm_update (fn jm_update [this _value]
         (set (this :f_value) _value)))
 
-(set jproto @{:jm_updateMeasurement jm_updateMeasurement :jm_paint jm_paint :jm_update jm_update})
+(set jproto @{:java-type "KeyValueDrawString" :java-interfaces ["UpdateMyFontInterface" ] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement :jm_paint jm_paint :types_jm_paint_2 ["Any" "Graphics" "INT" ]  :jm_paint_2 jm_paint :jm_update jm_update :types_jm_update_1 ["Any" "String" ]  :jm_update_1 jm_update})
 
 

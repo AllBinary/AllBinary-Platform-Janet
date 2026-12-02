@@ -50,7 +50,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "SimpleFileUtil" :f_logUtil nil :f_NULL_WRITER nil :f_NULL_READER nil :f_commonStrings nil :f_nullUtil nil :f_streamUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "SimpleFileUtil" :jname "org.allbinary.logic.io.file.SimpleFileUtil" :f_logUtil nil :f_NULL_WRITER nil :f_NULL_READER nil :f_commonStrings nil :f_nullUtil nil :f_streamUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_NULL_WRITER (jm_nullWriter))
     (put this :f_NULL_READER (jm_nullReader))
@@ -61,24 +61,19 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_nullOutputStream (fn jm_nullOutputStream []
-    (label jreturn
-        (return jreturn (NullOutputStream/jstatic_NULL_OUTPUT_STREAM)))))
+        (NullOutputStream/jstatic_NULL_OUTPUT_STREAM)))
     
 (set jm_nullWriter (fn jm_nullWriter []
-    (label jreturn
-        (return jreturn (NullWriter/jstatic_NULL_WRITER)))))
+        (NullWriter/jstatic_NULL_WRITER)))
     
 (set jm_nullReader (fn jm_nullReader []
-    (label jreturn
-        (return jreturn (NullReader/jstatic_NULL_READER)))))
+        (NullReader/jstatic_NULL_READER)))
     
 (set jm_loadFileAsList (fn jm_loadFileAsList [this _inputStream _max _byteArray1]
-    (label jreturn
-        (return jreturn (:jm_loadFileAsListReturnLine this _inputStream _max _byteArray1 0)))))
+        (JR/invoke this :jm_loadFileAsListReturnLine _inputStream _max _byteArray1 0)))
     
 (set jm_loadFileAsListReturnLine (fn jm_loadFileAsListReturnLine [this _inputStream _max _byteArray1 _includeReturnLine]
     (label jreturn
@@ -90,11 +85,11 @@
         (try
             (do
             (var _outputStream2 (ByteArrayOutputStream/jnew_1 _max))
-            (set _byteArray (:jm_getByteArray (this :f_streamUtil) _inputStream _outputStream2 _byteArray1))
-            (:jm_close (this :f_streamUtil) _inputStream))
-            ([_e] (do
-            (:jm_close (this :f_streamUtil) _inputStream)
-            (:jm_put (this :f_logUtil) ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_ADD) _e))))
+            (set _byteArray (JR/invoke (this :f_streamUtil) :jm_getByteArray _inputStream _outputStream2 _byteArray1))
+            (JR/invoke (this :f_streamUtil) :jm_close _inputStream))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_streamUtil) :jm_close _inputStream)
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_ADD) _e))))
         (if (nil? _byteArray)
             (do
             (return jreturn _stringList)))
@@ -118,22 +113,21 @@
                     (do
                     (set _returnLine 0)))))
             (var _s (JR/fromChars _byteArray _startIndex (JR/i32 (- (JR/i32 (- (JR/i32 (+ _index _includeReturnLine)) _returnLine)) _startIndex))))
-            (:jm_add _stringList _s)
+            (JR/invoke _stringList :jm_add _s)
             (set _index (JR/i32 (+ _index 1))))))
         (return jreturn _stringList))))
     
 (set jm_createStringFromArrayOfStrings (fn jm_createStringFromArrayOfStrings [this _stringArray]
-    (label jreturn
         (var _stringMaker (StringMaker/jnew_0))
         (var _size (length _stringArray))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (:jm_append _stringMaker (_stringArray _index)))
+            (JR/invoke _stringMaker :jm_append (_stringArray _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_toString _stringMaker)))))
+        (JR/invoke _stringMaker :jm_toString)))
 
-(set jproto @{:jm_loadFileAsList jm_loadFileAsList :jm_loadFileAsListReturnLine jm_loadFileAsListReturnLine :jm_createStringFromArrayOfStrings jm_createStringFromArrayOfStrings})
+(set jproto @{:java-type "SimpleFileUtil" :java-interfaces [] :jm_loadFileAsList jm_loadFileAsList :types_jm_loadFileAsList_3 ["Any" "InputStream" "INT" "[B" ]  :jm_loadFileAsList_3 jm_loadFileAsList :jm_loadFileAsListReturnLine jm_loadFileAsListReturnLine :types_jm_loadFileAsListReturnLine_4 ["Any" "InputStream" "INT" "[B" "INT" ]  :jm_loadFileAsListReturnLine_4 jm_loadFileAsListReturnLine :jm_createStringFromArrayOfStrings jm_createStringFromArrayOfStrings :jm_createStringFromArrayOfStrings_1 jm_createStringFromArrayOfStrings})
 
 

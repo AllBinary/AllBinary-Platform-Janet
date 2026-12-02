@@ -24,16 +24,16 @@
 
     
 (set jnew_1 (fn jnew_1 [_scrollCurrentSelectionForm]
-    (var this (table/setproto @{:jclass "VerticalFormProcessor" :f_scrollCurrentSelectionForm nil} jproto))
+    (var this (JR/constructorTable @{:jclass "VerticalFormProcessor" :jname "org.allbinary.graphics.form.VerticalFormProcessor" :f_scrollCurrentSelectionForm nil} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     
-    (JR/superInit this (Processor/jnew_0))
         (set (this :f_scrollCurrentSelectionForm) _scrollCurrentSelectionForm)
     this))
     
 (set jm_process (fn jm_process [this]
-        (:jm_processVerticalForm (this :f_scrollCurrentSelectionForm))
+        (JR/invoke (this :f_scrollCurrentSelectionForm) :jm_processVerticalForm)
         (set ((this :f_scrollCurrentSelectionForm) :f_processor) (Processor/jm_getInstance))))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "VerticalFormProcessor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

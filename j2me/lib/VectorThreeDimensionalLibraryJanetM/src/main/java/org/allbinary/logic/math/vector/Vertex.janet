@@ -27,26 +27,25 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "Vertex" :f_x nil :f_y nil :f_z nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Vertex" :jname "org.allbinary.logic.math.vector.Vertex" :f_x nil :f_y nil :f_z nil} jproto))
     (put this :f_x (BasicDecimal/jnew_1 0))
     (put this :f_y (BasicDecimal/jnew_1 0))
     (put this :f_z (BasicDecimal/jnew_1 0))
     this))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (var _positionStrings (PositionStrings/jm_getInstance))
-        (:jm_append _stringBuffer (_positionStrings :f_X_LABEL))
-        (:jm_append _stringBuffer (:jm_toString (this :f_x)))
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_Y_LABEL))
-        (:jm_append _stringBuffer (:jm_toString (this :f_y)))
-        (:jm_append _stringBuffer ((CommonSeps/jm_getInstance) :f_SPACE))
-        (:jm_append _stringBuffer (_positionStrings :f_Z_LABEL))
-        (:jm_append _stringBuffer (:jm_toString (this :f_z)))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_X_LABEL))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_x) :jm_toString))
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Y_LABEL))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_y) :jm_toString))
+        (JR/invoke _stringBuffer :jm_append ((CommonSeps/jm_getInstance) :f_SPACE))
+        (JR/invoke _stringBuffer :jm_append (_positionStrings :f_Z_LABEL))
+        (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_z) :jm_toString))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_toString jm_toString})
+(set jproto @{:java-type "Vertex" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

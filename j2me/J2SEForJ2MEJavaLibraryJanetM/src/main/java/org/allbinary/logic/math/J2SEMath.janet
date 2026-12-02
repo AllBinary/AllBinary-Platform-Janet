@@ -15,6 +15,7 @@
 
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(import ../../../../java/lang/Math :as Math)
 
 # Java class J2SEMath
 (var jproto nil)
@@ -33,26 +34,22 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "J2SEMath"} jproto))
+    (var this (JR/constructorTable @{:jclass "J2SEMath" :jname "org.allbinary.logic.math.J2SEMath"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_round (fn jm_round [this _value]
-    (label jreturn
-        (return jreturn (math/round _value)))))
+        (math/round _value)))
     
 (set jm_abs (fn jm_abs [this _value]
-    (label jreturn
-        (return jreturn (if (< _value 0) (- _value) _value)))))
+        (if (< _value 0) (- _value) _value)))
     
 (set jm_absdouble (fn jm_absdouble [this _value]
-    (label jreturn
-        (return jreturn (if (< _value 0) (- _value) _value)))))
+        (if (< _value 0) (- _value) _value)))
 
-(set jproto @{:jm_round jm_round :jm_abs jm_abs :jm_absdouble jm_absdouble})
+(set jproto @{:java-type "J2SEMath" :java-interfaces [] :jm_round jm_round :jm_round_1 jm_round :jm_abs jm_abs :jm_abs_1 jm_abs :jm_absdouble jm_absdouble :jm_absdouble_1 jm_absdouble})
 
 

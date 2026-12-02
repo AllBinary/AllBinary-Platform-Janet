@@ -51,7 +51,8 @@
 (set jsetstatic_removeFailed (fn jsetstatic_removeFailed [value] (set jcell_removeFailed value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LayerManagerLogging" :f_logUtil nil :f_stringBuilder nil :f_APPEND nil :f_APPEND_ nil :f__AT_ nil :f_ATTEMPT_REMOVE_ nil :f_REMOVE_ nil :f_REMOVE nil :f_DID_NOT_REMOVE nil :f_CLEAR nil} jproto))
+    (var this (JR/constructorTable @{:jclass "LayerManagerLogging" :jname "org.allbinary.layer.LayerManagerLogging" :f_logUtil nil :f_stringBuilder nil :f_APPEND nil :f_APPEND_ nil :f__AT_ nil :f_ATTEMPT_REMOVE_ nil :f_REMOVE_ nil :f_REMOVE nil :f_DID_NOT_REMOVE nil :f_CLEAR nil} jproto))
+    (JR/initReceiver this LayerManagerLoggingBase/jproto LayerManagerLoggingBase/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_stringBuilder (StringMaker/jnew_0))
     (put this :f_APPEND "append")
@@ -62,67 +63,65 @@
     (put this :f_REMOVE "remove")
     (put this :f_DID_NOT_REMOVE " Did not remove: ")
     (put this :f_CLEAR " Clear List")
-    (JR/superInit this (LayerManagerLoggingBase/jnew_0))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_append (fn jm_append [this _layerInterface]
-        (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_appendint (this :f_stringBuilder) (:jm_hashCode_1 (TsUtil/jm_getInstance) this)) (this :f_APPEND_)) (:jm_getName _layerInterface))) this (this :f_APPEND))))
+        (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this)) :jm_append (this :f_APPEND_)) :jm_append (JR/invoke _layerInterface :jm_getName)) :jm_toString) this (this :f_APPEND))))
     
 (set jm_appendAt (fn jm_appendAt [this _layerInterface _index]
-        (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_appendint (:jm_append (:jm_append (:jm_append (:jm_appendint (this :f_stringBuilder) (:jm_hashCode_1 (TsUtil/jm_getInstance) this)) (this :f_APPEND_)) (:jm_getName _layerInterface)) (this :f__AT_)) _index)) this (this :f_APPEND))))
+        (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this)) :jm_append (this :f_APPEND_)) :jm_append (JR/invoke _layerInterface :jm_getName)) :jm_append (this :f__AT_)) :jm_appendint _index) :jm_toString) this (this :f_APPEND))))
     
 (set jm_remove (fn jm_remove [this _layerInterface]
         (if (nil? _layerInterface)
             (do
-            (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_appendint (this :f_stringBuilder) (:jm_hashCode_1 (TsUtil/jm_getInstance) this)) (this :f_ATTEMPT_REMOVE_)) (:jm_toString_1 (StringUtil/jm_getInstance) _layerInterface))) this (this :f_REMOVE)))
+            (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this)) :jm_append (this :f_ATTEMPT_REMOVE_)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _layerInterface)) :jm_toString) this (this :f_REMOVE)))
             (do
-            (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_appendint (this :f_stringBuilder) (:jm_hashCode_1 (TsUtil/jm_getInstance) this)) (this :f_ATTEMPT_REMOVE_)) (:jm_getName _layerInterface))) this (this :f_REMOVE))))))
+            (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this)) :jm_append (this :f_ATTEMPT_REMOVE_)) :jm_append (JR/invoke _layerInterface :jm_getName)) :jm_toString) this (this :f_REMOVE))))))
     
 (set jm_removeResult (fn jm_removeResult [this _layerManager _layerInterface _result]
         (if (nil? _layerInterface)
             (do
-            (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_appendint (this :f_stringBuilder) (:jm_hashCode_1 (TsUtil/jm_getInstance) this)) (this :f_REMOVE_)) (:jm_toString_1 (StringUtil/jm_getInstance) _layerInterface))) this (this :f_REMOVE)))
+            (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this)) :jm_append (this :f_REMOVE_)) :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString _layerInterface)) :jm_toString) this (this :f_REMOVE)))
             (if _result
             (do
             (if (jstatic_removeFailed)
                 (do
-                (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-                (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_appendint (this :f_stringBuilder) (:jm_hashCode_1 (TsUtil/jm_getInstance) this)) (this :f_REMOVE_)) (:jm_getName _layerInterface))) this (this :f_REMOVE)))))
+                (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+                (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this)) :jm_append (this :f_REMOVE_)) :jm_append (JR/invoke _layerInterface :jm_getName)) :jm_toString) this (this :f_REMOVE)))))
             (do
-            (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (:jm_appendint (this :f_stringBuilder) (:jm_hashCode_1 (TsUtil/jm_getInstance) this)) (this :f_DID_NOT_REMOVE)) (:jm_getName _layerInterface))) this (this :f_REMOVE))
+            (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this)) :jm_append (this :f_DID_NOT_REMOVE)) :jm_append (JR/invoke _layerInterface :jm_getName)) :jm_toString) this (this :f_REMOVE))
             (set jcell_removeFailed true))))))
     
 (set jm_log (fn jm_log [this _layerManager]
-        (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-        (var _size (:jm_getSize _layerManager))
+        (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+        (var _size (JR/invoke _layerManager :jm_getSize))
         (var _commonSeps (CommonSeps/jm_getInstance))
-        (:jm_append (:jm_append (this :f_stringBuilder) (Integer/jm_toHexString (:jm_hashCode_1 (TsUtil/jm_getInstance) _layerManager))) (_commonSeps :f_COLON_SEP))
-        (:jm_append (:jm_appendint (this :f_stringBuilder) _size) (_commonSeps :f_COLON_SEP))
+        (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_append (Integer/jm_toHexString (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode _layerManager))) :jm_append (_commonSeps :f_COLON_SEP))
+        (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint _size) :jm_append (_commonSeps :f_COLON_SEP))
         (var _allBinaryLayer nil)
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set _allBinaryLayer (:jm_getLayerAt _layerManager _index))
-            (:jm_append (:jm_append (this :f_stringBuilder) (:jm_getName _allBinaryLayer)) (_commonSeps :f_COMMA)))
+            (set _allBinaryLayer (JR/invoke _layerManager :jm_getLayerAt _index))
+            (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_append (JR/invoke _allBinaryLayer :jm_getName)) :jm_append (_commonSeps :f_COMMA)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_putF (this :f_logUtil) (:jm_toString (this :f_stringBuilder)) this (this :f_REMOVE))))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (this :f_stringBuilder) :jm_toString) this (this :f_REMOVE))))
     
 (set jm_clear (fn jm_clear [this]
-        (:jm_delete (this :f_stringBuilder) 0 (:jm_length (this :f_stringBuilder)))
-        (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_appendint (this :f_stringBuilder) (:jm_hashCode_1 (TsUtil/jm_getInstance) this)) (this :f_CLEAR))) this (this :f_CLEAR))))
+        (JR/invoke (this :f_stringBuilder) :jm_delete 0 (JR/invoke (this :f_stringBuilder) :jm_length))
+        (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (this :f_stringBuilder) :jm_appendint (JR/invoke (TsUtil/jm_getInstance) :jm_hashCode this)) :jm_append (this :f_CLEAR)) :jm_toString) this (this :f_CLEAR))))
 
-(set jproto (table/setproto @{:jm_append jm_append :jm_appendAt jm_appendAt :jm_remove jm_remove :jm_removeResult jm_removeResult :jm_log jm_log :jm_clear jm_clear} LayerManagerLoggingBase/jproto))
+(set jproto (table/setproto @{:java-type "LayerManagerLogging" :java-interfaces [] :jm_append jm_append :types_jm_append_1 ["Any" "AllBinaryLayer" ]  :jm_append_1 jm_append :jm_appendAt jm_appendAt :types_jm_appendAt_2 ["Any" "AllBinaryLayer" "INT" ]  :jm_appendAt_2 jm_appendAt :jm_remove jm_remove :types_jm_remove_1 ["Any" "AllBinaryLayer" ]  :jm_remove_1 jm_remove :jm_removeResult jm_removeResult :types_jm_removeResult_3 ["Any" "LayerManager" "AllBinaryLayer" "BOOLEAN" ]  :jm_removeResult_3 jm_removeResult :jm_log jm_log :types_jm_log_1 ["Any" "LayerManager" ]  :jm_log_1 jm_log :jm_clear jm_clear :jm_clear_0 jm_clear} LayerManagerLoggingBase/jproto))
 
 

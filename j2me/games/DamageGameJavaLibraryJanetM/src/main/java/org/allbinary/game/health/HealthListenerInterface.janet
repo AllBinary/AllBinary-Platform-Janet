@@ -22,13 +22,13 @@
 (var jm_onHealthChange nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "HealthListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "HealthListenerInterface" :jname "org.allbinary.game.health.HealthListenerInterface"} jproto))
     this))
 
     
 (set jm_onHealthChange (fn jm_onHealthChange [this]
     (error (JR/newException "AbstractMethodError" "onHealthChange"))))
 
-(set jproto @{:jm_onHealthChange jm_onHealthChange})
+(set jproto @{:java-type "HealthListenerInterface" :java-interfaces [] :jm_onHealthChange jm_onHealthChange :jm_onHealthChange_0 jm_onHealthChange})
 
 

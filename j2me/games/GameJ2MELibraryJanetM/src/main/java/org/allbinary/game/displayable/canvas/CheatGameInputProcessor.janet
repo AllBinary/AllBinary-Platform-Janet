@@ -37,20 +37,20 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameCanvas]
-    (var this (table/setproto @{:jclass "CheatGameInputProcessor" :f_PROCESS_GAME nil :f_gameCanvas nil :f_gameKeyFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CheatGameInputProcessor" :jname "org.allbinary.game.displayable.canvas.CheatGameInputProcessor" :f_PROCESS_GAME nil :f_gameCanvas nil :f_gameKeyFactory nil} jproto))
+        (JR/initReceiver this PlayerGameInput/jproto PlayerGameInput/jnew_3 (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32 (- 1)))
     (put this :f_PROCESS_GAME "processGame")
     
     (put this :f_gameKeyFactory (GameKeyFactory/jm_getInstance))
-        (JR/superInit this (PlayerGameInput/jnew_3 (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32 (- 1))))
         (set (this :f_gameCanvas) _gameCanvas)
     this))
     
 (set jm_update (fn jm_update [this]
         (try
             (do
-            (var _gameLayerManager (:jm_getLayerManager (this :f_gameCanvas)))
-            (var _list (:jm_getGameKeyEventList this))
-            (var _size (:jm_size _list))
+            (var _gameLayerManager (JR/invoke (this :f_gameCanvas) :jm_getLayerManager))
+            (var _list (JR/invoke this :jm_getGameKeyEventList))
+            (var _size (JR/invoke _list :jm_size))
             (do
                 (var _index 0)
                 (var jbreak false)
@@ -58,43 +58,43 @@
                     (label jcontinue
                 (var _anyType ((_list :f_objectArray) _index))
                 (var _key (GameKeyEventUtil/jm_getKey _anyType))
-                (if (= _key (JR/className ((this :f_gameKeyFactory) :f_LEVEL_DOWN)))
+                (if (= _key (JR/invoke ((this :f_gameKeyFactory) :f_LEVEL_DOWN) :jm_getId))
                     (do
-                    (JR/className (jstatic_inputProcessor))
+                    (JR/invoke (jstatic_inputProcessor) :jm_strafeLeft)
                     (do (set jbreak true) (return jcontinue)))
-                    (if (= _key (JR/className ((this :f_gameKeyFactory) :f_LEVEL_UP)))
+                    (if (= _key (JR/invoke ((this :f_gameKeyFactory) :f_LEVEL_UP) :jm_getId))
                     (do
-                    (JR/className (jstatic_inputProcessor))
+                    (JR/invoke (jstatic_inputProcessor) :jm_strafeRight)
                     (do (set jbreak true) (return jcontinue)))))
-                (if (= _key (JR/className ((this :f_gameKeyFactory) :f_LEFT)))
+                (if (= _key (JR/invoke ((this :f_gameKeyFactory) :f_LEFT) :jm_getId))
                     (do
-                    (JR/className (jstatic_inputProcessor))
+                    (JR/invoke (jstatic_inputProcessor) :jm_left)
                     (do (set jbreak true) (return jcontinue)))
-                    (if (= _key (JR/className ((this :f_gameKeyFactory) :f_RIGHT)))
+                    (if (= _key (JR/invoke ((this :f_gameKeyFactory) :f_RIGHT) :jm_getId))
                     (do
-                    (JR/className (jstatic_inputProcessor))
+                    (JR/invoke (jstatic_inputProcessor) :jm_right)
                     (do (set jbreak true) (return jcontinue)))
-                    (if (= _key (JR/className ((this :f_gameKeyFactory) :f_UP)))
+                    (if (= _key (JR/invoke ((this :f_gameKeyFactory) :f_UP) :jm_getId))
                     (do
-                    (JR/className (jstatic_inputProcessor))
+                    (JR/invoke (jstatic_inputProcessor) :jm_up)
                     (do (set jbreak true) (return jcontinue)))
-                    (if (= _key (JR/className ((this :f_gameKeyFactory) :f_DOWN)))
+                    (if (= _key (JR/invoke ((this :f_gameKeyFactory) :f_DOWN) :jm_getId))
                     (do
-                    (JR/className (jstatic_inputProcessor))
+                    (JR/invoke (jstatic_inputProcessor) :jm_down)
                     (do (set jbreak true) (return jcontinue)))
-                    (if (= _key (JR/className ((this :f_gameKeyFactory) :f_KEY_NUM1)))
+                    (if (= _key (JR/invoke ((this :f_gameKeyFactory) :f_KEY_NUM1) :jm_getId))
                     (do
-                    (JR/className (jstatic_inputProcessor))
+                    (JR/invoke (jstatic_inputProcessor) :jm_special1 _gameLayerManager (GameKeyEvent/jstatic_NONE))
                     (do (set jbreak true) (return jcontinue)))
-                    (if (= _key (JR/className ((this :f_gameKeyFactory) :f_KEY_NUM3)))
+                    (if (= _key (JR/invoke ((this :f_gameKeyFactory) :f_KEY_NUM3) :jm_getId))
                     (do
-                    (JR/className (jstatic_inputProcessor))
+                    (JR/invoke (jstatic_inputProcessor) :jm_special2 _gameLayerManager (GameKeyEvent/jstatic_NONE))
                     (do (set jbreak true) (return jcontinue))))))))))
                     (unless jbreak (set _index (JR/i32 (+ _index 1))))))
-            (:jm_clear _list))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+            (JR/invoke _list :jm_clear))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_UPDATE) _e))))))
 
-(set jproto (table/setproto @{:jm_update jm_update} PlayerGameInput/jproto))
+(set jproto (table/setproto @{:java-type "CheatGameInputProcessor" :java-interfaces [] :jm_update jm_update :jm_update_0 jm_update} PlayerGameInput/jproto))
 
 

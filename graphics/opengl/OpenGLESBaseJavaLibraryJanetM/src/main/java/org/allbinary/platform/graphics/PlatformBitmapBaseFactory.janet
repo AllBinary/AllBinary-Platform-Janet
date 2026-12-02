@@ -31,14 +31,13 @@
 (set jsetstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY (fn jsetstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY [value] (set jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PlatformBitmapBaseFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "PlatformBitmapBaseFactory" :jname "org.allbinary.platform.graphics.PlatformBitmapBaseFactory"} jproto))
     this))
 
     
 (set jm_createBitmap (fn jm_createBitmap [this _image]
-    (label jreturn
-        (return jreturn (PlatformBitmapBase/jstatic_NULL_PLATFORM_BITMAP_BASE)))))
+        (PlatformBitmapBase/jstatic_NULL_PLATFORM_BITMAP_BASE)))
 
-(set jproto @{:jm_createBitmap jm_createBitmap})
+(set jproto @{:java-type "PlatformBitmapBaseFactory" :java-interfaces [] :jm_createBitmap jm_createBitmap :types_jm_createBitmap_1 ["Any" "Image" ]  :jm_createBitmap_1 jm_createBitmap})
 
 

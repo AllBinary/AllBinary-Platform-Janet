@@ -37,11 +37,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameInputProcessor"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInputProcessor" :jname "org.allbinary.game.input.GameInputProcessor"} jproto))
     this))
     
 (set jm_processEvent (fn jm_processEvent [this _allbinaryLayerManager _gameKeyEvent]
@@ -59,6 +58,6 @@
 (set jm_processReleased (fn jm_processReleased [this _allbinaryLayerManager _keyAsInteger]
     nil))
 
-(set jproto @{:jm_processEvent jm_processEvent :jm_processReleasedEvent jm_processReleasedEvent :jm_processAnalog jm_processAnalog :jm_process jm_process :jm_processReleased jm_processReleased})
+(set jproto @{:java-type "GameInputProcessor" :java-interfaces [] :jm_processEvent jm_processEvent :types_jm_processEvent_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_processEvent_2 jm_processEvent :jm_processReleasedEvent jm_processReleasedEvent :types_jm_processReleasedEvent_2 ["Any" "AllBinaryLayerManager" "GameKeyEvent" ]  :jm_processReleasedEvent_2 jm_processReleasedEvent :jm_processAnalog jm_processAnalog :types_jm_processAnalog_3 ["Any" "AllBinaryLayerManager" "GameKeyEvent" "INT" ]  :jm_processAnalog_3 jm_processAnalog :jm_process jm_process :types_jm_process_2 ["Any" "AllBinaryLayerManager" "Integer" ]  :jm_process_2 jm_process :jm_processReleased jm_processReleased :types_jm_processReleased_2 ["Any" "AllBinaryLayerManager" "Integer" ]  :jm_processReleased_2 jm_processReleased})
 
 

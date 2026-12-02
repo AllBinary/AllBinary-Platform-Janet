@@ -35,21 +35,19 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ScreenRepaintProcessorFactory"} jproto))
+    (var this (JR/constructorTable @{:jclass "ScreenRepaintProcessorFactory" :jname "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessorFactory"} jproto))
     this))
     
 (set jm_create (fn jm_create [this _displayable]
-    (label jreturn
         (if (not (J2MEUtil/jm_isJ2ME))
             (do
-            (return jreturn (ScreenRepaintProcessor/jnew_1 _displayable)))
+            (break (ScreenRepaintProcessor/jnew_1 _displayable)))
             (do
-            (return jreturn (Processor/jm_getInstance)))))))
+            (break (Processor/jm_getInstance))))))
 
-(set jproto @{:jm_create jm_create})
+(set jproto @{:java-type "ScreenRepaintProcessorFactory" :java-interfaces [] :jm_create jm_create :types_jm_create_1 ["Any" "Displayable" ]  :jm_create_1 jm_create})
 
 

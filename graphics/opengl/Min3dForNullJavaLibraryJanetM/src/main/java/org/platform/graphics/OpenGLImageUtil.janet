@@ -19,15 +19,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLImageUtil"} jproto))
-    (JR/superInit this (OpenGLImageUtilBase/jnew_0))
+    (var this (JR/constructorTable @{:jclass "OpenGLImageUtil" :jname "org.platform.graphics.OpenGLImageUtil"} jproto))
+    (JR/initReceiver this OpenGLImageUtilBase/jproto OpenGLImageUtilBase/jnew_0)
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto (table/setproto @{} OpenGLImageUtilBase/jproto))
+(set jproto (table/setproto @{:java-type "OpenGLImageUtil" :java-interfaces [] } OpenGLImageUtilBase/jproto))
 
 

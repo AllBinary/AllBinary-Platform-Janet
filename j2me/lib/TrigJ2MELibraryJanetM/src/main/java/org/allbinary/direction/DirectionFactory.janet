@@ -35,11 +35,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DirectionFactory" :f_NAME nil :f_LEFT nil :f_RIGHT nil :f_DOWN nil :f_UP nil :f_UP_LEFT nil :f_UP_RIGHT nil :f_DOWN_LEFT nil :f_DOWN_RIGHT nil :f_NOT_BORDERED_WITH nil :f_NO_DIRECTION nil :f_TOP nil :f_BOTTOM nil :f_ALL_DIRECTION nil} jproto))
+    (var this (JR/constructorTable @{:jclass "DirectionFactory" :jname "org.allbinary.direction.DirectionFactory" :f_NAME nil :f_LEFT nil :f_RIGHT nil :f_DOWN nil :f_UP nil :f_UP_LEFT nil :f_UP_RIGHT nil :f_DOWN_LEFT nil :f_DOWN_RIGHT nil :f_NOT_BORDERED_WITH nil :f_NO_DIRECTION nil :f_TOP nil :f_BOTTOM nil :f_ALL_DIRECTION nil} jproto))
     (put this :f_NAME "DIRECTION")
     (put this :f_LEFT (Direction/jnew_4 ((CommonPhoneStrings/jm_getInstance) :f_LEFT) "WEST" 0 1))
     (put this :f_RIGHT (Direction/jnew_4 ((CommonPhoneStrings/jm_getInstance) :f_RIGHT) "EAST" 1 0))
@@ -56,15 +55,15 @@
     (put this :f_ALL_DIRECTION (Direction/jnew_4 "ALL_DIRECTION" "ALL_DIRECTION" 12 0))
         (var _stringBuffer (StringMaker/jnew_0))
         (var _commonSeps (CommonSeps/jm_getInstance))
-        (set (this :f_UP_LEFT) (Direction/jnew_4 "UP LEFT" (:jm_toString (:jm_append (:jm_append (:jm_append _stringBuffer (:jm_getOtherName (this :f_UP))) (_commonSeps :f_SPACE)) (:jm_getOtherName (this :f_LEFT)))) 4 0))
-        (:jm_delete _stringBuffer 0 (:jm_length _stringBuffer))
-        (set (this :f_UP_RIGHT) (Direction/jnew_4 "UP RIGHT" (:jm_toString (:jm_append (:jm_append (:jm_append _stringBuffer (:jm_getOtherName (this :f_UP))) (_commonSeps :f_SPACE)) (:jm_getOtherName (this :f_RIGHT)))) 5 0))
-        (:jm_delete _stringBuffer 0 (:jm_length _stringBuffer))
-        (set (this :f_DOWN_LEFT) (Direction/jnew_4 "DOWN LEFT" (:jm_toString (:jm_append (:jm_append (:jm_append _stringBuffer (:jm_getOtherName (this :f_DOWN))) (_commonSeps :f_SPACE)) (:jm_getOtherName (this :f_LEFT)))) 6 0))
-        (:jm_delete _stringBuffer 0 (:jm_length _stringBuffer))
-        (set (this :f_DOWN_RIGHT) (Direction/jnew_4 "DOWN RIGHT" (:jm_toString (:jm_append (:jm_append (:jm_append _stringBuffer (:jm_getOtherName (this :f_DOWN))) (_commonSeps :f_SPACE)) (:jm_getOtherName (this :f_RIGHT)))) 7 0))
+        (set (this :f_UP_LEFT) (Direction/jnew_4 "UP LEFT" (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_UP) :jm_getOtherName)) :jm_append (_commonSeps :f_SPACE)) :jm_append (JR/invoke (this :f_LEFT) :jm_getOtherName)) :jm_toString) 4 0))
+        (JR/invoke _stringBuffer :jm_delete 0 (JR/invoke _stringBuffer :jm_length))
+        (set (this :f_UP_RIGHT) (Direction/jnew_4 "UP RIGHT" (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_UP) :jm_getOtherName)) :jm_append (_commonSeps :f_SPACE)) :jm_append (JR/invoke (this :f_RIGHT) :jm_getOtherName)) :jm_toString) 5 0))
+        (JR/invoke _stringBuffer :jm_delete 0 (JR/invoke _stringBuffer :jm_length))
+        (set (this :f_DOWN_LEFT) (Direction/jnew_4 "DOWN LEFT" (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_DOWN) :jm_getOtherName)) :jm_append (_commonSeps :f_SPACE)) :jm_append (JR/invoke (this :f_LEFT) :jm_getOtherName)) :jm_toString) 6 0))
+        (JR/invoke _stringBuffer :jm_delete 0 (JR/invoke _stringBuffer :jm_length))
+        (set (this :f_DOWN_RIGHT) (Direction/jnew_4 "DOWN RIGHT" (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringBuffer :jm_append (JR/invoke (this :f_DOWN) :jm_getOtherName)) :jm_append (_commonSeps :f_SPACE)) :jm_append (JR/invoke (this :f_RIGHT) :jm_getOtherName)) :jm_toString) 7 0))
     this))
 
-(set jproto @{})
+(set jproto @{:java-type "DirectionFactory" :java-interfaces [] })
 
 

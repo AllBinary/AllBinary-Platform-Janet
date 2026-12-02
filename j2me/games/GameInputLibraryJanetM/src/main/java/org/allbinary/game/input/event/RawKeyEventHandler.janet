@@ -62,11 +62,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RawKeyEventHandler" :f_logUtil nil :f_eventListenerInterfaceList nil} jproto))
+    (var this (JR/constructorTable @{:jclass "RawKeyEventHandler" :jname "org.allbinary.game.input.event.RawKeyEventHandler" :f_logUtil nil :f_eventListenerInterfaceList nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
         (set (this :f_eventListenerInterfaceList) (BasicArrayListD/jnew_0))
@@ -77,74 +76,72 @@
     
 (set jm_addListeners (fn jm_addListeners [this _vector]
         (var _eventListenerInterface nil)
-        (var _size (:jm_size _vector))
+        (var _size (JR/invoke _vector :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
-            (set _eventListenerInterface (:jm_get _vector _index))
-            (:jm_addListener this _eventListenerInterface))
+            (set _eventListenerInterface (JR/invoke _vector :jm_get _index))
+            (JR/invoke this :jm_addListener _eventListenerInterface))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_addListenerSingleThreaded (fn jm_addListenerSingleThreaded [this _eventListenerInterface]
-        (if (not (:jm_contains (this :f_eventListenerInterfaceList) _eventListenerInterface))
+        (if (not (JR/invoke (this :f_eventListenerInterfaceList) :jm_contains _eventListenerInterface))
             (do
-            (:jm_add (this :f_eventListenerInterfaceList) _eventListenerInterface)))))
+            (JR/invoke (this :f_eventListenerInterfaceList) :jm_add _eventListenerInterface)))))
     
 (set jm_addListener (fn jm_addListener [this _eventListenerInterface]
-        (if (not (:jm_contains (this :f_eventListenerInterfaceList) _eventListenerInterface))
+        (if (not (JR/invoke (this :f_eventListenerInterfaceList) :jm_contains _eventListenerInterface))
             (do
-            (:jm_add (this :f_eventListenerInterfaceList) _eventListenerInterface)))))
+            (JR/invoke (this :f_eventListenerInterfaceList) :jm_add _eventListenerInterface)))))
     
 (set jm_removeListenerSingleThreaded (fn jm_removeListenerSingleThreaded [this _eventListenerInterface]
-        (:jm_remove (this :f_eventListenerInterfaceList) _eventListenerInterface)))
+        (JR/invoke (this :f_eventListenerInterfaceList) :jm_remove _eventListenerInterface)))
     
 (set jm_removeListener (fn jm_removeListener [this _eventListenerInterface]
-        (:jm_remove (this :f_eventListenerInterfaceList) _eventListenerInterface)))
+        (JR/invoke (this :f_eventListenerInterfaceList) :jm_remove _eventListenerInterface)))
     
 (set jm_fireEvent (fn jm_fireEvent [this _keyCode _deviceId _repeated]
         (var _eventListenerInterface nil)
         (var _index 0)
         (do
-            (while (< _index (:jm_size (this :f_eventListenerInterfaceList)))
+            (while (< _index (JR/invoke (this :f_eventListenerInterfaceList) :jm_size))
                 (do
             (try
                 (do
-                (set _eventListenerInterface (:jm_get (this :f_eventListenerInterfaceList) _index))
-                (:jm_process this _keyCode _deviceId _repeated _eventListenerInterface))
-                ([_e] (do
+                (set _eventListenerInterface (JR/invoke (this :f_eventListenerInterfaceList) :jm_get _index))
+                (JR/invoke this :jm_process _keyCode _deviceId _repeated _eventListenerInterface))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
                 (var _commonStrings (CommonStrings/jm_getInstance))
-                (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this ((EventStrings/jm_getInstance) :f_FIRE_EVENT) _e))))
+                (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this ((EventStrings/jm_getInstance) :f_FIRE_EVENT) _e))))
             (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_process (fn jm_process [this _keyCode _deviceId _repeated _eventListenerInterface]
-        (:jm_onEventRaw _eventListenerInterface _keyCode _deviceId _repeated)))
+        (JR/invoke _eventListenerInterface :jm_onEventRaw _keyCode _deviceId _repeated)))
     
 (set jm_getEventListenerInterfaceListP (fn jm_getEventListenerInterfaceListP [this]
-    (label jreturn
-        (return jreturn (this :f_eventListenerInterfaceList)))))
+        (this :f_eventListenerInterfaceList)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
-        (:jm_append _stringBuffer (jstatic_TOTAL_LISTENERS))
-        (:jm_appendint _stringBuffer (:jm_size (this :f_eventListenerInterfaceList)))
+        (JR/invoke _stringBuffer :jm_append (jstatic_TOTAL_LISTENERS))
+        (JR/invoke _stringBuffer :jm_appendint (JR/invoke (this :f_eventListenerInterfaceList) :jm_size))
         (var _eventListenerInterface nil)
         (var _index 0)
         (do
-            (while (< _index (:jm_size (this :f_eventListenerInterfaceList)))
+            (while (< _index (JR/invoke (this :f_eventListenerInterfaceList) :jm_size))
                 (do
             (try
                 (do
-                (set _eventListenerInterface (:jm_get (this :f_eventListenerInterfaceList) _index))
-                (:jm_append _stringBuffer (jstatic_LISTENER_LABEL))
-                (:jm_append _stringBuffer (:jm_toString _eventListenerInterface)))
-                ([_e] (do
+                (set _eventListenerInterface (JR/invoke (this :f_eventListenerInterfaceList) :jm_get _index))
+                (JR/invoke _stringBuffer :jm_append (jstatic_LISTENER_LABEL))
+                (JR/invoke _stringBuffer :jm_append (JR/invoke _eventListenerInterface :jm_toString)))
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
                 (var _commonStrings (CommonStrings/jm_getInstance))
-                (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_TOSTRING) _e))))
+                (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_TOSTRING) _e))))
             (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{:jm_removeAllListeners jm_removeAllListeners :jm_addListeners jm_addListeners :jm_addListenerSingleThreaded jm_addListenerSingleThreaded :jm_addListener jm_addListener :jm_removeListenerSingleThreaded jm_removeListenerSingleThreaded :jm_removeListener jm_removeListener :jm_fireEvent jm_fireEvent :jm_process jm_process :jm_getEventListenerInterfaceListP jm_getEventListenerInterfaceListP :jm_toString jm_toString})
+(set jproto @{:java-type "RawKeyEventHandler" :java-interfaces [] :jm_removeAllListeners jm_removeAllListeners :jm_removeAllListeners_0 jm_removeAllListeners :jm_addListeners jm_addListeners :types_jm_addListeners_1 ["Any" "BasicArrayList" ]  :jm_addListeners_1 jm_addListeners :jm_addListenerSingleThreaded jm_addListenerSingleThreaded :types_jm_addListenerSingleThreaded_1 ["Any" "RawKeyEventListener" ]  :jm_addListenerSingleThreaded_1 jm_addListenerSingleThreaded :jm_addListener jm_addListener :types_jm_addListener_1 ["Any" "RawKeyEventListener" ]  :jm_addListener_1 jm_addListener :jm_removeListenerSingleThreaded jm_removeListenerSingleThreaded :types_jm_removeListenerSingleThreaded_1 ["Any" "RawKeyEventListener" ]  :jm_removeListenerSingleThreaded_1 jm_removeListenerSingleThreaded :jm_removeListener jm_removeListener :types_jm_removeListener_1 ["Any" "RawKeyEventListener" ]  :jm_removeListener_1 jm_removeListener :jm_fireEvent jm_fireEvent :jm_fireEvent_3 jm_fireEvent :jm_process jm_process :types_jm_process_4 ["Any" "INT" "INT" "BOOLEAN" "RawKeyEventListener" ]  :jm_process_4 jm_process :jm_getEventListenerInterfaceListP jm_getEventListenerInterfaceListP :jm_getEventListenerInterfaceListP_0 jm_getEventListenerInterfaceListP :jm_toString jm_toString :jm_toString_0 jm_toString})
 
 

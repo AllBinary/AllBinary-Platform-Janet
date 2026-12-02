@@ -25,18 +25,18 @@
 
     
 (set jnew_3 (fn jnew_3 [_speedBasicDecimal _oscillateMin _oscillateMax]
-    (var this (table/setproto @{:jclass "OscillateVelocityMovement" :f_oscillateMin 0 :f_oscillateMax 0 :f_oscillate 0 :f_oscillatePositive false} jproto))
+    (var this (JR/constructorTable @{:jclass "OscillateVelocityMovement" :jname "org.allbinary.physics.movement.OscillateVelocityMovement" :f_oscillateMin 0 :f_oscillateMax 0 :f_oscillate 0 :f_oscillatePositive false} jproto))
+        (JR/initReceiver this BasicConstantVelocityMovement/jproto BasicConstantVelocityMovement/jnew_2 _speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke _speedBasicDecimal :jm_getUnscaled)) (JR/i32 (JR/invoke _speedBasicDecimal :jm_getUnscaled))))
     
     
     
     
-        (JR/superInit this (BasicConstantVelocityMovement/jnew_2 _speedBasicDecimal (VelocityProperties/jnew_2 (:jm_getUnscaled _speedBasicDecimal) (:jm_getUnscaled _speedBasicDecimal))))
         (set (this :f_oscillateMin) _oscillateMin)
         (set (this :f_oscillateMax) _oscillateMax)
     this))
     
 (set jm_process (fn jm_process [this _layer]
-        ((get BasicConstantVelocityMovement/jproto :jm_process) this _layer)
+        (JR/invokeFrom BasicConstantVelocityMovement/jproto this :jm_process _layer)
         (if (< (this :f_oscillate) (this :f_oscillateMin))
             (do
             (set (this :f_oscillatePositive) true))
@@ -46,11 +46,11 @@
         (if (this :f_oscillatePositive)
             (do
             (set (this :f_oscillate) (JR/i32 (+ (this :f_oscillate) 1)))
-            (JR/className (JR/className (:jm_getVelocityProperties this))))
+            (JR/invoke (JR/invoke (JR/invoke this :jm_getVelocityProperties) :jm_getVelocityXBasicDecimalP) :jm_addint 2000))
             (do
             (set (this :f_oscillate) (JR/i32 (- (this :f_oscillate) 1)))
-            (JR/className (JR/className (:jm_getVelocityProperties this)))))))
+            (JR/invoke (JR/invoke (JR/invoke this :jm_getVelocityProperties) :jm_getVelocityXBasicDecimalP) :jm_subtractint 2000)))))
 
-(set jproto (table/setproto @{:jm_process jm_process} BasicConstantVelocityMovement/jproto))
+(set jproto (table/setproto @{:java-type "OscillateVelocityMovement" :java-interfaces [] :jm_process jm_process :types_jm_process_1 ["Any" "AllBinaryGameLayer" ]  :jm_process_1 jm_process} BasicConstantVelocityMovement/jproto))
 
 

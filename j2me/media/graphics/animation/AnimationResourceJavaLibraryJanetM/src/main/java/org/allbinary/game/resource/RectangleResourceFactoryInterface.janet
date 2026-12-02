@@ -23,7 +23,7 @@
 (var jm_getRectangleArrayOfArrays nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "RectangleResourceFactoryInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "RectangleResourceFactoryInterface" :jname "org.allbinary.game.resource.RectangleResourceFactoryInterface"} jproto))
     this))
 
     
@@ -33,6 +33,6 @@
 (set jm_getRectangleArrayOfArrays (fn jm_getRectangleArrayOfArrays [this _resource]
     (error (JR/newException "AbstractMethodError" "getRectangleArrayOfArrays"))))
 
-(set jproto @{:jm_getRectangle jm_getRectangle :jm_getRectangleArrayOfArrays jm_getRectangleArrayOfArrays})
+(set jproto @{:java-type "RectangleResourceFactoryInterface" :java-interfaces [] :jm_getRectangle jm_getRectangle :types_jm_getRectangle_1 ["Any" "String" ]  :jm_getRectangle_1 jm_getRectangle :jm_getRectangleArrayOfArrays jm_getRectangleArrayOfArrays :types_jm_getRectangleArrayOfArrays_1 ["Any" "String" ]  :jm_getRectangleArrayOfArrays_1 jm_getRectangleArrayOfArrays})
 
 

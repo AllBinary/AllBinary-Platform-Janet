@@ -26,22 +26,21 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ArtificialIntelligenceLayerProcessor"} jproto))
-        (JR/superInit this (LayerProcessor/jnew_1 (ArtificialIntelligenceLayerManager/jnew_0)))
+    (var this (JR/constructorTable @{:jclass "ArtificialIntelligenceLayerProcessor" :jname "org.allbinary.ai.ArtificialIntelligenceLayerProcessor"} jproto))
+        (JR/initReceiver this LayerProcessor/jproto LayerProcessor/jnew_1 (ArtificialIntelligenceLayerManager/jnew_0))
     this))
     
 (set jm_processAt (fn jm_processAt [this _allBinaryLayerManager _layerInterface _index]
         (var _artificialIntelligenceCompositeInterface _layerInterface)
-        (JR/className (:jm_getArtificialIntelligenceInterface _artificialIntelligenceCompositeInterface))))
+        (JR/invoke (JR/invoke _artificialIntelligenceCompositeInterface :jm_getArtificialIntelligenceInterface) :jm_processAI _allBinaryLayerManager)))
     
 (set jm_isProcessorLayer (fn jm_isProcessorLayer [this _layerInterface]
-    (label jreturn
-        (if (:jm_implmentsArtificialIntelligenceCompositeInterface _layerInterface)
+        (if (JR/invoke _layerInterface :jm_implmentsArtificialIntelligenceCompositeInterface)
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
 
-(set jproto (table/setproto @{:jm_processAt jm_processAt :jm_isProcessorLayer jm_isProcessorLayer} LayerProcessor/jproto))
+(set jproto (table/setproto @{:java-type "ArtificialIntelligenceLayerProcessor" :java-interfaces [] :jm_processAt jm_processAt :types_jm_processAt_3 ["Any" "AllBinaryLayerManager" "AllBinaryLayer" "INT" ]  :jm_processAt_3 jm_processAt :jm_isProcessorLayer jm_isProcessorLayer :types_jm_isProcessorLayer_1 ["Any" "AllBinaryLayer" ]  :jm_isProcessorLayer_1 jm_isProcessorLayer} LayerProcessor/jproto))
 
 

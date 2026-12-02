@@ -34,22 +34,20 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CountedPickedUpLayerInterfaceFactoryPool" :f_list nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CountedPickedUpLayerInterfaceFactoryPool" :jname "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool" :f_list nil} jproto))
     
         (set (this :f_list) (BasicArrayListD/jnew_0))
     this))
     
 (set jm_getList (fn jm_getList [this]
-    (label jreturn
-        (return jreturn (this :f_list)))))
+        (this :f_list)))
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_init (fn jm_init []
         (set jcell_SINGLETON (jnew_0))))
 
-(set jproto @{:jm_getList jm_getList})
+(set jproto @{:java-type "CountedPickedUpLayerInterfaceFactoryPool" :java-interfaces [] :jm_getList jm_getList :jm_getList_0 jm_getList})
 
 

@@ -50,7 +50,7 @@
 
     
 (set jnew_4 (fn jnew_4 [_name _version _specialName _shortName]
-    (var this (table/setproto @{:jclass "ClientInformation" :f_operatingSystemInterface nil :f_tsUtil nil :f_name nil :f_shortName nil :f_version nil :f_specialName nil :f_hardSale false :f_licenseId nil :f_licenseServers nil} jproto))
+    (var this (JR/constructorTable @{:jclass "ClientInformation" :jname "org.allbinary.logic.system.security.licensing.ClientInformation" :f_operatingSystemInterface nil :f_tsUtil nil :f_name nil :f_shortName nil :f_version nil :f_specialName nil :f_hardSale false :f_licenseId nil :f_licenseServers nil} jproto))
     (put this :f_operatingSystemInterface (NoOperatingSystem/jstatic_NO_OPERATING_SYSTEM))
     (put this :f_tsUtil (TsUtil/jm_getInstance))
     
@@ -59,79 +59,69 @@
     
     (put this :f_hardSale true)
     (put this :f_licenseId ((StringUtil/jm_getInstance) :f_EMPTY_STRING))
-    (put this :f_licenseServers (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))
+    (put this :f_licenseServers (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))
         (set (this :f_name) _name)
         (set (this :f_version) _version)
         (set (this :f_specialName) _specialName)
-        (set (this :f_shortName) (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) _shortName) ((CommonSeps/jm_getInstance) :f_UNDERSCORE)) _version)))
-        (:jm_init this)
+        (set (this :f_shortName) (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append _shortName) :jm_append ((CommonSeps/jm_getInstance) :f_UNDERSCORE)) :jm_append _version) :jm_toString))
+        (JR/invoke this :jm_init)
     this))
     
 (set jm_init (fn jm_init [this]
     nil))
     
 (set jm_getOperatingSystemInterface (fn jm_getOperatingSystemInterface [this]
-    (label jreturn
-        (return jreturn (this :f_operatingSystemInterface)))))
+        (this :f_operatingSystemInterface)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
     
 (set jm_getSpecialName (fn jm_getSpecialName [this]
-    (label jreturn
-        (return jreturn (this :f_specialName)))))
+        (this :f_specialName)))
     
 (set jm_getVersion (fn jm_getVersion [this]
-    (label jreturn
-        (return jreturn (this :f_version)))))
+        (this :f_version)))
     
 (set jm_getLicenseId (fn jm_getLicenseId [this]
-    (label jreturn
-        (return jreturn (this :f_licenseId)))))
+        (this :f_licenseId)))
     
 (set jm_getLicenseServers (fn jm_getLicenseServers [this]
-    (label jreturn
-        (return jreturn (this :f_licenseServers)))))
+        (this :f_licenseServers)))
     
 (set jm_getLicenseServer (fn jm_getLicenseServer [this _index]
-    (label jreturn
-        (return jreturn (((this :f_licenseServers) :f_objectArray) _index)))))
+        (((this :f_licenseServers) :f_objectArray) _index)))
     
 (set jm_getNumberOfLicenseServers (fn jm_getNumberOfLicenseServers [this]
-    (label jreturn
-        (return jreturn (:jm_size (this :f_licenseServers))))))
+        (JR/invoke (this :f_licenseServers) :jm_size)))
     
 (set jm_toHashtable (fn jm_toHashtable [this]
-    (label jreturn
         (var _abeClientInformationData (AbeClientInformationData/jm_getInstance))
-        (var _genericOperatingSystem (:jm_getOperatingSystemInterface this))
-        (var _clientInfoHashtable (:jm_createHashtable (StdUtil/jm_getInstance)))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_NAME) (this :f_name))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_VERSION) (this :f_version))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_SPECIALNAME) (this :f_specialName))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_LICENSEID) (:jm_getLicenseId this))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_OSNAME) (:jm_getName _genericOperatingSystem))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_OSARCH) (:jm_getArch _genericOperatingSystem))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_OSVERSION) (:jm_getVersion _genericOperatingSystem))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_OS) (:jm_toString _genericOperatingSystem))
-        (var _hardwareInterface (:jm_getInstance (SystemHardwareFactory/jm_getInstance) _genericOperatingSystem))
-        (var _hardwareString (:jm_toString _hardwareInterface))
-        (:jm_put _clientInfoHashtable (_abeClientInformationData :f_HARDWARE) _hardwareString)
-        (return jreturn _clientInfoHashtable))))
+        (var _genericOperatingSystem (JR/invoke this :jm_getOperatingSystemInterface))
+        (var _clientInfoHashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_NAME) (this :f_name))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_VERSION) (this :f_version))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_SPECIALNAME) (this :f_specialName))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_LICENSEID) (JR/invoke this :jm_getLicenseId))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_OSNAME) (JR/invoke _genericOperatingSystem :jm_getName))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_OSARCH) (JR/invoke _genericOperatingSystem :jm_getArch))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_OSVERSION) (JR/invoke _genericOperatingSystem :jm_getVersion))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_OS) (JR/invoke _genericOperatingSystem :jm_toString))
+        (var _hardwareInterface (JR/invoke (SystemHardwareFactory/jm_getInstance) :jm_getInstance _genericOperatingSystem))
+        (var _hardwareString (JR/invoke _hardwareInterface :jm_toString))
+        (JR/invoke _clientInfoHashtable :jm_put (_abeClientInformationData :f_HARDWARE) _hardwareString)
+        _clientInfoHashtable))
     
 (set jm_isSameId (fn jm_isSameId [this _alicenseId]
-    (label jreturn
-        (if (= (:jm_compareTo (this :f_tsUtil) (:jm_getLicenseId this) _alicenseId) 0)
+        (if (= (JR/invoke (this :f_tsUtil) :jm_compareTo (JR/invoke this :jm_getLicenseId) _alicenseId) 0)
             (do
-            (return jreturn true))
+            (break true))
             (do
-            (return jreturn false))))))
+            (break false)))))
     
 (set jm_isLargerOrDifferentServerList (fn jm_isLargerOrDifferentServerList [this _list]
     (label jreturn
-        (var _size (JR/i32 (- (:jm_size _list) 1)))
-        (var _currentSize (JR/i32 (- (:jm_size (this :f_licenseServers)) 1)))
+        (var _size (JR/i32 (- (JR/invoke _list :jm_size) 1)))
+        (var _currentSize (JR/i32 (- (JR/invoke (this :f_licenseServers) :jm_size) 1)))
         (if (> _size _currentSize)
             (do
             (return jreturn true)))
@@ -145,7 +135,7 @@
                 (while (>= _index2 0)
                     (do
                 (var _nextOldServerName (((this :f_licenseServers) :f_objectArray) _index))
-                (if (not= (:jm_compareTo (this :f_tsUtil) _newServerName _nextOldServerName) 0)
+                (if (not= (JR/invoke (this :f_tsUtil) :jm_compareTo _newServerName _nextOldServerName) 0)
                     (do
                     (return jreturn true))))
                     (do (set _index2 (JR/i32 (- _index2 1)))))))
@@ -156,8 +146,7 @@
         (set (this :f_hardSale) _hardSale)))
     
 (set jm_isHardSale (fn jm_isHardSale [this]
-    (label jreturn
-        (return jreturn (this :f_hardSale)))))
+        (this :f_hardSale)))
     
 (set jm_setOperatingSystemInterface (fn jm_setOperatingSystemInterface [this _operatingSystemInterface]
         (set (this :f_operatingSystemInterface) _operatingSystemInterface)))
@@ -169,9 +158,8 @@
         (set (this :f_licenseServers) _licenseServers)))
     
 (set jm_toShortString (fn jm_toShortString [this]
-    (label jreturn
-        (return jreturn (this :f_shortName)))))
+        (this :f_shortName)))
 
-(set jproto @{:jm_init jm_init :jm_getOperatingSystemInterface jm_getOperatingSystemInterface :jm_getName jm_getName :jm_getSpecialName jm_getSpecialName :jm_getVersion jm_getVersion :jm_getLicenseId jm_getLicenseId :jm_getLicenseServers jm_getLicenseServers :jm_getLicenseServer jm_getLicenseServer :jm_getNumberOfLicenseServers jm_getNumberOfLicenseServers :jm_toHashtable jm_toHashtable :jm_isSameId jm_isSameId :jm_isLargerOrDifferentServerList jm_isLargerOrDifferentServerList :jm_setHardSale jm_setHardSale :jm_isHardSale jm_isHardSale :jm_setOperatingSystemInterface jm_setOperatingSystemInterface :jm_setLicenseId jm_setLicenseId :jm_setLicenseServers jm_setLicenseServers :jm_toShortString jm_toShortString})
+(set jproto @{:java-type "ClientInformation" :java-interfaces ["AbeClientInformationInterface" ] :jm_init jm_init :jm_init_0 jm_init :jm_getOperatingSystemInterface jm_getOperatingSystemInterface :jm_getOperatingSystemInterface_0 jm_getOperatingSystemInterface :jm_getName jm_getName :jm_getName_0 jm_getName :jm_getSpecialName jm_getSpecialName :jm_getSpecialName_0 jm_getSpecialName :jm_getVersion jm_getVersion :jm_getVersion_0 jm_getVersion :jm_getLicenseId jm_getLicenseId :jm_getLicenseId_0 jm_getLicenseId :jm_getLicenseServers jm_getLicenseServers :jm_getLicenseServers_0 jm_getLicenseServers :jm_getLicenseServer jm_getLicenseServer :jm_getLicenseServer_1 jm_getLicenseServer :jm_getNumberOfLicenseServers jm_getNumberOfLicenseServers :jm_getNumberOfLicenseServers_0 jm_getNumberOfLicenseServers :jm_toHashtable jm_toHashtable :jm_toHashtable_0 jm_toHashtable :jm_isSameId jm_isSameId :types_jm_isSameId_1 ["Any" "String" ]  :jm_isSameId_1 jm_isSameId :jm_isLargerOrDifferentServerList jm_isLargerOrDifferentServerList :types_jm_isLargerOrDifferentServerList_1 ["Any" "BasicArrayList" ]  :jm_isLargerOrDifferentServerList_1 jm_isLargerOrDifferentServerList :jm_setHardSale jm_setHardSale :jm_setHardSale_1 jm_setHardSale :jm_isHardSale jm_isHardSale :jm_isHardSale_0 jm_isHardSale :jm_setOperatingSystemInterface jm_setOperatingSystemInterface :types_jm_setOperatingSystemInterface_1 ["Any" "GenericOperatingSystem" ]  :jm_setOperatingSystemInterface_1 jm_setOperatingSystemInterface :jm_setLicenseId jm_setLicenseId :types_jm_setLicenseId_1 ["Any" "String" ]  :jm_setLicenseId_1 jm_setLicenseId :jm_setLicenseServers jm_setLicenseServers :types_jm_setLicenseServers_1 ["Any" "BasicArrayList" ]  :jm_setLicenseServers_1 jm_setLicenseServers :jm_toShortString jm_toShortString :jm_toShortString_0 jm_toShortString})
 
 

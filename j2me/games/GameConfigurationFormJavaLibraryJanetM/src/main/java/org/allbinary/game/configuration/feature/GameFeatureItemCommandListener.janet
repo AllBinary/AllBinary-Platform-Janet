@@ -29,7 +29,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameOptionsForm]
-    (var this (table/setproto @{:jclass "GameFeatureItemCommandListener" :f_logUtil nil :f_gameOptionsForm nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFeatureItemCommandListener" :jname "org.allbinary.game.configuration.feature.GameFeatureItemCommandListener" :f_logUtil nil :f_gameOptionsForm nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
         (set (this :f_gameOptionsForm) _gameOptionsForm)
@@ -38,15 +38,15 @@
 (set jm_commandAction (fn jm_commandAction [this _command _item]
         (try
             (do
-            (var _itemLabel (:jm_getLabel _item))
-            (:jm_putF (this :f_logUtil) (:jm_toString (:jm_append (:jm_append (StringMaker/jnew_0) ((CommonLabels/jm_getInstance) :f_ITEM_LABEL)) _itemLabel)) this ((MidletStrings/jm_getInstance) :f_COMMAND_ACTION))
-            (if (= (JR/className _item) "GameConfigurationGauge")
+            (var _itemLabel (JR/invoke _item :jm_getLabel))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append ((CommonLabels/jm_getInstance) :f_ITEM_LABEL)) :jm_append _itemLabel) :jm_toString) this ((MidletStrings/jm_getInstance) :f_COMMAND_ACTION))
+            (if (JR/instanceOf _item "GameConfigurationGauge")
                 (do
-                (:jm_change (GameConfigurationUtil/jm_getInstance) (this :f_gameOptionsForm) _item))))
-            ([_e] (do
+                (JR/invoke (GameConfigurationUtil/jm_getInstance) :jm_change (this :f_gameOptionsForm) _item))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this ((MidletStrings/jm_getInstance) :f_COMMAND_ACTION) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this ((MidletStrings/jm_getInstance) :f_COMMAND_ACTION) _e))))))
 
-(set jproto @{:jm_commandAction jm_commandAction})
+(set jproto @{:java-type "GameFeatureItemCommandListener" :java-interfaces ["ItemCommandListener" ] :jm_commandAction jm_commandAction :types_jm_commandAction_2 ["Any" "Command" "Item" ]  :jm_commandAction_2 jm_commandAction})
 
 

@@ -22,11 +22,11 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "ResourceInitialization"} jproto))
-    (JR/superInit this (Init/jnew_0))
+    (var this (JR/constructorTable @{:jclass "ResourceInitialization" :jname "org.allbinary.game.resource.ResourceInitialization"} jproto))
+    (JR/initReceiver this Init/jproto Init/jnew_0)
     this))
 
 
-(set jproto (table/setproto @{} Init/jproto))
+(set jproto (table/setproto @{:java-type "ResourceInitialization" :java-interfaces [] } Init/jproto))
 
 

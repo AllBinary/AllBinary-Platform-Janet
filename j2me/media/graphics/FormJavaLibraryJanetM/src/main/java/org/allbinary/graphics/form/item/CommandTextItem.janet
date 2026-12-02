@@ -25,20 +25,18 @@
 
     
 (set jnew_5 (fn jnew_5 [_command _layout _altText _backgroundBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "CommandTextItem" :f_command nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CommandTextItem" :jname "org.allbinary.graphics.form.item.CommandTextItem" :f_command nil} jproto))
+        (JR/initReceiver this ABTextItem/jproto ABTextItem/jnew_5 (JR/invoke _command :jm_getLabel) _layout _altText _backgroundBasicColor _foregroundBasicColor)
     
-        (JR/superInit this (ABTextItem/jnew_5 (:jm_getLabel _command) _layout _altText _backgroundBasicColor _foregroundBasicColor))
         (set (this :f_command) _command)
     this))
     
 (set jm_isFocusable (fn jm_isFocusable [this]
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_getCommand (fn jm_getCommand [this]
-    (label jreturn
-        (return jreturn (this :f_command)))))
+        (this :f_command)))
 
-(set jproto (table/setproto @{:jm_isFocusable jm_isFocusable :jm_getCommand jm_getCommand} ABTextItem/jproto))
+(set jproto (table/setproto @{:java-type "CommandTextItem" :java-interfaces [] :jm_isFocusable jm_isFocusable :jm_isFocusable_0 jm_isFocusable :jm_getCommand jm_getCommand :jm_getCommand_0 jm_getCommand} ABTextItem/jproto))
 
 

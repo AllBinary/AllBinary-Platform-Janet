@@ -41,77 +41,74 @@
 
     
 (set jnew_4 (fn jnew_4 [_commandListener _title _backgrounBasicColor _foregroundBasicColor]
-    (var this (table/setproto @{:jclass "LoadGameForm" :f_meUtil nil :f_areChoices false} jproto))
+    (var this (JR/constructorTable @{:jclass "LoadGameForm" :jname "org.allbinary.game.configuration.LoadGameForm" :f_meUtil nil :f_areChoices false} jproto))
+        (JR/initReceiver this CommandForm/jproto CommandForm/jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (put this :f_meUtil (MIDPUtil/jm_getInstance))
     
-        (JR/superInit this (CommandForm/jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor))
-        (JR/className (this :f_logUtil))
-        (:jm_update this)
-        (:jm_initCommands this _commandListener)
+        (JR/invoke (this :f_logUtil) :jm_putF ((this :f_commonStrings) :f_START) this ((this :f_commonStrings) :f_CONSTRUCTOR))
+        (JR/invoke this :jm_update)
+        (JR/invoke this :jm_initCommands _commandListener)
     this))
     
 (set jm_initCommands (fn jm_initCommands [this _cmdListener]
         (var _gameCommandsFactory (GameCommandsFactory/jm_getInstance))
-        (:jm_removeAllCommands this)
-        (:jm_addCommand this (_gameCommandsFactory :f_LOAD_FILE))
-        (:jm_addCommand this (_gameCommandsFactory :f_DELETE_FILE))
-        (:jm_addCommand this (_gameCommandsFactory :f_CLOSE_AND_SHOW_GAME_CANVAS))
-        (:jm_setCommandListener this _cmdListener)))
+        (JR/invoke this :jm_removeAllCommands)
+        (JR/invoke this :jm_addCommand (_gameCommandsFactory :f_LOAD_FILE))
+        (JR/invoke this :jm_addCommand (_gameCommandsFactory :f_DELETE_FILE))
+        (JR/invoke this :jm_addCommand (_gameCommandsFactory :f_CLOSE_AND_SHOW_GAME_CANVAS))
+        (JR/invoke this :jm_setCommandListener _cmdListener)))
     
 (set jm_update (fn jm_update [this]
-        (var _list (:jm_getIds (GamePersistanceSingleton/jm_getInstance)))
-        (:jm_deleteAll this)
-        (if (> (:jm_size _list) 0)
+        (var _list (JR/invoke (GamePersistanceSingleton/jm_getInstance) :jm_getIds))
+        (JR/invoke this :jm_deleteAll)
+        (if (> (JR/invoke _list :jm_size) 0)
             (do
-            (:jm_add this _list "Select A Saved Game" (Choice/jstatic_EXCLUSIVE))
+            (JR/invoke this :jm_add _list "Select A Saved Game" (Choice/jstatic_EXCLUSIVE))
             (set (this :f_areChoices) true))
             (do
-            (:jm_appendItem (this :f_meUtil) this (StringItem/jnew_3 "No Saved Games" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Item/jstatic_PLAIN)))
+            (JR/invoke (this :f_meUtil) :jm_appendItem this (StringItem/jnew_3 "No Saved Games" ((StringUtil/jm_getInstance) :f_EMPTY_STRING) (Item/jstatic_PLAIN)))
             (set (this :f_areChoices) false)))
-        ((get CommandForm/jproto :jm_update) this)))
+        (JR/invokeFrom CommandForm/jproto this :jm_update)))
     
 (set jm_add (fn jm_add [this _list _name _option]
-        (var _choiceGroup (:jm_getChoiceGroup this _list _name _option))
-        (if (> (:jm_size _list) 0)
+        (var _choiceGroup (JR/invoke this :jm_getChoiceGroup _list _name _option))
+        (if (> (JR/invoke _list :jm_size) 0)
             (do
-            (:jm_setSelectedIndex _choiceGroup 0 true)))
-        (:jm_appendItem (this :f_meUtil) this _choiceGroup)))
+            (JR/invoke _choiceGroup :jm_setSelectedIndex 0 true)))
+        (JR/invoke (this :f_meUtil) :jm_appendItem this _choiceGroup)))
     
 (set jm_getChoiceGroup (fn jm_getChoiceGroup [this _list _name _option]
-    (label jreturn
         (var _METHOD_NAME "getChoiceGroup")
         (var _ADDING_CHOICE "Adding Choice: ")
-        (var _choiceGroup (ChoiceGroup/jnew_4 _name _option (:jm_getArrayInstance (StringUtil/jm_getInstance)) (NullImage/jstatic_NULL_IMAGE_ARRAY)))
-        (var _size (:jm_size _list))
+        (var _choiceGroup (ChoiceGroup/jnew_4 _name _option (JR/invoke (StringUtil/jm_getInstance) :jm_getArrayInstance) (NullImage/jstatic_NULL_IMAGE_ARRAY)))
+        (var _size (JR/invoke _list :jm_size))
         (do
             (var _index 0)
             (while (< _index _size)
                 (do
             (var _anyType ((_list :f_objectArray) _index))
-            (JR/className (this :f_logUtil))
-            (:jm_append _choiceGroup (JR/toString _anyType) (NullImage/jstatic_NULL_IMAGE)))
+            (JR/invoke (this :f_logUtil) :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append _ADDING_CHOICE) :jm_append (JR/toString _anyType)) :jm_toString) this _METHOD_NAME)
+            (JR/invoke _choiceGroup :jm_append (JR/toString _anyType) (NullImage/jstatic_NULL_IMAGE)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn _choiceGroup))))
+        _choiceGroup))
     
 (set jm_getSelectedId (fn jm_getSelectedId [this]
-    (label jreturn
         (if (this :f_areChoices)
             (do
-            (var _choiceGroup (:jm_get this 0))
-            (return jreturn (:jm_getSelectedIndex _choiceGroup)))
+            (var _choiceGroup (JR/invoke this :jm_get 0))
+            (break (JR/invoke _choiceGroup :jm_getSelectedIndex)))
             (do
-            (return jreturn (JR/i32 (- 1))))))))
+            (break (JR/i32 (- 1)))))))
     
 (set jm_getSelectedText (fn jm_getSelectedText [this]
-    (label jreturn
         (if (this :f_areChoices)
             (do
-            (var _choiceGroup (:jm_get this 0))
-            (var _value (JR/className (JR/str (:jm_getString _choiceGroup (:jm_getSelectedIndex _choiceGroup)))))
-            (return jreturn _value))
+            (var _choiceGroup (JR/invoke this :jm_get 0))
+            (var _value (JR/invoke (JR/invoke _choiceGroup :jm_getString (JR/invoke _choiceGroup :jm_getSelectedIndex)) :jm_intValue))
+            (break _value))
             (do
-            (return jreturn (JR/i32 (- 1))))))))
+            (break (JR/i32 (- 1)))))))
 
-(set jproto (table/setproto @{:jm_initCommands jm_initCommands :jm_update jm_update :jm_add jm_add :jm_getChoiceGroup jm_getChoiceGroup :jm_getSelectedId jm_getSelectedId :jm_getSelectedText jm_getSelectedText} CommandForm/jproto))
+(set jproto (table/setproto @{:java-type "LoadGameForm" :java-interfaces [] :jm_initCommands jm_initCommands :types_jm_initCommands_1 ["Any" "CommandListener" ]  :jm_initCommands_1 jm_initCommands :jm_update jm_update :jm_update_0 jm_update :jm_add jm_add :types_jm_add_3 ["Any" "BasicArrayList" "String" "INT" ]  :jm_add_3 jm_add :jm_getChoiceGroup jm_getChoiceGroup :types_jm_getChoiceGroup_3 ["Any" "BasicArrayList" "String" "INT" ]  :jm_getChoiceGroup_3 jm_getChoiceGroup :jm_getSelectedId jm_getSelectedId :jm_getSelectedId_0 jm_getSelectedId :jm_getSelectedText jm_getSelectedText :jm_getSelectedText_0 jm_getSelectedText} CommandForm/jproto))
 
 

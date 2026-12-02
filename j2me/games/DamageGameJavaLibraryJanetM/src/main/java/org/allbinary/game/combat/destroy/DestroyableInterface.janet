@@ -23,13 +23,13 @@
 (var jm_isDestroyed nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "DestroyableInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "DestroyableInterface" :jname "org.allbinary.game.combat.destroy.DestroyableInterface"} jproto))
     this))
 
     
 (set jm_isDestroyed (fn jm_isDestroyed [this]
     (error (JR/newException "AbstractMethodError" "isDestroyed"))))
 
-(set jproto @{:jm_isDestroyed jm_isDestroyed})
+(set jproto @{:java-type "DestroyableInterface" :java-interfaces ["NamedInterface" ] :jm_isDestroyed jm_isDestroyed :jm_isDestroyed_0 jm_isDestroyed})
 
 

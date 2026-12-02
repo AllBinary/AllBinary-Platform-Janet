@@ -31,7 +31,7 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CanvasStrings" :f_CONSTRUCTOR nil :f_PAUSE nil :f_UN_PAUSE nil :f_SET_FULL_SCREEN_MODE nil :f_SIZE_CHANGED nil :f_SCALED_IMAGES nil :f_PAINT nil :f_ON_DISPLAY_CHANGE_EVENT nil :f_UPDATE_MEASUREMENT nil :f_FD_WIDTH nil :f_FD_HEIGHT nil :f_EMPTY_CHILD_NAME_LIST nil :f_ABOUT nil :f_OPTIONS nil :f_FONT_ATLAS nil :f_OBJ_MODEL nil :f_MD2_MODEL nil :f__PNG nil} jproto))
+    (var this (JR/constructorTable @{:jclass "CanvasStrings" :jname "org.allbinary.graphics.displayable.CanvasStrings" :f_CONSTRUCTOR nil :f_PAUSE nil :f_UN_PAUSE nil :f_SET_FULL_SCREEN_MODE nil :f_SIZE_CHANGED nil :f_SCALED_IMAGES nil :f_PAINT nil :f_ON_DISPLAY_CHANGE_EVENT nil :f_UPDATE_MEASUREMENT nil :f_FD_WIDTH nil :f_FD_HEIGHT nil :f_EMPTY_CHILD_NAME_LIST nil :f_ABOUT nil :f_OPTIONS nil :f_FONT_ATLAS nil :f_OBJ_MODEL nil :f_MD2_MODEL nil :f__PNG nil} jproto))
     (put this :f_CONSTRUCTOR "MyCanvas::MyCanvas")
     (put this :f_PAUSE "MyCanvas::pause")
     (put this :f_UN_PAUSE "MyCanvas::unPause")
@@ -43,7 +43,7 @@
     (put this :f_UPDATE_MEASUREMENT "updateMeasurement")
     (put this :f_FD_WIDTH " font/display width: ")
     (put this :f_FD_HEIGHT " font/display height: ")
-    (put this :f_EMPTY_CHILD_NAME_LIST (:jm_getImmutableInstance (BasicArrayListUtil/jm_getInstance)))
+    (put this :f_EMPTY_CHILD_NAME_LIST (JR/invoke (BasicArrayListUtil/jm_getInstance) :jm_getImmutableInstance))
     (put this :f_ABOUT "About")
     (put this :f_OPTIONS "Options")
     (put this :f_FONT_ATLAS "/font.png")
@@ -54,9 +54,8 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
 
-(set jproto @{})
+(set jproto @{:java-type "CanvasStrings" :java-interfaces [] })
 
 

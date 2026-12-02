@@ -26,7 +26,7 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "TouchJ2ME"} jproto))
+    (var this (JR/constructorTable @{:jclass "TouchJ2ME" :jname "org.allbinary.input.TouchJ2ME"} jproto))
     this))
     
 (set jm_pointerDragged (fn jm_pointerDragged [this _x _y]
@@ -38,6 +38,6 @@
 (set jm_pointerReleased (fn jm_pointerReleased [this _x _y]
     nil))
 
-(set jproto @{:jm_pointerDragged jm_pointerDragged :jm_pointerPressed jm_pointerPressed :jm_pointerReleased jm_pointerReleased})
+(set jproto @{:java-type "TouchJ2ME" :java-interfaces [] :jm_pointerDragged jm_pointerDragged :jm_pointerDragged_2 jm_pointerDragged :jm_pointerPressed jm_pointerPressed :jm_pointerPressed_2 jm_pointerPressed :jm_pointerReleased jm_pointerReleased :jm_pointerReleased_2 jm_pointerReleased})
 
 

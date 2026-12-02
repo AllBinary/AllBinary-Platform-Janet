@@ -33,13 +33,12 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryRenderer"} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryRenderer" :jname "org.allbinary.android.view.AllBinaryRenderer"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_setRunnable (fn jm_setRunnable [this _runnable]
     nil))
@@ -47,6 +46,6 @@
 (set jm_clearRunnable (fn jm_clearRunnable [this]
     nil))
 
-(set jproto @{:jm_setRunnable jm_setRunnable :jm_clearRunnable jm_clearRunnable})
+(set jproto @{:java-type "AllBinaryRenderer" :java-interfaces [] :jm_setRunnable jm_setRunnable :types_jm_setRunnable_1 ["Any" "Runnable" ]  :jm_setRunnable_1 jm_setRunnable :jm_clearRunnable jm_clearRunnable :jm_clearRunnable_0 jm_clearRunnable})
 
 

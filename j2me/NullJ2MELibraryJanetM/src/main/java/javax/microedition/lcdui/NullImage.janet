@@ -38,10 +38,10 @@
 (set jsetstatic_NULL_IMAGE (fn jsetstatic_NULL_IMAGE [value] (set jcell_NULL_IMAGE value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullImage"} jproto))
+    (var this (JR/constructorTable @{:jclass "NullImage" :jname "javax.microedition.lcdui.NullImage"} jproto))
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "NullImage" :java-interfaces [] })
 
 

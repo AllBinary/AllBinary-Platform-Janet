@@ -27,22 +27,22 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OverlayPaintable" :f_logUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "OverlayPaintable" :jname "org.allbinary.game.displayable.canvas.OverlayPaintable" :f_logUtil nil} jproto))
+    (JR/initReceiver this InitUpdatePaintable/jproto InitUpdatePaintable/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
-    (JR/superInit this (InitUpdatePaintable/jnew_0))
     this))
     
 (set jm_update (fn jm_update [this]
         (try
             (do
             nil)
-            ([_e] (do
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this (_commonStrings :f_UPDATE) _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this (_commonStrings :f_UPDATE) _e))))))
     
 (set jm_paint (fn jm_paint [this _graphics]
     nil))
 
-(set jproto (table/setproto @{:jm_update jm_update :jm_paint jm_paint} InitUpdatePaintable/jproto))
+(set jproto (table/setproto @{:java-type "OverlayPaintable" :java-interfaces [] :jm_update jm_update :jm_update_0 jm_update :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} InitUpdatePaintable/jproto))
 
 

@@ -45,14 +45,13 @@
 
     
 (set jm_getNullInstance (fn jm_getNullInstance []
-    (label jreturn
         (if (= (jstatic_NULL_PICKUP_BEHAVIOR) ((NullUtil/jm_getInstance) :f_NULL_OBJECT))
             (do
             (set jcell_NULL_PICKUP_BEHAVIOR (jnew_2 (CollidableCompositeLayer/jm_getNullInstance) 0))))
-        (return jreturn (jstatic_NULL_PICKUP_BEHAVIOR)))))
+        (jstatic_NULL_PICKUP_BEHAVIOR)))
     
 (set jnew_2 (fn jnew_2 [_ownerLayerInterface _countedIndex]
-    (var this (table/setproto @{:jclass "PickupBehavior" :f_logUtil nil :f_countedIndex 0 :f_ownerLayerInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PickupBehavior" :jname "org.allbinary.game.layer.pickup.PickupBehavior" :f_logUtil nil :f_countedIndex 0 :f_ownerLayerInterface nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     
     
@@ -64,50 +63,50 @@
         (try
             (do
             (var _healthInterfaceCompositeInterface (this :f_ownerLayerInterface))
-            (if (JR/className (:jm_getHealthInterface _healthInterfaceCompositeInterface))
+            (if (JR/invoke (JR/invoke _healthInterfaceCompositeInterface :jm_getHealthInterface) :jm_isAlive)
                 (do
-                (:jm_process _pickupProcessorInterface (this :f_ownerLayerInterface)))))
-            ([_e] (do
+                (JR/invoke _pickupProcessorInterface :jm_process (this :f_ownerLayerInterface)))))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
-            (:jm_put (this :f_logUtil) (_commonStrings :f_EXCEPTION) this "doPickup" _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (_commonStrings :f_EXCEPTION) this "doPickup" _e))))))
     
 (set jm_doPickupLayer (fn jm_doPickupLayer [this _pickupLayerInterface]
         (try
             (do
-            (var _pickedUpLayerInterfaceFactoryInterface (:jm_getPickedUpLayerInterfaceFactoryInterface _pickupLayerInterface))
-            (var _pickedUpLayerType (:jm_getPickedUpLayerType _pickedUpLayerInterfaceFactoryInterface))
+            (var _pickedUpLayerInterfaceFactoryInterface (JR/invoke _pickupLayerInterface :jm_getPickedUpLayerInterfaceFactoryInterface))
+            (var _pickedUpLayerType (JR/invoke _pickedUpLayerInterfaceFactoryInterface :jm_getPickedUpLayerType))
             (var _pickedUpLayerTypeFactory (PickedUpLayerTypeFactory/jm_getInstance))
             (if (or (or (or (= _pickedUpLayerType (_pickedUpLayerTypeFactory :f_BEAM)) (= _pickedUpLayerType (_pickedUpLayerTypeFactory :f_MINE))) (= _pickedUpLayerType (_pickedUpLayerTypeFactory :f_PROJECTILE))) (= _pickedUpLayerType (_pickedUpLayerTypeFactory :f_ENHANCEMENT)))
                 (do
-                (:jm_add this _pickedUpLayerInterfaceFactoryInterface))
-                (if (= (:jm_getPickedUpLayerType _pickedUpLayerInterfaceFactoryInterface) (_pickedUpLayerTypeFactory :f_PART))
+                (JR/invoke this :jm_add _pickedUpLayerInterfaceFactoryInterface))
+                (if (= (JR/invoke _pickedUpLayerInterfaceFactoryInterface :jm_getPickedUpLayerType) (_pickedUpLayerTypeFactory :f_PART))
                 (do
                 (var _collidableDestroyableDamageableLayer (this :f_ownerLayerInterface))
-                (:jm_addPart _collidableDestroyableDamageableLayer _pickedUpLayerInterfaceFactoryInterface))
+                (JR/invoke _collidableDestroyableDamageableLayer :jm_addPart _pickedUpLayerInterfaceFactoryInterface))
                 (if (= _pickedUpLayerType (_pickedUpLayerTypeFactory :f_NONE))
                 (do
                 nil)
                 (do
                 (var _pickupProcessorInterface _pickedUpLayerInterfaceFactoryInterface)
-                (:jm_doPickup this _pickupProcessorInterface)))))
-            (:jm_setPickedUp _pickupLayerInterface))
-            ([_e] (do
+                (JR/invoke this :jm_doPickup _pickupProcessorInterface)))))
+            (JR/invoke _pickupLayerInterface :jm_setPickedUp))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
             (var _commonStrings (CommonStrings/jm_getInstance))
             (PreLogUtil/jm_putOE (_commonStrings :f_EXCEPTION) this "doPickup" _e))))))
     
 (set jm_add (fn jm_add [this _countedPickedUpLayerInterfaceFactoryInterface]
-        (var _partIndex (JR/i32 (+ (:jm_getId _countedPickedUpLayerInterfaceFactoryInterface) (this :f_countedIndex))))
-        (:jm_addAt this _countedPickedUpLayerInterfaceFactoryInterface _partIndex)))
+        (var _partIndex (JR/i32 (+ (JR/invoke _countedPickedUpLayerInterfaceFactoryInterface :jm_getId) (this :f_countedIndex))))
+        (JR/invoke this :jm_addAt _countedPickedUpLayerInterfaceFactoryInterface _partIndex)))
     
 (set jm_addAt (fn jm_addAt [this _countedPickedUpLayerInterfaceFactoryInterface _partIndex]
         (var _collidableDestroyableDamageableLayer (this :f_ownerLayerInterface))
-        (var _countedLayerInterfaceFactory ((:jm_getPartInterfaceArray _collidableDestroyableDamageableLayer) _partIndex))
-        (:jm_setTotal _countedLayerInterfaceFactory (JR/i32 (+ (:jm_getTotal _countedLayerInterfaceFactory) (:jm_getTotal _countedPickedUpLayerInterfaceFactoryInterface))))))
+        (var _countedLayerInterfaceFactory ((JR/invoke _collidableDestroyableDamageableLayer :jm_getPartInterfaceArray) _partIndex))
+        (JR/invoke _countedLayerInterfaceFactory :jm_setTotal (JR/i32 (+ (JR/invoke _countedLayerInterfaceFactory :jm_getTotal) (JR/invoke _countedPickedUpLayerInterfaceFactoryInterface :jm_getTotal))))))
     
 (set jm_getFirstAvailableCountedLayerInterfaceFactory (fn jm_getFirstAvailableCountedLayerInterfaceFactory [this _pickedUpLayerTypeArray]
     (label jreturn
         (var _collidableDestroyableDamageableLayer (this :f_ownerLayerInterface))
-        (var _partInterfaceArray (:jm_getPartInterfaceArray _collidableDestroyableDamageableLayer))
+        (var _partInterfaceArray (JR/invoke _collidableDestroyableDamageableLayer :jm_getPartInterfaceArray))
         (var _size (length _partInterfaceArray))
         (var _nextCountedLayerInterfaceFactory nil)
         (var _countedPickedUpLayerInterfaceFactory nil)
@@ -115,15 +114,15 @@
             (var _index (this :f_countedIndex))
             (while (< _index _size)
                 (do
-            (set _nextCountedLayerInterfaceFactory ((:jm_getPartInterfaceArray _collidableDestroyableDamageableLayer) _index))
-            (set _countedPickedUpLayerInterfaceFactory (:jm_getCountedPickedUpLayerInterfaceFactory _nextCountedLayerInterfaceFactory))
+            (set _nextCountedLayerInterfaceFactory ((JR/invoke _collidableDestroyableDamageableLayer :jm_getPartInterfaceArray) _index))
+            (set _countedPickedUpLayerInterfaceFactory (JR/invoke _nextCountedLayerInterfaceFactory :jm_getCountedPickedUpLayerInterfaceFactory))
             (do
                 (var _index2 (length _pickedUpLayerTypeArray))
                 (while (>= (set _index2 (JR/i32 (- _index2 1))) 0)
                     (do
-                (if (= (:jm_getPickedUpLayerType _countedPickedUpLayerInterfaceFactory) (_pickedUpLayerTypeArray _index2))
+                (if (= (JR/invoke _countedPickedUpLayerInterfaceFactory :jm_getPickedUpLayerType) (_pickedUpLayerTypeArray _index2))
                     (do
-                    (if (> (:jm_getTotal _nextCountedLayerInterfaceFactory) 0)
+                    (if (> (JR/invoke _nextCountedLayerInterfaceFactory :jm_getTotal) 0)
                         (do
                         (return jreturn _nextCountedLayerInterfaceFactory)))))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
@@ -133,15 +132,15 @@
     (label jreturn
         (var _currentSlot 0)
         (var _collidableDestroyableDamageableLayer (this :f_ownerLayerInterface))
-        (var _partInterfaceArray (:jm_getPartInterfaceArray _collidableDestroyableDamageableLayer))
+        (var _partInterfaceArray (JR/invoke _collidableDestroyableDamageableLayer :jm_getPartInterfaceArray))
         (var _size (length _partInterfaceArray))
         (var _nextCountedLayerInterfaceFactory nil)
         (do
             (var _index (this :f_countedIndex))
             (while (< _index _size)
                 (do
-            (set _nextCountedLayerInterfaceFactory ((:jm_getPartInterfaceArray _collidableDestroyableDamageableLayer) _index))
-            (if (> (:jm_getTotal _nextCountedLayerInterfaceFactory) 0)
+            (set _nextCountedLayerInterfaceFactory ((JR/invoke _collidableDestroyableDamageableLayer :jm_getPartInterfaceArray) _index))
+            (if (> (JR/invoke _nextCountedLayerInterfaceFactory :jm_getTotal) 0)
                 (do
                 (if (= _currentSlot _slotIndex)
                     (do
@@ -152,9 +151,8 @@
         (return jreturn (CountedLayerInterfaceFactoryPart/jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY)))))
     
 (set jm_getCountedIndex (fn jm_getCountedIndex [this]
-    (label jreturn
-        (return jreturn (this :f_countedIndex)))))
+        (this :f_countedIndex)))
 
-(set jproto @{:jm_doPickup jm_doPickup :jm_doPickupLayer jm_doPickupLayer :jm_add jm_add :jm_addAt jm_addAt :jm_getFirstAvailableCountedLayerInterfaceFactory jm_getFirstAvailableCountedLayerInterfaceFactory :jm_getCountedLayerInterfaceFactoryForSlot jm_getCountedLayerInterfaceFactoryForSlot :jm_getCountedIndex jm_getCountedIndex})
+(set jproto @{:java-type "PickupBehavior" :java-interfaces ["PickupBehaviorInterface" ] :jm_doPickup jm_doPickup :types_jm_doPickup_1 ["Any" "PickupProcessorInterface" ]  :jm_doPickup_1 jm_doPickup :jm_doPickupLayer jm_doPickupLayer :types_jm_doPickupLayer_1 ["Any" "PickedUpLayerInterface" ]  :jm_doPickupLayer_1 jm_doPickupLayer :jm_add jm_add :types_jm_add_1 ["Any" "CountedPickedUpLayerInterfaceFactoryInterface" ]  :jm_add_1 jm_add :jm_addAt jm_addAt :types_jm_addAt_2 ["Any" "CountedPickedUpLayerInterfaceFactoryInterface" "INT" ]  :jm_addAt_2 jm_addAt :jm_getFirstAvailableCountedLayerInterfaceFactory jm_getFirstAvailableCountedLayerInterfaceFactory :jm_getFirstAvailableCountedLayerInterfaceFactory_1 jm_getFirstAvailableCountedLayerInterfaceFactory :jm_getCountedLayerInterfaceFactoryForSlot jm_getCountedLayerInterfaceFactoryForSlot :jm_getCountedLayerInterfaceFactoryForSlot_1 jm_getCountedLayerInterfaceFactoryForSlot :jm_getCountedIndex jm_getCountedIndex :jm_getCountedIndex_0 jm_getCountedIndex})
 
 

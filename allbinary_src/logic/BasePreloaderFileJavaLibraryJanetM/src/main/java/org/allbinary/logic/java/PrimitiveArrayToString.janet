@@ -23,21 +23,20 @@
 (var jm_toString_1 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "PrimitiveArrayToString"} jproto))
+    (var this (JR/constructorTable @{:jclass "PrimitiveArrayToString" :jname "org.allbinary.logic.java.PrimitiveArrayToString"} jproto))
     this))
 
     
 (set jm_toString_1 (fn jm_toString_1 [_floats]
-    (label jreturn
         (var _stringBuffer (StringMaker/jnew_0))
         (do
             (var _index 0)
             (while (< _index (length _floats))
                 (do
-            (:jm_appendfloat _stringBuffer (_floats _index)))
+            (JR/invoke _stringBuffer :jm_appendfloat (_floats _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (return jreturn (:jm_toString _stringBuffer)))))
+        (JR/invoke _stringBuffer :jm_toString)))
 
-(set jproto @{})
+(set jproto @{:java-type "PrimitiveArrayToString" :java-interfaces [] })
 
 

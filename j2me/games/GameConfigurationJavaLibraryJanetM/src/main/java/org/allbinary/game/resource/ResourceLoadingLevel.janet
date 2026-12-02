@@ -24,7 +24,7 @@
 
     
 (set jnew_2 (fn jnew_2 [_name _level]
-    (var this (table/setproto @{:jclass "ResourceLoadingLevel" :f_name nil :f_level 0} jproto))
+    (var this (JR/constructorTable @{:jclass "ResourceLoadingLevel" :jname "org.allbinary.game.resource.ResourceLoadingLevel" :f_name nil :f_level 0} jproto))
     
     
         (set (this :f_name) _name)
@@ -32,13 +32,11 @@
     this))
     
 (set jm_getLevel (fn jm_getLevel [this]
-    (label jreturn
-        (return jreturn (this :f_level)))))
+        (this :f_level)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
 
-(set jproto @{:jm_getLevel jm_getLevel :jm_getName jm_getName})
+(set jproto @{:java-type "ResourceLoadingLevel" :java-interfaces [] :jm_getLevel jm_getLevel :jm_getLevel_0 jm_getLevel :jm_getName jm_getName :jm_getName_0 jm_getName})
 
 

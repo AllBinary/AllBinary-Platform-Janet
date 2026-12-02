@@ -66,48 +66,46 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AllBinaryMediaManager"} jproto))
+    (var this (JR/constructorTable @{:jclass "AllBinaryMediaManager" :jname "org.allbinary.media.audio.AllBinaryMediaManager"} jproto))
     this))
     
 (set jm_isMuted (fn jm_isMuted []
-    (label jreturn
-        (return jreturn false))))
+        false))
     
 (set jm_setMuted (fn jm_setMuted [_aMuted]
     nil))
     
 (set jm_update (fn jm_update []
-    (label jreturn
-        (return jreturn true))))
+        true))
     
 (set jm_init (fn jm_init [_soundsFactoryInterface]
         (var _logUtil (LogUtil/jm_getInstance))
         (var _commonString (CommonStrings/jm_getInstance))
-        (:jm_putF _logUtil (_commonString :f_START) (jstatic_THIS) (_commonString :f_INIT))
-        (:jm_addNormalPortion (ProgressCanvasFactory/jm_getInstance) 50 "Media Manager")
-        (:jm_init (Sounds/jnew_1 _soundsFactoryInterface))))
+        (JR/invoke _logUtil :jm_putF (_commonString :f_START) (jstatic_THIS) (_commonString :f_INIT))
+        (JR/invoke (ProgressCanvasFactory/jm_getInstance) :jm_addNormalPortion 50 "Media Manager")
+        (JR/invoke (Sounds/jnew_1 _soundsFactoryInterface) :jm_init)))
     
 (set jm_shutdown (fn jm_shutdown [_soundsFactoryInterface]
-        (:jm_stopAll (Sounds/jnew_1 _soundsFactoryInterface))
-        (:jm_closeAll (Sounds/jnew_1 _soundsFactoryInterface))
-        (:jm_gc (TsUtil/jm_getInstance))))
+        (JR/invoke (Sounds/jnew_1 _soundsFactoryInterface) :jm_stopAll)
+        (JR/invoke (Sounds/jnew_1 _soundsFactoryInterface) :jm_closeAll)
+        (JR/invoke (TsUtil/jm_getInstance) :jm_gc)))
     
 (set jm_createPlayer (fn jm_createPlayer [_resource]
     (label jreturn
         (if (JR/startsWith _resource (Manager/jstatic_TONE_DEVICE_LOCATOR))
             (do
-            (return jreturn (jm_createPlayerFromInputStream (ByteArrayInputStream/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY)) (JR/className ((AudioContentTypeDataFactory/jm_getInstance) :f_MIME_AUDIO_TONE)))))
-            (if (:jm_isFeature (Features/jm_getInstance) ((GameFeatureFactory/jm_getInstance) :f_SOUND))
+            (return jreturn (jm_createPlayerFromInputStream (ByteArrayInputStream/jnew_1 ((NullUtil/jm_getInstance) :f_NULL_BYTE_ARRAY)) (JR/invoke ((AudioContentTypeDataFactory/jm_getInstance) :f_MIME_AUDIO_TONE) :jm_getName))))
+            (if (JR/invoke (Features/jm_getInstance) :jm_isFeature ((GameFeatureFactory/jm_getInstance) :f_SOUND))
             (do
             (try
                 (do
-                (var _inputStream (:jm_getResourceAsStream (ResourceUtil/jm_getInstance) _resource))
+                (var _inputStream (JR/invoke (ResourceUtil/jm_getInstance) :jm_getResourceAsStream _resource))
                 (var _bufferedInputStream (BufferedInputStream/jnew_1 _inputStream))
                 (return jreturn (PCClipWavPlayer/jnew_1 _bufferedInputStream)))
-                ([_e] (do
+                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
                 (var _logUtil (LogUtil/jm_getInstance))
                 (var _commonString (CommonStrings/jm_getInstance))
-                (:jm_put _logUtil (_commonString :f_EXCEPTION) (jstatic_THIS) (jstatic_CREATE_PLAYER) _e)
+                (JR/invoke _logUtil :jm_put (_commonString :f_EXCEPTION) (jstatic_THIS) (jstatic_CREATE_PLAYER) _e)
                 (return jreturn (NoPlayer/jstatic_NO_PLAYER))))))
             (do
             (return jreturn (NoPlayer/jstatic_NO_PLAYER))))))))
@@ -119,9 +117,8 @@
         (error (MediaException/jnew_1 "No Impl"))))
     
 (set jm_isInitialized (fn jm_isInitialized []
-    (label jreturn
-        (return jreturn true))))
+        true))
 
-(set jproto @{})
+(set jproto @{:java-type "AllBinaryMediaManager" :java-interfaces [] })
 
 

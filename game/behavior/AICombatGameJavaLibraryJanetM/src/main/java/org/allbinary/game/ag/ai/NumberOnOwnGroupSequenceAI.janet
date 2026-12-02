@@ -26,23 +26,23 @@
 
     
 (set jnew_4 (fn jnew_4 [_numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput]
-    (var this (table/setproto @{:jclass "NumberOnOwnGroupSequenceAI" :f_numberOnSameTeam nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NumberOnOwnGroupSequenceAI" :jname "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAI" :f_numberOnSameTeam nil} jproto))
+        (JR/initReceiver this SequenceAI/jproto SequenceAI/jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
     
-        (JR/superInit this (SequenceAI/jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput))
         (set (this :f_numberOnSameTeam) _numberOnSameTeam)
     this))
     
 (set jm_processAI (fn jm_processAI [this _allBinaryLayerManager]
-        (var _layerInterface (:jm_getOwnerLayerInterface this))
-        (var _index (:jm_getIndex this))
+        (var _layerInterface (JR/invoke this :jm_getOwnerLayerInterface))
+        (var _index (JR/invoke this :jm_getIndex))
         (if (> (length (this :f_numberOnSameTeam)) _index)
             (do
-            (var _size (:jm_getGroupSizeFromInterface (GroupLayerManagerListener/jm_getInstance) _layerInterface))
-            (if (> (JR/className ((this :f_numberOnSameTeam) _index)) _size)
+            (var _size (JR/invoke (GroupLayerManagerListener/jm_getInstance) :jm_getGroupSizeFromInterface _layerInterface))
+            (if (> (JR/invoke ((this :f_numberOnSameTeam) _index) :jm_intValue) _size)
                 (do
-                (:jm_next this)))))
-        ((get SequenceAI/jproto :jm_processAI) this _allBinaryLayerManager)))
+                (JR/invoke this :jm_next)))))
+        (JR/invokeFrom SequenceAI/jproto this :jm_processAI _allBinaryLayerManager)))
 
-(set jproto (table/setproto @{:jm_processAI jm_processAI} SequenceAI/jproto))
+(set jproto (table/setproto @{:java-type "NumberOnOwnGroupSequenceAI" :java-interfaces [] :jm_processAI jm_processAI :types_jm_processAI_1 ["Any" "AllBinaryLayerManager" ]  :jm_processAI_1 jm_processAI} SequenceAI/jproto))
 
 

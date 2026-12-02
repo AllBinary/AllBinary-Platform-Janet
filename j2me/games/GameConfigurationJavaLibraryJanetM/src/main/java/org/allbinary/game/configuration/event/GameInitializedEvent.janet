@@ -28,10 +28,10 @@
 
     
 (set jnew_1 (fn jnew_1 [_anyType]
-    (var this (table/setproto @{:jclass "GameInitializedEvent" :f_resourceLoadingLevel nil :f_level 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInitializedEvent" :jname "org.allbinary.game.configuration.event.GameInitializedEvent" :f_resourceLoadingLevel nil :f_level 0} jproto))
+        (JR/initReceiver this AllBinaryEventObject/jproto AllBinaryEventObject/jnew_1 _anyType)
     (put this :f_resourceLoadingLevel ((ResourceLoadingLevelFactory/jm_getInstance) :f_LEVEL))
     
-        (JR/superInit this (AllBinaryEventObject/jnew_1 _anyType))
     this))
     
 (set jm_setLevel (fn jm_setLevel [this _level]
@@ -39,17 +39,15 @@
         (set (this :f_resourceLoadingLevel) ((ResourceLoadingLevelFactory/jm_getInstance) :f_LEVEL))))
     
 (set jm_getLevel (fn jm_getLevel [this]
-    (label jreturn
-        (return jreturn (this :f_level)))))
+        (this :f_level)))
     
 (set jm_setResourceLoadingLevel (fn jm_setResourceLoadingLevel [this _resourceLoadingLevel]
         (set (this :f_resourceLoadingLevel) _resourceLoadingLevel)
-        (set (this :f_level) (:jm_getLevel (this :f_resourceLoadingLevel)))))
+        (set (this :f_level) (JR/invoke (this :f_resourceLoadingLevel) :jm_getLevel))))
     
 (set jm_getResourceLoadingLevel (fn jm_getResourceLoadingLevel [this]
-    (label jreturn
-        (return jreturn (this :f_resourceLoadingLevel)))))
+        (this :f_resourceLoadingLevel)))
 
-(set jproto (table/setproto @{:jm_setLevel jm_setLevel :jm_getLevel jm_getLevel :jm_setResourceLoadingLevel jm_setResourceLoadingLevel :jm_getResourceLoadingLevel jm_getResourceLoadingLevel} AllBinaryEventObject/jproto))
+(set jproto (table/setproto @{:java-type "GameInitializedEvent" :java-interfaces [] :jm_setLevel jm_setLevel :jm_setLevel_1 jm_setLevel :jm_getLevel jm_getLevel :jm_getLevel_0 jm_getLevel :jm_setResourceLoadingLevel jm_setResourceLoadingLevel :types_jm_setResourceLoadingLevel_1 ["Any" "ResourceLoadingLevel" ]  :jm_setResourceLoadingLevel_1 jm_setResourceLoadingLevel :jm_getResourceLoadingLevel jm_getResourceLoadingLevel :jm_getResourceLoadingLevel_0 jm_getResourceLoadingLevel} AllBinaryEventObject/jproto))
 
 

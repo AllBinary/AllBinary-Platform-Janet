@@ -23,13 +23,13 @@
 (var jm_onGameFeatureChange nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "GameFeatureListenerInterface"} jproto))
+    (var this (JR/constructorTable @{:jclass "GameFeatureListenerInterface" :jname "org.allbinary.game.configuration.event.GameFeatureListenerInterface"} jproto))
     this))
 
     
 (set jm_onGameFeatureChange (fn jm_onGameFeatureChange [this _gameFeatureEvent]
     (error (JR/newException "AbstractMethodError" "onGameFeatureChange"))))
 
-(set jproto @{:jm_onGameFeatureChange jm_onGameFeatureChange})
+(set jproto @{:java-type "GameFeatureListenerInterface" :java-interfaces ["EventListenerInterface" ] :jm_onGameFeatureChange jm_onGameFeatureChange :types_jm_onGameFeatureChange_1 ["Any" "GameFeatureEvent" ]  :jm_onGameFeatureChange_1 jm_onGameFeatureChange})
 
 

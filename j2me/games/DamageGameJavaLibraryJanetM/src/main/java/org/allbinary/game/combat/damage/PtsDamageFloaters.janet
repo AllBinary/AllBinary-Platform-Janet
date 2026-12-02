@@ -40,19 +40,19 @@
 
     
 (set jnew_1 (fn jnew_1 [_layerInterface]
-    (var this (table/setproto @{:jclass "PtsDamageFloaters" :f_basicSetColorUtil nil :f_layerInterface nil :f_lastDamage nil :f_lastDamageString nil :f_lastDamageStringSizeArray nil :f_circularIndexUtil nil :f_primitiveLongUtil nil :f_myRandomFactory nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PtsDamageFloaters" :jname "org.allbinary.game.combat.damage.PtsDamageFloaters" :f_basicSetColorUtil nil :f_layerInterface nil :f_lastDamage nil :f_lastDamageString nil :f_lastDamageStringSizeArray nil :f_circularIndexUtil nil :f_primitiveLongUtil nil :f_myRandomFactory nil} jproto))
+    (JR/initReceiver this DamageFloaters/jproto DamageFloaters/jnew_0)
     (put this :f_basicSetColorUtil (BasicColorSetUtil/jm_getInstance))
     
-    (put this :f_lastDamage (array/new-filled 5 0))
+    (put this :f_lastDamage (JR/tagArray "I" (array/new-filled 5 0)))
     (put this :f_lastDamageString (seq [jindex1 :range [0 5]] (array/new-filled 0 0)))
-    (put this :f_lastDamageStringSizeArray (array/new-filled 5 0))
+    (put this :f_lastDamageStringSizeArray (JR/tagArray "I" (array/new-filled 5 0)))
     (put this :f_circularIndexUtil (CircularIndexUtil/jm_createInstance 5))
     
     (put this :f_myRandomFactory (MyRandomFactory/jm_getInstance))
-    (JR/superInit this (DamageFloaters/jnew_0))
         (set (this :f_primitiveLongUtil) (PrimitiveLongUtil/jm_createPowerOfTen 100000))
         (set (this :f_layerInterface) _layerInterface)
-        (var _CHAR_ARRAY (:jm_getZeroCharArray (CharArrayFactory/jm_getInstance)))
+        (var _CHAR_ARRAY (JR/invoke (CharArrayFactory/jm_getInstance) :jm_getZeroCharArray))
         (do
             (var _index (JR/i32 (- (length (this :f_lastDamageString)) 1)))
             (while (>= _index 0)
@@ -62,16 +62,16 @@
     this))
     
 (set jm_add (fn jm_add [this _damage]
-        (var _index (:jm_getIndex (this :f_circularIndexUtil)))
+        (var _index (JR/invoke (this :f_circularIndexUtil) :jm_getIndex))
         (set ((this :f_lastDamage) _index) _damage)
-        (set ((this :f_lastDamageString) _index) (:jm_getCharArray (this :f_primitiveLongUtil) ((this :f_lastDamage) _index)))
-        (set ((this :f_lastDamageStringSizeArray) _index) (:jm_getCurrentTotalDigits (this :f_primitiveLongUtil)))
-        (:jm_next (this :f_circularIndexUtil))))
+        (set ((this :f_lastDamageString) _index) (JR/invoke (this :f_primitiveLongUtil) :jm_getCharArray ((this :f_lastDamage) _index)))
+        (set ((this :f_lastDamageStringSizeArray) _index) (JR/invoke (this :f_primitiveLongUtil) :jm_getCurrentTotalDigits))
+        (JR/invoke (this :f_circularIndexUtil) :jm_next)))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (var _viewPosition (:jm_getViewPosition (this :f_layerInterface)))
-        (var _x (:jm_getX _viewPosition))
-        (var _y (:jm_getY _viewPosition))
+        (var _viewPosition (JR/invoke (this :f_layerInterface) :jm_getViewPosition))
+        (var _x (JR/invoke _viewPosition :jm_getX))
+        (var _y (JR/invoke _viewPosition :jm_getY))
         (do
             (var _index (JR/i32 (- (length (this :f_lastDamage)) 1)))
             (while (>= _index 0)
@@ -79,12 +79,12 @@
             (if (not= ((this :f_lastDamage) _index) 0)
                 (do
                 (var _delta (JR/i32 (* 10 (JR/i32 (+ _index 2)))))
-                (:jm_setBasicColorP (this :f_basicSetColorUtil) _graphics (JR/className (jstatic_basicColorArrayIndexer)))
-                (:jm_drawChars _graphics ((this :f_lastDamageString) _index) 0 ((this :f_lastDamageStringSizeArray) _index) (JR/i32 (- _x (:jm_getNextInt (this :f_myRandomFactory) _delta))) (JR/i32 (- _y _delta)) 0)
-                (JR/className (jstatic_basicColorArrayIndexer))))
+                (JR/invoke (this :f_basicSetColorUtil) :jm_setBasicColorP _graphics (JR/invoke (jstatic_basicColorArrayIndexer) :jm_get))
+                (JR/invoke _graphics :jm_drawChars ((this :f_lastDamageString) _index) 0 ((this :f_lastDamageStringSizeArray) _index) (JR/i32 (- _x (JR/invoke (this :f_myRandomFactory) :jm_getNextInt _delta))) (JR/i32 (- _y _delta)) 0)
+                (JR/invoke (jstatic_basicColorArrayIndexer) :jm_next)))
             (set ((this :f_lastDamage) _index) 0))
                 (do (set _index (JR/i32 (- _index 1))))))))
 
-(set jproto (table/setproto @{:jm_add jm_add :jm_paint jm_paint} DamageFloaters/jproto))
+(set jproto (table/setproto @{:java-type "PtsDamageFloaters" :java-interfaces [] :jm_add jm_add :jm_add_1 jm_add :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint} DamageFloaters/jproto))
 
 

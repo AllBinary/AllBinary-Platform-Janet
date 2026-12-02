@@ -31,17 +31,16 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "LocationPaintable"} jproto))
+    (var this (JR/constructorTable @{:jclass "LocationPaintable" :jname "org.allbinary.graphics.paint.LocationPaintable"} jproto))
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jm_paintXY (fn jm_paintXY [this _graphics _x _y]
     nil))
 
-(set jproto @{:jm_paintXY jm_paintXY})
+(set jproto @{:java-type "LocationPaintable" :java-interfaces ["LocationPaintableInterface" ] :jm_paintXY jm_paintXY :types_jm_paintXY_3 ["Any" "Graphics" "INT" "INT" ]  :jm_paintXY_3 jm_paintXY})
 
 

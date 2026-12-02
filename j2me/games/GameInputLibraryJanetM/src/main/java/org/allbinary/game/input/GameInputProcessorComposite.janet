@@ -27,11 +27,11 @@
 
     
 (set jnew_2 (fn jnew_2 [_name _gameInputProcessorInterface]
-    (var this (table/setproto @{:jclass "GameInputProcessorComposite" :f_name nil :f_gameInputProcessorInterface nil :f_NAME_LABEL nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GameInputProcessorComposite" :jname "org.allbinary.game.input.GameInputProcessorComposite" :f_name nil :f_gameInputProcessorInterface nil :f_NAME_LABEL nil} jproto))
+        (JR/initReceiver this PlayerGameInput/jproto PlayerGameInput/jnew_3 (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32 (- 1)))
     
     
     (put this :f_NAME_LABEL " GameInputProcessorInterface: ")
-        (JR/superInit this (PlayerGameInput/jnew_3 (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (JR/i32 (- 1))))
         (set (this :f_name) _name)
         (set (this :f_gameInputProcessorInterface) _gameInputProcessorInterface)
     this))
@@ -39,15 +39,14 @@
 (set jm_update (fn jm_update [this]
         (try
             (do
-            (var _list (:jm_getGameKeyEventList this))
-            (:jm_onInput (this :f_gameInputProcessorInterface) _list))
-            ([_e] (do
-            (JR/className (this :f_logUtil)))))))
+            (var _list (JR/invoke this :jm_getGameKeyEventList))
+            (JR/invoke (this :f_gameInputProcessorInterface) :jm_onInput _list))
+            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            (JR/invoke (this :f_logUtil) :jm_put ((this :f_commonStrings) :f_EXCEPTION) this ((this :f_commonStrings) :f_UPDATE) _e))))))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_toString (:jm_append (:jm_append (:jm_append (StringMaker/jnew_0) ((get PlayerGameInput/jproto :jm_toString) this)) (this :f_NAME_LABEL)) (this :f_name)))))))
+        (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/invokeFrom PlayerGameInput/jproto this :jm_toString)) :jm_append (this :f_NAME_LABEL)) :jm_append (this :f_name)) :jm_toString)))
 
-(set jproto (table/setproto @{:jm_update jm_update :jm_toString jm_toString} PlayerGameInput/jproto))
+(set jproto (table/setproto @{:java-type "GameInputProcessorComposite" :java-interfaces [] :jm_update jm_update :jm_update_0 jm_update :jm_toString jm_toString :jm_toString_0 jm_toString} PlayerGameInput/jproto))
 
 

@@ -26,20 +26,19 @@
 
     
 (set jm_getInstance (fn jm_getInstance [_maxscore _location _direction]
-    (label jreturn
-        (return jreturn (jnew_5 _maxscore _location _direction 2 ((BasicColorFactory/jm_getInstance) :f_GREY))))))
+        (jnew_5 _maxscore _location _direction 2 ((BasicColorFactory/jm_getInstance) :f_GREY))))
     
 (set jnew_5 (fn jnew_5 [_maxscore _location _direction _bufferZone _basicColor]
-    (var this (table/setproto @{:jclass "ScoreHudWidget"} jproto))
-        (JR/superInit this (NumberStringHud/jnew_6 "Pts " _maxscore _location _direction _bufferZone _basicColor))
+    (var this (JR/constructorTable @{:jclass "ScoreHudWidget" :jname "org.allbinary.game.ag.layer.hud.basic.score.ScoreHudWidget"} jproto))
+        (JR/initReceiver this NumberStringHud/jproto NumberStringHud/jnew_6 "Pts " _maxscore _location _direction _bufferZone _basicColor)
         (set (this :f_updateMaxHeight) 14)
     this))
     
 (set jm_updateMeasurement (fn jm_updateMeasurement [this _graphics]
-        (var _font (:jm_getFont _graphics))
-        (set (this :f_updateMaxWidth) (JR/i32 (* (:jm_getSize _font) 5)))
-        ((get NumberStringHud/jproto :jm_updateMeasurement) this _graphics)))
+        (var _font (JR/invoke _graphics :jm_getFont))
+        (set (this :f_updateMaxWidth) (JR/i32 (* (JR/invoke _font :jm_getSize) 5)))
+        (JR/invokeFrom NumberStringHud/jproto this :jm_updateMeasurement _graphics)))
 
-(set jproto (table/setproto @{:jm_updateMeasurement jm_updateMeasurement} NumberStringHud/jproto))
+(set jproto (table/setproto @{:java-type "ScoreHudWidget" :java-interfaces [] :jm_updateMeasurement jm_updateMeasurement :types_jm_updateMeasurement_1 ["Any" "Graphics" ]  :jm_updateMeasurement_1 jm_updateMeasurement} NumberStringHud/jproto))
 
 

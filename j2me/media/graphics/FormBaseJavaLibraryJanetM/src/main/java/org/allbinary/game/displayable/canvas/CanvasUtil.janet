@@ -29,29 +29,28 @@
 
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "CanvasUtil"} jproto))
+    (var this (JR/constructorTable @{:jclass "CanvasUtil" :jname "org.allbinary.game.displayable.canvas.CanvasUtil"} jproto))
     this))
     
 (set jm_getKeyName (fn jm_getKeyName [_key]
-    (label jreturn
         (var _commonPhoneStrings (CommonPhoneStrings/jm_getInstance))
         (if (= _key (Canvas/jstatic_UP))
             (do
-            (return jreturn (_commonPhoneStrings :f_UP)))
+            (break (_commonPhoneStrings :f_UP)))
             (if (= _key (Canvas/jstatic_DOWN))
             (do
-            (return jreturn (_commonPhoneStrings :f_DOWN)))
+            (break (_commonPhoneStrings :f_DOWN)))
             (if (= _key (Canvas/jstatic_RIGHT))
             (do
-            (return jreturn (_commonPhoneStrings :f_RIGHT)))
+            (break (_commonPhoneStrings :f_RIGHT)))
             (if (= _key (Canvas/jstatic_LEFT))
             (do
-            (return jreturn (_commonPhoneStrings :f_LEFT)))
+            (break (_commonPhoneStrings :f_LEFT)))
             (if (= _key (Canvas/jstatic_FIRE))
             (do
-            (return jreturn (_commonPhoneStrings :f_FIRE))))))))
-        (return jreturn "UNKNOWN KEY"))))
+            (break (_commonPhoneStrings :f_FIRE))))))))
+        (break "UNKNOWN KEY")))
 
-(set jproto @{})
+(set jproto @{:java-type "CanvasUtil" :java-interfaces [] })
 
 

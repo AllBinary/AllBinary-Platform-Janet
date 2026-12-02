@@ -27,7 +27,7 @@
 
     
 (set jnew_1 (fn jnew_1 [_startTime]
-    (var this (table/setproto @{:jclass "GameTickTimeDelayHelper" :f_timeDelta 0 :f_startTime 0 :f_lastStartTime 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GameTickTimeDelayHelper" :jname "org.allbinary.time.GameTickTimeDelayHelper" :f_timeDelta 0 :f_startTime 0 :f_lastStartTime 0} jproto))
     
     
     
@@ -36,9 +36,8 @@
     this))
     
 (set jm_setStartTime (fn jm_setStartTime [this]
-    (label jreturn
         (set (this :f_startTime) (JR/currentTimeMillis))
-        (return jreturn (this :f_startTime)))))
+        (this :f_startTime)))
     
 (set jm_loop (fn jm_loop [this]
         (if (= (this :f_lastStartTime) (Long/jstatic_MIN_VALUE))
@@ -48,9 +47,8 @@
             (set (this :f_timeDelta) (- (JR/currentTimeMillis) (this :f_lastStartTime)))))))
     
 (set jm_getTimeFromStart (fn jm_getTimeFromStart [this]
-    (label jreturn
-        (return jreturn (- (this :f_startTime) (this :f_lastStartTime))))))
+        (- (this :f_startTime) (this :f_lastStartTime))))
 
-(set jproto @{:jm_setStartTime jm_setStartTime :jm_loop jm_loop :jm_getTimeFromStart jm_getTimeFromStart})
+(set jproto @{:java-type "GameTickTimeDelayHelper" :java-interfaces [] :jm_setStartTime jm_setStartTime :jm_setStartTime_0 jm_setStartTime :jm_loop jm_loop :jm_loop_0 jm_loop :jm_getTimeFromStart jm_getTimeFromStart :jm_getTimeFromStart_0 jm_getTimeFromStart})
 
 

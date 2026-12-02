@@ -32,22 +32,20 @@
 (set jsetstatic_SINGLETON (fn jsetstatic_SINGLETON [value] (set jcell_SINGLETON value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "NullTickable" :f_NAME nil} jproto))
+    (var this (JR/constructorTable @{:jclass "NullTickable" :jname "org.allbinary.game.tick.NullTickable" :f_NAME nil} jproto))
     (put this :f_NAME "NulLTickable")
     this))
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_SINGLETON)))))
+        (jstatic_SINGLETON)))
     
 (set jm_processTick (fn jm_processTick [this _allBinaryLayerManager]
     nil))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_NAME)))))
+        (this :f_NAME)))
 
-(set jproto @{:jm_processTick jm_processTick :jm_getName jm_getName})
+(set jproto @{:java-type "NullTickable" :java-interfaces ["TickableInterface" ] :jm_processTick jm_processTick :types_jm_processTick_1 ["Any" "AllBinaryLayerManager" ]  :jm_processTick_1 jm_processTick :jm_getName jm_getName :jm_getName_0 jm_getName})
 
 

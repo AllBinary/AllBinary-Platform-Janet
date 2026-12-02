@@ -26,28 +26,25 @@
 
     
 (set jnew_3 (fn jnew_3 [_pickeUpLayerType _iconLayer _animationInterface]
-    (var this (table/setproto @{:jclass "PickedUpLayerInterfaceFactory" :f_pickedUpLayerType nil :f_iconLayer nil :f_animationInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "PickedUpLayerInterfaceFactory" :jname "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory" :f_pickedUpLayerType nil :f_iconLayer nil :f_animationInterface nil} jproto))
+    (JR/initReceiver this PickedUpLayerInterfaceFactoryBase/jproto PickedUpLayerInterfaceFactoryBase/jnew_0)
     
     
     
-    (JR/superInit this (PickedUpLayerInterfaceFactoryBase/jnew_0))
         (set (this :f_pickedUpLayerType) _pickeUpLayerType)
         (set (this :f_animationInterface) _animationInterface)
         (set (this :f_iconLayer) _iconLayer)
     this))
     
 (set jm_getIconLayer (fn jm_getIconLayer [this]
-    (label jreturn
-        (return jreturn (this :f_iconLayer)))))
+        (this :f_iconLayer)))
     
 (set jm_getAnimationInterface (fn jm_getAnimationInterface [this]
-    (label jreturn
-        (return jreturn (this :f_animationInterface)))))
+        (this :f_animationInterface)))
     
 (set jm_getPickedUpLayerType (fn jm_getPickedUpLayerType [this]
-    (label jreturn
-        (return jreturn (this :f_pickedUpLayerType)))))
+        (this :f_pickedUpLayerType)))
 
-(set jproto (table/setproto @{:jm_getIconLayer jm_getIconLayer :jm_getAnimationInterface jm_getAnimationInterface :jm_getPickedUpLayerType jm_getPickedUpLayerType} PickedUpLayerInterfaceFactoryBase/jproto))
+(set jproto (table/setproto @{:java-type "PickedUpLayerInterfaceFactory" :java-interfaces [] :jm_getIconLayer jm_getIconLayer :jm_getIconLayer_0 jm_getIconLayer :jm_getAnimationInterface jm_getAnimationInterface :jm_getAnimationInterface_0 jm_getAnimationInterface :jm_getPickedUpLayerType jm_getPickedUpLayerType :jm_getPickedUpLayerType_0 jm_getPickedUpLayerType} PickedUpLayerInterfaceFactoryBase/jproto))
 
 

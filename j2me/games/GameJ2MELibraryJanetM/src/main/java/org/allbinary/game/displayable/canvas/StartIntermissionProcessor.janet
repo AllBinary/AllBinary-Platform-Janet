@@ -26,21 +26,21 @@
 
     
 (set jnew_1 (fn jnew_1 [_gameCanvas]
-    (var this (table/setproto @{:jclass "StartIntermissionProcessor" :f_logUtil nil :f_commonStrings nil :f_gameCanvas nil :f_WAIT 0} jproto))
+    (var this (JR/constructorTable @{:jclass "StartIntermissionProcessor" :jname "org.allbinary.game.displayable.canvas.StartIntermissionProcessor" :f_logUtil nil :f_commonStrings nil :f_gameCanvas nil :f_WAIT 0} jproto))
+    (JR/initReceiver this Processor/jproto Processor/jnew_0)
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     
     (put this :f_WAIT 5000)
-    (JR/superInit this (Processor/jnew_0))
         (set (this :f_gameCanvas) _gameCanvas)
     this))
     
 (set jm_process (fn jm_process [this]
-        (if (JR/className (JR/className (:jm_getStartIntermissionInterface (this :f_gameCanvas))))
+        (if (JR/invoke (JR/invoke (JR/invoke (this :f_gameCanvas) :jm_getStartIntermissionInterface) :jm_getTimeDelayHelper) :jm_isElapsedTNT (this :f_WAIT))
             (do
-            (:jm_putF (this :f_logUtil) "Intermission End" this ((this :f_commonStrings) :f_PROCESS))
-            (JR/className (:jm_getStartIntermissionInterface (this :f_gameCanvas)))))))
+            (JR/invoke (this :f_logUtil) :jm_putF "Intermission End" this ((this :f_commonStrings) :f_PROCESS))
+            (JR/invoke (JR/invoke (this :f_gameCanvas) :jm_getStartIntermissionInterface) :jm_setEnabled false)))))
 
-(set jproto (table/setproto @{:jm_process jm_process} Processor/jproto))
+(set jproto (table/setproto @{:java-type "StartIntermissionProcessor" :java-interfaces [] :jm_process jm_process :jm_process_0 jm_process} Processor/jproto))
 
 

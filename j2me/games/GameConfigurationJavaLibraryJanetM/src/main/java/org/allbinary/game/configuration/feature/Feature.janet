@@ -30,34 +30,31 @@
 (var jm_getName nil)
 
 (set jstatic_hashtable (fn jstatic_hashtable []
-  (when (= jcell_hashtable :jnone) (set jcell_hashtable (:jm_createHashtable (StdUtil/jm_getInstance))))
+  (when (= jcell_hashtable :jnone) (set jcell_hashtable (JR/invoke (StdUtil/jm_getInstance) :jm_createHashtable)))
   jcell_hashtable))
 (set jsetstatic_hashtable (fn jsetstatic_hashtable [value] (set jcell_hashtable value)))
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (table/setproto @{:jclass "Feature" :f_name nil} jproto))
+    (var this (JR/constructorTable @{:jclass "Feature" :jname "org.allbinary.game.configuration.feature.Feature" :f_name nil} jproto))
     
         (set (this :f_name) _name)
         (jm_add _name this)
-        (:jm_add (ChangedGameFeatureListener/jm_getInstance) this)
+        (JR/invoke (ChangedGameFeatureListener/jm_getInstance) :jm_add this)
     this))
     
 (set jm_getInstance (fn jm_getInstance [_name]
-    (label jreturn
-        (return jreturn (JR/className (jstatic_hashtable))))))
+        (JR/invoke (jstatic_hashtable) :jm_get _name)))
     
 (set jm_add (fn jm_add [_name _gameFeature]
-        (JR/className (jstatic_hashtable))))
+        (JR/invoke (jstatic_hashtable) :jm_put _name _gameFeature)))
     
 (set jm_toString (fn jm_toString [this]
-    (label jreturn
-        (return jreturn (:jm_getName this)))))
+        (JR/invoke this :jm_getName)))
     
 (set jm_getName (fn jm_getName [this]
-    (label jreturn
-        (return jreturn (this :f_name)))))
+        (this :f_name)))
 
-(set jproto @{:jm_toString jm_toString :jm_getName jm_getName})
+(set jproto @{:java-type "Feature" :java-interfaces [] :jm_toString jm_toString :jm_toString_0 jm_toString :jm_getName jm_getName :jm_getName_0 jm_getName})
 
 

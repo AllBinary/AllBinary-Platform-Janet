@@ -43,11 +43,10 @@
 
     
 (set jm_getInstance (fn jm_getInstance []
-    (label jreturn
-        (return jreturn (jstatic_instance)))))
+        (jstatic_instance)))
     
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "AngleFactory" :f_logUtil nil :f_TOTAL_ANGLE 0 :f_QUARTER_TOTAL_ANGLE 0 :f_angleArray nil :f_NEGATIVE_ONE 0 :f_NOT_ANGLE nil :f_DOWN nil :f_UP nil :f_LEFT nil :f_RIGHT nil :f_frameUtil nil} jproto))
+    (var this (JR/constructorTable @{:jclass "AngleFactory" :jname "org.allbinary.math.AngleFactory" :f_logUtil nil :f_TOTAL_ANGLE 0 :f_QUARTER_TOTAL_ANGLE 0 :f_angleArray nil :f_NEGATIVE_ONE 0 :f_NOT_ANGLE nil :f_DOWN nil :f_UP nil :f_LEFT nil :f_RIGHT nil :f_frameUtil nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_TOTAL_ANGLE 360)
     (put this :f_QUARTER_TOTAL_ANGLE 90)
@@ -96,29 +95,26 @@
     this))
     
 (set jm_getAt (fn jm_getAt [this _index]
-    (label jreturn
-        (var _adjustedIndex (:jm_adjustAngleToFrameAngle (this :f_frameUtil) _index))
-        (return jreturn ((this :f_angleArray) _adjustedIndex)))))
+        (var _adjustedIndex (JR/invoke (this :f_frameUtil) :jm_adjustAngleToFrameAngle _index))
+        ((this :f_angleArray) _adjustedIndex)))
     
 (set jm_getClosestDirection (fn jm_getClosestDirection [this _angle]
-    (label jreturn
         (if (or (and (>= _angle 315) (< _angle 360)) (and (>= _angle 0) (< _angle 45)))
             (do
-            (return jreturn (this :f_UP)))
+            (break (this :f_UP)))
             (if (and (>= _angle 45) (< _angle 135))
             (do
-            (return jreturn (this :f_RIGHT)))
+            (break (this :f_RIGHT)))
             (if (and (>= _angle 135) (< _angle 225))
             (do
-            (return jreturn (this :f_DOWN)))
+            (break (this :f_DOWN)))
             (if (and (>= _angle 225) (< _angle 315))
             (do
-            (return jreturn (this :f_LEFT)))))))
-        (error (JR/newException "RuntimeException")))))
+            (break (this :f_LEFT)))))))
+        (error (JR/newException "RuntimeException"))))
     
 (set jm_getGeneralDirection (fn jm_getGeneralDirection [this]
-    (label jreturn
-        (return jreturn (this :f_NOT_ANGLE)))))
+        (this :f_NOT_ANGLE)))
     
 (set jm_main (fn jm_main [_args]
         (var _stringMaker (StringMaker/jnew_0))
@@ -127,10 +123,10 @@
             (var _index 0)
             (while (< _index 360)
                 (do
-            (:jm_append (:jm_appendshort (:jm_append (:jm_appendint _stringMaker _index) ((CommonSeps/jm_getInstance) :f_FORWARD_SLASH)) (JR/i16 (:jm_getValue (:jm_getClosestDirection _angleFactory _index)))) ((CommonSeps/jm_getInstance) :f_NEW_LINE)))
+            (JR/invoke (JR/invoke (JR/invoke (JR/invoke _stringMaker :jm_appendint _index) :jm_append ((CommonSeps/jm_getInstance) :f_FORWARD_SLASH)) :jm_appendshort (JR/invoke (JR/invoke _angleFactory :jm_getClosestDirection _index) :jm_getValue)) :jm_append ((CommonSeps/jm_getInstance) :f_NEW_LINE)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (:jm_putF (LogUtil/jm_getInstance) (:jm_toString _stringMaker) "main" "main")))
+        (JR/invoke (LogUtil/jm_getInstance) :jm_putF (JR/invoke _stringMaker :jm_toString) "main" "main")))
 
-(set jproto @{:jm_getAt jm_getAt :jm_getClosestDirection jm_getClosestDirection :jm_getGeneralDirection jm_getGeneralDirection})
+(set jproto @{:java-type "AngleFactory" :java-interfaces [] :jm_getAt jm_getAt :jm_getAt_1 jm_getAt :jm_getClosestDirection jm_getClosestDirection :jm_getClosestDirection_1 jm_getClosestDirection :jm_getGeneralDirection jm_getGeneralDirection :jm_getGeneralDirection_0 jm_getGeneralDirection})
 
 

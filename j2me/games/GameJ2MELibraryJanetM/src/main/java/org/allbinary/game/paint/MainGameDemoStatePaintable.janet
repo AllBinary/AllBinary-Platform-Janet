@@ -26,26 +26,24 @@
 
     
 (set jnew_2 (fn jnew_2 [_ownershipPaintableInterface _menuPaintableInterface]
-    (var this (table/setproto @{:jclass "MainGameDemoStatePaintable" :f_ownershipPaintableInterface nil :f_menuPaintableInterface nil} jproto))
+    (var this (JR/constructorTable @{:jclass "MainGameDemoStatePaintable" :jname "org.allbinary.game.paint.MainGameDemoStatePaintable" :f_ownershipPaintableInterface nil :f_menuPaintableInterface nil} jproto))
+    (JR/initReceiver this Paintable/jproto Paintable/jnew_0)
     
     
-    (JR/superInit this (Paintable/jnew_0))
         (set (this :f_ownershipPaintableInterface) _ownershipPaintableInterface)
         (set (this :f_menuPaintableInterface) _menuPaintableInterface)
     this))
     
 (set jm_paint (fn jm_paint [this _graphics]
-        (:jm_paint (this :f_menuPaintableInterface) _graphics)
-        (:jm_paint (this :f_ownershipPaintableInterface) _graphics)))
+        (JR/invoke (this :f_menuPaintableInterface) :jm_paint _graphics)
+        (JR/invoke (this :f_ownershipPaintableInterface) :jm_paint _graphics)))
     
 (set jm_getOwnershipPaintableInterface (fn jm_getOwnershipPaintableInterface [this]
-    (label jreturn
-        (return jreturn (this :f_ownershipPaintableInterface)))))
+        (this :f_ownershipPaintableInterface)))
     
 (set jm_getMenuPaintableInterface (fn jm_getMenuPaintableInterface [this]
-    (label jreturn
-        (return jreturn (this :f_menuPaintableInterface)))))
+        (this :f_menuPaintableInterface)))
 
-(set jproto (table/setproto @{:jm_paint jm_paint :jm_getOwnershipPaintableInterface jm_getOwnershipPaintableInterface :jm_getMenuPaintableInterface jm_getMenuPaintableInterface} Paintable/jproto))
+(set jproto (table/setproto @{:java-type "MainGameDemoStatePaintable" :java-interfaces [] :jm_paint jm_paint :types_jm_paint_1 ["Any" "Graphics" ]  :jm_paint_1 jm_paint :jm_getOwnershipPaintableInterface jm_getOwnershipPaintableInterface :jm_getOwnershipPaintableInterface_0 jm_getOwnershipPaintableInterface :jm_getMenuPaintableInterface jm_getMenuPaintableInterface :jm_getMenuPaintableInterface_0 jm_getMenuPaintableInterface} Paintable/jproto))
 
 

@@ -21,7 +21,7 @@
 (var jnew_0 nil)
 
 (set jnew_0 (fn jnew_0 []
-    (var this (table/setproto @{:jclass "OpenGLESImageProperties" :f_textureID 0 :f_scaleX 0.0 :f_scaleY 0.0 :f_scaleX2 0.0 :f_scaleY2 0.0 :f_angle 0 :f_redf 0.0 :f_greenf 0.0 :f_bluef 0.0 :f_alphaf 0.0} jproto))
+    (var this (JR/constructorTable @{:jclass "OpenGLESImageProperties" :jname "org.allbinary.image.opengles.OpenGLESImageProperties" :f_textureID 0 :f_scaleX 0.0 :f_scaleY 0.0 :f_scaleX2 0.0 :f_scaleY2 0.0 :f_angle 0 :f_redf 0.0 :f_greenf 0.0 :f_bluef 0.0 :f_alphaf 0.0} jproto))
     (put this :f_textureID (JR/i32 (- 1)))
     (put this :f_scaleX 1.0)
     (put this :f_scaleY 1.0)
@@ -35,6 +35,6 @@
     this))
 
 
-(set jproto @{})
+(set jproto @{:java-type "OpenGLESImageProperties" :java-interfaces [] })
 
 

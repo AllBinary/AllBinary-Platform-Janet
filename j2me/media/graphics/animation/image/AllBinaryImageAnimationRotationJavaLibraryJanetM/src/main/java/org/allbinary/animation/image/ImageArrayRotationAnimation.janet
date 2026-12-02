@@ -38,15 +38,15 @@
     this))
     
 (set jm_initImageArray (fn jm_initImageArray [this _imageArray _angleInfo _totalAngle]
-        (set (this :f_expectedTotalFrames) (JR/idiv _totalAngle (JR/className (:jm_getAngleIncrementInfo (this :f_angleInfo)))))
-        (:jm_adjustAngle (this :f_angleInfo) 0)
+        (set (this :f_expectedTotalFrames) (JR/idiv _totalAngle (JR/className (JR/className (this :f_angleInfo)))))
+        (JR/className (this :f_angleInfo))
         (if (not= (this :f_expectedTotalFrames) (:jm_getSize this))
             (do
             (error (JR/newException "Exception" "Wrong Number of Frames"))))))
     
 (set jm_setImageArray (fn jm_setImageArray [this _imageArray]
         ((get ImageArrayBaseRotationAnimation/jproto :jm_setImageArray) this _imageArray)
-        (:jm_adjustAngle (this :f_angleInfo) 0)))
+        (JR/className (this :f_angleInfo))))
 
 (set jproto (table/setproto @{:jm_initImageArray jm_initImageArray :jm_setImageArray jm_setImageArray} ImageArrayBaseRotationAnimation/jproto))
 
